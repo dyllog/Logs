@@ -10,6 +10,7 @@ const RESULTS = [
   { dateNum: 2022 + 10/12, year: 2022, race: 'Auckland Half Marathon',     short: 'AKL Half', dist: '21.1 km', time: '1:08:28', sec: 4108, pos: 5,  total: 3988, cat: 'M 20–39', isPB: false },
   { dateNum: 2023 + 5/12,  year: 2023, race: 'Christchurch Half Marathon', short: 'CHC Half', dist: '21.1 km', time: '1:05:20', sec: 3920, pos: 3,  total: 1544, cat: 'M 20–39', isPB: false },
   { dateNum: 2024 + 5/12,  year: 2024, race: 'Christchurch Half Marathon', short: 'CHC Half', dist: '21.1 km', time: '1:05:10', sec: 3910, pos: 2,  total: 2172, cat: 'M 20–39', isPB: false },
+  { dateNum: 2024 + 11/12, year: 2024, race: 'Queenstown Half Marathon',   short: 'QT Half',  dist: '21.1 km', time: '1:07:04', sec: 4024, pos: 2,  total: 4828, cat: 'M 25–29', isPB: false },
   { dateNum: 2025 + 5/12,  year: 2025, race: 'Christchurch Half Marathon', short: 'CHC Half', dist: '21.1 km', time: '1:04:11', sec: 3851, pos: 4,  total: 2858, cat: 'M 20–39', isPB: true  },
   { dateNum: 2025 + 10/12, year: 2025, race: 'Auckland Half Marathon',     short: 'AKL Half', dist: '21.1 km', time: '1:05:24', sec: 3924, pos: 1,  total: 6614, cat: 'M 20–39', isPB: false },
   { dateNum: 2026 + 5/12,  year: 2026, race: 'Christchurch Half Marathon', short: 'CHC Half', dist: '21.1 km', time: '1:05:55', sec: 3955, pos: 2,  total: 3456, cat: 'M 20–39', isPB: false },
@@ -107,7 +108,7 @@ export default function AthleteDryden() {
                   { l: 'Nationality',  v: 'NZL' },
                   { l: 'Gender',       v: 'M' },
                   { l: 'Category',     v: 'Open' },
-                  { l: 'Races logged', v: '12' },
+                  { l: 'Races logged', v: '13' },
                 ].map(x => (
                   <div key={x.l}>
                     <div style={{ fontSize: 9, textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--on-dark-meta)', marginBottom: 4 }}>{x.l}</div>
@@ -158,7 +159,7 @@ export default function AthleteDryden() {
               <div style={{ background: 'var(--surface-dark)', padding: '24px 20px 16px' }}>
                 <ProgressionChart />
                 <div style={{ marginTop: 8, fontSize: 10, color: 'var(--on-dark-meta)', fontStyle: 'italic', textAlign: 'right', fontFamily: "'DM Serif Display', Georgia, serif" }}>
-                  Christchurch (June) and Auckland (Oct) shown at separate dates
+                  Christchurch (Jun), Auckland (Oct) and Queenstown (Nov) shown at separate dates
                 </div>
               </div>
               <div style={{ display: 'flex', gap: 20, marginTop: 16, fontSize: 11, color: 'var(--meta)' }}>
@@ -174,10 +175,10 @@ export default function AthleteDryden() {
             <div>
               <div className="eyebrow mb-16">At a glance</div>
               {[
-                { label: 'Races logged',     val: '12',      sub: '12 half marathons' },
+                { label: 'Races logged',     val: '13',      sub: '13 half marathons' },
                 { label: 'Half marathon PB', val: '1:04:11', sub: 'Christchurch 2025 · 4th overall' },
                 { label: 'Best overall pos', val: '1st',     sub: 'Auckland Half 2025 · 1st of 6,614' },
-                { label: 'Active years',     val: '9',       sub: '2017–2026 · AKL and CHC' },
+                { label: 'Active years',     val: '9',       sub: '2017–2026 · AKL · CHC · QT' },
               ].map((s, i) => (
                 <div key={i} style={{ padding: '16px 0', borderBottom: '0.5px solid var(--rule-soft)', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
                   <div>
@@ -217,7 +218,7 @@ export default function AthleteDryden() {
               <div className="eyebrow mb-8">Race history · 21.1 km</div>
               <h2 className="serif" style={{ fontSize: 28, margin: 0, letterSpacing: '-0.01em' }}>{RESULTS.length} finishes on record</h2>
             </div>
-            <div className="dimmed" style={{ fontSize: 12 }}>2017–2026 · AKL · CHC</div>
+            <div className="dimmed" style={{ fontSize: 12 }}>2017–2026 · AKL · CHC · QT</div>
           </div>
           <div className="tbl-wrap">
             <table className="tbl">
@@ -235,6 +236,7 @@ export default function AthleteDryden() {
                   <tr key={i} className="row"
                       onClick={() => {
                         if (r.race.includes('Auckland')) navigate('/races/auckland-marathon');
+                        else if (r.race.includes('Queenstown')) navigate('/races/queenstown-marathon');
                         else navigate('/races/christchurch-marathon');
                       }}>
                     <td className="dimmed">{r.year}</td>
@@ -256,7 +258,7 @@ export default function AthleteDryden() {
             </table>
           </div>
           <div className="dimmed mt-16" style={{ fontSize: 11, lineHeight: 1.6 }}>
-            Percentile computed across all finishers in that event and year. Results sourced from Auckland and Christchurch certified timings.
+            Percentile computed across all finishers in that event and year. Results sourced from Auckland, Christchurch, and Queenstown Marathon certified timings.
           </div>
         </div>
       </section>
