@@ -31,26 +31,21 @@ export default function Rotorua() {
   const initYear = searchParams.get('year') ? parseInt(searchParams.get('year')!) : undefined;
 
   const [distId, setDistId] = useState<'42' | '21'>(initDist);
-  const [tab, setTab] = useState<'men' | 'women'>('men');
   const navigate = useNavigate();
   const isHalf = distId === '21';
 
   const activeStats = isHalf ? rotoruaHalfStats : rotoruaStats;
 
-  const seedCR = useMemo(() => {
-    return tab === 'men'
-      ? activeStats[0].winnerM + 1
-      : activeStats[0].winnerW + 1;
-  }, [tab, activeStats]);
+  const seedCRM = useMemo(() => Math.min(...activeStats.map(s => s.winnerM)) + 1, [activeStats]);
+  const seedCRW = useMemo(() => Math.min(...activeStats.map(s => s.winnerW)) + 1, [activeStats]);
 
-  const marRecordM = { time: '2:21:49', holder: 'Malcolm Hicks',   nationality: 'NZL', club: '—', year: 2023, previous: '2:21:58 — Saeki Makino (JPN) 2017' };
-  const marRecordW = { time: '2:45:58', holder: 'Sally Gibbs',     nationality: 'NZL', club: '—', year: 2014, previous: '—' };
-  const halfRecordM = { time: '1:06:07', holder: 'Michael Voss',   nationality: 'NZL', club: '—', year: 2016, previous: '—' };
-  const halfRecordW = { time: '1:15:34', holder: 'Lisa Robertson', nationality: 'NZL', club: '—', year: 2015, previous: '—' };
+  const marRecordM  = { time: '2:21:49', holder: 'Malcolm Hicks',   nationality: 'NZL', club: '—', year: 2023, previous: '2:21:58 — Saeki Makino (JPN) 2017' };
+  const marRecordW  = { time: '2:45:58', holder: 'Sally Gibbs',     nationality: 'NZL', club: '—', year: 2014, previous: '—' };
+  const halfRecordM = { time: '1:06:07', holder: 'Michael Voss',    nationality: 'NZL', club: '—', year: 2016, previous: '—' };
+  const halfRecordW = { time: '1:15:34', holder: 'Lisa Robertson',  nationality: 'NZL', club: '—', year: 2015, previous: '—' };
 
-  const record = isHalf
-    ? (tab === 'men' ? halfRecordM : halfRecordW)
-    : (tab === 'men' ? marRecordM  : marRecordW);
+  const recordM = isHalf ? halfRecordM : marRecordM;
+  const recordW = isHalf ? halfRecordW : marRecordW;
 
   return (
     <main>
@@ -76,7 +71,7 @@ export default function Rotorua() {
               <div><div className="label mb-8">Next edition</div><div>2 May 2027</div></div>
               <div>
                 <div className="label mb-8">Entry</div>
-                <div><a style={{ color: 'var(--ink)', textDecoration: 'underline', textUnderlineOffset: 4, cursor: 'pointer' }}>rotoruamarathon.co.nz ↗</a></div>
+                <div><a href="https://www.rotoruamarathon.co.nz" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink)', textDecoration: 'underline', textUnderlineOffset: 4 }}>rotoruamarathon.co.nz ↗</a></div>
               </div>
             </div>
           </div>
@@ -166,35 +161,35 @@ export default function Rotorua() {
                 {isHalf ? '21.1 km' : '42.2 km'} · current marks
               </h2>
             </div>
-            <div className="flex gap-8">
-              <button className={`pill ${tab === 'men' ? 'active' : ''}`} onClick={() => setTab('men')}>Men</button>
-              <button className={`pill ${tab === 'women' ? 'active' : ''}`} onClick={() => setTab('women')}>Women</button>
-            </div>
           </div>
           <div className="card-dark">
-            <div className="flex between ai-baseline">
-              <span className="label">{tab === 'men' ? 'Men · Open' : 'Women · Open'} · {isHalf ? '21.1 km' : '42.2 km'}</span>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.6fr', gap: 48, marginTop: 24, alignItems: 'start' }} className="record-grid">
-              <div>
-                <div className="serif" style={{ fontSize: 72, lineHeight: 0.95, letterSpacing: '-0.02em' }}>{record.time}</div>
-                <div className="mt-24">
-                  <div className="serif" style={{ fontSize: 26, lineHeight: 1.15 }}>{record.holder}</div>
-                  <div className="label mt-8" style={{ color: 'var(--on-dark-meta)' }}>
-                    {record.club} · {record.nationality} · set {record.year}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0, marginTop: 8 }}>
+              {([['Men · Open', recordM], ['Women · Open', recordW]] as [string, typeof recordM][]).map(([label, rec], col) => (
+                <div key={label} style={{ paddingRight: col === 0 ? 40 : 0, paddingLeft: col === 1 ? 40 : 0, borderRight: col === 0 ? '0.5px solid var(--on-dark-rule)' : 'none' }}>
+                  <div className="label mb-16" style={{ color: 'var(--on-dark-meta)' }}>{label}</div>
+                  <div className="serif" style={{ fontSize: 56, lineHeight: 0.95, letterSpacing: '-0.02em' }}>{rec.time}</div>
+                  <div className="mt-20">
+                    <div className="serif" style={{ fontSize: 22, lineHeight: 1.15 }}>{rec.holder}</div>
+                    <div className="label mt-8" style={{ color: 'var(--on-dark-meta)' }}>
+                      {rec.club} · {rec.nationality} · set {rec.year}
+                    </div>
                   </div>
+                  {rec.previous !== '—' && (
+                    <div className="mt-20" style={{ fontSize: 11, color: 'var(--on-dark-meta)', letterSpacing: '0.04em' }}>
+                      Previous: <span style={{ color: 'var(--on-dark)' }}>{rec.previous}</span>
+                    </div>
+                  )}
                 </div>
-                <div className="mt-24" style={{ fontSize: 11, color: 'var(--on-dark-meta)', letterSpacing: '0.04em' }}>
-                  Previous: <span style={{ color: 'var(--on-dark)' }}>{record.previous}</span>
-                </div>
+              ))}
+            </div>
+            <div style={{ color: 'var(--on-dark)', marginTop: 40, paddingTop: 32, borderTop: '0.5px solid var(--on-dark-rule)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
+              <div>
+                <div className="label mb-16" style={{ color: 'var(--on-dark-meta)' }}>Men · winner vs CR</div>
+                <CRWinnerChart stats={activeStats} gender="men" seedCR={seedCRM} />
               </div>
-              <div style={{ color: 'var(--on-dark)' }}>
-                <div className="label mb-16" style={{ color: 'var(--on-dark-meta)' }}>Winner vs CR · 2014–2025</div>
-                <CRWinnerChart
-                  stats={activeStats}
-                  gender={tab}
-                  seedCR={seedCR}
-                />
+              <div>
+                <div className="label mb-16" style={{ color: 'var(--on-dark-meta)' }}>Women · winner vs CR</div>
+                <CRWinnerChart stats={activeStats} gender="women" seedCR={seedCRW} />
               </div>
             </div>
           </div>
