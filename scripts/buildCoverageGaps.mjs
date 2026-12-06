@@ -81,6 +81,17 @@ const GAPS = [
     note: 'Not established whether 2019–2021 were held.',
   },
   {
+    raceSlug: 'south-island-half-marathon',
+    race: 'South Island Half Marathon',
+    missing: 'Half marathon, 2020',
+    held: '2017–2019, 2021–2025',
+    evidence: 'The 2020 PDF\'s sections are "Virtual & Actual": virtual entrants are listed '
+            + 'among those who ran the course with nothing to tell them apart, so it is not ingested.',
+    lead: 'https://results.raceroster.com/v3/events/z5sj23muc4rtam5m/race/139418',
+    note: 'The Race Register\'s Data Sources sheet links Race Roster pages for 2017–2023; '
+        + 'they may mark virtual entries.',
+  },
+  {
     raceSlug: 'buller-gorge-marathon',
     race: 'Buller Gorge Marathon',
     missing: '10 km, 2024–2026',
