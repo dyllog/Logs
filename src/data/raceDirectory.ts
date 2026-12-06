@@ -29,6 +29,7 @@ import { BULLER_MAR_YEARS, BULLER_HALF_YEARS, BULLER_10K_YEARS } from './bullerD
 import { CAMBRIDGE_HALF_YEARS, CAMBRIDGE_10K_YEARS, CAMBRIDGE_5K_YEARS, CAMBRIDGE_QUARTER_YEARS } from './cambridgeData';
 import { SOUTHISLAND_HALF_YEARS } from './southIslandData';
 import { NELSON_HALF_YEARS, NELSON_10K_YEARS } from './nelsonData';
+import { NORTHSHORE_MAR_YEARS, NORTHSHORE_HALF_YEARS, NORTHSHORE_QUARTER_YEARS, NORTHSHORE_10K_YEARS, NORTHSHORE_5K_YEARS } from './northShoreData';
 import { TRAIL_FAMILIES, latestCourse, subEventCourseYears } from './trailEventConfig';
 
 export interface RaceEntry {
@@ -115,6 +116,13 @@ export const RACE_DIRECTORY: RaceEntry[] = [
   { label: 'Nelson Half',           dist: '21.1 km', route: '/races/nelson-half-marathon', years: NELSON_HALF_YEARS,
     aliases: ['Nelson Half Marathon', 'The Nelson Half'] },
   { label: 'Nelson 10k',            dist: '10 km',   route: '/races/nelson-half-marathon', years: NELSON_10K_YEARS },
+  { label: 'North Shore Marathon',  dist: '42.2 km', route: '/races/north-shore-marathon', years: NORTHSHORE_MAR_YEARS },
+  { label: 'North Shore Half',      dist: '21.1 km', route: '/races/north-shore-marathon', years: NORTHSHORE_HALF_YEARS,
+    aliases: ['North Shore Half Marathon'] },
+  { label: 'North Shore Quarter',   dist: '10.5 km', route: '/races/north-shore-marathon', years: NORTHSHORE_QUARTER_YEARS,
+    aliases: ['North Shore Quarter Marathon'] },
+  { label: 'North Shore 10k',       dist: '10 km',   route: '/races/north-shore-marathon', years: NORTHSHORE_10K_YEARS },
+  { label: 'North Shore 5k',        dist: '5 km',    route: '/races/north-shore-marathon', years: NORTHSHORE_5K_YEARS },
   // Trail families: one entry per sub-event, labels matching the search index
   // ({shortName} {displayName}); dist shown is the current-era course distance.
   ...TRAIL_FAMILIES.flatMap(fam =>

@@ -103,6 +103,15 @@ const GAPS = [
     note: 'Needs the full (both-gender) 2019 and 2020 results; check whether 2021 was held.',
   },
   {
+    raceSlug: 'north-shore-marathon',
+    race: 'North Shore Marathon',
+    missing: 'All distances 2008–2018; the 2019 marathon',
+    held: '2007 (half, 10 km), 2019 (half, quarter, 5 km), 2022–2025',
+    evidence: 'Drive holds no files for 2008–2018, and no marathon file for 2019.',
+    lead: '',
+    note: 'Not established which years between 2008 and 2021 were held.',
+  },
+  {
     raceSlug: 'buller-gorge-marathon',
     race: 'Buller Gorge Marathon',
     missing: '10 km, 2024–2026',

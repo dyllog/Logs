@@ -35,6 +35,7 @@ import { bullerMarStats, bullerHalfStats, buller10kStats } from './bullerData';
 import { cambridgeHalfStats, cambridge10kStats, cambridge5kStats, cambridgeQuarterStats } from './cambridgeData';
 import { southIslandHalfStats } from './southIslandData';
 import { nelsonHalfStats, nelson10kStats } from './nelsonData';
+import { northShoreMarStats, northShoreHalfStats, northShoreQuarterStats, northShore10kStats, northShore5kStats } from './northShoreData';
 
 export type RaceResultsId =
   | 'auckland' | 'rotorua' | 'rotorua-half' | 'chc' | 'chc-half' | 'hb' | 'hb-half'
@@ -52,7 +53,8 @@ export type RaceResultsId =
   | 'buller-mar' | 'buller-half' | 'buller-10k'
   | 'cambridge-half' | 'cambridge-10k' | 'cambridge-5k' | 'cambridge-quarter'
   | 'southisland-half'
-  | 'nelson-half' | 'nelson-10k';
+  | 'nelson-half' | 'nelson-10k'
+  | 'northshore-mar' | 'northshore-half' | 'northshore-quarter' | 'northshore-10k' | 'northshore-5k';
 
 export interface RaceRecord {
   time: string;
@@ -1269,6 +1271,28 @@ export const RACE_META: RaceMeta[] = [
         key: 'nelson-10k', raceId: 'nelson-10k', matchRace: 'nelson-10k',
         distLabel: '10 km', profileLong: '10 km', stats: nelson10kStats,
       },
+    ],
+  },
+  {
+    // From the LOGS Race Register (Drive): North Shore, Auckland; road; first
+    // results held 2007. Course, venue and entry link are not held.
+    slug: 'north-shore-marathon',
+    eyebrow: 'Road · Auckland · North Shore',
+    title: 'North Shore Marathon',
+    location: 'North Shore, Auckland',
+    secondaryLabel: 'Character',
+    secondaryBody: "Run on Auckland's North Shore. The archive holds 2007 (half and 10 km), 2019 (half, quarter and 5 km) and 2022–2025 (marathon, half, quarter and 5 km), from the published results. Times are official (gun) times, with net times kept alongside. Official pacers and the walks are not included. No results have been found for 2008–2018, or for the 2019 marathon.",
+    distances: [
+      { key: 'northshore-mar', raceId: 'northshore-mar', matchRace: 'northshore-mar',
+        distLabel: '42.2 km', profileLong: 'Marathon', stats: northShoreMarStats },
+      { key: 'northshore-half', raceId: 'northshore-half', matchRace: 'northshore-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: northShoreHalfStats },
+      { key: 'northshore-quarter', raceId: 'northshore-quarter', matchRace: 'northshore-quarter',
+        distLabel: '10.5 km', profileLong: 'Quarter marathon', stats: northShoreQuarterStats },
+      { key: 'northshore-10k', raceId: 'northshore-10k', matchRace: 'northshore-10k',
+        distLabel: '10 km', profileLong: '10 km', stats: northShore10kStats },
+      { key: 'northshore-5k', raceId: 'northshore-5k', matchRace: 'northshore-5k',
+        distLabel: '5 km', profileLong: '5 km', stats: northShore5kStats },
     ],
   },
 ];

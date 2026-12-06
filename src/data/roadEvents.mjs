@@ -136,6 +136,12 @@ export const ROAD_EVENTS = {
   // are single-gender extracts and are not used.
   "nelson-half":       { label: "Nelson Half",            raceSlug: "nelson-half-marathon",              dist: "21.1 km", distId: "half" },
   "nelson-10k":        { label: "Nelson 10k",             raceSlug: "nelson-half-marathon",              dist: "10 km",   distId: "10k" },
+  // North Shore: 2007 half/10 km (CSV); 2019 and 2022–2025 from RaceResult PDFs.
+  "northshore-mar":     { label: "North Shore Marathon",  raceSlug: "north-shore-marathon",              dist: "42.2 km", distId: "mar" },
+  "northshore-half":    { label: "North Shore Half",      raceSlug: "north-shore-marathon",              dist: "21.1 km", distId: "half" },
+  "northshore-quarter": { label: "North Shore Quarter",   raceSlug: "north-shore-marathon",              dist: "10.5 km", distId: "quarter" },
+  "northshore-10k":     { label: "North Shore 10k",       raceSlug: "north-shore-marathon",              dist: "10 km",   distId: "10k" },
+  "northshore-5k":      { label: "North Shore 5k",        raceSlug: "north-shore-marathon",              dist: "5 km",    distId: "5k" },
 };
 
 /**
