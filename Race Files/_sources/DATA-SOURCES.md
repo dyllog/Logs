@@ -847,3 +847,32 @@ bc94c1fd…403e368f  2022/43K Results - 2022.csv (Drive 1G4iAQJBE4Iwdh_rxwMLD7oQ
 - Rows with a place but no time ("-": 2019 62K 172nd, 2021 21K 107th) are
   skipped as non-finishers.
 - Nothing on Drive for 2020 or 2023–2025; 2021 has only the 21K.
+
+### Ring of Fire — 2018–2019
+
+From Drive's Ring of Fire "Race Data" folder (`1CxTmI3l69-pB-Uq731fN33Ubi41JOiAB`),
+flat. Copied unchanged under `{year}/`. The Race Register's Data Sources sheet
+gives the original pages (sportsplits.com; raceresult.com for the PDFs).
+
+```
+e356a370…fd9c9e63  2018/50K Results - 2018.csv (Drive 1rLZyg93yqNm9HhNV1IP36_vTL3ku8Mtb)
+b36fac1a…ea205df6  2018/70K Results - 2018.csv (Drive 1yyzM-Tn6cPiY59jInuhKmpRqNBVCiYhO)
+22304c73…4a2c3d77  2019/24K Results - 2019.csv (Drive 1euJvkeFRdkFdKN6YXrTcM-e0q6PR9ZFl)
+304a6bed…35e3df10  2019/50K Results - 2019.csv (Drive 1KYZh766ahXKp3K1ZLigmIPXhUUg75daW)
+5fa509ad…d89846c7  2019/72K Results - 2019.csv (Drive 1AFuVpXdQyP4I6pBHOK4f18aKxDB79J-D)
+87a28592…16ce57d8  2023/All Results - 2023.pdf (Drive 1OntYBeSyrjMn54S7NBa_5zNWULUSo0XA)
+5fa1a9bb…78a01420  2026/All Results - 2026.pdf (Drive 1GAn6q_YNWu9D9BPDrRMbtp9wCpJc1uQ5)
+```
+
+- Places run 1..n; "Withdrawn during race" and "After cutoff" rows are
+  skipped. 2019 carries a "Run" column a few seconds slower than Time on most
+  rows (gun vs chip, it seems); the places follow Time, which is used.
+- Categories ("Open Men", "Masters Women 40-49", "Masters Men 60 plus",
+  "Junior Men 18-21 years") are kept as their band; "Open" stays Open.
+- **2023 not ingested:** the PDF is raceresult's "LIVE" list printed
+  2023-04-01 10:44, with ETA and Status columns, so it may be a mid-event
+  snapshot. It also holds the Tussock Traverse events (32/21/12/6 km run and
+  walk). Its 73 km and 50 km "Finish" sections carry overall ranks.
+- **2026 not ingested:** the PDF ("02-Results", 100 km and 60 km) prints
+  places within each age category only; no overall place is published.
+- Nothing for 2020–2022 or 2024–2025.

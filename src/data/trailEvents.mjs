@@ -1018,6 +1018,54 @@ export const TRAIL_EVENT_FAMILIES = [
       },
     ],
   },
+  {
+    familySlug: 'ring-of-fire',
+    name: 'Ring of Fire',
+    shortName: 'Ring of Fire',
+    location: 'Tongariro National Park',
+    surface: 'Trail',
+    seasonMonth: 3,                 // March
+    // CURATION: first year to confirm; Drive's CSVs start in 2018.
+    established: 2018,
+    // CURATION: next edition (register: 21 March 2027) and entry link to confirm.
+    nextEdition: 'March 2027',
+    entryUrl: 'https://www.ringoffire.nz/',
+    entryText: 'ringoffire.nz',
+    blurb: 'Around the volcanoes of Tongariro National Park: Ruapehu, Ngāuruhoe and Tongariro.',
+    sourceDir: 'Ring of Fire',
+    mapX: 99, mapY: 117,            // Tongariro, south of Lake Taupō
+
+    subEvents: [
+      {
+        id: 'ultra',
+        displayName: '72K',
+        aliases: ['Ring of Fire 70K'],
+        // CURATION: 70K (2018) and 72K (2019) drafted as one lineage.
+      },
+      { id: '50k', displayName: '50K', aliases: ['Ring of Fire 50K'] },
+      { id: '24k', displayName: '24K', aliases: ['Ring of Fire 24K'] },
+    ],
+
+    // CURATION: 2023 and 2026 are on Drive as PDFs not ingested (a live
+    // snapshot, and category-only places); nothing for 2020–22 or 2024–25.
+    editions: [
+      {
+        year: 2018, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 70, label: '70K' },
+          { subEventId: '50k', distanceKm: 50, label: '50K' },
+        ],
+      },
+      {
+        year: 2019, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 72, label: '72K' },
+          { subEventId: '50k', distanceKm: 50, label: '50K' },
+          { subEventId: '24k', distanceKm: 24, label: '24K' },
+        ],
+      },
+    ],
+  },
 ];
 
 /**
