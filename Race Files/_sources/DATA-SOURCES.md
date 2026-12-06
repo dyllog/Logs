@@ -474,3 +474,41 @@ Reader: `scripts/lib/nelsonPdf.mjs` (`pdftotext -layout`).
   Neither is the overall leaderboard. `10K Results - 2019.csv` is byte-for-byte
   the 2019 half file, and `10K Results - 2020.csv` is a 5 km ("Running | 5km
   Event", Gender "Female" on every row including men's names).
+
+### North Shore Marathon — 2007 CSV; 2019, 2022–2025 from PDF
+
+Copied unchanged from Drive (`North Shore/Race Data/…`, folder
+`1zJuRVHX9BKtZr7moGN_tpci7UmdbeOdx`; the 2007 and 2019 half files from its
+`Half Marathon` subfolder) on 2026-12-06. Full hashes:
+`sha256sum "Race Files/North Shore Marathon/"*`.
+
+```
+999f0b3d…6288c52f  10K Results - 2007.csv       (Drive 1GOA_rkq_r_q3mRdAyeBdEvh3pvNkigMU)
+9593824e…aaf26db1  5K - 2019.pdf                (Drive 1Jv21x3Vxc_m-XfP8vkHw0pX0KU2fjtG-)
+e4a11dac…bc5e6942  All Results - 2022.pdf       (Drive 1RMHZTaXR6O4965e9tjSGaJuA-f51FmK0)
+d9d5b5bb…94758963  All Results - 2023.pdf       (Drive 1OsSUpRR6X7j5LVBpVOINByULDDjZPtRn)
+c67e6bc4…e88155f6  All Results - 2024.pdf       (Drive 19_qNKDSCR0PqjLtsn-XGthCzuTFVa4bm)
+07d0610b…039512ea  All Results - 2025.pdf       (Drive 129T4Vhih2EHL9vPrl2G7-pbHqbtWBID-)
+96c6baf9…3616aaee  Half Results - 2007.csv      (Drive 1ud4ueHk7cgSHtjDvIX1_zouj4dbPgGSa)
+c437ff5a…2f5b0528  Half Results - 2019.pdf      (Drive 1r8_csj_F7__dyvWrw2zwJhWGO5mOMrN3)
+9ada0c22…c4360528  Quarter Marathon - 2019.pdf  (Drive 1kAYcwvrPUV2OueSEg8gEhmRupx0ndMwy)
+```
+
+Reader for the PDFs: `scripts/lib/northShorePdf.mjs` (`pdftotext -layout`).
+
+- **2007** CSVs: half and 10 km, names in capitals. Rows with no place or time
+  (140 half, 100 10 km) are entrants with no result and are not finishers.
+- **PDFs** are RaceResult "Finisher List" printouts. Each event is its own
+  table; Marathon, Half Marathon Run, Quarter Marathon Run and 5km Run are
+  taken. Walks and the Kids Marathon Mile are not. 2019 has one file per
+  event and no marathon file.
+- **Time** is the Official (gun) column, which the places follow with zero
+  inversions in every table. Net is kept alongside it, except in 2024 where
+  the column is cut to one digit of seconds ("2:50:2"). The two columns
+  appear in either order; each page's header decides which is which.
+- **Pacers** ("Pacer 04:15:00", gender "Pacer") are ranked in 2023–24
+  (2 marathon, 23 half rows) and are dropped; everyone keeps their
+  published place.
+- 61 entrants are published with a first name only, and are listed in
+  incomplete-records.json.
+- The quarter marathon is filed as 10.5 km, as at Cambridge and Whanganui.

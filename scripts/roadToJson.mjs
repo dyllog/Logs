@@ -34,6 +34,7 @@ import { sc2007HeadingOf, resolveSc2007Heading, parseSc2007Row } from './lib/sai
 import { cambridgeReader } from './lib/cambridgePdf.mjs';
 import { southIslandReader } from './lib/southIslandPdf.mjs';
 import { nelsonReader } from './lib/nelsonPdf.mjs';
+import { northShoreReader } from './lib/northShorePdf.mjs';
 import { wh2016Lines, wh2016HeadingOf, resolveWh2016Heading, parseWh2016Row, combineWh2016Tables } from './lib/whanganui2016Pdf.mjs';
 
 // PDF layouts differ per organiser, so a family's `pdf.reader` names its own
@@ -445,6 +446,43 @@ export const ROAD_FAMILIES = {
     distances: [
       { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Nelson Half', match: [/^Half Results - (\d{4})\.csv$/i] },
       { distKey: '10k',  distId: '10k',  dist: '10 km',   label: 'Nelson 10k',  match: [/^10K Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
+  northshore: {
+    label:    'North Shore Marathon',
+    dir:      'North Shore Marathon',
+    key:      'northshore',
+    raceSlug: 'north-shore-marathon',
+    tsFile:   'northShoreData.ts',
+    tsPrefix: 'NORTHSHORE',
+    tsVar:    'northShore',
+    // 2007: half and 10 km CSVs (names in capitals; Category "M30-39").
+    // 2019: RaceResult PDFs per event (half, quarter, 5 km; no marathon file).
+    // 2022–2025: one RaceResult PDF for all events. See
+    // scripts/lib/northShorePdf.mjs: the time used is "Official" (gun), Net
+    // kept alongside it; official pacers are dropped, places kept as published.
+    //
+    // DISTANCES. The quarter marathon is filed as 'quarter' (10.5 km), as at
+    // Cambridge and Whanganui; 2007's 10 km is kept apart from it.
+    pdf: {
+      file: (year, distKey) => year === 2019
+        ? ({ half: 'Half Results - 2019.pdf', quarter: 'Quarter Marathon - 2019.pdf', '5k': '5K - 2019.pdf' })[distKey]
+        : `All Results - ${year}.pdf`,
+      reader: northShoreReader,
+      take: [
+        { distKey: 'mar',     years: [2022, 2023, 2024, 2025] },
+        { distKey: 'half',    years: [2019, 2022, 2023, 2024, 2025] },
+        { distKey: 'quarter', years: [2019, 2022, 2023, 2024, 2025] },
+        { distKey: '5k',      years: [2019, 2022, 2023, 2024, 2025] },
+      ],
+    },
+    distances: [
+      { distKey: 'mar',     distId: 'mar',     dist: '42.2 km', label: 'North Shore Marathon', match: [] },
+      { distKey: 'half',    distId: 'half',    dist: '21.1 km', label: 'North Shore Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
+      { distKey: 'quarter', distId: 'quarter', dist: '10.5 km', label: 'North Shore Quarter',  match: [] },
+      { distKey: '10k',     distId: '10k',     dist: '10 km',   label: 'North Shore 10k',      match: [/^10K Results - (\d{4})\.csv$/i] },
+      { distKey: '5k',      distId: '5k',      dist: '5 km',    label: 'North Shore 5k',       match: [] },
     ],
   },
 
@@ -1214,6 +1252,8 @@ function convertFamily(famKey) {
             club: r.club || '—',
             time: fmtSec(toSec(r.time)),
             sec: toSec(r.time),
+            // A reader may also give a net time; kept, as for CSVs, where it differs.
+            ...(r.netTime && toSec(r.netTime) > 0 && toSec(r.netTime) !== toSec(r.time) ? { netSec: toSec(r.netTime) } : {}),
           };
         }).filter(r => r.sec > 0 && r.name);
         if (incomplete.length) {

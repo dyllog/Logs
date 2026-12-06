@@ -1,7 +1,7 @@
 {
   "note": "Editions known to exist but not held by the archive. Authored, not derived — a gap cannot be computed from the data that is missing. Each entry records how the edition is known to exist and where it might be recovered from.",
   "authoredIn": "scripts/buildCoverageGaps.mjs",
-  "count": 9,
+  "count": 10,
   "gaps": [
     {
       "raceSlug": "huntly-half-marathon",
@@ -65,6 +65,15 @@
       "evidence": "Drive holds 2019 men-only and 2020 women-only half marathon extracts (gender places, not the overall leaderboard); the \"10K\" files are a copy of the 2019 half and a 2020 5 km. No 2021 files.",
       "lead": "https://www.thenelsonhalf.co.nz",
       "note": "Needs the full (both-gender) 2019 and 2020 results; check whether 2021 was held."
+    },
+    {
+      "raceSlug": "north-shore-marathon",
+      "race": "North Shore Marathon",
+      "missing": "All distances 2008–2018; the 2019 marathon",
+      "held": "2007 (half, 10 km), 2019 (half, quarter, 5 km), 2022–2025",
+      "evidence": "Drive holds no files for 2008–2018, and no marathon file for 2019.",
+      "lead": "",
+      "note": "Not established which years between 2008 and 2021 were held."
     },
     {
       "raceSlug": "buller-gorge-marathon",
