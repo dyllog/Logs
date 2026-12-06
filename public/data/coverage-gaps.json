@@ -1,7 +1,7 @@
 {
   "note": "Editions known to exist but not held by the archive. Authored, not derived — a gap cannot be computed from the data that is missing. Each entry records how the edition is known to exist and where it might be recovered from.",
   "authoredIn": "scripts/buildCoverageGaps.mjs",
-  "count": 8,
+  "count": 9,
   "gaps": [
     {
       "raceSlug": "huntly-half-marathon",
@@ -56,6 +56,15 @@
       "evidence": "The 2020 PDF's sections are \"Virtual & Actual\": virtual entrants are listed among those who ran the course with nothing to tell them apart, so it is not ingested.",
       "lead": "https://results.raceroster.com/v3/events/z5sj23muc4rtam5m/race/139418",
       "note": "The Race Register's Data Sources sheet links Race Roster pages for 2017–2023; they may mark virtual entries."
+    },
+    {
+      "raceSlug": "nelson-half-marathon",
+      "race": "Nelson Half Marathon",
+      "missing": "Half and 10 km, 2019–2021",
+      "held": "2017, 2018, 2022–2025",
+      "evidence": "Drive holds 2019 men-only and 2020 women-only half marathon extracts (gender places, not the overall leaderboard); the \"10K\" files are a copy of the 2019 half and a 2020 5 km. No 2021 files.",
+      "lead": "https://www.thenelsonhalf.co.nz",
+      "note": "Needs the full (both-gender) 2019 and 2020 results; check whether 2021 was held."
     },
     {
       "raceSlug": "buller-gorge-marathon",

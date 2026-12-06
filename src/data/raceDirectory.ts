@@ -28,6 +28,7 @@ import { KIRIKIRIROA_MAR_YEARS, KIRIKIRIROA_HALF_YEARS } from './kirikiriroaData
 import { BULLER_MAR_YEARS, BULLER_HALF_YEARS, BULLER_10K_YEARS } from './bullerData';
 import { CAMBRIDGE_HALF_YEARS, CAMBRIDGE_10K_YEARS, CAMBRIDGE_5K_YEARS, CAMBRIDGE_QUARTER_YEARS } from './cambridgeData';
 import { SOUTHISLAND_HALF_YEARS } from './southIslandData';
+import { NELSON_HALF_YEARS, NELSON_10K_YEARS } from './nelsonData';
 import { TRAIL_FAMILIES, latestCourse, subEventCourseYears } from './trailEventConfig';
 
 export interface RaceEntry {
@@ -111,6 +112,9 @@ export const RACE_DIRECTORY: RaceEntry[] = [
     aliases: ['Cambridge Quarter Marathon'] },
   { label: 'South Island Half',     dist: '21.1 km', route: '/races/south-island-half-marathon', years: SOUTHISLAND_HALF_YEARS,
     aliases: ['South Island Half Marathon'] },
+  { label: 'Nelson Half',           dist: '21.1 km', route: '/races/nelson-half-marathon', years: NELSON_HALF_YEARS,
+    aliases: ['Nelson Half Marathon', 'The Nelson Half'] },
+  { label: 'Nelson 10k',            dist: '10 km',   route: '/races/nelson-half-marathon', years: NELSON_10K_YEARS },
   // Trail families: one entry per sub-event, labels matching the search index
   // ({shortName} {displayName}); dist shown is the current-era course distance.
   ...TRAIL_FAMILIES.flatMap(fam =>

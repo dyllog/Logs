@@ -33,6 +33,7 @@ import { pdfLines, taupoHeadingOf, resolveTaupoHeading, parseTaupoRow, repairTru
 import { sc2007HeadingOf, resolveSc2007Heading, parseSc2007Row } from './lib/saintClair2007Pdf.mjs';
 import { cambridgeReader } from './lib/cambridgePdf.mjs';
 import { southIslandReader } from './lib/southIslandPdf.mjs';
+import { nelsonReader } from './lib/nelsonPdf.mjs';
 import { wh2016Lines, wh2016HeadingOf, resolveWh2016Heading, parseWh2016Row, combineWh2016Tables } from './lib/whanganui2016Pdf.mjs';
 
 // PDF layouts differ per organiser, so a family's `pdf.reader` names its own
@@ -401,6 +402,49 @@ export const ROAD_FAMILIES = {
     },
     distances: [
       { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'South Island Half', match: [/^Half Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
+  nelson: {
+    label:    'Nelson Half Marathon',
+    dir:      'Nelson Half Marathon',
+    key:      'nelson',
+    raceSlug: 'nelson-half-marathon',
+    tsFile:   'nelsonData.ts',
+    tsPrefix: 'NELSON',
+    tsVar:    'nelson',
+    // The Nelson Half Festival of Running (Saxton Field). Sportscore PDFs for
+    // 2017, 2018, 2022 and 2023–2025 (scripts/lib/nelsonPdf.mjs). The 2019
+    // and 2020 CSVs are each ONE GENDER's results (2019 men only, 2020 women
+    // only), numbered as gender places — partial fields whose positions are
+    // not the overall leaderboard — and are not used (see coverage gaps).
+    // No 2021 results held.
+    skipFiles: {
+      'Half Results - 2019.csv': "men only (109 rows, every Gender 'M'), numbered 1-109 as men's places — not the overall leaderboard",
+      'Half Results - 2020.csv': "women only (92 rows, every Gender 'Female'), numbered 1-92 as women's places — not the overall leaderboard",
+      '10K Results - 2019.csv': 'byte-for-byte the same file as Half Results - 2019.csv (every row "Half Marathon Run")',
+      '10K Results - 2020.csv': 'every row is "Running | 5km Event" — a 5 km, not a 10 km',
+    },
+    courseMap: (v) => {
+      const l = v.toLowerCase();
+      if (/half marathon run$/.test(l)) return 'half';
+      if (/10 ?km/.test(l)) return '10k';
+      if (/5 ?km/.test(l)) return '5k';
+      return null;
+    },
+    pdf: {
+      file: (year, distKey) => year === 2022
+        ? (distKey === 'half' ? 'Half Results - 2022.pdf' : '10K Results - 2022.pdf')
+        : `All Results - ${year}.pdf`,
+      reader: nelsonReader,
+      take: [
+        { distKey: 'half', years: [2017, 2018, 2022, 2023, 2024, 2025] },
+        { distKey: '10k',  years: [2017, 2018, 2022, 2023, 2024, 2025] },
+      ],
+    },
+    distances: [
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Nelson Half', match: [/^Half Results - (\d{4})\.csv$/i] },
+      { distKey: '10k',  distId: '10k',  dist: '10 km',   label: 'Nelson 10k',  match: [/^10K Results - (\d{4})\.csv$/i] },
     ],
   },
 
@@ -1126,8 +1170,8 @@ function convertFamily(famKey) {
       console.log(`
 ── ${dist.label} (${dist.dist}) · from PDF ──`);
       for (const year of take.years) {
-        const pdfPath = path.join(dir, family.pdf.file(year));
-        if (!fs.existsSync(pdfPath)) { warn(`${family.pdf.file(year)}: not found`); continue; }
+        const pdfPath = path.join(dir, family.pdf.file(year, take.distKey));
+        if (!fs.existsSync(pdfPath)) { warn(`${family.pdf.file(year, take.distKey)}: not found`); continue; }
 
         // `reader` may depend on the year (Cambridge has three layouts), and
         // may split the file itself (`split`) where events are a per-row
@@ -1140,20 +1184,20 @@ function convertFamily(famKey) {
         if (reader.combine) tables = reader.combine(tables);
         const unknown = tables.filter(x => x.note === 'UNRECOGNISED');
         if (unknown.length) {
-          throw new Error(`${family.pdf.file(year)}: ${unknown.length} table(s) with an unrecognised heading `
+          throw new Error(`${family.pdf.file(year, take.distKey)}: ${unknown.length} table(s) with an unrecognised heading `
             + `(${unknown.map(x => JSON.stringify(x.label)).join(', ')}) — refusing to attribute by guesswork`);
         }
         console.log('');
-        console.log(describeSplit(family.pdf.file(year), tables));
+        console.log(describeSplit(family.pdf.file(year, take.distKey), tables));
 
         const table = tables.find(x => x.distKey === take.distKey);
-        if (!table) { warn(`${family.pdf.file(year)}: no "${take.distKey}" table`); continue; }
+        if (!table) { warn(`${family.pdf.file(year, take.distKey)}: no "${take.distKey}" table`); continue; }
 
         // Positions past 999 are truncated in the PDF's text layer — see
         // repairTruncatedPositions. Done before anything keys on r.pos.
         // A reader that checks its own places (shared tie places included)
         // opts out with `placesChecked`.
-        const restored = reader.placesChecked ? 0 : repairTruncatedPositions(table.rows, `${family.pdf.file(year)} [${take.distKey}]`);
+        const restored = reader.placesChecked ? 0 : repairTruncatedPositions(table.rows, `${family.pdf.file(year, take.distKey)} [${take.distKey}]`);
         if (restored) console.log(`  ${year}: ${restored} position(s) past 999 restored from row order (the PDF prints three digits)`);
 
         const incomplete = [];
@@ -1173,19 +1217,19 @@ function convertFamily(famKey) {
           };
         }).filter(r => r.sec > 0 && r.name);
         if (incomplete.length) {
-          warn(`${family.pdf.file(year)} ${take.distKey}: ${incomplete.length} name(s) have no surname in the PDF text layer`);
+          warn(`${family.pdf.file(year, take.distKey)} ${take.distKey}: ${incomplete.length} name(s) have no surname in the PDF text layer`);
           for (const r of incomplete) {
             INCOMPLETE_RECORDS.push({
               recordId: `${family.raceSlug}:${year}:${dist.distId}:p${r.pos}:${toSec(r.time)}`,
               race: dist.label, year, name: titleCase(clean(r.name)), bib: parseBib(r.bibRaw),
               issue: 'name-incomplete',
               detail: 'published without a surname in the PDF text layer',
-              source: family.pdf.file(year),
+              source: family.pdf.file(year, take.distKey),
             });
           }
         }
 
-        const rel = `${family.pdf.file(year)} [${take.distKey}]`;
+        const rel = `${family.pdf.file(year, take.distKey)} [${take.distKey}]`;
         maybeInvertNames(rows, rel, warn);
         const stat = finaliseAndWrite(family, dist, year, rows, rel, warn, {});
         if (!stat) continue;

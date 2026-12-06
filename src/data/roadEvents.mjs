@@ -132,6 +132,10 @@ export const ROAD_EVENTS = {
   // South Island Half: 2017–2022 from the organiser's PDFs (runners section),
   // 2023–2025 from CSV; 2020 (virtual and on-course mixed) not held.
   "southisland-half":  { label: "South Island Half",      raceSlug: "south-island-half-marathon",        dist: "21.1 km", distId: "half" },
+  // Nelson: 2017, 2018, 2022–2025 from the Sportscore PDFs. The 2019/2020 CSVs
+  // are single-gender extracts and are not used.
+  "nelson-half":       { label: "Nelson Half",            raceSlug: "nelson-half-marathon",              dist: "21.1 km", distId: "half" },
+  "nelson-10k":        { label: "Nelson 10k",             raceSlug: "nelson-half-marathon",              dist: "10 km",   distId: "10k" },
 };
 
 /**

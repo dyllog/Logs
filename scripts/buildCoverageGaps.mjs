@@ -92,6 +92,17 @@ const GAPS = [
         + 'they may mark virtual entries.',
   },
   {
+    raceSlug: 'nelson-half-marathon',
+    race: 'Nelson Half Marathon',
+    missing: 'Half and 10 km, 2019–2021',
+    held: '2017, 2018, 2022–2025',
+    evidence: 'Drive holds 2019 men-only and 2020 women-only half marathon extracts (gender places, '
+            + 'not the overall leaderboard); the "10K" files are a copy of the 2019 half and a 2020 5 km. '
+            + 'No 2021 files.',
+    lead: 'https://www.thenelsonhalf.co.nz',
+    note: 'Needs the full (both-gender) 2019 and 2020 results; check whether 2021 was held.',
+  },
+  {
     raceSlug: 'buller-gorge-marathon',
     race: 'Buller Gorge Marathon',
     missing: '10 km, 2024–2026',
