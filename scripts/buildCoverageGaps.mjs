@@ -72,6 +72,15 @@ const GAPS = [
         + 'whether 2020–21 ran.',
   },
   {
+    raceSlug: 'cambridge-half-marathon',
+    race: 'Cambridge Half Marathon',
+    missing: 'All distances, 2023 and 2024',
+    held: '2011–2018, 2022, 2025',
+    evidence: 'The Race Register lists 2023 and 2024 as missing years for this race.',
+    lead: '',
+    note: 'Not established whether 2019–2021 were held.',
+  },
+  {
     raceSlug: 'buller-gorge-marathon',
     race: 'Buller Gorge Marathon',
     missing: '10 km, 2024–2026',

@@ -1,8 +1,18 @@
 {
   "note": "Results the archive holds but knows to be incomplete. Recorded as published; flagged so they are not mistaken for ordinary data. A name without a surname cannot be matched to the rest of that person's results.",
   "generatedBy": "scripts/roadToJson.mjs",
-  "count": 45,
+  "count": 46,
   "records": [
+    {
+      "recordId": "cambridge-half-marathon:2012:5k:p57:2403",
+      "race": "Cambridge 5k",
+      "year": 2012,
+      "name": "Alyssa",
+      "bib": 2130,
+      "issue": "name-incomplete",
+      "detail": "published without a surname in the PDF text layer",
+      "source": "All Results - 2012.pdf"
+    },
     {
       "recordId": "taupo-marathon:2021:10k:p178:3644",
       "race": "Taupō 10k",
