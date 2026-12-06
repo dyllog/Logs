@@ -119,6 +119,14 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       ages (Open / Vet / Super Vet; Masters added 2025): what ages are they?
       Distance drafted at 85 km.
 
+- [ ] **Northburn 100 — parked.** Drive's files are thin and messy: 2015 50 km
+      and half and 2016 half CSVs (no gender, times in tenths); 2021 and 2022
+      "All Results" PDFs; 2024 and 2026 xlsx that are PDF-to-Excel conversions
+      whose columns shift from row to row (an Age column present on some rows,
+      not others). Nothing for 2017–20, 2023, 2025. Six distances (100 mi,
+      100 km, 50 km, marathon, half, 10 km). Copied to `Race Files/Northburn
+      100/`, not ingested. Is there a better source (the timer's own pages)?
+
 ## 3. Data you'll supply later
 - [x] Taupō 2026 (all distances) — ingested from Drive: 535 / 2,040 / 1,031 /
       426 finishers (the "Marathon" file is the all-contest export; filtered).
@@ -165,8 +173,8 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 ## 6. Google Drive archive
 - [ ] Inventory the Drive folder (30+ race folders, hundreds of CSVs) against
       `Race Files/` — races in Drive but not the site include
-      Shotover, Northburn, Crater Rim, Race Tekapo, Ring of Fire, WUU2K,
-      Taupō Ultra. Kepler done (1988–2025); Old Ghost done (2016–2026); Motatapu done 2016–2026
+      Shotover, Crater Rim, Race Tekapo, Ring of Fire, WUU2K, Taupō Ultra
+      (Northburn parked, see §2). Kepler done (1988–2025); Old Ghost done (2016–2026); Motatapu done 2016–2026
       (CSVs) — its 2005–2015 PDFs are still to do (see the question in §2). (Road races all done:
       South Island Half, Nelson, North Shore and Kaikōura added.)
 - [ ] Agree the archive layout (see proposal in chat 2026-12-06), then sync.
