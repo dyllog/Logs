@@ -53,6 +53,8 @@ export interface CourseInstance {
   sourceDate?: string;
   /** Pipeline only: the reader for a PDF sourceFile (scripts/trailToJson.mjs PDF_READERS). */
   pdfReader?: string;
+  /** Pipeline only: which event's rows a multi-event PDF reader takes (WUU2K 2017). */
+  pdfEvent?: string;
   /** Pipeline only: the file's Category column is not an age category. */
   ignoreCategory?: boolean;
   /** Derived at load time from the naming convention — never authored. */

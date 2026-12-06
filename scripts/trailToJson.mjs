@@ -40,8 +40,9 @@ import { fileURLToPath } from 'url';
 import { normalizeCat } from './normalizeCats.mjs';
 import { TRAIL_EVENT_FAMILIES, trailResultsFile } from '../src/data/trailEvents.mjs';
 import { readOldGhostPdf } from './lib/oldGhostPdf.mjs';
+import { readWuu2kPdf } from './lib/wuu2kPdf.mjs';
 
-const PDF_READERS = { oldGhost: readOldGhostPdf };
+const PDF_READERS = { oldGhost: readOldGhostPdf, wuu2k: readWuu2kPdf };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, '..');
@@ -132,7 +133,7 @@ function convertCourse(family, edition, ci) {
   if (ci.pdfReader) {
     const reader = PDF_READERS[ci.pdfReader];
     if (!reader) { console.error(`❌  Unknown pdfReader "${ci.pdfReader}" for ${srcFile}`); process.exit(1); }
-    table = reader(srcFile);
+    table = reader(srcFile, ci);
   } else {
     table = parseCsv(fs.readFileSync(srcFile, 'utf8'));
   }
@@ -163,7 +164,7 @@ function convertCourse(family, edition, ci) {
 
   const rows = [];
   const unknownCats = new Map();
-  let relayExcluded = 0, walkersExcluded = 0, nonFinishers = 0;
+  let relayExcluded = 0, walkersExcluded = 0, nonFinishers = 0, noGender = 0;
 
   let dateRows = 0;
   for (let i = 1; i < table.length; i++) {
@@ -187,9 +188,11 @@ function convertCourse(family, edition, ci) {
     // Category spellings reduced to the band: "Run Male 18-39" (Motatapu 2016),
     // "40-49yrs" (2017–18); a category that only names the gender is Open.
     const catRaw  = (iCat >= 0 ? clean(cells[iCat]) : '')
-      .replace(/^run\s+(?:male|female)\s+/i, '').replace(/\s*yrs$/i, '').replace(/^(?:male|female|all ages)$/i, '')
+      .replace(/^(?:run\s+)?(?:male|female)\s+/i, '').replace(/\s*yrs$/i, '').replace(/^(?:male|female|all ages)$/i, '')
       // Named categories carry the gender as a word ("Open Female", "Veteran Men"); the row's gender says it.
-      .replace(/\s+(?:male|female|men|women)$/i, '');
+      .replace(/\s+(?:male|female|men|women)$/i, '')
+      // "-": no category given (WUU2K).
+      .replace(/^-$/, '');
     const gender  = clean(cells[iGender]);
     if (isRelayRow(catRaw, gender, rawName)) { relayExcluded++; continue; }
     // Walkers ranked among the runners (Motatapu's "Walker" / "Walk" category):
@@ -197,6 +200,16 @@ function convertCourse(family, edition, ci) {
     if (/^walk(er)?s?$/i.test(catRaw)) { walkersExcluded++; continue; }
 
     const genderPfx = /^(female|f$)/i.test(gender) ? 'W' : /^(male|m$)/i.test(gender) ? 'M' : '?';
+    // No gender given (blank or "-"; WUU2K 2021): kept on the leaderboard with
+    // category "—", as on road. No gender is invented.
+    if (genderPfx === '?' && /^-?$/.test(gender)) {
+      noGender++;
+      rows.push({
+        pos, name: titleCase(rawName), bib: parseBib(cells[iBib] ?? ''),
+        nat: iNat >= 0 ? clean(cells[iNat]) : '', cat: '—', club: '—', time, sec,
+      });
+      continue;
+    }
     if (genderPfx === '?') { unknownCats.set(`gender:${gender}`, (unknownCats.get(`gender:${gender}`) ?? 0) + 1); continue; }
 
     // Trail category vocabulary: 'Solo' is the relay-era individual category
@@ -212,6 +225,9 @@ function convertCourse(family, edition, ci) {
     }
     // Named open-ended bands (Kepler: "Veteran 40+", "Veteran 50+", "Legend 60+").
     else if (/^(veteran|legend|master|masters)\s+\d{2}\s*\+$/i.test(catRaw)) ageCat = catRaw.replace(/^\D+/, '').replace(/\s+/g, '');
+    // Any other named band that prints its ages (WUU2K: "Open 18-39",
+    // "Vet 40-59", "Almost Golden 50-59", "Super Duper Vets 70+"): the band.
+    else if (/^[a-z][a-z ]*?\s+(\d{1,2}\s*[-–]\s*\d{1,3}|\d{2}\s*\+)$/i.test(catRaw)) ageCat = catRaw.replace(/^[a-z ]+?\s+(?=\d)/i, '').replace(/\s+/g, '');
     else {
       unknownCats.set(catRaw, (unknownCats.get(catRaw) ?? 0) + 1);
       ageCat = 'Open'; // don't invent a band from junk — surface it in the report
@@ -278,6 +294,7 @@ function convertCourse(family, edition, ci) {
   const flags = [
     relayExcluded ? `${relayExcluded} relay/team rows excluded` : '',
     walkersExcluded ? `${walkersExcluded} walkers excluded` : '',
+    noGender ? `${noGender} with no gender (kept, category —)` : '',
     rolloverFixed ? `⚠️ 24h day-rollover repaired on ${rolloverFixed} times` : '',
     unknownCats.size ? `⚠️ unknown cats: ${[...unknownCats].map(([c, n]) => `"${c}"×${n}`).join(', ')}` : '',
   ].filter(Boolean).join(' · ');

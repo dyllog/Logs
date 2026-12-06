@@ -930,6 +930,94 @@ export const TRAIL_EVENT_FAMILIES = [
       },
     ],
   },
+  {
+    familySlug: 'wuu2k',
+    name: 'WUU2K',
+    shortName: 'WUU2K',
+    location: 'Wellington',
+    surface: 'Trail',
+    seasonMonth: 7,                 // July
+    // 2016 is on Drive as a PDF of separate women's and men's tables with no
+    // overall place — not ingested (see TODO).
+    established: 2016,
+    // CURATION: next edition (register: 17 July 2027) and entry link to confirm.
+    nextEdition: 'July 2027',
+    entryUrl: 'https://www.wuu2k.co.nz/',
+    entryText: 'wuu2k.co.nz',
+    blurb: 'Wellington Urban Ultra: the city\'s town belt, ridgelines and south-coast hills.',
+    sourceDir: 'WUU2K',
+    mapX: 88, mapY: 159,            // Wellington, beside the road marathon's dot
+
+    subEvents: [
+      {
+        id: 'ultra',
+        displayName: '65K',
+        aliases: ['WUU2K 62K', 'WUU2K 62km Ultra Marathon', 'WUU2K 60km'],
+        // CURATION: 62K (2017–22) and 65K (2026) drafted as one lineage.
+      },
+      {
+        id: 'marathon',
+        displayName: '45K',
+        aliases: ['WUU2K 43K', 'WUU2K 42km Trail Marathon', 'WUU2K 42km'],
+        // CURATION: 42 km (2017), 43K (2018–22) and 45K (2026) drafted as one lineage.
+      },
+      {
+        id: '21k',
+        displayName: '21K',
+        aliases: ['WUU2K 21K'],
+      },
+    ],
+
+    // CURATION: Drive has nothing for 2020 or 2023–2025 (held? cancelled?),
+    // and only the 21K for 2021.
+    editions: [
+      {
+        year: 2017, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 62, label: '62km Ultra Marathon',
+            sourceFile: '2017/All Results - 2017.pdf', pdfReader: 'wuu2k', pdfEvent: '62km Ultra Marathon' },
+          { subEventId: 'marathon', distanceKm: 42, label: '42km Trail Marathon',
+            sourceFile: '2017/All Results - 2017.pdf', pdfReader: 'wuu2k', pdfEvent: '42km Trail Marathon' },
+        ],
+      },
+      {
+        year: 2018, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 62, label: '62K' },
+          { subEventId: 'marathon', distanceKm: 43, label: '43K' },
+        ],
+      },
+      {
+        year: 2019, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 62, label: '62K' },
+          { subEventId: 'marathon', distanceKm: 43, label: '43K' },
+        ],
+      },
+      {
+        year: 2021, status: 'held',
+        courses: [
+          { subEventId: '21k', distanceKm: 21, label: '21K' },
+        ],
+      },
+      {
+        year: 2022, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 62, label: '62K' },
+          { subEventId: 'marathon', distanceKm: 43, label: '43K' },
+          { subEventId: '21k', distanceKm: 21, label: '21K' },
+        ],
+      },
+      {
+        year: 2026, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 65, label: '65K' },
+          { subEventId: 'marathon', distanceKm: 45, label: '45K' },
+          { subEventId: '21k', distanceKm: 21, label: '21K' },
+        ],
+      },
+    ],
+  },
 ];
 
 /**

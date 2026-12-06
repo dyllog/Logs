@@ -807,3 +807,43 @@ d47c0b80…130e4258  2025/12K Results - 2025.csv (Drive 1qtXDQBrckOqQhy_B1jpmmcs
 - Drive's listed sizes for the 2023 and 2024 12K files are each other's (20,430
   / 20,356); two downloads gave the same content, and the bib ranges match
   their years (2023: 2xxx, 2024: 3xxx).
+
+### WUU2K — 2017–2019, 2021–2022, 2026
+
+From Drive's WUU2K "Race Data" folder (`1mr2mefyDC4CvdO9SyCzeZ6L_XjRjTr_k`), flat.
+Copied unchanged under `{year}/`. The Race Register's Data Sources sheet gives
+the original pages (onetime.sport; barefootsport.co.nz for 2026).
+
+```
+5bc68ddc…3a224396  2016/All Results - 2016.pdf (Drive 1xBDDCbbtytFwjrs480mCz8EQXcsLB5yY)
+c3261a4c…def278ad  2017/All Results - 2017.pdf (Drive 1qro4agtMkh3EzXQsSZacXTIdJAdzPM0Q)
+2131daab…302a89ea  2018/43K Results - 2018.csv (Drive 1exZz9stp4mCeJ_98GVq3unlSg2nf-NGS)
+1b808bd9…79c5d802  2018/62K Results - 2018.csv (Drive 11gE4PIe8p4OZR2XE0WiQZK_t4kkn1Pf9)
+7b2ef6c1…4df8672c  2019/43K Results - 2019.csv (Drive 1VckHusbjKF2oxlgSAZTqib9NvsxCox10)
+de726a00…1caad47b  2019/62K Results - 2019.csv (Drive 1NPd5QyTqAxV9Ry4rB-7StrTeOczmmZtm)
+4010aa9d…60ba6ae1  2021/21K Results - 2021.csv (Drive 1Sk3Cfpxm8lOFSlANlJeEqZyKm1ckYMc9)
+7d1727cd…8641fc02  2022/21K Results - 2022.csv (Drive 15hQV0TXlclFMWrFUsU1J70-p4bR2tkNM)
+bc94c1fd…403e368f  2022/43K Results - 2022.csv (Drive 1G4iAQJBE4Iwdh_rxwMLD7oQXM19vGg7m)
+3dc3c1be…7aac3e3a  2022/62K Results - 2022.csv (Drive 1ShZ1z-zdnvH5IkbFMlf4NWuY97all0I9)
+24cb5ae6…51f46558  2026/21K Results - 2026.csv (Drive 1sSs3JCftIET7375SztCZ2WZ2T0eXzPPw)
+9555fc80…21d2fb4c  2026/45K Results - 2026.csv (Drive 1ior7VUjlJFr0wgkH1CviIs1P73xxDewh)
+19d51c9b…0af4286a  2026/65K Results - 2026.csv (Drive 1Ka_QWWuir98DxPyTUWRcRNQqRb4vsfGn)
+```
+
+- 2017 has only the "All Results" PDF, read by `scripts/lib/wuu2kPdf.mjs`:
+  each row carries its event ("62km Ultra Marathon", "42km Trail Marathon")
+  and its Overall Place, which is used. The relay is excluded. 82 + 94 rows,
+  matching the event column counts.
+- **2016 not ingested:** the PDF (Sportscore, 17 Jul 2016: "WUU2K 60km" and
+  "42km") prints women and men as separate tables with gender places only; no
+  overall place is published. See TODO.
+- Categories print the gender and a named band ("Male Open 18-39", "Almost
+  Golden 50-59yrs", "Super Duper Vets 70+"); the band is kept.
+- Rows with no gender and category "-" (64 in the 2021 21K; 1–4 in 2022 and
+  2026) are kept with category "—", as on road.
+- Places are as published. 2019 43K: 106th shared (tie, 6:26:40). 2021 21K:
+  places 20, 202, 237 and 335 are each printed twice, one second or more apart
+  (2:01:30 and 2:01:31 both 20th), and the next place is skipped.
+- Rows with a place but no time ("-": 2019 62K 172nd, 2021 21K 107th) are
+  skipped as non-finishers.
+- Nothing on Drive for 2020 or 2023–2025; 2021 has only the 21K.
