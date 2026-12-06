@@ -1,0 +1,114 @@
+{
+  "manifest_version": 3,
+  "name": "Race Results Scraper",
+  "version": "1.2.0",
+  "description": "Scrape race results into CSV or Google Sheets, with per-scrape audit logging",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads",
+    "identity",
+    "debugger"
+  ],
+  "oauth2": {
+    "client_id": "REPLACE_WITH_YOUR_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/spreadsheets",
+      "https://www.googleapis.com/auth/drive.file"
+    ]
+  },
+  "host_permissions": [
+    "https://www.sportsplits.com/*",
+    "https://sportsplits.com/*",
+    "https://results.sporthive.com/*",
+    "https://sporthive.com/*",
+    "https://www.sporthive.com/*",
+    "https://eventresults-api.speedhive.com/*",
+    "https://www.raceresult.com/*",
+    "https://my.raceresult.com/*",
+    "https://results.raceroster.com/*",
+    "https://*.raceroster.com/*",
+    "https://www.webscorer.com/*",
+    "https://webscorer.com/*",
+    "http://v1.racesplitter.com/*",
+    "http://*.racesplitter.com/*",
+    "https://v1.racesplitter.com/*",
+    "https://*.racesplitter.com/*",
+    "https://www.athlinks.com/*",
+    "https://results.chronotrack.com/*",
+    "https://sheets.googleapis.com/*",
+    "https://www.googleapis.com/*",
+    "https://results.timingsports.com/*",
+    "https://thetimingteamresults.co.nz/*",
+    "https://results.runningevents.co.nz/*",
+    "https://results.werun.nz/*",
+    "https://events.barefootsport.co.nz/*",
+    "https://*.barefootsport.co.nz/*",
+    "https://events.onetime.sport/*",
+    "https://*.onetime.sport/*",
+    "https://bgm.nz/*",
+    "https://www.bgm.nz/*",
+    "https://resultscui.active.com/*",
+    "https://results.active.com/*",
+    "https://racetimenz.com/*",
+    "https://www.racetimenz.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.sportsplits.com/*",
+        "https://sportsplits.com/*",
+        "https://results.sporthive.com/*",
+        "https://sporthive.com/*",
+        "https://www.sporthive.com/*",
+        "https://www.raceresult.com/*",
+        "https://my.raceresult.com/*",
+        "https://results.raceroster.com/*",
+        "https://*.raceroster.com/*",
+        "https://www.webscorer.com/*",
+        "https://webscorer.com/*",
+        "http://v1.racesplitter.com/*",
+        "http://*.racesplitter.com/*",
+        "https://v1.racesplitter.com/*",
+        "https://*.racesplitter.com/*",
+        "https://www.athlinks.com/*",
+        "https://results.chronotrack.com/*",
+        "https://results.timingsports.com/*",
+        "https://thetimingteamresults.co.nz/*",
+        "https://results.runningevents.co.nz/*",
+        "https://results.werun.nz/*",
+        "https://events.barefootsport.co.nz/*",
+        "https://*.barefootsport.co.nz/*",
+        "https://events.onetime.sport/*",
+        "https://*.onetime.sport/*",
+        "https://bgm.nz/*",
+        "https://www.bgm.nz/*",
+        "https://resultscui.active.com/*",
+        "https://results.active.com/*",
+        "https://racetimenz.com/*",
+        "https://www.racetimenz.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
