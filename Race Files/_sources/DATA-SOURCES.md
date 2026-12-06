@@ -417,8 +417,11 @@ Reader for the PDFs: `scripts/lib/southIslandPdf.mjs` (`pdftotext -layout`).
 
 - **PDFs (2017–2022)** are "Overall Results" with one section per field, each
   with its own places: half marathon Runners / Hybrid / Walkers, 7 km
-  Runners / Walkers, and a kids' dash. Only **half marathon Runners** is
-  taken. The PDFs have no gender or category, so those years carry no gender
+  Runners / Walkers, and a kids' dash. **Half marathon Runners and Hybrid**
+  are taken and bundled (Dylan, 2026-12-06): merged into one table in time
+  order and placed again, equal times sharing a place. Those places are
+  derived, not published. (2017 has no Hybrid field, so its places are as
+  printed. 2021's Hybrid prints 2:06:39 in 2nd behind 2:08:54.) The PDFs have no gender or category, so those years carry no gender
   (no men's/women's winners or records for them). DNF / "No Time" rows carry
   no time and are not read.
 - **2017** prints times as minutes:seconds ("74:57" = 1:14:57). Its places
@@ -431,10 +434,8 @@ Reader for the PDFs: `scripts/lib/southIslandPdf.mjs` (`pdftotext -layout`).
   2023–24 have an ordinal "Placing" column ("1st") and no Position. Walk
   categories (2023: 13; 2024: 16; 2025: 10) and virtual entrants (2024:
   category "… Virtual", 5; 2025: Race "21.1km Virtual", 4) are excluded;
-  everyone else keeps their published place. **Hybrid (run/walk) entrants
-  are kept** in these years, because they are placed on the one leaderboard
-  with the runners. In the PDF years they were a separate field and are not
-  taken (queried in TODO.md).
+  everyone else keeps their published place. Hybrid (run/walk) entrants are
+  kept, as in every year.
 - 2025 has one name with a lost character in the source ("Miranda B?chel"),
   kept as published.
 
@@ -532,3 +533,25 @@ f61dec7f…172e078e  Half Results - 2025.csv   (Drive 1nXZ0vT-9TtTW8VXwrWISGkvjh
 - **2022–2025:** Position, Bib, Time (to tenths, truncated), Category, Gender,
   Age. 2025's categories read "17 to 39" and are written as a range.
 - Only the half marathon is in Drive; the marathon is a coverage gap.
+
+### Taupō Marathon 2026 — RaceTime NZ, exported with scraper v34
+
+Exported by Dylan from racetimenz.com/events/402859/results with the race
+scraper (v34) and put in Drive on 2026-12-06; copied unchanged.
+
+```
+f40ec413…2e1100c3  Marathon Results - 2026.csv  (Drive 1hqzHKgKKpIP4bKc-GBaurw78n7rOF6Sf)
+bcda6c27…67248b93  Half Results - 2026.csv      (Drive 1OztlD3f-O6i-lV2jTxU0PRqdphj6Ii7F)
+7a6340b9…290a362e  10k Results - 2026.csv       (Drive 1LKp13NWz4dUSNeqx84SeuATYNQwHiViN)
+687a2227…5a99de90  5k Results - 2026.csv        (Drive 1gKbaEJ1pSXnZCyCaWVfM55og8kvQ8Ope)
+```
+
+- `Marathon Results - 2026.csv` is the **all-contest** export: a Contest column
+  on every row (Marathon / Half / 10 km / 5 km Run and Walk, and a kids' dash),
+  places running per contest. The marathon is filtered from it by contest;
+  walks and the kids' dash are excluded. Its Half Marathon Run rows (2,243)
+  match the separate half file's count.
+- The half, 10 km and 5 km files are single contests.
+- RaceTime ranks non-finishers after the finishers, by furthest split; rows
+  whose Last Split is not "Finish" are non-finishers. Finishers: marathon 535,
+  half 2,040, 10 km 1,031, 5 km 426, matching the trial conversion.

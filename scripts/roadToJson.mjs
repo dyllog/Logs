@@ -179,6 +179,17 @@ export const ROAD_FAMILIES = {
     tsFile:   'taupoData.ts',
     tsPrefix: 'TAUPO',
     tsVar:    'taupo',
+    // 2026 moved to RaceTime NZ (exported with scraper v34). Its "Marathon
+    // Results - 2026.csv" is the ALL-CONTEST export (a Contest column naming
+    // each row's event; places run per contest), so the marathon is filtered
+    // from it by contest. The half, 10 km and 5 km files are single contests
+    // with no Contest column. RaceTime ranks non-finishers after the finishers
+    // by furthest split; the "Last Split" column (not "Finish") marks them.
+    courseFilter: true,
+    courseMap: (v) => {
+      if (/walk|kids/i.test(v)) return 'exclude';
+      return ({ 'Marathon Run': 'mar', 'Half Marathon Run': 'half', '10km Run': '10k', '5km Run': '5k' })[v] ?? null;
+    },
     // Five header shapes across seven years, differing only in where the split
     // columns sit and whether the club column is "Club" or "Team/Club". Name
     // resolution absorbs all five; the splits are simply not columns this
@@ -365,8 +376,8 @@ export const ROAD_FAMILIES = {
     tsPrefix: 'SOUTHISLAND',
     tsVar:    'southIsland',
     // 2017–2022 exist only as "Overall Results" PDFs, one section per field
-    // (see scripts/lib/southIslandPdf.mjs); only the half marathon RUNNERS
-    // section is taken. 2020 is not taken: its sections are "Virtual &
+    // (see scripts/lib/southIslandPdf.mjs); the half marathon Runners and
+    // Hybrid sections are taken, merged and placed by time. 2020 is not taken: its sections are "Virtual &
     // Actual", virtual entrants mixed in with no mark to tell them apart.
     //
     // 2023–2025 are one CSV each, a single leaderboard for every 21.1 km
@@ -375,9 +386,8 @@ export const ROAD_FAMILIES = {
     //   2025        Position, Name, Time, Category, Gender, Race
     // Walk categories and VIRTUAL entrants (2024: category "… Virtual";
     // 2025: Race "21.1km Virtual") are excluded; everyone else keeps the
-    // place published on the shared leaderboard. Hybrid entrants are kept:
-    // in these years they are placed on the one leaderboard with the runners
-    // (in the PDF years they were a separate field — see TODO).
+    // place published on the shared leaderboard. Hybrid (run/walk) entrants
+    // are kept in every year (Dylan, 2026-12-06).
     //
     // Categories: "20-39 OM", "40-49 VetF", "70+ SeaM" — an age band plus
     // the organiser's band name; 2024–25 prefix sort keys ("1.HybridOF",

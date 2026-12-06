@@ -50,7 +50,8 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 
 ## 2. Questions for Dylan
 - [x] **Taupō 10 km 2020–2024** — keep (Dylan, 2026-12-06).
-- [ ] **Queenstown 2017 & 2018 — which ranking is official?** The main
+- [ ] **Queenstown 2017 & 2018 — which ranking is official?** (Files are on
+      hand for both years, marathon and half — the question is which order.) The main
       `Position` column follows neither time in the file. In 2017 the only time
       is net and it matches the secondary "Net Pos"; in the 2018 marathon the
       time matches "Gun Pos". Check the official results (or the organiser) for
@@ -58,9 +59,8 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 - [ ] **Tarawera 2015 100 km — Clement Dumont, 18th in 11:21:41?** Listed
       between 9:40 and 9:54 finishers; looks like a typo for ~9:4x. Check the
       official result.
-- [ ] **Hamilton: year first held / number of editions.** Your Phase 1 inventory
-      says Timing Sports has editions back to at least 2011 — now a coverage gap.
-      Can you pull 2011–2023 from results.timingsports.com/hamiltonhalfmarathon?
+- [x] **Hamilton: year first held.** Established 2024 (Dylan, 2026-12-06) —
+      the archive holds every edition; coverage gap removed.
 - [x] Remaining high-priority road races (from the Phase 1 inventory in Drive):
       Kirikiriroa Marathon, Tauranga Marathon, Buller Gorge Marathon, plus Dunedin.
 
@@ -89,22 +89,18 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       details (venue, course, website). Also, is the "quarter marathon" 10.5 km?
 - [ ] **Kaikōura:** Drive has the half only. Are there marathon (or other
       distance) results? Race page details (course, website).
-- [ ] **South Island Half — three questions.** (a) **Hybrid** (run/walk):
-      2023–25 put Hybrid entrants on the one leaderboard with the runners, so
-      they're kept; 2017–22 list them as a separate field with its own places,
-      so they're not. Keep them in both, or exclude them in both? (b) **2020**
+- [ ] **South Island Half — two questions.** (Hybrids: bundled into every
+      year, as asked — 2018–22 places now derived from time.) (a) **2020**
       mixes virtual and on-course entrants. Is there an on-course-only list
-      (Race Roster might mark virtual entries)? (c) The 2017–22 PDFs have no
+      (Race Roster might mark virtual entries)? (b) The 2017–22 PDFs have no
       gender, so those years have no men's/women's winners. Race Roster may
       have gender. The 7 km is in the PDFs too, if you want it archived.
 
 ## 3. Data you'll supply later
-- [ ] Taupō 2026 (all distances). Results moved to RaceTime NZ
-      (racetimenz.com/events/402859/results); scraper v34 reads it. Export one
-      file per contest (Marathon / Half Marathon / 10km / 5km Run), keep the
-      "Last Split" column, put them in Drive, and I'll ingest. A trial run
-      converted cleanly: 535 / 2,040 / 1,031 / 426 finishers.
+- [x] Taupō 2026 (all distances) — ingested from Drive: 535 / 2,040 / 1,031 /
+      426 finishers (the "Marathon" file is the all-contest export; filtered).
 - [ ] Huntly 10 km results (every "10K" file supplied was a copy of the half).
+      Not available online — Dylan digging further (2026-12-06).
 - [ ] Buller Gorge 10 km 2024–2026 — the Drive 10K folder is empty; the
       Register lists the OneTime / Barefoot Sport result pages.
 - [ ] Huntly historical results, 1981–2018 and 2020–21 (organiser holds them).
