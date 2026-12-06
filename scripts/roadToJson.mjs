@@ -30,6 +30,15 @@ import { fileURLToPath } from 'url';
 import { normalizeCat } from './normalizeCats.mjs';
 import { splitByHeading, describeSplit } from './lib/splitMultiEvent.mjs';
 import { pdfLines, taupoHeadingOf, resolveTaupoHeading, parseTaupoRow, repairTruncatedPositions } from './lib/taupoPdf.mjs';
+import { sc2007HeadingOf, resolveSc2007Heading, parseSc2007Row } from './lib/saintClair2007Pdf.mjs';
+import { wh2016Lines, wh2016HeadingOf, resolveWh2016Heading, parseWh2016Row, combineWh2016Tables } from './lib/whanganui2016Pdf.mjs';
+
+// PDF layouts differ per organiser, so a family's `pdf.reader` names its own
+// heading detector, heading resolver and row parser — and optionally its own
+// text extraction (`lines`) and a `combine` step run on the split tables (used
+// where one race is published as several tables, e.g. per gender). Taupō's was
+// the first and stays the default.
+const TAUPO_PDF_READER = { headingOf: taupoHeadingOf, resolve: resolveTaupoHeading, parseRow: parseTaupoRow };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT     = path.resolve(__dirname, '..');
@@ -66,6 +75,18 @@ export const ROAD_FAMILIES = {
     tsFile:   'whanganuiData.ts',
     tsPrefix: 'WHANGANUI',
     tsVar:    'whanganui',
+    // 2016 exists only as an all-distance PDF, published per gender with no
+    // overall placing. Read by scripts/lib/whanganui2016Pdf.mjs, which merges
+    // each race's two tables into time order; walks and the relay excluded.
+    pdf: {
+      file: (year) => `All Results - ${year}.pdf`,
+      reader: { lines: wh2016Lines, headingOf: wh2016HeadingOf, resolve: resolveWh2016Heading,
+                parseRow: parseWh2016Row, combine: combineWh2016Tables },
+      take: [
+        { distKey: 'mar', years: [2016] }, { distKey: 'half', years: [2016] },
+        { distKey: 'quarter', years: [2016] }, { distKey: '5k', years: [2016] },
+      ],
+    },
     distances: [
       { distKey: 'mar',  distId: 'mar',  dist: '42.2 km', label: 'Whanganui Marathon', match: [/^Marathon Results - (\d{4})\.csv$/i] },
       { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Whanganui Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
@@ -118,6 +139,14 @@ export const ROAD_FAMILIES = {
     // CURATION: Saint Clair times are net where other road families are gun,
     // so they read very slightly fast in cross-race comparison (~1 min on the
     // half). Flagged rather than silently normalised.
+    // 2007 exists only as a PDF of the organiser's spreadsheet: walkers then
+    // runners, with no gender or category column. Read by its own reader —
+    // scripts/lib/saintClair2007Pdf.mjs — and the walk table excluded.
+    pdf: {
+      file: (year) => `Half Results - ${year}.pdf`,
+      reader: { headingOf: sc2007HeadingOf, resolve: resolveSc2007Heading, parseRow: parseSc2007Row },
+      take: [{ distKey: 'half', years: [2007] }],
+    },
     distances: [
       { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Saint Clair Half', match: [/^Half Results - (\d{4})\.csv$/i] },
       // 12 km, as the filename states. Checked rather than assumed, using the
@@ -823,7 +852,9 @@ function convertFamily(famKey) {
         const pdfPath = path.join(dir, family.pdf.file(year));
         if (!fs.existsSync(pdfPath)) { warn(`${family.pdf.file(year)}: not found`); continue; }
 
-        const tables = splitByHeading(pdfLines(pdfPath), taupoHeadingOf, resolveTaupoHeading, parseTaupoRow);
+        const reader = family.pdf.reader ?? TAUPO_PDF_READER;
+        let tables = splitByHeading((reader.lines ?? pdfLines)(pdfPath), reader.headingOf, reader.resolve, reader.parseRow);
+        if (reader.combine) tables = reader.combine(tables);
         const unknown = tables.filter(x => x.note === 'UNRECOGNISED');
         if (unknown.length) {
           throw new Error(`${family.pdf.file(year)}: ${unknown.length} table(s) with an unrecognised heading `

@@ -60,24 +60,16 @@ const GAPS = [
     note: 'Confirm first whether these distances were run in 2019 at all.',
   },
   {
-    raceSlug: 'saint-clair-vineyard-half-marathon',
-    race: 'Saint Clair Vineyard Half',
-    missing: 'Half marathon, 2007',
-    held: '2008–2010, 2012–2019, 2021–2026',
-    evidence: 'Held as a PDF in the source set and not yet ingested. 2011 and 2020 appear to be '
-            + 'editions that did not run rather than missing data.',
-    lead: 'Race Files/Saint Clair Vineyard Half/Half Results - 2007.pdf',
-    note: 'Recoverable from a source already in hand, via the PDF path built for Taupō.',
-  },
-  {
-    raceSlug: 'whanganui-three-bridges-marathon',
-    race: 'Whanganui Three Bridges',
-    missing: 'All distances, 2016',
-    held: '2017–2020, 2022–2025',
-    evidence: 'Held as "All Results - 2016.pdf" in the source set and not yet ingested. 2021 '
-            + 'appears to be an edition that did not run.',
-    lead: 'Race Files/Whanganui Three Bridges Marathon/All Results - 2016.pdf',
-    note: 'Recoverable from a source already in hand; a multi-event PDF, so it needs a heading map.',
+    raceSlug: 'hamilton-half-marathon',
+    race: 'Hamilton Half Marathon',
+    missing: 'Half marathon, 10 km and 5 km, 2011–2023 (at least)',
+    held: '2024–2026',
+    evidence: 'The LOGS Phase 1 race inventory records editions on Timing Sports '
+            + '(results.timingsports.com/hamiltonhalfmarathon) back to at least 2011, possibly '
+            + 'earlier. The organiser\'s own site publishes results for 2024–2026 only.',
+    lead: 'https://results.timingsports.com/hamiltonhalfmarathon',
+    note: 'Results appear to be public on the timing provider; check which years exist and '
+        + 'whether 2020–21 ran.',
   },
 ];
 

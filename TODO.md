@@ -9,13 +9,10 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       `npm run generate` and `vite build` both pass as of 2026-12-06.
 
 ## 1. Data you've supplied — ingest
-- [ ] **Saint Clair 2007 half** — `Race Files/Saint Clair Vineyard Half/Half Results - 2007.pdf`
-      (already in repo; upload is byte-identical). ~210 rows. No gender/category
-      columns. Has a "Walk Place" column: walkers must be separated out, not ingested
-      as runners. Close the gap in `scripts/buildCoverageGaps.mjs` afterwards.
-- [ ] **Whanganui 2016, all distances** — `Race Files/Whanganui Three Bridges Marathon/All Results - 2016.pdf`
-      (already in repo; upload identical). Tables headed "Race N - … Run/Walk - Men/Women";
-      needs a heading map. Walk tables excluded. Close the coverage gap afterwards.
+- [x] **Saint Clair 2007 half** — 123 runners from PDF (walkers excluded; no
+      gender/category in the source). Done 2026-12-06.
+- [x] **Whanganui 2016, all distances** — 283 runners from PDF. Published per
+      gender only, so overall order is derived from time. Done 2026-12-06.
 - [x] **Hamilton Half Marathon (new race)** — 2024–2026, half / 10 km / 5 km,
       4,141 results, race page live at `/races/hamilton-half-marathon`.
       Chip-timed (recorded in DATA-SOURCES). Still open: year first held and
@@ -30,14 +27,20 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       Race page needed afterwards.
 
 ## 2. Questions for Dylan
-- [ ] **Taupō 10 km start year.** You said the 10 km started in 2025, but Taupō's
-      own all-results PDFs carry a "10km Run" table every year 2020–2024
-      (186 finishers in 2020, 935 in 2024, plausible times). The archive currently
-      holds those. Keep them, or is something else going on?
-- [ ] **Hamilton: year first held / number of editions.** The organiser's site
-      doesn't say, and only publishes results from 2024. Were there earlier editions?
-- [ ] Which races (if any) make up the rest of "Wave 1" beyond Whanganui,
-      Saint Clair, Taupō, Huntly, Hamilton, Dunedin?
+- [x] **Taupō 10 km 2020–2024** — keep (Dylan, 2026-12-06).
+- [ ] **Queenstown 2017 & 2018 — which ranking is official?** The main
+      `Position` column follows neither time in the file. In 2017 the only time
+      is net and it matches the secondary "Net Pos"; in the 2018 marathon the
+      time matches "Gun Pos". Check the official results (or the organiser) for
+      which order is the published leaderboard and which time it shows.
+- [ ] **Tarawera 2015 100 km — Clement Dumont, 18th in 11:21:41?** Listed
+      between 9:40 and 9:54 finishers; looks like a typo for ~9:4x. Check the
+      official result.
+- [ ] **Hamilton: year first held / number of editions.** Your Phase 1 inventory
+      says Timing Sports has editions back to at least 2011 — now a coverage gap.
+      Can you pull 2011–2023 from results.timingsports.com/hamiltonhalfmarathon?
+- [x] Remaining high-priority road races (from the Phase 1 inventory in Drive):
+      Kirikiriroa Marathon, Tauranga Marathon, Buller Gorge Marathon, plus Dunedin.
 
 ## 3. Data you'll supply later
 - [ ] Taupō 2026 (all distances).
@@ -45,6 +48,13 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 - [ ] Huntly historical results, 1981–2018 and 2020–21 (organiser holds them).
 
 ## 4. Data correctness fixes
+- [ ] **Leaderboard time rule** (Dylan, 2026-12-06): the stored time is whatever
+      the official standings are ranked on — that is what counts for PBs.
+      Archive-wide check: every family already obeys it EXCEPT
+      · Queenstown 2023 (marathon + half): positions follow the `Run` column
+        exactly, but `Time` was stored (1,949 + 779 rows out of order). Switch to `Run`.
+      · Queenstown 2017–2018: blocked on the question in section 2.
+- [x] Taupō half 2025: 818 positions past 999 were truncated by the PDF — fixed.
 - [ ] Mojibake in published names (9 names, 6 files — e.g. "Gareth Oâ€™neill",
       "Ã‰tienne"). `npm run check:encoding` flags 22 source files.
 - [ ] 4 Waterfront rows with a finish time in the category field
@@ -70,6 +80,15 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 - [ ] 22,542 fuzzy duplicate pairs awaiting a decision.
 - [ ] 62% of athletes have exactly one result — indicates over-splitting.
 
-## 6. Housekeeping
+## 6. Google Drive archive
+- [ ] Inventory the Drive folder (30+ race folders, hundreds of CSVs) against
+      `Race Files/` — races in Drive but not the site include Buller Gorge,
+      Kirikiriroa, Cambridge, Kepler, Motatapu, Old Ghost, Shotover, Northburn,
+      Crater Rim, Race Tekapo, Ring of Fire, WUU2K, Nelson, North Shore,
+      South Island Half, Kaikōura.
+- [ ] Agree the archive layout (see proposal in chat 2026-12-06), then sync.
+- [ ] Review the Race Register's Anomalies sheet (~2,100 rows from earlier tooling).
+
+## 7. Housekeeping
 - [ ] 12 stale branches from May 2026; recover the `CLAUDE.md` from
       `claude/add-claude-documentation-AG4zr`, then delete the rest.

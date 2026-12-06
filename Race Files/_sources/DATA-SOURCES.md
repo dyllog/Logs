@@ -227,3 +227,43 @@ what both the CSV and the PDF publish, not a parse error.
 The organiser's site does not say when the race was first held. It publishes
 results for 2024–2026 only; whether earlier editions exist is an open question
 (`TODO.md`).
+
+### Saint Clair Vineyard Half — 2007 recovered from PDF
+
+`Half Results - 2007.pdf` is the organiser's spreadsheet ("Final Vineyard Half
+Times.xls") printed to PDF on 14 May 2007. It holds two tables — 93 walkers
+(bibs 5xx, "Walk Place") and 123 runners (bibs 6xx–7xx, "Run Place") — and
+only the runners are ingested. There is **no gender, category or age column**,
+so all 123 are stored without one; nothing is inferred from first names.
+
+Columns are surname, first name, town. Surnames can be several words and two
+towns are two words ("Wairau Valley"; "Palm North", Palmerston North truncated
+in the source), so the reader (`scripts/lib/saintClair2007Pdf.mjs`) matches
+towns against an explicit list and stops on any it does not know. Published
+places run 1–123 with no time inversions. Town is not stored.
+
+123 runners against roughly 1,100 a year from 2008 is a small first field,
+not a partial file: the places are complete and contiguous.
+
+### Whanganui Three Bridges — 2016 recovered from PDF; overall order derived
+
+`All Results - 2016.pdf` publishes **one table per race per gender**, with no
+overall placing. The archive's position is an overall finishing position, so
+each race's men's and women's tables are merged and ordered by time
+(`scripts/lib/whanganui2016Pdf.mjs`). That order is **derived, not
+published** — the only Whanganui edition where this is so. Each gender table's
+own places are checked to run 1..n first; equal times keep read order.
+
+| Ingested | Men | Women | Total |
+|---|---|---|---|
+| Marathon | 32 | 21 | 53 |
+| Half | 55 | 52 | 107 |
+| Quarter (10.5 km — the heading says "10km … (10.5km) 1/4 Marathon") | 37 | 50 | 87 |
+| 5 km fun run | 18 | 18 | 36 |
+
+Not ingested: every walk table; the corporate relay (team results); Damien
+Wood's "All Distances 80.0km" in 11:32:16 (unplaced, across every event); and a
+bare "1:20:35 422" line with no place or name after the 10 km women's table.
+
+The PDF must be read with `pdftotext -layout`: `-raw` bunches several headings
+together away from their tables, which would attribute rows to the wrong race.
