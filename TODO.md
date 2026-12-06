@@ -105,6 +105,15 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       15 January 2022 and is archived as 2021. OK? Also check the next-edition
       date and the Grunt's distance (drafted at 27 km).
 
+- [ ] **Motatapu — three questions.** (a) 2021 and 2022: held, cancelled or
+      missing? Drive has nothing. (b) The 2005–2014 "All Results" PDFs are
+      sorted by surname with no places, and their categories don't match the
+      names ("Bike Open Female … Darren Blackhurst"), as if a column was sorted
+      on its own. Is there a better source? The 2015 marathon/ultra PDFs look
+      clean and can be read. (c) Walkers are excluded from the marathon (as on
+      road); 2018's 8th (3:40:05) is in the Walker category and goes with them.
+      Distances drafted at 42 km (marathon) and 51 km (ultra).
+
 ## 3. Data you'll supply later
 - [x] Taupō 2026 (all distances) — ingested from Drive: 535 / 2,040 / 1,031 /
       426 finishers (the "Marathon" file is the all-contest export; filtered).
@@ -138,7 +147,8 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       edition on the current course.
 - [ ] Mount Maunganui is run by the same organiser as Hamilton (First Tier), and
       Hamilton is chip-timed. Check whether Mount Maunganui is too.
-- [ ] 64 pre-existing TypeScript errors (mostly `Compare.tsx`, `SearchOverlay.tsx`).
+- [ ] 14 pre-existing TypeScript errors (`Compare.tsx`, `SearchOverlay.tsx`; the
+      trail config's 50 were fixed 2026-12-06).
       The build doesn't type-check, so these don't block deploys, but one of them
       was a real crash (fixed 2026-12-06: missing import in `InlineSearch.tsx`).
 
@@ -150,8 +160,9 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 ## 6. Google Drive archive
 - [ ] Inventory the Drive folder (30+ race folders, hundreds of CSVs) against
       `Race Files/` — races in Drive but not the site include
-      Motatapu, Old Ghost, Shotover, Northburn, Crater Rim, Race Tekapo,
-      Ring of Fire, WUU2K, Taupō Ultra. Kepler done (1988–2025). (Road races all done:
+      Old Ghost, Shotover, Northburn, Crater Rim, Race Tekapo, Ring of Fire,
+      WUU2K, Taupō Ultra. Kepler done (1988–2025); Motatapu done 2016–2026
+      (CSVs) — its 2005–2015 PDFs are still to do (see the question in §2). (Road races all done:
       South Island Half, Nelson, North Shore and Kaikōura added.)
 - [ ] Agree the archive layout (see proposal in chat 2026-12-06), then sync.
 - [ ] Review the Race Register's Anomalies sheet (~2,100 rows from earlier tooling).
