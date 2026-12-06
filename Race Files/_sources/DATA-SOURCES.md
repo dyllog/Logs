@@ -392,3 +392,48 @@ Reader: `scripts/lib/cambridgePdf.mjs` (`pdftotext -layout`).
   and 33 quarter finishers excluded); runners keep their published places.
   Runner categories are just "Runner". The 2025 short course is a "Quarter
   Marathon", kept apart from the earlier 10 km.
+
+### South Island Half Marathon — 2017–2022 from PDF, 2023–2025 CSV
+
+Copied unchanged from Drive (`South Island Half/Race Data/…`, folder
+`11IHIzYIu5tSvKmjH3i1Q3QdSDnUuEsYE`) on 2026-12-06. The Race Register's Data
+Sources sheet links Race Roster results pages for 2017–2023
+(results.raceroster.com/v3/events/z5sj23muc4rtam5m). Full hashes:
+`sha256sum "Race Files/South Island Half Marathon/"*`.
+
+```
+10dad385…7001961a  Half Results - 2017.pdf   (Drive 1x3C1JR-6Gd6ZQq5YAZlkZquQ7-6ffCy1)
+263e163f…8289e532  Half Results - 2018.pdf   (Drive 1tA1XuDo29kXsRhosKXz-pO-1ekWf4lhw)
+93122366…de521d46  Half Results - 2019.pdf   (Drive 1zI0m_7eC8M8suj1kaeZXRLak7f4o6H8J)
+e7c43eeb…d762a41e  Half Results - 2020.pdf   (Drive 1ZsSs6iXgliz-p_hYqN29deUgRd94542a) — not ingested
+f9323388…fa55021c  Half Results - 2021.pdf   (Drive 1qyIIG4BkPD9tYTVPWnE-LxbgN_zhdU4t)
+c3f89865…84faa42a  Half Results - 2022.pdf   (Drive 1o9PukDXcQZwNlbUl7E9qr0pVWH5lWqRA)
+13ef15d1…302aab16  Half Results - 2023.csv   (Drive 13Z6o5OFSnQM7Cm0SO8vEVWS15HQB3sQH)
+73134a48…6049a5e4  Half Results - 2024.csv   (Drive 1nIKt_OZDjqrxhinRCVSBnJIKYoPfj1vZ)
+0ede9505…70d8cae8  Half Results - 2025.csv   (Drive 16KI5gXDYJOiQt53yBQueFgYMwvdAiATu)
+```
+
+Reader for the PDFs: `scripts/lib/southIslandPdf.mjs` (`pdftotext -layout`).
+
+- **PDFs (2017–2022)** are "Overall Results" with one section per field, each
+  with its own places: half marathon Runners / Hybrid / Walkers, 7 km
+  Runners / Walkers, and a kids' dash. Only **half marathon Runners** is
+  taken. The PDFs have no gender or category, so those years carry no gender
+  (no men's/women's winners or records for them). DNF / "No Time" rows carry
+  no time and are not read.
+- **2017** prints times as minutes:seconds ("74:57" = 1:14:57). Its places
+  were set by hand: 144th is skipped, and "355th equal" is printed on 178:17
+  and 179:12. Places are kept as printed (row order matches time throughout).
+- **2020** is **not ingested**: its sections are "Virtual & Actual", virtual
+  entrants listed among those who ran the course with nothing to tell them
+  apart (see coverage gaps).
+- **CSVs (2023–2025)** are one leaderboard for every 21.1 km entrant.
+  2023–24 have an ordinal "Placing" column ("1st") and no Position. Walk
+  categories (2023: 13; 2024: 16; 2025: 10) and virtual entrants (2024:
+  category "… Virtual", 5; 2025: Race "21.1km Virtual", 4) are excluded;
+  everyone else keeps their published place. **Hybrid (run/walk) entrants
+  are kept** in these years, because they are placed on the one leaderboard
+  with the runners. In the PDF years they were a separate field and are not
+  taken (queried in TODO.md).
+- 2025 has one name with a lost character in the source ("Miranda B?chel"),
+  kept as published.

@@ -33,6 +33,7 @@ import { hamiltonHalfStats, hamilton10kStats, hamilton5kStats } from './hamilton
 import { kirikiriroaMarStats, kirikiriroaHalfStats } from './kirikiriroaData';
 import { bullerMarStats, bullerHalfStats, buller10kStats } from './bullerData';
 import { cambridgeHalfStats, cambridge10kStats, cambridge5kStats, cambridgeQuarterStats } from './cambridgeData';
+import { southIslandHalfStats } from './southIslandData';
 
 export type RaceResultsId =
   | 'auckland' | 'rotorua' | 'rotorua-half' | 'chc' | 'chc-half' | 'hb' | 'hb-half'
@@ -48,7 +49,8 @@ export type RaceResultsId =
   | 'hamilton-half' | 'hamilton-10k' | 'hamilton-5k'
   | 'kirikiriroa-mar' | 'kirikiriroa-half'
   | 'buller-mar' | 'buller-half' | 'buller-10k'
-  | 'cambridge-half' | 'cambridge-10k' | 'cambridge-5k' | 'cambridge-quarter';
+  | 'cambridge-half' | 'cambridge-10k' | 'cambridge-5k' | 'cambridge-quarter'
+  | 'southisland-half';
 
 export interface RaceRecord {
   time: string;
@@ -1227,6 +1229,22 @@ export const RACE_META: RaceMeta[] = [
       {
         key: 'cambridge-5k', raceId: 'cambridge-5k', matchRace: 'cambridge-5k',
         distLabel: '5 km', profileLong: '5 km', stats: cambridge5kStats,
+      },
+    ],
+  },
+  {
+    // From the LOGS Race Register (Drive): Ashburton, Canterbury; road; first
+    // held 2017. Course, venue and entry link are not held, so they are left out.
+    slug: 'south-island-half-marathon',
+    eyebrow: 'Road · Canterbury · Ashburton',
+    title: 'South Island Half Marathon',
+    location: 'Ashburton, Canterbury',
+    secondaryLabel: 'Character',
+    secondaryBody: "Run in Ashburton, Canterbury, since 2017. The archive holds the half marathon runners' field: 2017–2022 from the organiser's results PDFs and 2023–2025 from the results CSVs. 2020 is not held: its results mix virtual and on-course entrants with nothing to tell them apart. Walkers and virtual entrants are excluded; runners keep their published places.",
+    distances: [
+      {
+        key: 'southisland-half', raceId: 'southisland-half', matchRace: 'southisland-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: southIslandHalfStats,
       },
     ],
   },

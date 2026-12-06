@@ -26,6 +26,11 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 - [x] **Cambridge Half Marathon (new race, from Drive)** — half & 10 km
       2011–18, 5 km 2012–18 (all from PDF), half & 10 km 2022, half & quarter
       2025; 3,896 results; page at `/races/cambridge-half-marathon`.
+- [x] **South Island Half Marathon (new race, from Drive)** — half 2017–19 and
+      2021–22 (runners' field, from PDF) and 2023–25 (CSV); 2,217 results; page
+      at `/races/south-island-half-marathon`. 2020 not ingested (virtual mixed in).
+      The race chart now skips values a source can't give (no gender in a PDF)
+      instead of plotting them as 0:00, and labels missing years "not in archive".
 - [ ] **Dunedin Marathon (new race)** — ~100 MB of PDFs, all with a text layer:
       - Marathon 1979–2025 (no 2020–21)
       - Half 1984–2025
@@ -65,6 +70,14 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       course, wrong category, or a timing error? Kept as published for now.
 - [ ] **Cambridge:** were 2019–2021 held? Is 2025's "Quarter Marathon" the
       same course as the old 10 km? Race page details (venue, course, website).
+- [ ] **South Island Half — three questions.** (a) **Hybrid** (run/walk):
+      2023–25 put Hybrid entrants on the one leaderboard with the runners, so
+      they're kept; 2017–22 list them as a separate field with its own places,
+      so they're not. Keep them in both, or exclude them in both? (b) **2020**
+      mixes virtual and on-course entrants. Is there an on-course-only list
+      (Race Roster might mark virtual entries)? (c) The 2017–22 PDFs have no
+      gender, so those years have no men's/women's winners. Race Roster may
+      have gender. The 7 km is in the PDFs too, if you want it archived.
 
 ## 3. Data you'll supply later
 - [ ] Taupō 2026 (all distances). Results moved to RaceTime NZ
@@ -115,7 +128,7 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       `Race Files/` — races in Drive but not the site include
       Kepler, Motatapu, Old Ghost, Shotover, Northburn,
       Crater Rim, Race Tekapo, Ring of Fire, WUU2K, Nelson, North Shore,
-      South Island Half, Kaikōura.
+      Kaikōura. (South Island Half done.)
 - [ ] Agree the archive layout (see proposal in chat 2026-12-06), then sync.
 - [ ] Review the Race Register's Anomalies sheet (~2,100 rows from earlier tooling).
 

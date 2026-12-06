@@ -32,6 +32,7 @@ import { splitByHeading, describeSplit } from './lib/splitMultiEvent.mjs';
 import { pdfLines, taupoHeadingOf, resolveTaupoHeading, parseTaupoRow, repairTruncatedPositions } from './lib/taupoPdf.mjs';
 import { sc2007HeadingOf, resolveSc2007Heading, parseSc2007Row } from './lib/saintClair2007Pdf.mjs';
 import { cambridgeReader } from './lib/cambridgePdf.mjs';
+import { southIslandReader } from './lib/southIslandPdf.mjs';
 import { wh2016Lines, wh2016HeadingOf, resolveWh2016Heading, parseWh2016Row, combineWh2016Tables } from './lib/whanganui2016Pdf.mjs';
 
 // PDF layouts differ per organiser, so a family's `pdf.reader` names its own
@@ -353,6 +354,56 @@ export const ROAD_FAMILIES = {
     ],
   },
 
+  southisland: {
+    label:    'South Island Half Marathon',
+    dir:      'South Island Half Marathon',
+    key:      'southisland',
+    raceSlug: 'south-island-half-marathon',
+    tsFile:   'southIslandData.ts',
+    tsPrefix: 'SOUTHISLAND',
+    tsVar:    'southIsland',
+    // 2017–2022 exist only as "Overall Results" PDFs, one section per field
+    // (see scripts/lib/southIslandPdf.mjs); only the half marathon RUNNERS
+    // section is taken. 2020 is not taken: its sections are "Virtual &
+    // Actual", virtual entrants mixed in with no mark to tell them apart.
+    //
+    // 2023–2025 are one CSV each, a single leaderboard for every 21.1 km
+    // entrant — runners, Hybrid (run/walk) and Walk categories together.
+    //   2023, 2024  Name, Time, Category, Gender, Placing ("1st"), Race
+    //   2025        Position, Name, Time, Category, Gender, Race
+    // Walk categories and VIRTUAL entrants (2024: category "… Virtual";
+    // 2025: Race "21.1km Virtual") are excluded; everyone else keeps the
+    // place published on the shared leaderboard. Hybrid entrants are kept:
+    // in these years they are placed on the one leaderboard with the runners
+    // (in the PDF years they were a separate field — see TODO).
+    //
+    // Categories: "20-39 OM", "40-49 VetF", "70+ SeaM" — an age band plus
+    // the organiser's band name; 2024–25 prefix sort keys ("1.HybridOF",
+    // ".WalkOM"). Hybrid rows carry gender only.
+    courseFilter: true,
+    courseMap: (v) => {
+      const l = v.toLowerCase();
+      if (/virtual/.test(l)) return 'exclude';
+      if (/^21\.1(00| ?km)$/.test(l)) return 'half';
+      return null;
+    },
+    excludeCategory: /walk|virtual/i,
+    catMap: (v) => {
+      const c = v.replace(/^\d*\./, '').replace(/\s*virtual$/i, '').trim();
+      return /^hybrid/i.test(c) ? '' : c;
+    },
+    pdf: {
+      file: (year) => `Half Results - ${year}.pdf`,
+      reader: southIslandReader,
+      take: [
+        { distKey: 'half', years: [2017, 2018, 2019, 2021, 2022] },
+      ],
+    },
+    distances: [
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'South Island Half', match: [/^Half Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
   buller: {
     label:    'Buller Gorge Marathon',
     dir:      'Buller Gorge Marathon',
@@ -513,7 +564,7 @@ const COLUMNS = {
   // published finish order. Saint Clair's 2022 exports drop Position entirely
   // and carry only Net Pos, which without this alias would fail the required-
   // column check and skip the file.
-  pos:     ['position', 'place', 'pos', 'overall', 'net pos'],
+  pos:     ['position', 'place', 'pos', 'overall', 'net pos', 'placing'],
   name:    ['name', 'athlete', 'full name'],
   bib:     ['bib', 'race number', 'number', 'no'],
   time:    ['time', 'gun time', 'finish time', 'chip time', 'nett time', 'net time'],
@@ -1100,7 +1151,9 @@ function convertFamily(famKey) {
 
         // Positions past 999 are truncated in the PDF's text layer — see
         // repairTruncatedPositions. Done before anything keys on r.pos.
-        const restored = repairTruncatedPositions(table.rows, `${family.pdf.file(year)} [${take.distKey}]`);
+        // A reader that checks its own places (shared tie places included)
+        // opts out with `placesChecked`.
+        const restored = reader.placesChecked ? 0 : repairTruncatedPositions(table.rows, `${family.pdf.file(year)} [${take.distKey}]`);
         if (restored) console.log(`  ${year}: ${restored} position(s) past 999 restored from row order (the PDF prints three digits)`);
 
         const incomplete = [];

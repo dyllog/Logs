@@ -129,6 +129,9 @@ export const ROAD_EVENTS = {
   "cambridge-10k":     { label: "Cambridge 10k",          raceSlug: "cambridge-half-marathon",           dist: "10 km",   distId: "10k" },
   "cambridge-5k":      { label: "Cambridge 5k",           raceSlug: "cambridge-half-marathon",           dist: "5 km",    distId: "5k" },
   "cambridge-quarter": { label: "Cambridge Quarter",      raceSlug: "cambridge-half-marathon",           dist: "10.5 km", distId: "quarter" },
+  // South Island Half: 2017–2022 from the organiser's PDFs (runners section),
+  // 2023–2025 from CSV; 2020 (virtual and on-course mixed) not held.
+  "southisland-half":  { label: "South Island Half",      raceSlug: "south-island-half-marathon",        dist: "21.1 km", distId: "half" },
 };
 
 /**
