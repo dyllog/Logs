@@ -71,6 +71,27 @@ const GAPS = [
     note: 'Results appear to be public on the timing provider; check which years exist and '
         + 'whether 2020–21 ran.',
   },
+  {
+    raceSlug: 'buller-gorge-marathon',
+    race: 'Buller Gorge Marathon',
+    missing: '10 km, 2024–2026',
+    held: '10 km 2023 only',
+    evidence: 'The Race Register\'s Data Sources sheet lists the 10 km results pages for '
+            + '2024 (OneTime Sport) and 2025–2026 (Barefoot Sport); the Drive 10K folder is empty.',
+    lead: 'https://events.barefootsport.co.nz/event/1284/results?round=3743',
+    note: '2024: events.onetime.sport/event/1546/results?round=8906; '
+        + '2025: events.barefootsport.co.nz/event/964/results?round=2619.',
+  },
+  {
+    raceSlug: 'buller-gorge-marathon',
+    race: 'Buller Gorge Marathon',
+    missing: 'Full fields, 1983–2022',
+    held: '2023–2026',
+    evidence: 'The Race Register records the race as first held in 1983; the race site '
+            + 'publishes only each year\'s winning times for earlier editions.',
+    lead: 'https://bgm.nz/results/',
+    note: 'Winning times alone cannot populate a results page; full fields would need the organiser.',
+  },
 ];
 
 fs.writeFileSync(OUT, JSON.stringify({

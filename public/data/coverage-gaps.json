@@ -1,7 +1,7 @@
 {
   "note": "Editions known to exist but not held by the archive. Authored, not derived — a gap cannot be computed from the data that is missing. Each entry records how the edition is known to exist and where it might be recovered from.",
   "authoredIn": "scripts/buildCoverageGaps.mjs",
-  "count": 4,
+  "count": 6,
   "gaps": [
     {
       "raceSlug": "huntly-half-marathon",
@@ -38,6 +38,24 @@
       "evidence": "The LOGS Phase 1 race inventory records editions on Timing Sports (results.timingsports.com/hamiltonhalfmarathon) back to at least 2011, possibly earlier. The organiser's own site publishes results for 2024–2026 only.",
       "lead": "https://results.timingsports.com/hamiltonhalfmarathon",
       "note": "Results appear to be public on the timing provider; check which years exist and whether 2020–21 ran."
+    },
+    {
+      "raceSlug": "buller-gorge-marathon",
+      "race": "Buller Gorge Marathon",
+      "missing": "10 km, 2024–2026",
+      "held": "10 km 2023 only",
+      "evidence": "The Race Register's Data Sources sheet lists the 10 km results pages for 2024 (OneTime Sport) and 2025–2026 (Barefoot Sport); the Drive 10K folder is empty.",
+      "lead": "https://events.barefootsport.co.nz/event/1284/results?round=3743",
+      "note": "2024: events.onetime.sport/event/1546/results?round=8906; 2025: events.barefootsport.co.nz/event/964/results?round=2619."
+    },
+    {
+      "raceSlug": "buller-gorge-marathon",
+      "race": "Buller Gorge Marathon",
+      "missing": "Full fields, 1983–2022",
+      "held": "2023–2026",
+      "evidence": "The Race Register records the race as first held in 1983; the race site publishes only each year's winning times for earlier editions.",
+      "lead": "https://bgm.nz/results/",
+      "note": "Winning times alone cannot populate a results page; full fields would need the organiser."
     }
   ]
 }

@@ -20,6 +20,9 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 - [x] **Kirikiriroa Marathon (new race, from Drive)** — marathon 2016, 2018–20,
       2023–26 and half 2026; 1,431 results; page live at `/races/kirikiriroa-marathon`.
       Page has location only: the organiser's site couldn't be read (see section 2).
+- [x] **Buller Gorge Marathon (new race, from Drive)** — marathon & half
+      2023–26, 10 km 2023; 2,572 results; page at `/races/buller-gorge-marathon`.
+      2023 read from the all-event file (the 2023 "Marathon" file lost its hours).
 - [ ] **Dunedin Marathon (new race)** — ~100 MB of PDFs, all with a text layer:
       - Marathon 1979–2025 (no 2020–21)
       - Half 1984–2025
@@ -50,9 +53,15 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       description, next date, year first held. Also: were there editions in
       2017, 2021, 2022, and a half marathon before 2026?
 
+- [ ] **Buller Gorge.** (a) The 2025 finish splits say "21.5km" and "42.5km" —
+      does the course run long, or is that just the split label? (b) Race page
+      details from bgm.nz: venue, course, date, entry link.
+
 ## 3. Data you'll supply later
 - [ ] Taupō 2026 (all distances).
 - [ ] Huntly 10 km results (every "10K" file supplied was a copy of the half).
+- [ ] Buller Gorge 10 km 2024–2026 — the Drive 10K folder is empty; the
+      Register lists the OneTime / Barefoot Sport result pages.
 - [ ] Huntly historical results, 1981–2018 and 2020–21 (organiser holds them).
 
 ## 4. Data correctness fixes
@@ -90,7 +99,7 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 
 ## 6. Google Drive archive
 - [ ] Inventory the Drive folder (30+ race folders, hundreds of CSVs) against
-      `Race Files/` — races in Drive but not the site include Buller Gorge,
+      `Race Files/` — races in Drive but not the site include
       Cambridge, Kepler, Motatapu, Old Ghost, Shotover, Northburn,
       Crater Rim, Race Tekapo, Ring of Fire, WUU2K, Nelson, North Shore,
       South Island Half, Kaikōura.

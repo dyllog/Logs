@@ -305,3 +305,40 @@ Full hashes: `sha256sum "Race Files/Kirikiriroa Marathon/"*`.
   there); the 2025 URL above is the pattern the other years follow.
 - No results have been found for 2017, 2021 or 2022, and no half marathon
   before 2026. It is not known whether those editions were held.
+
+### Buller Gorge Marathon — 2023 read from an all-event file
+
+Copied unchanged from Drive (`Buller Gorge Marathon/Race Data/{Marathon,Half Marathon}/…`)
+on 2026-12-06. Full hashes: `sha256sum "Race Files/Buller Gorge Marathon/"*`.
+
+| File | Drive file id | Source (Race Register) | sha256 |
+|---|---|---|---|
+| Half Results - 2023.csv | 1N_dzsrkcHk7Nmkj3YRTdd91L6nzW1Lgi | bgm.nz/results/2023-results/ | 420797f0…c9a3366ab |
+| Marathon Results - 2023.csv | 1y3h9RPotH-Er4ueT5-6qD6U7BBqjVSjY | bgm.nz/results/2023-results/ | 3ba98334…de9f7551e |
+| Half Results - 2024.csv | 1j2jEqz0UCswbP8AN2c_6fPfV2MNeYVPS | events.onetime.sport/event/1546/results?round=8905 | 856f04e0…41dff447e |
+| Marathon Results - 2024.csv | 13SER2X3mNZzl6NiUZ55hBIo4kQtwxzIO | events.onetime.sport/event/1546/results | 49a610bb…ea9a0dd8b |
+| Half Results - 2025.csv | 1AecbGWfwtKb3zYxWmonBzg0m9OvxVbXw | events.barefootsport.co.nz/event/964/results?round=2617 | 6d7851bd…8d971bbf2 |
+| Marathon Results - 2025.csv | 1SC8SPIFJCOq1P-g6YAQFEYTKPjzOhzs6 | events.barefootsport.co.nz/event/964/results | 40f65c64…a62b5ddbc |
+| Half Results - 2026.csv | 1pIxizBvdh8jp-7uy57X7NlrzdVbNpNF1 | events.barefootsport.co.nz/event/1284/results?round=3741 | 60058965…4461e6647 |
+| Marathon Results - 2026.csv | 11nDa31MmjwTE_51lIOXC0FBEA5TT719o | events.barefootsport.co.nz/event/1284/results | 89f9c2f2…32d3900e3 |
+
+- **"Half Results - 2023.csv" holds every 2023 event**, one per row in a
+  Contest column, positions restarting per event: Marathon Run 133, Half
+  Marathon Run 548, 10km 208, Marathon Walk 12, Half Marathon Walk 147,
+  Relay 45, Wheelchair 2. The marathon, half and 10 km are each read from it;
+  walks, relay and wheelchair are excluded.
+- **"Marathon Results - 2023.csv" is not used.** Same 133 runners, but every
+  time has lost its hours ("46:46.5" for the winner's 2:46:46.5), giving a
+  29-minute median. The Race Register's Anomalies sheet flagged the same.
+- **The 2023 10 km is a single event** with no run/walk split (58 men,
+  150 women, median 1:27:53), so it likely includes walkers. Kept as published.
+- **2024 names carry the town** where one was given ("Steven Gibson
+  Westport"): 54 rows, the town removed by `nameCarries`.
+- **Categories.** 2023 lists most runners under a prize label ("Overall Male
+  Runner: 1") rather than an age group; they are stored with gender only.
+  2024 uses the organiser's prize groupings ("Vet Male Overall 40yrs+" → M 40+).
+- **Distance.** The 2025 finish splits are labelled "21.5km" and "42.5km".
+  Not established whether the course runs long; filed as 21.1 km and 42.2 km.
+- Ties (2024 half 366, 456; 2025 half 259, 392; 2025 marathon 5) are published.
+- The Drive 10K folder is empty; 10 km results for 2024–2026 exist at the
+  providers (see coverage gaps).

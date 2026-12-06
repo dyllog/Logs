@@ -31,6 +31,7 @@ import { taupoMarStats, taupoHalfStats, taupo10kStats, taupo5kStats } from './ta
 import { huntlyHalfStats } from './huntlyData';
 import { hamiltonHalfStats, hamilton10kStats, hamilton5kStats } from './hamiltonData';
 import { kirikiriroaMarStats, kirikiriroaHalfStats } from './kirikiriroaData';
+import { bullerMarStats, bullerHalfStats, buller10kStats } from './bullerData';
 
 export type RaceResultsId =
   | 'auckland' | 'rotorua' | 'rotorua-half' | 'chc' | 'chc-half' | 'hb' | 'hb-half'
@@ -44,7 +45,8 @@ export type RaceResultsId =
   | 'taupo-mar' | 'taupo-half' | 'taupo-10k' | 'taupo-5k'
   | 'huntly-half'
   | 'hamilton-half' | 'hamilton-10k' | 'hamilton-5k'
-  | 'kirikiriroa-mar' | 'kirikiriroa-half';
+  | 'kirikiriroa-mar' | 'kirikiriroa-half'
+  | 'buller-mar' | 'buller-half' | 'buller-10k';
 
 export interface RaceRecord {
   time: string;
@@ -1168,6 +1170,32 @@ export const RACE_META: RaceMeta[] = [
       {
         key: 'kirikiriroa-half', raceId: 'kirikiriroa-half', matchRace: 'kirikiriroa-half',
         distLabel: '21.1 km', profileLong: 'Half marathon', stats: kirikiriroaHalfStats,
+      },
+    ],
+  },
+  {
+    // From the LOGS Race Register (Drive): Westport, West Coast; road; first
+    // held 1983; earlier results survive only as winning times on the race's
+    // site. The race site (bgm.nz) was not read, so course, venue, date and
+    // entry link are left out rather than guessed.
+    slug: 'buller-gorge-marathon',
+    eyebrow: 'Road · West Coast · Westport',
+    title: 'Buller Gorge Marathon',
+    location: 'Westport, West Coast',
+    secondaryLabel: 'Character',
+    secondaryBody: "Run on the West Coast near Westport since 1983. The archive holds full fields from 2023 onward; for earlier editions the race publishes winning times only. Results were published by the race itself in 2023, by OneTime Sport in 2024 and by Barefoot Sport from 2025.",
+    distances: [
+      {
+        key: 'buller-mar', raceId: 'buller-mar', matchRace: 'buller-mar',
+        distLabel: '42.2 km', profileLong: 'Marathon', stats: bullerMarStats,
+      },
+      {
+        key: 'buller-half', raceId: 'buller-half', matchRace: 'buller-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: bullerHalfStats,
+      },
+      {
+        key: 'buller-10k', raceId: 'buller-10k', matchRace: 'buller-10k',
+        distLabel: '10 km', profileLong: '10 km', stats: buller10kStats,
       },
     ],
   },

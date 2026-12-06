@@ -282,7 +282,7 @@ export const ROAD_FAMILIES = {
     tsVar:    'kirikiriroa',
     // Three timing providers across the series, three layouts:
     //   2016       Webscorer       — NO header row (see assumedHeader)
-    //   2018       OneTime Sport   — club appended to the name (see nameCarriesClub)
+    //   2018       OneTime Sport   — club appended to the name (see nameCarries)
     //   2019–2026  Timing Sports   — Position, Name, Bib, Time[, Net Time], Category, …
     // No edition in 2017, 2021 or 2022 has been found. The half marathon is held
     // only for 2026; whether earlier years ran one is an open question.
@@ -301,10 +301,63 @@ export const ROAD_FAMILIES = {
       // Anomalies sheet inferred the same order independently.
       2016: ['Position', 'Bib', 'Name', 'Gender', 'Time'],
     },
-    nameCarriesClub: [2018],
+    nameCarries: { 2018: 'Club/Company/Sponsor' },
     distances: [
       { distKey: 'mar',  distId: 'mar',  dist: '42.2 km', label: 'Kirikiriroa Marathon', match: [/^Marathon Results - (\d{4})\.csv$/i] },
       { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Kirikiriroa Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
+  buller: {
+    label:    'Buller Gorge Marathon',
+    dir:      'Buller Gorge Marathon',
+    key:      'buller',
+    raceSlug: 'buller-gorge-marathon',
+    tsFile:   'bullerData.ts',
+    tsPrefix: 'BULLER',
+    tsVar:    'buller',
+    // Three timing providers, 2023–2026: the race's own site (bgm.nz, 2023),
+    // OneTime Sport (2024) and Barefoot Sport (2025–2026).
+    //
+    // 2023 IS ONE ALL-EVENT FILE. "Half Results - 2023.csv" holds every event,
+    // named per row in a Contest column — marathon, half, 10 km, both walks,
+    // the relay and wheelchair — with positions restarting per event. It is read
+    // once per distance through courseFilter. "Marathon Results - 2023.csv" is
+    // the same 133 marathon rows with the HOURS DROPPED from every time (the
+    // winner's 2:46:46.5 reads "46:46.5", and the field's median comes out at
+    // 29 minutes), so it is not used.
+    //
+    // 2024 appends the runner's town to the name where a town was given
+    // ("Steven Gibson Westport", City "Westport") — 54 rows; cut off by nameCarries.
+    //
+    // CATEGORIES. 2023 lists most runners under a prize label ("Overall Male
+    // Runner: 1") instead of an age group; those carry gender only. 2024's
+    // categories are the organiser's prize groupings ("Vet Male Overall 40yrs+")
+    // and are kept as the band they state.
+    //
+    // DISTANCE. The 2025 split columns are labelled "21.5km" (half) and
+    // "42.5km" (marathon) at the finish. Whether the course measures long is
+    // not established; the events are filed as the half and marathon they are
+    // entered as. TIME: one Time column per year; positions follow it with no
+    // inversions; published ties kept.
+    courseFilter: true,
+    courseMap: (value) => {
+      const v = value.toLowerCase();
+      if (v === 'marathon run') return 'mar';
+      if (v === 'half marathon run') return 'half';
+      if (v === '10km') return '10k';
+      if (/walk|relay|wheelchair/.test(v)) return 'exclude';
+      return null;
+    },
+    skipFiles: {
+      'Marathon Results - 2023.csv': 'hours dropped from every time; the 2023 marathon is read from the all-event file',
+    },
+    nameCarries: { 2024: 'City' },
+    catMap: (v) => /^overall\b/i.test(v) ? '' : v.replace(/:\s*\d+\s*$/, ''),
+    distances: [
+      { distKey: 'mar',  distId: 'mar',  dist: '42.2 km', label: 'Buller Gorge Marathon', match: [/^Marathon Results - (\d{4})\.csv$/i, /^Half Results - (2023)\.csv$/i] },
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Buller Gorge Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
+      { distKey: '10k',  distId: '10k',  dist: '10 km',   label: 'Buller Gorge 10k',      match: [/^Half Results - (2023)\.csv$/i] },
     ],
   },
 };
@@ -508,7 +561,10 @@ function buildCat(rawCat, rawGender, rawAge) {
     // fabrication this pipeline is meant to avoid.
     const band = rest.match(/(\d{1,3})\s*[-–—]\s*(\d{1,3})/);
     if (band) return gFinal ? normalizeCat(`${gFinal} ${band[1]}-${band[2]}`) : `${band[1]}–${band[2]}`;
-    const open = rest.match(/(\d{1,3})\s*\+/);
+    // "65+" and also "65yrs+" (Barefoot Sport and OneTime exports put the
+    // unit before the plus; without it "Vet Male Overall 40yrs+" was stored
+    // whole as the category).
+    const open = rest.match(/(\d{1,3})\s*(?:yrs?|years?)?\s*\+/i);
     if (open) return gFinal ? normalizeCat(`${gFinal} ${open[1]}+`) : `${open[1]}+`;
     // "Junior (U13 Years)" / "U20" — an upper bound, recorded literally as
     // 0-(n-1). Not narrowed to a competitive junior band: U13 at a community
@@ -518,7 +574,7 @@ function buildCat(rawCat, rawGender, rawAge) {
     // latter with the gender AFTER the band ("Under 20 Male"), which the
     // leading-gender strip cannot see and the hyphen-band match does not fit —
     // it became the category "M Under 20 Male".
-    const under = rest.match(/\b(?:U|under)\s*(\d{1,3})\b/i);
+    const under = rest.match(/\b(?:U|under)\s*(\d{1,3})(?:\s*(?:yrs?|years?))?\b/i);
     if (under) {
       const hi = Math.max(0, parseInt(under[1], 10) - 1);
       return gFinal ? normalizeCat(`${gFinal} 0-${hi}`) : `0–${hi}`;
@@ -558,7 +614,9 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   // across the family so the copy is caught wherever it appears.
   const hash = crypto.createHash('sha1').update(raw).digest('hex');
   const prior = seenContent.get(hash);
-  if (prior) {
+  // The same FILE claimed by two distances is not a copy: an all-event export
+  // read once per distance under courseFilter (Buller Gorge 2023).
+  if (prior && prior !== path.basename(filePath)) {
     warn(`${path.basename(filePath)}: byte-identical to ${prior} — SKIPPED (one event cannot be two distances; the source needs re-issuing)`);
     return null;
   }
@@ -590,24 +648,52 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   let dnf = 0, badTime = 0, noCat = 0;
   const seen = new Set();
 
+  const suffixHeader = family.nameCarries?.[year];
+  const suffixCol = suffixHeader ? grid[0].map(normHeader).indexOf(normHeader(suffixHeader)) : -1;
+  if (suffixHeader && suffixCol === -1) {
+    warn(`${rel}: nameCarries names "${suffixHeader}" but the header has no such column — SKIPPED`);
+    return null;
+  }
+
+  // ── Course filter ─────────────────────────────────────────────────────────
+  // An all-event export (one file, a course column naming each row's event)
+  // is read once per distance, keeping only that distance's rows. Every
+  // course value must map to a distance or to 'exclude'; an unknown one stops
+  // the file, as in the verify-only path below.
+  const filtering = family.courseFilter && idx.course !== undefined && family.courseMap;
+  const dropped = new Map();
+  if (filtering) {
+    for (const g of grid.slice(1)) {
+      const v = clean(g[idx.course]);
+      if (family.courseMap(v) === null) { warn(`${rel}: unrecognised Course value ${JSON.stringify(v)} — cannot attribute, SKIPPED`); return null; }
+    }
+  }
+
   for (let i = 1; i < grid.length; i++) {
     const g = grid[i];
     let rawName = clean(g[idx.name] ?? '');
-    // ── Club appended to the name ───────────────────────────────────────────
-    // Some exports write "Gene Rand YMCA Auckland Marathon Club" in Name and
-    // the club again, truncated to 30 characters plus ".", in Club. Where the
-    // family says a year does this, the club text is cut off the name — only
-    // when it is actually found there, so names without a club are untouched.
-    if (family.nameCarriesClub?.includes(year) && idx.club !== undefined) {
-      const clubStem = clean(g[idx.club]).replace(/\.$/, '').trim();
-      if (clubStem) {
-        const at = rawName.toLowerCase().indexOf(' ' + clubStem.toLowerCase());
+    // ── Another column appended to the name ─────────────────────────────────
+    // Some exports write "Gene Rand YMCA Auckland Marathon Club" in Name with
+    // the club again, cut to 30 characters plus ".", in its own column
+    // (Kirikiriroa 2018), or "Steven Gibson Westport" with Westport in City
+    // (Buller Gorge 2024). `nameCarries` names, per year, the header of the
+    // column whose text was appended. It is cut off the name only where it is
+    // actually found there, so names without one are untouched.
+    if (suffixCol !== -1) {
+      const stem = clean(g[suffixCol]).replace(/\.$/, '').trim();
+      if (stem) {
+        const at = rawName.toLowerCase().indexOf(' ' + stem.toLowerCase());
         if (at > 0) rawName = rawName.slice(0, at).trim();
-        else warn(`${rel} row ${i + 1}: club "${clubStem}" not found in name "${rawName}" — name kept as published`);
+        else warn(`${rel} row ${i + 1}: "${stem}" not found in name "${rawName}" — name kept as published`);
       }
     }
     const name = titleCase(rawName);
     if (!name) continue;
+
+    if (filtering) {
+      const v = clean(g[idx.course]);
+      if (family.courseMap(v) !== dist.distKey) { dropped.set(v, (dropped.get(v) ?? 0) + 1); continue; }
+    }
 
     // Declared non-finishers are excluded even when a time is recorded — the
     // organiser's own position cell is the authority on whether this counts.
@@ -619,7 +705,8 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
     // any distance in this archive; it is a mis-parsed cell.
     if (sec < 600 || sec > 12 * 3600) { badTime++; warn(`${rel} row ${i + 1}: implausible time ${clean(g[idx.time])} for ${name}`); continue; }
 
-    const cat = buildCat(g[idx.cat], g[idx.gender], g[idx.age]);
+    const rawCat = family.catMap ? family.catMap(clean(g[idx.cat])) : g[idx.cat];
+    const cat = buildCat(rawCat, g[idx.gender], g[idx.age]);
     if (cat === '—') noCat++;
 
     // Same person, same time, listed twice — a source duplicate, not a result.
@@ -666,7 +753,9 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   // This verifies rather than reattributes: a file whose rows belong to a
   // different distance is skipped with its evidence, because moving them
   // silently would be the same guessing this exists to prevent.
-  if (idx.course !== undefined && family.courseMap) {
+  if (filtering) {
+    console.log(`  ${rel} → ${dist.distKey}: kept by course; set aside ${[...dropped].map(([v, n]) => `${v} ${n}`).join(', ')}`);
+  } else if (idx.course !== undefined && family.courseMap) {
     const byCourse = new Map();
     for (const g of grid.slice(1)) {
       const v = clean(g[idx.course]);
@@ -890,6 +979,8 @@ function convertFamily(famKey) {
     statsByDist[dist.distKey] = [];
     for (const { file, year } of matches) {
       claimed.add(file);
+      const why = family.skipFiles?.[file];
+      if (why) { console.log(`  ${year}: ${file} not used — ${why}`); continue; }
       const stat = convertFile(family, dist, year, path.join(dir, file), warn, seenContent);
       if (!stat) continue;
       statsByDist[dist.distKey].push(stat);
