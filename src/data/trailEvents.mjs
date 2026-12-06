@@ -864,6 +864,72 @@ export const TRAIL_EVENT_FAMILIES = [
       },
     ],
   },
+  {
+    familySlug: 'race-tekapo',
+    name: 'Race Tekapo',
+    shortName: 'Tekapo',
+    location: 'Lake Tekapo, Canterbury',
+    surface: 'Trail',
+    seasonMonth: 9,                 // September
+    established: 2022,
+    // CURATION: next edition date and entry link to confirm.
+    nextEdition: 'September 2027',
+    entryUrl: 'https://www.racetekapo.co.nz/',
+    entryText: 'racetekapo.co.nz',
+    blurb: 'Lakeside and high-country trails around Takapō in the Mackenzie Basin.',
+    sourceDir: 'Race Tekapo',
+    mapX: 55, mapY: 214,            // Mackenzie Basin, inland Canterbury
+
+    // CURATION: distances are the event names; measured lengths to confirm.
+    subEvents: [
+      { id: '50k', displayName: '50K', aliases: ['Race Tekapo 50K'] },
+      { id: '32k', displayName: '32K', aliases: ['Race Tekapo 32K'] },
+      { id: '21k', displayName: '21K', aliases: ['Race Tekapo 21K'] },
+      { id: '16k', displayName: '16K', aliases: ['Race Tekapo 16K'] },
+      { id: '12k', displayName: '12K', aliases: ['Race Tekapo 12K'] },
+    ],
+
+    editions: [
+      {
+        year: 2022, status: 'held',
+        courses: [
+          { subEventId: '50k', distanceKm: 50, label: '50K' },
+          { subEventId: '32k', distanceKm: 32, label: '32K' },
+          { subEventId: '21k', distanceKm: 21, label: '21K' },
+          { subEventId: '12k', distanceKm: 12, label: '12K' },
+        ],
+      },
+      {
+        year: 2023, status: 'held',
+        courses: [
+          { subEventId: '50k', distanceKm: 50, label: '50K' },
+          { subEventId: '32k', distanceKm: 32, label: '32K' },
+          { subEventId: '21k', distanceKm: 21, label: '21K' },
+          { subEventId: '12k', distanceKm: 12, label: '12K' },
+        ],
+      },
+      {
+        // CURATION: Drive has no 32K CSV for 2024; the register links the 32K results (sportsplits events/2, labelled "50K").
+        year: 2024, status: 'held',
+        courses: [
+          { subEventId: '50k', distanceKm: 50, label: '50K' },
+          { subEventId: '21k', distanceKm: 21, label: '21K' },
+          { subEventId: '16k', distanceKm: 16, label: '16K' },
+          { subEventId: '12k', distanceKm: 12, label: '12K' },
+        ],
+      },
+      {
+        year: 2025, status: 'held',
+        courses: [
+          { subEventId: '50k', distanceKm: 50, label: '50K' },
+          { subEventId: '32k', distanceKm: 32, label: '32K' },
+          { subEventId: '21k', distanceKm: 21, label: '21K' },
+          { subEventId: '16k', distanceKm: 16, label: '16K' },
+          { subEventId: '12k', distanceKm: 12, label: '12K' },
+        ],
+      },
+    ],
+  },
 ];
 
 /**

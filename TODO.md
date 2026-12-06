@@ -127,6 +127,13 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       100 km, 50 km, marathon, half, 10 km). Copied to `Race Files/Northburn
       100/`, not ingested. Is there a better source (the timer's own pages)?
 
+- [ ] **Race Tekapo:** no 32K file for 2024 — the register links the results
+      (sportsplits `merrell-race-tekapo-2024/events/2`); can it be saved to
+      Drive? In the 2024 16K, six finishers' "Run" time is 8–40 minutes slower
+      than their "Time" (e.g. 13th: 1:28:05 vs 2:08:05); places follow Time,
+      which is used. Penalties or a timing fix? Distances are the event names
+      (50/32/21/16/12 km); real lengths to confirm.
+
 - [ ] **Crater Rim:** 2021 — held, cancelled or missing? The 21K→22K and
       50K→53K changes are drafted as one lineage each; the 80K (2023 only) as a
       one-off. Drive also holds "All Results" PDFs for 2007–2016 — the same
@@ -178,8 +185,8 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 ## 6. Google Drive archive
 - [ ] Inventory the Drive folder (30+ race folders, hundreds of CSVs) against
       `Race Files/` — races in Drive but not the site include
-      Shotover, Race Tekapo, Ring of Fire, WUU2K, Taupō Ultra (Northburn
-      parked, see §2). Crater Rim done (2017–2025); Kepler done (1988–2025); Old Ghost done (2016–2026); Motatapu done 2016–2026
+      Shotover, Ring of Fire, WUU2K, Taupō Ultra (Northburn
+      parked, see §2). Race Tekapo done (2022–2025); Crater Rim done (2017–2025); Kepler done (1988–2025); Old Ghost done (2016–2026); Motatapu done 2016–2026
       (CSVs) — its 2005–2015 PDFs are still to do (see the question in §2). (Road races all done:
       South Island Half, Nelson, North Shore and Kaikōura added.)
 - [ ] Agree the archive layout (see proposal in chat 2026-12-06), then sync.
