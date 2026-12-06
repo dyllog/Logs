@@ -112,7 +112,13 @@ const KNOWN_CAT = /^(solo|elite|open|\d{1,2}\s*[-–]\s*\d{1,3}|\d{1,2}\s*\+|und
 
 // ── Convert one course instance ──────────────────────────────────────────────
 function convertCourse(family, edition, ci) {
-  const srcFile = path.join(RACE_DIR, family.sourceDir, String(edition.year), `${ci.label} Results - ${edition.year}.csv`);
+  // A course instance may name its own file (relative to the family folder)
+  // when the published file does not follow the naming convention: Kepler's
+  // "Challenge Results - 2021 2022.csv", or the combined all-years exports
+  // (one file for many editions, narrowed to this one by `sourceDate`).
+  const srcFile = ci.sourceFile
+    ? path.join(RACE_DIR, family.sourceDir, ci.sourceFile)
+    : path.join(RACE_DIR, family.sourceDir, String(edition.year), `${ci.label} Results - ${edition.year}.csv`);
   if (!fs.existsSync(srcFile)) {
     console.error(`❌  Missing source CSV for ${family.familySlug}/${ci.subEventId}/${edition.year}: ${srcFile}`);
     process.exit(1);
@@ -124,12 +130,22 @@ function convertCourse(family, edition, ci) {
     process.exit(1);
   }
 
-  const header = table[0].map(h => clean(h).toLowerCase());
-  const col = (name) => header.indexOf(name);
-  const iPos = col('position'), iName = col('name'), iBib = col('bib'), iTime = col('time');
+  // Header names, with the aliases of the combined all-years exports
+  // (Kepler: FirstName* · LastName* · Gender* · BibNo · Overall / Result Overall · Date).
+  const header = table[0].map(h => clean(h).toLowerCase().replace(/\*$/, ''));
+  const col = (...names) => { for (const n of names) { const i = header.indexOf(n); if (i >= 0) return i; } return -1; };
+  const iPos = col('position', 'overall', 'result overall'), iBib = col('bib', 'bibno'), iTime = col('time');
+  const iName = col('name'), iFirst = col('firstname'), iLast = col('lastname');
   const iNat = col('nationality');            // -1 when absent (pre-2016 / 2017–20 files)
-  const iCat = col('category'), iGender = col('gender');
-  if (iPos < 0 || iName < 0 || iTime < 0 || iCat < 0 || iGender < 0) {
+  const iGender = col('gender'), iDate = col('date');
+  // `ignoreCategory`: the file's Category column is not an age category (the
+  // combined Kepler export puts the race name there) — everyone is Open.
+  const iCat = ci.ignoreCategory ? -1 : col('category');
+  if (ci.sourceDate && iDate < 0) {
+    console.error(`❌  ${path.basename(srcFile)}: sourceDate given but the file has no Date column`);
+    process.exit(1);
+  }
+  if (iPos < 0 || (iName < 0 && (iFirst < 0 || iLast < 0)) || iTime < 0 || (iCat < 0 && !ci.ignoreCategory) || iGender < 0) {
     console.error(`❌  ${path.basename(srcFile)}: unrecognised header: ${table[0].join(',')}`);
     process.exit(1);
   }
@@ -138,8 +154,13 @@ function convertCourse(family, edition, ci) {
   const unknownCats = new Map();
   let relayExcluded = 0, nonFinishers = 0;
 
+  let dateRows = 0;
   for (let i = 1; i < table.length; i++) {
     const cells = table[i];
+    if (ci.sourceDate) {
+      if (clean(cells[iDate]) !== ci.sourceDate) continue;
+      dateRows++;
+    }
     const posRaw = clean(cells[iPos]);
     const pos = parseInt(posRaw, 10);
     if (!pos || pos <= 0 || isNaN(pos) || !/^\d+$/.test(posRaw)) { nonFinishers++; continue; }
@@ -149,12 +170,12 @@ function convertCourse(family, edition, ci) {
     const sec = toSec(time);
     if (sec <= 0) { nonFinishers++; continue; }
 
-    const rawName = clean(cells[iName]);
-    const catRaw  = clean(cells[iCat]);
+    const rawName = iName >= 0 ? clean(cells[iName]) : clean(`${cells[iFirst] ?? ''} ${cells[iLast] ?? ''}`);
+    const catRaw  = iCat >= 0 ? clean(cells[iCat]) : '';
     const gender  = clean(cells[iGender]);
     if (isRelayRow(catRaw, gender, rawName)) { relayExcluded++; continue; }
 
-    const genderPfx = /^female/i.test(gender) ? 'W' : /^male/i.test(gender) ? 'M' : '?';
+    const genderPfx = /^(female|f$)/i.test(gender) ? 'W' : /^(male|m$)/i.test(gender) ? 'M' : '?';
     if (genderPfx === '?') { unknownCats.set(`gender:${gender}`, (unknownCats.get(`gender:${gender}`) ?? 0) + 1); continue; }
 
     // Trail category vocabulary: 'Solo' is the relay-era individual category
@@ -162,6 +183,8 @@ function convertCourse(family, edition, ci) {
     let ageCat;
     if (/^solo$/i.test(catRaw) || catRaw === '') ageCat = 'Open';
     else if (KNOWN_CAT.test(catRaw)) ageCat = catRaw;
+    // Named open-ended bands (Kepler: "Veteran 40+", "Veteran 50+", "Legend 60+").
+    else if (/^(veteran|legend|master|masters)\s+\d{2}\s*\+$/i.test(catRaw)) ageCat = catRaw.replace(/^\D+/, '').replace(/\s+/g, '');
     else {
       unknownCats.set(catRaw, (unknownCats.get(catRaw) ?? 0) + 1);
       ageCat = 'Open'; // don't invent a band from junk — surface it in the report
@@ -206,6 +229,10 @@ function convertCourse(family, edition, ci) {
     return true;
   });
 
+  if (ci.sourceDate && dateRows === 0) {
+    console.error(`❌  ${path.basename(srcFile)}: no rows dated ${ci.sourceDate}`);
+    process.exit(1);
+  }
   if (deduped.length === 0) {
     console.error(`❌  ${path.basename(srcFile)}: 0 finishers after filtering — inspect the file`);
     process.exit(1);

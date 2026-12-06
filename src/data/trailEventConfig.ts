@@ -47,6 +47,12 @@ export interface CourseInstance {
   courseNote?: string;
   /** Contingency courses are never presented as a normal year and are excluded from era records. */
   contingency?: boolean;
+  /** Pipeline only: source CSV (relative to the family folder) when it doesn't follow the naming convention. */
+  sourceFile?: string;
+  /** Pipeline only: keep only rows with this Date cell (combined all-years files). */
+  sourceDate?: string;
+  /** Pipeline only: the file's Category column is not an age category. */
+  ignoreCategory?: boolean;
   /** Derived at load time from the naming convention — never authored. */
   resultsFile: string;
 }
@@ -85,6 +91,11 @@ export interface TrailEventFamily {
   editions: Edition[];
 }
 
+/** What trailEvents.mjs authors: the same shape without the derived `resultsFile`. */
+export type AuthoredCourseInstance = Omit<CourseInstance, 'resultsFile'>;
+export type AuthoredEdition = Omit<Edition, 'courses'> & { courses: AuthoredCourseInstance[] };
+export type AuthoredTrailEventFamily = Omit<TrailEventFamily, 'editions'> & { editions: AuthoredEdition[] };
+
 /** One sub-event year-strip entry. `course` is absent for cancelled editions
  *  and for held editions where this sub-event had no course (honest gaps). */
 export interface SubEventYear {
@@ -96,7 +107,7 @@ export interface SubEventYear {
 
 // ── Load + derive ────────────────────────────────────────────────────────────
 
-function materialise(raw: TrailEventFamily): TrailEventFamily {
+function materialise(raw: AuthoredTrailEventFamily): TrailEventFamily {
   return {
     ...raw,
     editions: raw.editions.map(ed => ({
@@ -110,7 +121,7 @@ function materialise(raw: TrailEventFamily): TrailEventFamily {
 }
 
 export const TRAIL_FAMILIES: TrailEventFamily[] =
-  (TRAIL_EVENT_FAMILIES as TrailEventFamily[]).map(materialise);
+  (TRAIL_EVENT_FAMILIES as AuthoredTrailEventFamily[]).map(materialise);
 
 const BY_SLUG = new Map(TRAIL_FAMILIES.map(f => [f.familySlug, f]));
 

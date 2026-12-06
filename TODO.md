@@ -96,6 +96,15 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       gender, so those years have no men's/women's winners. Race Roster may
       have gender. The 7 km is in the PDFs too, if you want it archived.
 
+- [ ] **Kepler Challenge — four questions.** (a) 2004, 2019 and 2020 Challenge
+      times are far inside the course record (4:33:37), so they are marked as
+      the alternate (bad-weather) course and set no records. Right? What
+      distance was the alternate course? (b) The 2025 Challenge file on Drive
+      stops at 300th (9:19:26), probably truncated; is there a full copy?
+      (c) Grunt results before 2014, if you have them. (d) 2021 was run on
+      15 January 2022 and is archived as 2021. OK? Also check the next-edition
+      date and the Grunt's distance (drafted at 27 km).
+
 ## 3. Data you'll supply later
 - [x] Taupō 2026 (all distances) — ingested from Drive: 535 / 2,040 / 1,031 /
       426 finishers (the "Marathon" file is the all-contest export; filtered).
@@ -141,8 +150,8 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 ## 6. Google Drive archive
 - [ ] Inventory the Drive folder (30+ race folders, hundreds of CSVs) against
       `Race Files/` — races in Drive but not the site include
-      Kepler, Motatapu, Old Ghost, Shotover, Northburn,
-      Crater Rim, Race Tekapo, Ring of Fire, WUU2K. (Road races all done:
+      Motatapu, Old Ghost, Shotover, Northburn, Crater Rim, Race Tekapo,
+      Ring of Fire, WUU2K, Taupō Ultra. Kepler done (1988–2025). (Road races all done:
       South Island Half, Nelson, North Shore and Kaikōura added.)
 - [ ] Agree the archive layout (see proposal in chat 2026-12-06), then sync.
 - [ ] Review the Race Register's Anomalies sheet (~2,100 rows from earlier tooling).
