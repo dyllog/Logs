@@ -2,6 +2,7 @@
 
 Last updated 2026-12-06. Tick items off here as they land, so the next session
 starts from this file rather than from the commit history.
+For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 
 ## 0. Get the site back up
 - [ ] Renew the domain / hosting (Dylan — outside the repo). Build is healthy:
@@ -15,11 +16,10 @@ starts from this file rather than from the commit history.
 - [ ] **Whanganui 2016, all distances** — `Race Files/Whanganui Three Bridges Marathon/All Results - 2016.pdf`
       (already in repo; upload identical). Tables headed "Race N - … Run/Walk - Men/Women";
       needs a heading map. Walk tables excluded. Close the coverage gap afterwards.
-- [ ] **Hamilton Half Marathon (new race)** — 2024–2026, half / 10 km / 5 km.
-      Clean CSVs (Position, Name, Bib, Time, Category, Gender, …) plus an
-      all-results PDF per year to cross-check against. Add to `Race Files/`, add a
-      `ROAD_FAMILIES` entry, ingest, then build a race page (needs entry URL,
-      location and course description from Dylan).
+- [x] **Hamilton Half Marathon (new race)** — 2024–2026, half / 10 km / 5 km,
+      4,141 results, race page live at `/races/hamilton-half-marathon`.
+      Chip-timed (recorded in DATA-SOURCES). Still open: year first held and
+      number of editions (needed for the /races index — see section 2).
 - [ ] **Dunedin Marathon (new race)** — ~100 MB of PDFs, all with a text layer:
       - Marathon 1979–2025 (no 2020–21)
       - Half 1984–2025
@@ -34,6 +34,8 @@ starts from this file rather than from the commit history.
       own all-results PDFs carry a "10km Run" table every year 2020–2024
       (186 finishers in 2020, 935 in 2024, plausible times). The archive currently
       holds those. Keep them, or is something else going on?
+- [ ] **Hamilton: year first held / number of editions.** The organiser's site
+      doesn't say, and only publishes results from 2024. Were there earlier editions?
 - [ ] Which races (if any) make up the rest of "Wave 1" beyond Whanganui,
       Saint Clair, Taupō, Huntly, Hamilton, Dunedin?
 
@@ -50,6 +52,18 @@ starts from this file rather than from the commit history.
 - [ ] Confirm two short-looking files: Omaha 10k 2015 (71 vs ~436 median),
       Tamaki half 2021 (40 vs ~168).
 - [ ] 45 results with no surname (Taupō PDFs) — `public/data/incomplete-records.json`.
+- [ ] **/races index is missing five races**: Whanganui, Saint Clair, Taupō,
+      Huntly, Hamilton (`src/pages/Races.tsx` is hand-written). Each needs year
+      first held, number of editions, next date and map position.
+- [ ] **Course records not set** for Whanganui, Saint Clair, Taupō, Huntly and
+      Hamilton — pages now say "not yet confirmed" instead of an empty section.
+      Set them where the organiser publishes records or the archive holds every
+      edition on the current course.
+- [ ] Mount Maunganui is run by the same organiser as Hamilton (First Tier), and
+      Hamilton is chip-timed. Check whether Mount Maunganui is too.
+- [ ] 64 pre-existing TypeScript errors (mostly `Compare.tsx`, `SearchOverlay.tsx`).
+      The build doesn't type-check, so these don't block deploys, but one of them
+      was a real crash (fixed 2026-12-06: missing import in `InlineSearch.tsx`).
 
 ## 5. Athlete identity audit (biggest job)
 - [ ] 1,782 Tier 1 profiles likely mixing two or more people.
