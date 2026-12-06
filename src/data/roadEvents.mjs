@@ -142,6 +142,8 @@ export const ROAD_EVENTS = {
   "northshore-quarter": { label: "North Shore Quarter",   raceSlug: "north-shore-marathon",              dist: "10.5 km", distId: "quarter" },
   "northshore-10k":     { label: "North Shore 10k",       raceSlug: "north-shore-marathon",              dist: "10 km",   distId: "10k" },
   "northshore-5k":      { label: "North Shore 5k",        raceSlug: "north-shore-marathon",              dist: "5 km",    distId: "5k" },
+  // Kaikōura (Whale Run): half marathon only, 2019 and 2022–2025.
+  "kaikoura-half":      { label: "Kaikōura Half",         raceSlug: "kaikoura-marathon",                 dist: "21.1 km", distId: "half" },
 };
 
 /**

@@ -486,6 +486,28 @@ export const ROAD_FAMILIES = {
     ],
   },
 
+  kaikoura: {
+    label:    'Kaikōura Marathon',
+    dir:      'Kaikoura Marathon',
+    key:      'kaikoura',
+    raceSlug: 'kaikoura-marathon',
+    tsFile:   'kaikouraData.ts',
+    tsPrefix: 'KAIKOURA',
+    tsVar:    'kaikoura',
+    // Kaikōura Marathon (the Whale Run). Drive holds the half marathon only:
+    // 2019 (ordinal places "1st", categories "M 19-39", no gender column) and
+    // 2022–2025 (Position, Bib, Time to tenths, Category, Gender, Age). No
+    // edition 2020–2021 per the Race Register.
+    //
+    // 2025's categories read "17 to 39"; written as a range for the band.
+    // 2019's oldest band is "40-99", an open band written with a top of 99;
+    // stored as 40+.
+    catMap: (v) => v.replace(/(\d+)\s+to\s+(\d+)/i, '$1-$2').replace(/(\d+)\s*-\s*99\b/, '$1+'),
+    distances: [
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Kaikōura Half', match: [/^Half Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
   buller: {
     label:    'Buller Gorge Marathon',
     dir:      'Buller Gorge Marathon',

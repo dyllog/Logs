@@ -112,6 +112,15 @@ const GAPS = [
     note: 'Not established which years between 2008 and 2021 were held.',
   },
   {
+    raceSlug: 'kaikoura-marathon',
+    race: 'Kaikōura Marathon',
+    missing: 'Marathon (and any other distances), all years',
+    held: 'Half marathon 2019, 2022–2025',
+    evidence: 'Drive\'s Kaikōura folder holds only a Half Marathon subfolder.',
+    lead: '',
+    note: 'The Race Register lists 2020 and 2021 as not held.',
+  },
+  {
     raceSlug: 'buller-gorge-marathon',
     race: 'Buller Gorge Marathon',
     missing: '10 km, 2024–2026',

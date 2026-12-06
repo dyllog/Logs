@@ -35,6 +35,7 @@ import { bullerMarStats, bullerHalfStats, buller10kStats } from './bullerData';
 import { cambridgeHalfStats, cambridge10kStats, cambridge5kStats, cambridgeQuarterStats } from './cambridgeData';
 import { southIslandHalfStats } from './southIslandData';
 import { nelsonHalfStats, nelson10kStats } from './nelsonData';
+import { kaikouraHalfStats } from './kaikouraData';
 import { northShoreMarStats, northShoreHalfStats, northShoreQuarterStats, northShore10kStats, northShore5kStats } from './northShoreData';
 
 export type RaceResultsId =
@@ -54,7 +55,8 @@ export type RaceResultsId =
   | 'cambridge-half' | 'cambridge-10k' | 'cambridge-5k' | 'cambridge-quarter'
   | 'southisland-half'
   | 'nelson-half' | 'nelson-10k'
-  | 'northshore-mar' | 'northshore-half' | 'northshore-quarter' | 'northshore-10k' | 'northshore-5k';
+  | 'northshore-mar' | 'northshore-half' | 'northshore-quarter' | 'northshore-10k' | 'northshore-5k'
+  | 'kaikoura-half';
 
 export interface RaceRecord {
   time: string;
@@ -1293,6 +1295,20 @@ export const RACE_META: RaceMeta[] = [
         distLabel: '10 km', profileLong: '10 km', stats: northShore10kStats },
       { key: 'northshore-5k', raceId: 'northshore-5k', matchRace: 'northshore-5k',
         distLabel: '5 km', profileLong: '5 km', stats: northShore5kStats },
+    ],
+  },
+  {
+    // From the LOGS Race Register (Drive): "Kaikōura Marathon (Whale Run)",
+    // Kaikōura, Canterbury; road; results held from 2019; not held 2020–2021.
+    slug: 'kaikoura-marathon',
+    eyebrow: 'Road · Canterbury · Kaikōura',
+    title: 'Kaikōura Marathon',
+    location: 'Kaikōura, Canterbury',
+    secondaryLabel: 'Character',
+    secondaryBody: "The Kaikōura Marathon, also called the Whale Run. The archive holds the half marathon for 2019 and 2022–2025; the race was not held in 2020 or 2021. Marathon results have not yet been found.",
+    distances: [
+      { key: 'kaikoura-half', raceId: 'kaikoura-half', matchRace: 'kaikoura-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: kaikouraHalfStats },
     ],
   },
 ];

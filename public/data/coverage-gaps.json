@@ -1,7 +1,7 @@
 {
   "note": "Editions known to exist but not held by the archive. Authored, not derived — a gap cannot be computed from the data that is missing. Each entry records how the edition is known to exist and where it might be recovered from.",
   "authoredIn": "scripts/buildCoverageGaps.mjs",
-  "count": 10,
+  "count": 11,
   "gaps": [
     {
       "raceSlug": "huntly-half-marathon",
@@ -74,6 +74,15 @@
       "evidence": "Drive holds no files for 2008–2018, and no marathon file for 2019.",
       "lead": "",
       "note": "Not established which years between 2008 and 2021 were held."
+    },
+    {
+      "raceSlug": "kaikoura-marathon",
+      "race": "Kaikōura Marathon",
+      "missing": "Marathon (and any other distances), all years",
+      "held": "Half marathon 2019, 2022–2025",
+      "evidence": "Drive's Kaikōura folder holds only a Half Marathon subfolder.",
+      "lead": "",
+      "note": "The Race Register lists 2020 and 2021 as not held."
     },
     {
       "raceSlug": "buller-gorge-marathon",
