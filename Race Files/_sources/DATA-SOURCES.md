@@ -267,3 +267,41 @@ bare "1:20:35 422" line with no place or name after the 10 km women's table.
 
 The PDF must be read with `pdftotext -layout`: `-raw` bunches several headings
 together away from their tables, which would attribute rows to the wrong race.
+
+### Kirikiriroa Marathon — first race taken from the Drive archive
+
+Files copied unchanged from the Google Drive archive
+(`Kirikiriroa Marathon/Race Data/…`) on 2026-12-06. The Drive file is the
+master copy; the sha256 below lets anyone confirm the repo copy is the same file.
+
+| File | Drive file id | Source (Race Register, Data Sources) | sha256 |
+|---|---|---|---|
+| Marathon Results - 2016.csv | 1qv_SkqrJd9g-kiuqucXykttBIMfYbSZv | webscorer.com/racealldetails?raceid=64771 | cf66e8b7…0db82 |
+| Marathon Results - 2018.csv | 1LdQEzS1gEPFTGBtHLI0IN_bFx-LlMZbv | events.onetime.sport/event/192/results | 54e24508…ed168 |
+| Marathon Results - 2019.csv | 1IR-1L7AP-vrZ4bzcmFC33llPyjDbTG-q | results.timingsports.com/list/kirikiriroamarathon/2019/42KM/ | 5f036767…679ba |
+| Marathon Results - 2020.csv | 13tt2tpeyKURHFAAT6Vp0Qdak5UoBaTCa | …/2020/42KM/ | def2f589…a260d |
+| Marathon Results - 2023.csv | 1RtMZ9m-Ggt8Ud7ep4J7kUzeBicRGWXBC | …/2023/42KM/ | d9ef4789…51a84 |
+| Marathon Results - 2024.csv | 1sJDDN-6SmClgTe76D2IMsIUoDgmfoP_6 | …/2024/42KM/ | ecd976e8…f8d4 |
+| Marathon Results - 2025.csv | 1ftivJ2a6hq-TXB5rUgDPQnf8UK7izfwh | …/2025/42KM/ | e5ce8159…54ac1d4 |
+| Marathon Results - 2026.csv | 1WEZE82H9_vYtBXo2ZoRg3CjLqEW8RhLV | …/2026/42KM/ | 1e5c2317…bfbd4 |
+| Half Results - 2026.csv | 1d-mCeKpkjKXFafDUpRMabE_9ye0EzBRL | …/2026/21KM/ | bfe93415…f6a46e |
+
+Full hashes: `sha256sum "Race Files/Kirikiriroa Marathon/"*`.
+
+- **2016 has no header row.** Columns are Position, Bib, Name, Gender, Time,
+  declared in `ROAD_FAMILIES.kirikiriroa.assumedHeader` (the file is not edited).
+  No category in the source.
+- **2018 appends the club to the name** ("Gene Rand YMCA Auckland Marathon
+  Club"), with the club repeated, cut to 30 characters, in its own column. The
+  converter removes the club text from the name only where it finds it there.
+  One junk line (position "8286006", no name) sits between places 96 and 97 and
+  is dropped.
+- **Timing.** Positions follow the single `Time` column in every year (gun).
+  2019 and 2020 also carry Net Time, which positions do not follow; it is kept
+  alongside.
+- **2026 marathon** publishes three ties (places 123, 125 and 132 are shared
+  by two runners on the same time). Kept as published.
+- The Register's Data Sources row for 2025 points at the 2026 URL (a typo
+  there); the 2025 URL above is the pattern the other years follow.
+- No results have been found for 2017, 2021 or 2022, and no half marathon
+  before 2026. It is not known whether those editions were held.

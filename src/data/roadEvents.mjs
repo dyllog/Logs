@@ -111,6 +111,11 @@ export const ROAD_EVENTS = {
   "hamilton-half":    { label: "Hamilton Half",          raceSlug: "hamilton-half-marathon",            dist: "21.1 km", distId: "half" },
   "hamilton-10k":     { label: "Hamilton 10k",           raceSlug: "hamilton-half-marathon",            dist: "10 km",   distId: "10k" },
   "hamilton-5k":      { label: "Hamilton 5k",            raceSlug: "hamilton-half-marathon",            dist: "5 km",    distId: "5k" },
+
+  // Kirikiriroa ranks on the single `Time` column (gun); 2019-2020 also carry
+  // net, which positions do not follow. Half marathon held for 2026 only.
+  "kirikiriroa-mar":  { label: "Kirikiriroa Marathon",   raceSlug: "kirikiriroa-marathon",              dist: "42.2 km", distId: "mar" },
+  "kirikiriroa-half": { label: "Kirikiriroa Half",       raceSlug: "kirikiriroa-marathon",              dist: "21.1 km", distId: "half" },
 };
 
 /**

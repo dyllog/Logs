@@ -17,6 +17,9 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       4,141 results, race page live at `/races/hamilton-half-marathon`.
       Chip-timed (recorded in DATA-SOURCES). Still open: year first held and
       number of editions (needed for the /races index — see section 2).
+- [x] **Kirikiriroa Marathon (new race, from Drive)** — marathon 2016, 2018–20,
+      2023–26 and half 2026; 1,431 results; page live at `/races/kirikiriroa-marathon`.
+      Page has location only: the organiser's site couldn't be read (see section 2).
 - [ ] **Dunedin Marathon (new race)** — ~100 MB of PDFs, all with a text layer:
       - Marathon 1979–2025 (no 2020–21)
       - Half 1984–2025
@@ -41,6 +44,11 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       Can you pull 2011–2023 from results.timingsports.com/hamiltonhalfmarathon?
 - [x] Remaining high-priority road races (from the Phase 1 inventory in Drive):
       Kirikiriroa Marathon, Tauranga Marathon, Buller Gorge Marathon, plus Dunedin.
+
+- [ ] **Kirikiriroa page details.** kirikiriroamarathon.co.nz didn't resolve
+      from here. Needed: the race website/entry link, start/finish venue, course
+      description, next date, year first held. Also: were there editions in
+      2017, 2021, 2022, and a half marathon before 2026?
 
 ## 3. Data you'll supply later
 - [ ] Taupō 2026 (all distances).
@@ -83,7 +91,7 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 ## 6. Google Drive archive
 - [ ] Inventory the Drive folder (30+ race folders, hundreds of CSVs) against
       `Race Files/` — races in Drive but not the site include Buller Gorge,
-      Kirikiriroa, Cambridge, Kepler, Motatapu, Old Ghost, Shotover, Northburn,
+      Cambridge, Kepler, Motatapu, Old Ghost, Shotover, Northburn,
       Crater Rim, Race Tekapo, Ring of Fire, WUU2K, Nelson, North Shore,
       South Island Half, Kaikōura.
 - [ ] Agree the archive layout (see proposal in chat 2026-12-06), then sync.

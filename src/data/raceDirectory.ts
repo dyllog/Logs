@@ -24,6 +24,7 @@ import { SAINTCLAIR_HALF_YEARS, SAINTCLAIR_12K_YEARS } from './saintClairData';
 import { TAUPO_MAR_YEARS, TAUPO_HALF_YEARS, TAUPO_10K_YEARS, TAUPO_5K_YEARS } from './taupoData';
 import { HUNTLY_HALF_YEARS } from './huntlyData';
 import { HAMILTON_HALF_YEARS, HAMILTON_10K_YEARS, HAMILTON_5K_YEARS } from './hamiltonData';
+import { KIRIKIRIROA_MAR_YEARS, KIRIKIRIROA_HALF_YEARS } from './kirikiriroaData';
 import { TRAIL_FAMILIES, latestCourse, subEventCourseYears } from './trailEventConfig';
 
 export interface RaceEntry {
@@ -92,6 +93,9 @@ export const RACE_DIRECTORY: RaceEntry[] = [
     aliases: ['Harcourts Half Marathon', 'Hamilton Half Marathon'] },
   { label: 'Hamilton 10k',          dist: '10 km',   route: '/races/hamilton-half-marathon', years: HAMILTON_10K_YEARS },
   { label: 'Hamilton 5k',           dist: '5 km',    route: '/races/hamilton-half-marathon', years: HAMILTON_5K_YEARS },
+  { label: 'Kirikiriroa Marathon',  dist: '42.2 km', route: '/races/kirikiriroa-marathon', years: KIRIKIRIROA_MAR_YEARS,
+    aliases: ['Hamilton Marathon'] },
+  { label: 'Kirikiriroa Half',      dist: '21.1 km', route: '/races/kirikiriroa-marathon', years: KIRIKIRIROA_HALF_YEARS },
   // Trail families: one entry per sub-event, labels matching the search index
   // ({shortName} {displayName}); dist shown is the current-era course distance.
   ...TRAIL_FAMILIES.flatMap(fam =>

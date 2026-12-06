@@ -271,6 +271,42 @@ export const ROAD_FAMILIES = {
       { distKey: '5k',   distId: '5k',   dist: '5 km',    label: 'Hamilton 5k',   match: [/^5K Results - (\d{4})\.csv$/i] },
     ],
   },
+
+  kirikiriroa: {
+    label:    'Kirikiriroa Marathon',
+    dir:      'Kirikiriroa Marathon',
+    key:      'kirikiriroa',
+    raceSlug: 'kirikiriroa-marathon',
+    tsFile:   'kirikiriroaData.ts',
+    tsPrefix: 'KIRIKIRIROA',
+    tsVar:    'kirikiriroa',
+    // Three timing providers across the series, three layouts:
+    //   2016       Webscorer       — NO header row (see assumedHeader)
+    //   2018       OneTime Sport   — club appended to the name (see nameCarriesClub)
+    //   2019–2026  Timing Sports   — Position, Name, Bib, Time[, Net Time], Category, …
+    // No edition in 2017, 2021 or 2022 has been found. The half marathon is held
+    // only for 2026; whether earlier years ran one is an open question.
+    //
+    // TIME CONVENTION. Positions follow `Time` with zero inversions in every
+    // file. 2019 and 2020 also carry a Net Time, which positions do NOT follow
+    // (7 and 14 inversions), so `Time` is the leaderboard time and net is kept
+    // alongside it.
+    //
+    // 2018 also holds one junk line (position "8286006", no name, two split
+    // times) between places 96 and 97; it has no name and is dropped by the
+    // ordinary no-name rule. Unplaced rows in the Timing Sports files have no
+    // time and are non-finishers.
+    assumedHeader: {
+      // Inferred from the data: 1,63,Gene Rand,M,02:56:28. The Race Register's
+      // Anomalies sheet inferred the same order independently.
+      2016: ['Position', 'Bib', 'Name', 'Gender', 'Time'],
+    },
+    nameCarriesClub: [2018],
+    distances: [
+      { distKey: 'mar',  distId: 'mar',  dist: '42.2 km', label: 'Kirikiriroa Marathon', match: [/^Marathon Results - (\d{4})\.csv$/i] },
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Kirikiriroa Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
+    ],
+  },
 };
 
 // ─── CSV parsing (quotes, embedded commas, embedded newlines) ────────────────
@@ -387,7 +423,7 @@ const COLUMNS = {
   cat:     ['category', 'division', 'age group', 'grade'],
   gender:  ['gender', 'sex'],
   age:     ['age'],
-  club:    ['club', 'team/club', 'team'],
+  club:    ['club', 'team/club', 'team', 'club/company/sponsor'],
   nat:     ['nationality', 'country', 'nat'],
   course:  ['course', 'contest', 'event', 'race'],
 };
@@ -529,6 +565,16 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   seenContent.set(hash, path.basename(filePath));
   const grid = parseCsv(raw);
   const rel = path.basename(filePath);
+  // ── Headerless exports ────────────────────────────────────────────────────
+  // A few sources start straight on the first result row. The raw file is
+  // never edited (Drive holds it as downloaded), so the family declares the
+  // header that year SHOULD have had. Only applied when row 1 really is data —
+  // a position in its first cell — so a later re-export with a header wins.
+  const assumed = family.assumedHeader?.[year];
+  if (assumed) {
+    if (/^\s*\d+\s*$/.test(grid[0]?.[0] ?? '')) grid.unshift(assumed);
+    else warn(`${rel}: assumedHeader declared for ${year} but row 1 is not data — ignored`);
+  }
   if (grid.length < 2) { warn(`${rel}: no data rows`); return null; }
 
   const idx = resolveColumns(grid[0]);
@@ -546,7 +592,21 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
 
   for (let i = 1; i < grid.length; i++) {
     const g = grid[i];
-    const name = titleCase(clean(g[idx.name] ?? ''));
+    let rawName = clean(g[idx.name] ?? '');
+    // ── Club appended to the name ───────────────────────────────────────────
+    // Some exports write "Gene Rand YMCA Auckland Marathon Club" in Name and
+    // the club again, truncated to 30 characters plus ".", in Club. Where the
+    // family says a year does this, the club text is cut off the name — only
+    // when it is actually found there, so names without a club are untouched.
+    if (family.nameCarriesClub?.includes(year) && idx.club !== undefined) {
+      const clubStem = clean(g[idx.club]).replace(/\.$/, '').trim();
+      if (clubStem) {
+        const at = rawName.toLowerCase().indexOf(' ' + clubStem.toLowerCase());
+        if (at > 0) rawName = rawName.slice(0, at).trim();
+        else warn(`${rel} row ${i + 1}: club "${clubStem}" not found in name "${rawName}" — name kept as published`);
+      }
+    }
+    const name = titleCase(rawName);
     if (!name) continue;
 
     // Declared non-finishers are excluded even when a time is recorded — the
@@ -713,10 +773,22 @@ function finaliseAndWrite(family, dist, year, rows, rel, warn, counts) {
 
   // A duplicated position means two finishers share a recordId slot. Report it
   // loudly: the canon would silently treat them as one result.
-  const posCount = new Map();
-  for (const r of rows) posCount.set(r.pos, (posCount.get(r.pos) ?? 0) + 1);
-  const dupes = [...posCount.entries()].filter(([, n]) => n > 1);
-  if (dupes.length) warn(`${rel}: ${dupes.length} duplicated position(s), e.g. ${dupes.slice(0, 3).map(([p, n]) => `p${p}×${n}`).join(', ')}`);
+  //
+  // A shared position with an IDENTICAL time is a published tie (Kirikiriroa
+  // 2026 places two runners at 123, 125 and 132, each pair on the same second)
+  // — reported, not warned about. The canon's recordId index already holds a
+  // list per id, so a tie cannot merge two runners. A shared position with
+  // DIFFERENT times is a source error and stays a warning.
+  const atPos = new Map();
+  for (const r of rows) {
+    if (!atPos.has(r.pos)) atPos.set(r.pos, []);
+    atPos.get(r.pos).push(r);
+  }
+  const shared = [...atPos.entries()].filter(([, rs]) => rs.length > 1);
+  const ties  = shared.filter(([, rs]) => rs.every(r => r.sec === rs[0].sec));
+  const dupes = shared.filter(([, rs]) => !rs.every(r => r.sec === rs[0].sec));
+  if (ties.length) console.log(`  ${rel}: ${ties.length} published tie(s) — ${ties.map(([p, rs]) => `p${p}×${rs.length}`).join(', ')}`);
+  if (dupes.length) warn(`${rel}: ${dupes.length} duplicated position(s) with different times, e.g. ${dupes.slice(0, 3).map(([p, rs]) => `p${p}×${rs.length}`).join(', ')}`);
 
   // Position should agree with time order. Disagreement is normal in small
   // doses (net-time ordering, manual corrections); a lot of it means the

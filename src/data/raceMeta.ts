@@ -30,6 +30,7 @@ import { saintClairHalfStats, saintClair12kStats } from './saintClairData';
 import { taupoMarStats, taupoHalfStats, taupo10kStats, taupo5kStats } from './taupoData';
 import { huntlyHalfStats } from './huntlyData';
 import { hamiltonHalfStats, hamilton10kStats, hamilton5kStats } from './hamiltonData';
+import { kirikiriroaMarStats, kirikiriroaHalfStats } from './kirikiriroaData';
 
 export type RaceResultsId =
   | 'auckland' | 'rotorua' | 'rotorua-half' | 'chc' | 'chc-half' | 'hb' | 'hb-half'
@@ -42,7 +43,8 @@ export type RaceResultsId =
   | 'saintclair-half' | 'saintclair-12k'
   | 'taupo-mar' | 'taupo-half' | 'taupo-10k' | 'taupo-5k'
   | 'huntly-half'
-  | 'hamilton-half' | 'hamilton-10k' | 'hamilton-5k';
+  | 'hamilton-half' | 'hamilton-10k' | 'hamilton-5k'
+  | 'kirikiriroa-mar' | 'kirikiriroa-half';
 
 export interface RaceRecord {
   time: string;
@@ -1142,6 +1144,30 @@ export const RACE_META: RaceMeta[] = [
       {
         key: 'hamilton-5k', raceId: 'hamilton-5k', matchRace: 'hamilton-5k',
         distLabel: '5 km', profileLong: '5 km', stats: hamilton5kStats,
+      },
+    ],
+  },
+  {
+    // Built from the results files alone. The organiser's site could not be
+    // read (kirikiriroamarathon.co.nz does not resolve from the build
+    // environment), so course, venue, date, entry link and history are left
+    // out rather than guessed — see docs/ADDING-A-RACE.md, part A2.
+    // Timing providers: Webscorer (2016), OneTime Sport (2018), Timing Sports
+    // (2019 onward). Positions follow the single gun `Time` column.
+    slug: 'kirikiriroa-marathon',
+    eyebrow: 'Road · Waikato · Hamilton',
+    title: 'Kirikiriroa Marathon',
+    location: 'Hamilton, Waikato',
+    secondaryLabel: 'Character',
+    secondaryBody: "Kirikiriroa is the Māori name for Hamilton. The archive holds the marathon from 2016, with no results found for 2017, 2021 or 2022, and a half marathon from 2026. Results were timed by Webscorer in 2016, OneTime Sport in 2018 and Timing Sports from 2019, and are ranked on gun time.",
+    distances: [
+      {
+        key: 'kirikiriroa-mar', raceId: 'kirikiriroa-mar', matchRace: 'kirikiriroa-mar',
+        distLabel: '42.2 km', profileLong: 'Marathon', stats: kirikiriroaMarStats,
+      },
+      {
+        key: 'kirikiriroa-half', raceId: 'kirikiriroa-half', matchRace: 'kirikiriroa-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: kirikiriroaHalfStats,
       },
     ],
   },
