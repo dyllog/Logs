@@ -765,3 +765,45 @@ aa63aa37…900a93d5  2025/22K Results - 2025.csv (Drive 1T15OpjsoJaYr19eEEfqnM9-
   course era, so records are per distance.
 - **Not ingested:** `All Results - 2007…2016.pdf` in the Race Data folder
   (2007–2014 and 2016 seen; earlier era of the event). See TODO.
+
+### Race Tekapo — 2022–2025
+
+From Drive's Race Tekapo "Race Data" folder (`18k18lvsyjC5LrDJwVXu4ZGmEy1zrRj3A`),
+one subfolder per distance (50K, 32K, 21K, 16K, 12K). Copied unchanged under
+`{year}/`. The Race Register's Data Sources sheet gives the original pages
+(sportsplits.com).
+
+```
+5656157a…c3ad1a64  2022/50K Results - 2022.csv (Drive 1w6KN0BAWHyNzHnwzOC7g8hZzStgWdPb7)
+b3bd2df4…1ad9b61b  2023/50K Results - 2023.csv (Drive 1xAZsRKT0s3KGVFPx3d2n9XdJfw-zYVjz)
+63f7ee3e…a5c4ed62  2024/50K Results - 2024.csv (Drive 18dvpPvBT-4rNZ2O9AUkDiIHQFOqVsic6)
+978f13c8…34e69949  2025/50K Results - 2025.csv (Drive 1BnnrVjdHu4sf5nn3QileEir-qO9MSlzO)
+b2d5ef4c…fd2be930  2022/32K Results - 2022.csv (Drive 10yzElHuE8a3Z8999A9O2Y3rRh1qRFJ5p)
+604a2823…e7589bf4  2023/32K Results - 2023.csv (Drive 1NRENhHLpzZi9K7EcG9MzprVNz09H0x_k)
+4a66212f…2ab8e5b7  2025/32K Results - 2025.csv (Drive 1qEi4h0Z8pLIgh4XvZDcXCH7qrl5rUvOL)
+cfab087c…fc742b71  2022/21K Results - 2022.csv (Drive 1h3xopGEUynS8BfpUAgB0QAmbEbqKj5Er)
+fc0173c8…8521f794  2023/21K Results - 2023.csv (Drive 1zFf_xTfgpZaRPBRAjadvb__gHRE-jvPa)
+3e1501b6…c6356885  2024/21K Results - 2024.csv (Drive 1U5sEs58uAw8u35v9Ew2oxPIAZFUjUz_0)
+cd5fdd84…6c3b9875  2025/21K Results - 2025.csv (Drive 1gxPxznPkTfGOrspaKUAqsDBj0Wzxp7Gm)
+7877c995…caeeb3c7  2024/16K Results - 2024.csv (Drive 1LCW3-r2BTXijP-4u_ITJsIJz1AU_llWC)
+6c4a8f40…8268706f  2025/16K Results - 2025.csv (Drive 1albMHjYXewqU685eF6mr0n4FUE8SiKiJ)
+76874c6e…f29cd8a0  2022/12K Results - 2022.csv (Drive 11binwtM2s6MfqPVQ6bp90QDHw2sOtu0H)
+46887f12…2cc28c32  2023/12K Results - 2023.csv (Drive 1PT_bbNxbN-xZHRjI8K8JufvxaLFLtAfH)
+6e0cad90…9258740f  2024/12K Results - 2024.csv (Drive 1_oQo4stS4PvtOBCKAdJ2oMR69zIn9BHF)
+d47c0b80…130e4258  2025/12K Results - 2025.csv (Drive 1qtXDQBrckOqQhy_B1jpmmcsiZiRUa_8b)
+```
+
+- Places run 1..n in every file; non-finishers (DNS, DNF, "Started") are
+  skipped. The places follow the Time column.
+- 2022's 12K and 21K rank walkers (category "Walker") among the runners: 87
+  walkers excluded, the runners keep their published places.
+- 2022–2024 carry a "Run" column. It equals Time except on 16 rows: 10 have
+  Run 00:00:00, and 6 in the 2024 16K differ by 8–40 minutes (e.g. place 13,
+  Time 1:28:05, Run 2:08:05). Time is used; see TODO.
+- 2025 adds Nationality and splits the age bands by decade.
+- **No 32K for 2024.** The register links its results (sportsplits
+  `merrell-race-tekapo-2024/events/2`, mislabelled "50K Results"), but no CSV
+  was saved to Drive.
+- Drive's listed sizes for the 2023 and 2024 12K files are each other's (20,430
+  / 20,356); two downloads gave the same content, and the bib ranges match
+  their years (2023: 2xxx, 2024: 3xxx).
