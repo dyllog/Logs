@@ -29,6 +29,7 @@ import { whanganuiMarStats, whanganuiHalfStats, whanganuiQuarterStats, whanganui
 import { saintClairHalfStats, saintClair12kStats } from './saintClairData';
 import { taupoMarStats, taupoHalfStats, taupo10kStats, taupo5kStats } from './taupoData';
 import { huntlyHalfStats } from './huntlyData';
+import { hamiltonHalfStats, hamilton10kStats, hamilton5kStats } from './hamiltonData';
 
 export type RaceResultsId =
   | 'auckland' | 'rotorua' | 'rotorua-half' | 'chc' | 'chc-half' | 'hb' | 'hb-half'
@@ -40,7 +41,8 @@ export type RaceResultsId =
   | 'whanganui-mar' | 'whanganui-half' | 'whanganui-quarter' | 'whanganui-5k'
   | 'saintclair-half' | 'saintclair-12k'
   | 'taupo-mar' | 'taupo-half' | 'taupo-10k' | 'taupo-5k'
-  | 'huntly-half';
+  | 'huntly-half'
+  | 'hamilton-half' | 'hamilton-10k' | 'hamilton-5k';
 
 export interface RaceRecord {
   time: string;
@@ -1106,6 +1108,40 @@ export const RACE_META: RaceMeta[] = [
         // The archive holds 2019 and 2022-2026. The event has run since 1981.
         key: 'huntly-half', raceId: 'huntly-half', matchRace: 'huntly-half',
         distLabel: '21.1 km', profileLong: 'Half marathon', stats: huntlyHalfStats,
+      },
+    ],
+  },
+  {
+    // Facts from the organiser's site (hamiltonhalfmarathon.co.nz, read
+    // 2026-12-06). No elevation trace: the organiser publishes GPX files but
+    // none is held in the repo, and a hand-estimated profile would be invented.
+    // The site does not state when the event was first run; the archive holds
+    // 2024-2026, the three years the organiser publishes results for.
+    // Times are chip ("mat") time — see ROAD_FAMILIES in scripts/roadToJson.mjs.
+    slug: 'hamilton-half-marathon',
+    eyebrow: 'Road · Waikato · Hamilton',
+    title: 'Hamilton Half Marathon',
+    location: 'Hamilton, Waikato',
+    courseField: 'Hamilton Gardens · Waikato River paths',
+    nextEdition: '14 Mar 2027',
+    entryUrl: 'https://www.hamiltonhalfmarathon.co.nz/enter-here.html',
+    entryText: 'hamiltonhalfmarathon.co.nz',
+    overviewRight: 'Road and riverside path · Hamilton Gardens, Hamilton',
+    surface: 'Sealed road and smooth paved path · flat with small undulations',
+    secondaryLabel: 'Character',
+    secondaryBody: "Starts and finishes on the Rhododendron Lawn at Hamilton Gardens, on the south side of the city, and runs along the banks of the Waikato River through parks, landmarks and historic neighbourhoods. The organiser describes easy running on a flat course with some small undulations, on a mix of sealed road and smooth paved surfaces, and the half uses part of the Te Awa River Ride trail. Run by First Tier Sports Productions, who also stage the Mount Maunganui Half Marathon. Results are timed on chip (mat) time.",
+    distances: [
+      {
+        key: 'hamilton-half', raceId: 'hamilton-half', matchRace: 'hamilton-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: hamiltonHalfStats,
+      },
+      {
+        key: 'hamilton-10k', raceId: 'hamilton-10k', matchRace: 'hamilton-10k',
+        distLabel: '10 km', profileLong: '10 km', stats: hamilton10kStats,
+      },
+      {
+        key: 'hamilton-5k', raceId: 'hamilton-5k', matchRace: 'hamilton-5k',
+        distLabel: '5 km', profileLong: '5 km', stats: hamilton5kStats,
       },
     ],
   },

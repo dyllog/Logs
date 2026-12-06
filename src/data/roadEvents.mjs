@@ -105,6 +105,12 @@ export const ROAD_EVENTS = {
   // reads "Half marathon", so the 10 km RESULTS have never been supplied. The
   // distance is a known gap in the archive, not an absence in the event.
   "huntly-half":      { label: "Huntly Half",            raceSlug: "huntly-half-marathon",              dist: "21.1 km", distId: "half" },
+
+  // Hamilton ranks on NET ("mat") time, like Saint Clair — the organiser says
+  // so, and positions follow the single Time column with zero inversions.
+  "hamilton-half":    { label: "Hamilton Half",          raceSlug: "hamilton-half-marathon",            dist: "21.1 km", distId: "half" },
+  "hamilton-10k":     { label: "Hamilton 10k",           raceSlug: "hamilton-half-marathon",            dist: "10 km",   distId: "10k" },
+  "hamilton-5k":      { label: "Hamilton 5k",            raceSlug: "hamilton-half-marathon",            dist: "5 km",    distId: "5k" },
 };
 
 /**

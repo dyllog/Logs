@@ -215,6 +215,33 @@ export const ROAD_FAMILIES = {
       { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Huntly Half', match: [/^Half Results - (\d{4})\.csv$/i] },
     ],
   },
+
+  hamilton: {
+    label:    'Hamilton Half Marathon',
+    dir:      'Hamilton Half Marathon',
+    key:      'hamilton',
+    raceSlug: 'hamilton-half-marathon',
+    tsFile:   'hamiltonData.ts',
+    tsPrefix: 'HAMILTON',
+    tsVar:    'hamilton',
+    // One CSV per distance per year, one consistent layout across 2024-2026.
+    // Each year also ships an all-distance PDF ("All Results - YYYY.pdf") that
+    // carries exactly the same rows: checked row by row on position, bib and
+    // time (4,142 rows, 0 mismatches), and its "Number of records" footer
+    // equals the three CSVs combined, so the PDFs hold no walk or other tables
+    // the CSVs omit. The CSVs are the source; the PDFs are kept as provenance.
+    //
+    // TIME CONVENTION. A single `Time` column, and the organiser states results
+    // are "based on participant's mat time" — chip (net) time, not gun. Published
+    // positions follow it with zero inversions in all nine files. Like Saint
+    // Clair, Hamilton is therefore recorded on NET time where most road families
+    // are gun. CURATION: flagged rather than silently normalised.
+    distances: [
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Hamilton Half', match: [/^Half Results - (\d{4})\.csv$/i] },
+      { distKey: '10k',  distId: '10k',  dist: '10 km',   label: 'Hamilton 10k',  match: [/^10K Results - (\d{4})\.csv$/i] },
+      { distKey: '5k',   distId: '5k',   dist: '5 km',    label: 'Hamilton 5k',   match: [/^5K Results - (\d{4})\.csv$/i] },
+    ],
+  },
 };
 
 // ─── CSV parsing (quotes, embedded commas, embedded newlines) ────────────────

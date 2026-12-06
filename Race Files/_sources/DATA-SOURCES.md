@@ -205,3 +205,25 @@ Both are recorded in `public/data/coverage-gaps.json`, alongside the other
 editions known to exist but not held — see `scripts/buildCoverageGaps.mjs`.
 That register is authored rather than derived, because a gap cannot be computed
 from the data that is missing.
+
+### Hamilton Half Marathon — chip-timed; PDFs confirm the CSVs
+
+2024–2026, half / 10 km / 5 km, one CSV per distance per year in a single
+consistent layout. Each year also ships an all-distance PDF ("Finisher List").
+The two were compared row by row on position, bib and time: **4,142 rows, 0
+mismatches**, and each PDF's "Number of records" footer equals that year's
+three CSVs combined, so the PDFs hold no walk or other tables the CSVs omit.
+The CSVs are the source; the PDFs are kept as provenance.
+
+The organiser states results are "based on participant's mat time" — chip
+(net) time. Published positions follow the single `Time` column with zero
+inversions. Hamilton is therefore the second road family, after Saint Clair,
+recorded on **net** time rather than gun.
+
+One disqualification (2024 half, position "DSQ") is excluded. The 2024 women's
+half winner ran 1:38:06, 12–17 minutes slower than the other two years; that is
+what both the CSV and the PDF publish, not a parse error.
+
+The organiser's site does not say when the race was first held. It publishes
+results for 2024–2026 only; whether earlier editions exist is an open question
+(`TODO.md`).
