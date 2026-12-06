@@ -479,6 +479,10 @@ const COLUMNS = {
   club:    ['club', 'team/club', 'team', 'club/company/sponsor'],
   nat:     ['nationality', 'country', 'nat'],
   course:  ['course', 'contest', 'event', 'race'],
+  // RaceTime NZ (Taupō from 2026) RANKS non-finishers after the finishers by
+  // the furthest split reached, with their time at that split. Its "Last
+  // Split" column is the only thing that tells them apart: "Finish" or not.
+  lastSplit: ['last split', 'lastsplit'],
 };
 
 const normHeader = (h) => clean(h).toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -698,6 +702,9 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
     // Declared non-finishers are excluded even when a time is recorded — the
     // organiser's own position cell is the authority on whether this counts.
     if (NON_FINISH_POS.test(String(g[idx.pos] ?? ''))) { dnf++; continue; }
+    // A last split other than the finish is a runner who stopped (or never
+    // started), whatever place and time the source gave them.
+    if (idx.lastSplit !== undefined && !/^finish/i.test(clean(g[idx.lastSplit]))) { dnf++; continue; }
 
     const sec = toSec(g[idx.time]);
     if (sec <= 0) { dnf++; continue; }

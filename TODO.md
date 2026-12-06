@@ -58,7 +58,11 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       details from bgm.nz: venue, course, date, entry link.
 
 ## 3. Data you'll supply later
-- [ ] Taupō 2026 (all distances).
+- [ ] Taupō 2026 (all distances). Results moved to RaceTime NZ
+      (racetimenz.com/events/402859/results); scraper v34 reads it. Export one
+      file per contest (Marathon / Half Marathon / 10km / 5km Run), keep the
+      "Last Split" column, put them in Drive, and I'll ingest. A trial run
+      converted cleanly: 535 / 2,040 / 1,031 / 426 finishers.
 - [ ] Huntly 10 km results (every "10K" file supplied was a copy of the half).
 - [ ] Buller Gorge 10 km 2024–2026 — the Drive 10K folder is empty; the
       Register lists the OneTime / Barefoot Sport result pages.
