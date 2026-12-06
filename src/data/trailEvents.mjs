@@ -561,6 +561,107 @@ export const TRAIL_EVENT_FAMILIES = [
       },
     ],
   },
+  {
+    familySlug: 'motatapu',
+    name: 'Motatapu',
+    shortName: 'Motatapu',
+    location: 'Wānaka to Arrowtown',
+    surface: 'Trail',
+    seasonMonth: 3,                 // early March
+    // CURATION: first held 2005 (the event's mountain-bike race); the run
+    // results on Drive start as CSVs in 2016. 2005–2015 are PDFs (see TODO).
+    established: 2005,
+    // CURATION: next edition date and entry link to confirm.
+    nextEdition: 'March 2027',
+    entryUrl: 'https://www.motatapu.com/',
+    entryText: 'motatapu.com',
+    blurb: 'Point to point across the high-country stations between Wānaka and Arrowtown.',
+    sourceDir: 'Motatapu',
+    mapX: 45, mapY: 229,            // Arrowtown, just north-east of Queenstown
+
+    subEvents: [
+      {
+        id: 'ultra',
+        displayName: 'Ultra',
+        aliases: ['Motatapu Ultra'],
+        // CURATION: distance drafted at 51 km; confirm per year.
+      },
+      {
+        id: 'marathon',
+        displayName: 'Marathon',
+        aliases: ['Motatapu Marathon', 'Motatapu Off Road Marathon'],
+        // CURATION: distance drafted at 42 km (trail marathon); confirm.
+      },
+    ],
+
+    // CURATION: no results on Drive for 2021 or 2022 — held, cancelled
+    // (COVID), or missing? No editions are drafted for them until confirmed.
+    editions: [
+      {
+        year: 2016, status: 'held',
+        courses: [
+          { subEventId: 'ultra',    distanceKm: 51, label: 'Motatapu Ultra' },
+          { subEventId: 'marathon', distanceKm: 42, label: 'Motatapu Marathon' },
+        ],
+      },
+      {
+        year: 2017, status: 'held',
+        courses: [
+          { subEventId: 'ultra',    distanceKm: 51, label: 'Motatapu Ultra' },
+          { subEventId: 'marathon', distanceKm: 42, label: 'Motatapu Marathon' },
+        ],
+      },
+      {
+        year: 2018, status: 'held',
+        courses: [
+          { subEventId: 'ultra',    distanceKm: 51, label: 'Motatapu Ultra' },
+          { subEventId: 'marathon', distanceKm: 42, label: 'Motatapu Marathon' },
+        ],
+      },
+      {
+        year: 2019, status: 'held',
+        courses: [
+          { subEventId: 'ultra',    distanceKm: 51, label: 'Motatapu Ultra' },
+          { subEventId: 'marathon', distanceKm: 42, label: 'Motatapu Marathon' },
+        ],
+      },
+      {
+        year: 2020, status: 'held',
+        courses: [
+          { subEventId: 'ultra',    distanceKm: 51, label: 'Motatapu Ultra' },
+          { subEventId: 'marathon', distanceKm: 42, label: 'Motatapu Marathon' },
+        ],
+      },
+      {
+        year: 2023, status: 'held',
+        courses: [
+          { subEventId: 'ultra',    distanceKm: 51, label: 'Motatapu Ultra' },
+          { subEventId: 'marathon', distanceKm: 42, label: 'Motatapu Marathon' },
+        ],
+      },
+      {
+        year: 2024, status: 'held',
+        courses: [
+          { subEventId: 'ultra',    distanceKm: 51, label: 'Motatapu Ultra' },
+          { subEventId: 'marathon', distanceKm: 42, label: 'Motatapu Marathon' },
+        ],
+      },
+      {
+        year: 2025, status: 'held',
+        courses: [
+          { subEventId: 'ultra',    distanceKm: 51, label: 'Motatapu Ultra' },
+          { subEventId: 'marathon', distanceKm: 42, label: 'Motatapu Marathon' },
+        ],
+      },
+      {
+        year: 2026, status: 'held',
+        courses: [
+          { subEventId: 'ultra',    distanceKm: 51, label: 'Motatapu Ultra' },
+          { subEventId: 'marathon', distanceKm: 42, label: 'Motatapu Marathon' },
+        ],
+      },
+    ],
+  },
 ];
 
 /**

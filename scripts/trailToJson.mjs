@@ -152,7 +152,7 @@ function convertCourse(family, edition, ci) {
 
   const rows = [];
   const unknownCats = new Map();
-  let relayExcluded = 0, nonFinishers = 0;
+  let relayExcluded = 0, walkersExcluded = 0, nonFinishers = 0;
 
   let dateRows = 0;
   for (let i = 1; i < table.length; i++) {
@@ -171,9 +171,15 @@ function convertCourse(family, edition, ci) {
     if (sec <= 0) { nonFinishers++; continue; }
 
     const rawName = iName >= 0 ? clean(cells[iName]) : clean(`${cells[iFirst] ?? ''} ${cells[iLast] ?? ''}`);
-    const catRaw  = iCat >= 0 ? clean(cells[iCat]) : '';
+    // Category spellings reduced to the band: "Run Male 18-39" (Motatapu 2016),
+    // "40-49yrs" (2017–18); a category that only names the gender is Open.
+    const catRaw  = (iCat >= 0 ? clean(cells[iCat]) : '')
+      .replace(/^run\s+(?:male|female)\s+/i, '').replace(/\s*yrs$/i, '').replace(/^(?:male|female)$/i, '');
     const gender  = clean(cells[iGender]);
     if (isRelayRow(catRaw, gender, rawName)) { relayExcluded++; continue; }
+    // Walkers ranked among the runners (Motatapu's "Walker" / "Walk" category):
+    // a different discipline, excluded as on road. Published places are kept.
+    if (/^walk(er)?s?$/i.test(catRaw)) { walkersExcluded++; continue; }
 
     const genderPfx = /^(female|f$)/i.test(gender) ? 'W' : /^(male|m$)/i.test(gender) ? 'M' : '?';
     if (genderPfx === '?') { unknownCats.set(`gender:${gender}`, (unknownCats.get(`gender:${gender}`) ?? 0) + 1); continue; }
@@ -250,6 +256,7 @@ function convertCourse(family, edition, ci) {
 
   const flags = [
     relayExcluded ? `${relayExcluded} relay/team rows excluded` : '',
+    walkersExcluded ? `${walkersExcluded} walkers excluded` : '',
     rolloverFixed ? `⚠️ 24h day-rollover repaired on ${rolloverFixed} times` : '',
     unknownCats.size ? `⚠️ unknown cats: ${[...unknownCats].map(([c, n]) => `"${c}"×${n}`).join(', ')}` : '',
   ].filter(Boolean).join(' · ');

@@ -618,3 +618,48 @@ d2a09694…4867aa35  2025/Grunt Results - 2025.csv           (Drive 12tR-7kzr2_r
   and the usual ~8:20 median, so these years are marked as the bad-weather
   alternate course and set no records. To confirm.
 - `"O,Malley"` (2001) is kept as printed — probably O'Malley.
+
+### Motatapu — Marathon and Ultra, 2016–2020 and 2023–2026
+
+From Drive's Motatapu "Race Data" folder (`1gH5iplimE51YGoaClCGQ67B6H4V8vrXl`),
+subfolders Marathon (`10ZsFDR8z9eQYk0UYlHJb0-l-GjU35nqx`) and Ultra
+(`14irUnbdNbe_EVFx4LSuwAsWEEKe2fz6o`). Copied unchanged under `{year}/`.
+
+```
+53d20398…a2e16c22  2016/Motatapu Marathon Results - 2016.csv   (Drive 1o47lXieSIPHpLltOb7-UPZSw7oUlV74n)
+40d3f28c…afea1e96  2016/Motatapu Ultra Results - 2016.csv      (Drive 1UcnZL9WZoIJ1nl7vpNSLgb0rzVEG6y7t)
+12e93a6d…1bb8232e  2017/Motatapu Marathon Results - 2017.csv   (Drive 1EeTks4Yt9hL1ztyd1Yb2GojDEL0ho9NX)
+03aa533c…014a234c  2017/Motatapu Ultra Results - 2017.csv      (Drive 1CT14TTjbQ4G1pluBz66gZhkwT3kHZXx9)
+ec6c75bf…ab2e730a  2018/Motatapu Marathon Results - 2018.csv   (Drive 1niOvvwnAS2B5dosOZvf53WB42RH-dAOH)
+79bf9c16…52768d39  2018/Motatapu Ultra Results - 2018.csv      (Drive 1-YjqzBJSzLVmqjnsAa8HUxwapPMmWNVu)
+23677681…18927a1c  2019/Motatapu Marathon Results - 2019.csv   (Drive 19u3io76VcrhP4EdFIxSwYLukMp-LHElL)
+4de87181…56ca16df  2019/Motatapu Ultra Results - 2019.csv      (Drive 1_FufKCV8KYPKXwmGgPhkbIG-1bLTwY-A)
+31fd8173…a02c9cf6  2020/Motatapu Marathon Results - 2020.csv   (Drive 1j6x0ctQhoFmtjYt8Auzgkaw9pRcLGprP)
+e6e602f9…9e8c599f  2020/Motatapu Ultra Results - 2020.csv      (Drive 1zV6MZCaTA9rJczDi64VU-uE3oEgVGwkx)
+7e2397e9…db55de59  2023/Motatapu Marathon Results - 2023.csv   (Drive 1bpLmHbLCJAbpkJVY-oBunixJ8M4m6A44)
+cc9c0f8b…1fa128aa  2023/Motatapu Ultra Results - 2023.csv      (Drive 1KV-qpV-h_rEdAMZwjP6C0xQ7MR7vD2V1)
+c50da0d3…582ed60c  2024/Motatapu Marathon Results - 2024.csv   (Drive 1CMX5xOqKWZs550upHJtmf5JBgLGxKffb)
+fcfd3f3a…8a575d0c  2024/Motatapu Ultra Results - 2024.csv      (Drive 1S_0Oeat2nANCjp7EeFQgMraGWUrXoeki)
+1e26dbd9…6b4ebfe5  2025/Motatapu Marathon Results - 2025.csv   (Drive 17rMv1cYxvhuc6aDfNfvt13zQS8s5WD98)
+6f0d00eb…baae8f5f  2025/Motatapu Ultra Results - 2025.csv      (Drive 1h0lNPg4ZDml4LTNoPYRxJER90wWWutYf)
+18f1ea8f…f6ec7596  2026/Motatapu Marathon Results - 2026.csv   (Drive 1c8kKZtqQ9E9QblgVWlJ-NAg6hO6qKmlu)
+6ee46782…d6d0b1b5  2026/Motatapu Ultra Results - 2026.csv      (Drive 1uPG-XgbNJQZnQWg15o5cYzZeB7l9sRRq)
+```
+
+- Places are the published overall order, 1..n (2016 shares places on equal
+  times). Non-finishers ("DNS", "DNF", "Withdrawn during race", "Not yet
+  started", "Started and running") have no place and are skipped.
+- **Walkers** are ranked among the marathon runners, in a "Walker" (2016:
+  "Walk") category. They are excluded, as on road; the runners keep their
+  published places. 2018's 8th place (3:40:05) is in the Walker category —
+  probably a runner entered as a walker; excluded with the rest. 2019 and 2020
+  have no Walker category, so any walkers those years are not told apart.
+- Categories as printed: "Run Male 18-39" (2016), "40-49yrs" (2017–18), "18+"
+  (the 2017–18 ultra), a category of just "Male"/"Female" (2016 ultra) — the
+  band is kept, the last as Open.
+- **Not ingested:** `Motatapu Marathon Results - 2015.pdf`, `Motatapu Ultra
+  Results - 2015.pdf` and `All Results - 2005…2014.pdf` in the Race Data
+  folder. The 2015 marathon PDF is a clean ranked table. The All Results PDFs
+  (2005, 2010 checked) are unranked lists sorted by surname, mountain bike
+  first, with categories that don't match the names ("Bike Open Female …
+  Blackhurst Darren") — the columns look scrambled. See TODO.
