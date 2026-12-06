@@ -34,6 +34,7 @@ import { kirikiriroaMarStats, kirikiriroaHalfStats } from './kirikiriroaData';
 import { bullerMarStats, bullerHalfStats, buller10kStats } from './bullerData';
 import { cambridgeHalfStats, cambridge10kStats, cambridge5kStats, cambridgeQuarterStats } from './cambridgeData';
 import { southIslandHalfStats } from './southIslandData';
+import { nelsonHalfStats, nelson10kStats } from './nelsonData';
 
 export type RaceResultsId =
   | 'auckland' | 'rotorua' | 'rotorua-half' | 'chc' | 'chc-half' | 'hb' | 'hb-half'
@@ -50,7 +51,8 @@ export type RaceResultsId =
   | 'kirikiriroa-mar' | 'kirikiriroa-half'
   | 'buller-mar' | 'buller-half' | 'buller-10k'
   | 'cambridge-half' | 'cambridge-10k' | 'cambridge-5k' | 'cambridge-quarter'
-  | 'southisland-half';
+  | 'southisland-half'
+  | 'nelson-half' | 'nelson-10k';
 
 export interface RaceRecord {
   time: string;
@@ -1245,6 +1247,27 @@ export const RACE_META: RaceMeta[] = [
       {
         key: 'southisland-half', raceId: 'southisland-half', matchRace: 'southisland-half',
         distLabel: '21.1 km', profileLong: 'Half marathon', stats: southIslandHalfStats,
+      },
+    ],
+  },
+  {
+    // From the LOGS Race Register (Drive): Nelson; road; first held 2017. The
+    // results PDFs name the event "The Nelson Half Festival of Running" at
+    // Saxton Field, timed by Sportscore for Athletics Nelson.
+    slug: 'nelson-half-marathon',
+    eyebrow: 'Road · Nelson · Saxton Field',
+    title: 'Nelson Half Marathon',
+    location: 'Saxton Field, Nelson',
+    secondaryLabel: 'Character',
+    secondaryBody: "The Nelson Half Festival of Running, held at Saxton Field since 2017. The archive holds the half marathon and 10 km runs for 2017, 2018 and 2022–2025, from the published results PDFs. The 2019 and 2020 files hold single-gender extracts only, so they are not used, and no 2021 results have been found. Walks and fun runs are not included.",
+    distances: [
+      {
+        key: 'nelson-half', raceId: 'nelson-half', matchRace: 'nelson-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: nelsonHalfStats,
+      },
+      {
+        key: 'nelson-10k', raceId: 'nelson-10k', matchRace: 'nelson-10k',
+        distLabel: '10 km', profileLong: '10 km', stats: nelson10kStats,
       },
     ],
   },

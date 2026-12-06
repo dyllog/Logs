@@ -31,6 +31,9 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       at `/races/south-island-half-marathon`. 2020 not ingested (virtual mixed in).
       The race chart now skips values a source can't give (no gender in a PDF)
       instead of plotting them as 0:00, and labels missing years "not in archive".
+- [x] **Nelson Half Marathon (new race, from Drive)** — half & 10 km 2017, 2018,
+      2022–25 from the Sportscore PDFs; 2,370 results; page at
+      `/races/nelson-half-marathon`.
 - [ ] **Dunedin Marathon (new race)** — ~100 MB of PDFs, all with a text layer:
       - Marathon 1979–2025 (no 2020–21)
       - Half 1984–2025
@@ -70,6 +73,12 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       course, wrong category, or a timing error? Kept as published for now.
 - [ ] **Cambridge:** were 2019–2021 held? Is 2025's "Quarter Marathon" the
       same course as the old 10 km? Race page details (venue, course, website).
+- [ ] **Nelson 2019–2021.** Drive's 2019 half CSV is men only and 2020's is
+      women only (gender places, so not used); the two "10K" CSVs are a copy of
+      the 2019 half and a 2020 5 km. Can you get full 2019/2020 results (half
+      and 10 km), and was 2021 held? Also: 2025 half 6th, Conor Tarrant, is
+      published as female (F20-39). Correct? Kept as published. The 5 km fun
+      run is in the PDFs if you want it.
 - [ ] **South Island Half — three questions.** (a) **Hybrid** (run/walk):
       2023–25 put Hybrid entrants on the one leaderboard with the runners, so
       they're kept; 2017–22 list them as a separate field with its own places,
@@ -127,8 +136,8 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 - [ ] Inventory the Drive folder (30+ race folders, hundreds of CSVs) against
       `Race Files/` — races in Drive but not the site include
       Kepler, Motatapu, Old Ghost, Shotover, Northburn,
-      Crater Rim, Race Tekapo, Ring of Fire, WUU2K, Nelson, North Shore,
-      Kaikōura. (South Island Half done.)
+      Crater Rim, Race Tekapo, Ring of Fire, WUU2K, North Shore,
+      Kaikōura. (South Island Half and Nelson done.)
 - [ ] Agree the archive layout (see proposal in chat 2026-12-06), then sync.
 - [ ] Review the Race Register's Anomalies sheet (~2,100 rows from earlier tooling).
 

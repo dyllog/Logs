@@ -437,3 +437,40 @@ Reader for the PDFs: `scripts/lib/southIslandPdf.mjs` (`pdftotext -layout`).
   taken (queried in TODO.md).
 - 2025 has one name with a lost character in the source ("Miranda B?chel"),
   kept as published.
+
+### Nelson Half Marathon — 2017, 2018, 2022–2025 from PDF
+
+Copied unchanged from Drive (`Nelson Half/Race Data/…`, folder
+`1guoD0TyR0B4RkmmP7oJ9PdCsvBu5fY1q`) on 2026-12-06. PDFs are Sportscore
+printouts for Athletics Nelson ("The Nelson Half Festival of Running", Saxton
+Field). Full hashes: `sha256sum "Race Files/Nelson Half Marathon/"*`.
+
+```
+83accebc…5376c71c  10K Results - 2019.csv   (Drive 1_NOogwwTzp-G54ClaK7BRG9NsynHgBGp) — not used
+44e590f0…9791a980  10K Results - 2020.csv   (Drive 1s6-ki3jKeF0pDFMufV659HBOFvxRG1Br) — not used
+feecdfe7…e5102a50  10K Results - 2022.pdf   (Drive 1RTbn7y54XXnbWI-bMd1eBP60EbL1pqLF)
+26fece57…b0a47f5f  All Results - 2017.pdf   (Drive 1sRLwH5Yzffx_WHKA5jAv8Aqbt3AZfToM)
+fcf3b650…df715587  All Results - 2018.pdf   (Drive 1J8akOnlJerOJ06CkpFdKNsaTfiiaYOFp)
+f68a2720…a72b8aa2  All Results - 2023.pdf   (Drive 1Barzm_-7xRd2d1e923XB2MhXM3IWpYns)
+31f82828…eeaee2df  All Results - 2024.pdf   (Drive 1wSaWZCuAfb2XngSUV2dYprBY2-h4DJzp)
+7a04deee…d10fd630  All Results - 2025.pdf   (Drive 1niLEuOev3Mz-42ge5dhMYUYAWQ5eYzrt)
+83accebc…5376c71c  Half Results - 2019.csv  (Drive 1eEmDz1wAX2ueEMN5acBy0rlUlPDyqoGT) — not used
+fd512e65…386711a6  Half Results - 2020.csv  (Drive 1w3Y2hb1dJ9dK8-1aTZ5PpjyXhPzvkS89) — not used
+2d57e6e4…15ecde0a  Half Results - 2022.pdf  (Drive 1Z6l4142glCX079ltzHsDci8R8XMPLW-j)
+```
+
+Reader: `scripts/lib/nelsonPdf.mjs` (`pdftotext -layout`).
+
+- Each event is its own table under its name, repeated on every page. Only
+  **Half Marathon Run** and **10km Run** are taken. Walks are excluded, and so
+  are the 5 km and 2.5 km fun runs (a single "Fun Run & Walk" field from 2023).
+- Columns: Place · Race No · Name · [Region, from 2024] · Gender · Division ·
+  [DivP, not 2023] · Time. Each page's column header decides how its rows are
+  split. A tie prints "=" for the place and shares the place above.
+- The 2022 10 km prints hundredths ("38:35.74"), which are truncated.
+- 2025 half place 6, Conor Tarrant, is published as Female / F20-39 and kept so.
+- **Not used:** `Half Results - 2019.csv` is men only (109 rows, Gender "M",
+  numbered as men's places) and `Half Results - 2020.csv` women only (92 rows).
+  Neither is the overall leaderboard. `10K Results - 2019.csv` is byte-for-byte
+  the 2019 half file, and `10K Results - 2020.csv` is a 5 km ("Running | 5km
+  Event", Gender "Female" on every row including men's names).
