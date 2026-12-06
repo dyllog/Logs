@@ -329,7 +329,7 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
       <section style={{ padding: '48px 0 32px', borderBottom: '0.5px solid var(--rule)' }}>
         <div className="page">
           <div className="eyebrow mb-24">
-            {family.surface} · Archive {span.from}–{span.to} · {family.subEvents.length} sub-events
+            {family.surface} · Archive {span.from}–{span.to} · {family.subEvents.length} {family.subEvents.length === 1 ? 'sub-event' : 'sub-events'}
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: 48, alignItems: 'end' }} className="race-head-grid">
             <div>

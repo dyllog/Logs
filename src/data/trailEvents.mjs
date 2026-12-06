@@ -662,6 +662,96 @@ export const TRAIL_EVENT_FAMILIES = [
       },
     ],
   },
+  {
+    familySlug: 'old-ghost-ultra',
+    name: 'Old Ghost Ultra',
+    shortName: 'Old Ghost',
+    location: 'Lyell to Seddonville, Buller',
+    surface: 'Trail',
+    seasonMonth: 2,                 // February
+    // CURATION: first held 2015 per public record; Drive's files start 2016.
+    established: 2015,
+    // CURATION: next edition date and entry link to confirm.
+    nextEdition: 'February 2027',
+    entryUrl: 'https://www.oldghostultra.com/',
+    entryText: 'oldghostultra.com',
+    blurb: 'The length of the Old Ghost Road, from the Lyell gold-rush site over the tops to the Mokihinui River.',
+    sourceDir: 'Old Ghost Ultra',
+    mapX: 68, mapY: 168,            // Buller, north-east of Westport
+
+    subEvents: [
+      {
+        id: 'ultra',
+        displayName: 'Ultra',
+        aliases: ['Old Ghost Ultra', 'OGU'],
+        // CURATION: distance drafted at the published 85 km.
+      },
+    ],
+
+    // CURATION: no results on Drive for 2022 — held, cancelled (COVID), or missing?
+    editions: [
+      {
+        year: 2016, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 85, label: 'OGU', sourceFile: '2016/All Results - 2016.pdf', pdfReader: 'oldGhost' },
+        ],
+      },
+      {
+        year: 2017, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 85, label: 'OGU', sourceFile: '2017/All Results - 2017.pdf', pdfReader: 'oldGhost' },
+        ],
+      },
+      {
+        year: 2018, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 85, label: 'OGU' },
+        ],
+      },
+      {
+        year: 2019, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 85, label: 'OGU' },
+        ],
+      },
+      {
+        year: 2020, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 85, label: 'OGU' },
+        ],
+      },
+      {
+        year: 2021, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 85, label: 'OGU' },
+        ],
+      },
+      {
+        year: 2023, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 85, label: 'OGU' },
+        ],
+      },
+      {
+        year: 2024, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 85, label: 'OGU' },
+        ],
+      },
+      {
+        year: 2025, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 85, label: 'OGU' },
+        ],
+      },
+      {
+        year: 2026, status: 'held',
+        courses: [
+          { subEventId: 'ultra', distanceKm: 85, label: 'OGU' },
+        ],
+      },
+    ],
+  },
 ];
 
 /**

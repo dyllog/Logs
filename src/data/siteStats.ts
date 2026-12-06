@@ -2,14 +2,14 @@
 // Regenerated on every `npm run generate` so the homepage scale strip can never
 // drift from the archive again. Change the derivation, not these values.
 export const SITE_STATS = {
-  /** Every row across public/data/results-*.json (657 files). */
-  finisherRecords: 504202,
+  /** Every row across public/data/results-*.json (667 files). */
+  finisherRecords: 506392,
   /** Race families with a race page: road (raceMeta) + trail (trailEvents). */
-  trackedEvents: 31,
+  trackedEvents: 32,
   /** Athletes with 2+ logged races — the cohort that gets a profile page. */
-  athleteProfiles: 87521,
+  athleteProfiles: 87818,
   /** Published course records: road distances + trail course eras. */
-  courseRecords: 47,
+  courseRecords: 48,
   /** Oldest edition on file (kepler-challenge-challenge-1988). */
   earliestEdition: 1988,
 } as const;
