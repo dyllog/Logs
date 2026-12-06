@@ -31,6 +31,7 @@ import { normalizeCat } from './normalizeCats.mjs';
 import { splitByHeading, describeSplit } from './lib/splitMultiEvent.mjs';
 import { pdfLines, taupoHeadingOf, resolveTaupoHeading, parseTaupoRow, repairTruncatedPositions } from './lib/taupoPdf.mjs';
 import { sc2007HeadingOf, resolveSc2007Heading, parseSc2007Row } from './lib/saintClair2007Pdf.mjs';
+import { cambridgeReader } from './lib/cambridgePdf.mjs';
 import { wh2016Lines, wh2016HeadingOf, resolveWh2016Heading, parseWh2016Row, combineWh2016Tables } from './lib/whanganui2016Pdf.mjs';
 
 // PDF layouts differ per organiser, so a family's `pdf.reader` names its own
@@ -305,6 +306,50 @@ export const ROAD_FAMILIES = {
     distances: [
       { distKey: 'mar',  distId: 'mar',  dist: '42.2 km', label: 'Kirikiriroa Marathon', match: [/^Marathon Results - (\d{4})\.csv$/i] },
       { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Kirikiriroa Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
+  cambridge: {
+    label:    'Cambridge Half Marathon',
+    dir:      'Cambridge Half Marathon',
+    key:      'cambridge',
+    raceSlug: 'cambridge-half-marathon',
+    tsFile:   'cambridgeData.ts',
+    tsPrefix: 'CAMBRIDGE',
+    tsVar:    'cambridge',
+    // 2011–2018 exist only as all-results PDFs (three layouts — see
+    // scripts/lib/cambridgePdf.mjs); 2022 is OneTime Sport CSVs; 2025 is
+    // SportSplits CSVs. No results found for 2019–2021, 2023 or 2024.
+    //
+    // 2022 appends the runner's gym to the name ("Karen McLaughlin Fastlane
+    // Fitness", Gym "Fastlane Fitness") — 9 rows, cut by nameCarries. Its
+    // categories are age bands plus "Senior" and "U18".
+    //
+    // 2025 puts WALKERS in the run files, marked only by Category "Walker"
+    // (18 in the half, 35 in the quarter); they are excluded, and the runners
+    // keep the places published on the shared leaderboard. Every 2025 runner's
+    // category is just "Runner", so 2025 rows carry gender only.
+    //
+    // DISTANCES. 2022 ran a "10K"; 2025 a "Quarter Marathon" (filed as the
+    // quarter, 10.5 km, as at Whanganui). They are kept apart: nothing held
+    // says they are the same course.
+    nameCarries: { 2022: 'Gym' },
+    excludeCategory: /^walker$/i,
+    catMap: (v) => /^runner$/i.test(v) ? '' : v,
+    pdf: {
+      file: (year) => `All Results - ${year}.pdf`,
+      reader: cambridgeReader,
+      take: [
+        { distKey: 'half', years: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018] },
+        { distKey: '10k',  years: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018] },
+        { distKey: '5k',   years: [2012, 2013, 2014, 2015, 2016, 2017, 2018] },
+      ],
+    },
+    distances: [
+      { distKey: 'half',    distId: 'half',    dist: '21.1 km', label: 'Cambridge Half',    match: [/^Half Results - (\d{4})\.csv$/i] },
+      { distKey: '10k',     distId: '10k',     dist: '10 km',   label: 'Cambridge 10k',     match: [/^10K Results - (\d{4})\.csv$/i] },
+      { distKey: '5k',      distId: '5k',      dist: '5 km',    label: 'Cambridge 5k',      match: [/^5K Results - (\d{4})\.csv$/i] },
+      { distKey: 'quarter', distId: 'quarter', dist: '10.5 km', label: 'Cambridge Quarter', match: [/^Quarter Marathon Results - (\d{4})\.csv$/i] },
     ],
   },
 
@@ -649,7 +694,7 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   if (idx._timeIsNet) warn(`${rel}: only a net/chip time column present; using it as the recorded time`);
 
   const rows = [];
-  let dnf = 0, badTime = 0, noCat = 0;
+  let dnf = 0, badTime = 0, noCat = 0, excludedByCat = 0;
   const seen = new Set();
 
   const suffixHeader = family.nameCarries?.[year];
@@ -712,6 +757,12 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
     // any distance in this archive; it is a mis-parsed cell.
     if (sec < 600 || sec > 12 * 3600) { badTime++; warn(`${rel} row ${i + 1}: implausible time ${clean(g[idx.time])} for ${name}`); continue; }
 
+    // Walkers published inside a run field, told apart only by category
+    // (Cambridge 2025: "Walker"). Excluded like every other walk; their
+    // places are left as published, so the runners keep the official ones.
+    if (family.excludeCategory && idx.cat !== undefined && family.excludeCategory.test(clean(g[idx.cat]))) {
+      excludedByCat++; continue;
+    }
     const rawCat = family.catMap ? family.catMap(clean(g[idx.cat])) : g[idx.cat];
     const cat = buildCat(rawCat, g[idx.gender], g[idx.age]);
     if (cat === '—') noCat++;
@@ -760,6 +811,7 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   // This verifies rather than reattributes: a file whose rows belong to a
   // different distance is skipped with its evidence, because moving them
   // silently would be the same guessing this exists to prevent.
+  if (excludedByCat) console.log(`  ${rel}: ${excludedByCat} row(s) set aside by category (${family.excludeCategory})`);
   if (filtering) {
     console.log(`  ${rel} → ${dist.distKey}: kept by course; set aside ${[...dropped].map(([v, n]) => `${v} ${n}`).join(', ')}`);
   } else if (idx.course !== undefined && family.courseMap) {
@@ -980,7 +1032,11 @@ function convertFamily(famKey) {
       }
     }
     matches.sort((a, b) => a.year - b.year);
-    if (!matches.length) { warn(`${dist.label}: no source files matched`); continue; }
+    if (!matches.length) {
+      // A distance read only from PDFs (pdf.take) has no CSVs by design.
+      if (!family.pdf?.take?.some(t => t.distKey === dist.distKey)) warn(`${dist.label}: no source files matched`);
+      continue;
+    }
 
     console.log(`\n── ${dist.label} (${dist.dist}) ──`);
     statsByDist[dist.distKey] = [];
@@ -1022,8 +1078,14 @@ function convertFamily(famKey) {
         const pdfPath = path.join(dir, family.pdf.file(year));
         if (!fs.existsSync(pdfPath)) { warn(`${family.pdf.file(year)}: not found`); continue; }
 
-        const reader = family.pdf.reader ?? TAUPO_PDF_READER;
-        let tables = splitByHeading((reader.lines ?? pdfLines)(pdfPath), reader.headingOf, reader.resolve, reader.parseRow);
+        // `reader` may depend on the year (Cambridge has three layouts), and
+        // may split the file itself (`split`) where events are a per-row
+        // column rather than headings.
+        const reader = typeof family.pdf.reader === 'function' ? family.pdf.reader(year)
+                     : (family.pdf.reader ?? TAUPO_PDF_READER);
+        let tables = reader.split
+          ? reader.split(pdfPath)
+          : splitByHeading((reader.lines ?? pdfLines)(pdfPath), reader.headingOf, reader.resolve, reader.parseRow);
         if (reader.combine) tables = reader.combine(tables);
         const unknown = tables.filter(x => x.note === 'UNRECOGNISED');
         if (unknown.length) {
@@ -1043,7 +1105,9 @@ function convertFamily(famKey) {
 
         const incomplete = [];
         const rows = table.rows.map(r => {
-          if (!/\s/.test(r.name)) incomplete.push(r);
+          // An empty name is a row published with no name at all; it is
+          // dropped below, not recorded as a name missing its surname.
+          if (r.name && !/\s/.test(r.name)) incomplete.push(r);
           return {
             pos: r.pos,
             name: titleCase(clean(r.name)),

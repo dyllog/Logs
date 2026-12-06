@@ -122,6 +122,13 @@ export const ROAD_EVENTS = {
   "buller-mar":       { label: "Buller Gorge Marathon",  raceSlug: "buller-gorge-marathon",             dist: "42.2 km", distId: "mar" },
   "buller-half":      { label: "Buller Gorge Half",      raceSlug: "buller-gorge-marathon",             dist: "21.1 km", distId: "half" },
   "buller-10k":       { label: "Buller Gorge 10k",       raceSlug: "buller-gorge-marathon",             dist: "10 km",   distId: "10k" },
+
+  // Cambridge: 2025's "Quarter Marathon" is kept apart from the 10 km run
+  // 2011-2022 — nothing held says they share a course.
+  "cambridge-half":    { label: "Cambridge Half",         raceSlug: "cambridge-half-marathon",           dist: "21.1 km", distId: "half" },
+  "cambridge-10k":     { label: "Cambridge 10k",          raceSlug: "cambridge-half-marathon",           dist: "10 km",   distId: "10k" },
+  "cambridge-5k":      { label: "Cambridge 5k",           raceSlug: "cambridge-half-marathon",           dist: "5 km",    distId: "5k" },
+  "cambridge-quarter": { label: "Cambridge Quarter",      raceSlug: "cambridge-half-marathon",           dist: "10.5 km", distId: "quarter" },
 };
 
 /**

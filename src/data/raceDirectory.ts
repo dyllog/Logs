@@ -26,6 +26,7 @@ import { HUNTLY_HALF_YEARS } from './huntlyData';
 import { HAMILTON_HALF_YEARS, HAMILTON_10K_YEARS, HAMILTON_5K_YEARS } from './hamiltonData';
 import { KIRIKIRIROA_MAR_YEARS, KIRIKIRIROA_HALF_YEARS } from './kirikiriroaData';
 import { BULLER_MAR_YEARS, BULLER_HALF_YEARS, BULLER_10K_YEARS } from './bullerData';
+import { CAMBRIDGE_HALF_YEARS, CAMBRIDGE_10K_YEARS, CAMBRIDGE_5K_YEARS, CAMBRIDGE_QUARTER_YEARS } from './cambridgeData';
 import { TRAIL_FAMILIES, latestCourse, subEventCourseYears } from './trailEventConfig';
 
 export interface RaceEntry {
@@ -101,6 +102,12 @@ export const RACE_DIRECTORY: RaceEntry[] = [
     aliases: ['Buller Marathon', 'Westport Marathon'] },
   { label: 'Buller Gorge Half',     dist: '21.1 km', route: '/races/buller-gorge-marathon', years: BULLER_HALF_YEARS },
   { label: 'Buller Gorge 10k',      dist: '10 km',   route: '/races/buller-gorge-marathon', years: BULLER_10K_YEARS },
+  { label: 'Cambridge Half',        dist: '21.1 km', route: '/races/cambridge-half-marathon', years: CAMBRIDGE_HALF_YEARS,
+    aliases: ['Cambridge Half Marathon'] },
+  { label: 'Cambridge 10k',         dist: '10 km',   route: '/races/cambridge-half-marathon', years: CAMBRIDGE_10K_YEARS },
+  { label: 'Cambridge 5k',          dist: '5 km',    route: '/races/cambridge-half-marathon', years: CAMBRIDGE_5K_YEARS },
+  { label: 'Cambridge Quarter',     dist: '10.5 km', route: '/races/cambridge-half-marathon', years: CAMBRIDGE_QUARTER_YEARS,
+    aliases: ['Cambridge Quarter Marathon'] },
   // Trail families: one entry per sub-event, labels matching the search index
   // ({shortName} {displayName}); dist shown is the current-era course distance.
   ...TRAIL_FAMILIES.flatMap(fam =>

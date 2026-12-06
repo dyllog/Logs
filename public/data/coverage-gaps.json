@@ -1,7 +1,7 @@
 {
   "note": "Editions known to exist but not held by the archive. Authored, not derived — a gap cannot be computed from the data that is missing. Each entry records how the edition is known to exist and where it might be recovered from.",
   "authoredIn": "scripts/buildCoverageGaps.mjs",
-  "count": 6,
+  "count": 7,
   "gaps": [
     {
       "raceSlug": "huntly-half-marathon",
@@ -38,6 +38,15 @@
       "evidence": "The LOGS Phase 1 race inventory records editions on Timing Sports (results.timingsports.com/hamiltonhalfmarathon) back to at least 2011, possibly earlier. The organiser's own site publishes results for 2024–2026 only.",
       "lead": "https://results.timingsports.com/hamiltonhalfmarathon",
       "note": "Results appear to be public on the timing provider; check which years exist and whether 2020–21 ran."
+    },
+    {
+      "raceSlug": "cambridge-half-marathon",
+      "race": "Cambridge Half Marathon",
+      "missing": "All distances, 2023 and 2024",
+      "held": "2011–2018, 2022, 2025",
+      "evidence": "The Race Register lists 2023 and 2024 as missing years for this race.",
+      "lead": "",
+      "note": "Not established whether 2019–2021 were held."
     },
     {
       "raceSlug": "buller-gorge-marathon",

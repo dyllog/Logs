@@ -23,6 +23,9 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 - [x] **Buller Gorge Marathon (new race, from Drive)** — marathon & half
       2023–26, 10 km 2023; 2,572 results; page at `/races/buller-gorge-marathon`.
       2023 read from the all-event file (the 2023 "Marathon" file lost its hours).
+- [x] **Cambridge Half Marathon (new race, from Drive)** — half & 10 km
+      2011–18, 5 km 2012–18 (all from PDF), half & 10 km 2022, half & quarter
+      2025; 3,896 results; page at `/races/cambridge-half-marathon`.
 - [ ] **Dunedin Marathon (new race)** — ~100 MB of PDFs, all with a text layer:
       - Marathon 1979–2025 (no 2020–21)
       - Half 1984–2025
@@ -56,6 +59,12 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 - [ ] **Buller Gorge.** (a) The 2025 finish splits say "21.5km" and "42.5km" —
       does the course run long, or is that just the split label? (b) Race page
       details from bgm.nz: venue, course, date, entry link.
+
+- [ ] **Cambridge 2022 10 km winners.** Heather Brand (70–74) 33:24 and
+      Richard Brand (75–79) 33:27 — far beyond anything at those ages. Wrong
+      course, wrong category, or a timing error? Kept as published for now.
+- [ ] **Cambridge:** were 2019–2021 held? Is 2025's "Quarter Marathon" the
+      same course as the old 10 km? Race page details (venue, course, website).
 
 ## 3. Data you'll supply later
 - [ ] Taupō 2026 (all distances). Results moved to RaceTime NZ
@@ -104,7 +113,7 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 ## 6. Google Drive archive
 - [ ] Inventory the Drive folder (30+ race folders, hundreds of CSVs) against
       `Race Files/` — races in Drive but not the site include
-      Cambridge, Kepler, Motatapu, Old Ghost, Shotover, Northburn,
+      Kepler, Motatapu, Old Ghost, Shotover, Northburn,
       Crater Rim, Race Tekapo, Ring of Fire, WUU2K, Nelson, North Shore,
       South Island Half, Kaikōura.
 - [ ] Agree the archive layout (see proposal in chat 2026-12-06), then sync.

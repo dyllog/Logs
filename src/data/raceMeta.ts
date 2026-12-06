@@ -32,6 +32,7 @@ import { huntlyHalfStats } from './huntlyData';
 import { hamiltonHalfStats, hamilton10kStats, hamilton5kStats } from './hamiltonData';
 import { kirikiriroaMarStats, kirikiriroaHalfStats } from './kirikiriroaData';
 import { bullerMarStats, bullerHalfStats, buller10kStats } from './bullerData';
+import { cambridgeHalfStats, cambridge10kStats, cambridge5kStats, cambridgeQuarterStats } from './cambridgeData';
 
 export type RaceResultsId =
   | 'auckland' | 'rotorua' | 'rotorua-half' | 'chc' | 'chc-half' | 'hb' | 'hb-half'
@@ -46,7 +47,8 @@ export type RaceResultsId =
   | 'huntly-half'
   | 'hamilton-half' | 'hamilton-10k' | 'hamilton-5k'
   | 'kirikiriroa-mar' | 'kirikiriroa-half'
-  | 'buller-mar' | 'buller-half' | 'buller-10k';
+  | 'buller-mar' | 'buller-half' | 'buller-10k'
+  | 'cambridge-half' | 'cambridge-10k' | 'cambridge-5k' | 'cambridge-quarter';
 
 export interface RaceRecord {
   time: string;
@@ -1196,6 +1198,35 @@ export const RACE_META: RaceMeta[] = [
       {
         key: 'buller-10k', raceId: 'buller-10k', matchRace: 'buller-10k',
         distLabel: '10 km', profileLong: '10 km', stats: buller10kStats,
+      },
+    ],
+  },
+  {
+    // From the LOGS Race Register (Drive): Cambridge, Waikato; road. The
+    // register gives no year first held. Course, venue and entry link are not
+    // held, so they are left out.
+    slug: 'cambridge-half-marathon',
+    eyebrow: 'Road · Waikato · Cambridge',
+    title: 'Cambridge Half Marathon',
+    location: 'Cambridge, Waikato',
+    secondaryLabel: 'Character',
+    secondaryBody: "Run in Cambridge, Waikato. The archive holds 2011–2018 from the organiser's all-results PDFs, 2022 from OneTime Sport and 2025 from SportSplits; no results have been found for 2019–2021, 2023 or 2024. The short course was a 10 km until 2022 and a quarter marathon in 2025, kept as separate distances.",
+    distances: [
+      {
+        key: 'cambridge-half', raceId: 'cambridge-half', matchRace: 'cambridge-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: cambridgeHalfStats,
+      },
+      {
+        key: 'cambridge-10k', raceId: 'cambridge-10k', matchRace: 'cambridge-10k',
+        distLabel: '10 km', profileLong: '10 km', stats: cambridge10kStats,
+      },
+      {
+        key: 'cambridge-quarter', raceId: 'cambridge-quarter', matchRace: 'cambridge-quarter',
+        distLabel: '10.5 km', profileLong: 'Quarter marathon', stats: cambridgeQuarterStats,
+      },
+      {
+        key: 'cambridge-5k', raceId: 'cambridge-5k', matchRace: 'cambridge-5k',
+        distLabel: '5 km', profileLong: '5 km', stats: cambridge5kStats,
       },
     ],
   },

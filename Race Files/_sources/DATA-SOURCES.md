@@ -342,3 +342,53 @@ on 2026-12-06. Full hashes: `sha256sum "Race Files/Buller Gorge Marathon/"*`.
 - Ties (2024 half 366, 456; 2025 half 259, 392; 2025 marathon 5) are published.
 - The Drive 10K folder is empty; 10 km results for 2024–2026 exist at the
   providers (see coverage gaps).
+
+### Cambridge Half Marathon — 2011–2018 from PDF; three layouts
+
+Copied unchanged from Drive (`Cambridge Half Marathon/Race Data/…`) on
+2026-12-06. PDFs are the sporty.co.nz downloads listed in the Race Register's
+Data Sources sheet; 2022 from events.onetime.sport/event/1003; 2025 from
+sportsplits.com/races/cambridge-half-marathon-2025. Full hashes:
+`sha256sum "Race Files/Cambridge Half Marathon/"*`.
+
+```
+d28fe658…8b74e553  10K Results - 2022.csv
+c47c800d…4ea61f39  All Results - 2011.pdf
+4ba588bd…6f07144b  All Results - 2012.pdf
+791ce9a4…e4b472b5  All Results - 2013.pdf
+878b4ce3…2b7dab99  All Results - 2014.pdf
+b88a2f52…951c5d9f  All Results - 2015.pdf
+89c4d29b…774d4660  All Results - 2016.pdf
+f73197dc…9333c38e  All Results - 2017.pdf
+09a07018…e6e39124  All Results - 2018.pdf
+51c4829b…13135924  Half Results - 2022.csv
+ed21a5e1…5979a735  Half Results - 2025.csv
+ffa1e9f6…320b1b98  Quarter Marathon Results - 2025.csv
+```
+
+Reader: `scripts/lib/cambridgePdf.mjs` (`pdftotext -layout`).
+
+- **2011** is published per distance **per gender** with no overall placing
+  (10 km and half only). Overall order is derived from time, as Whanganui
+  2016. Times are printed with dots ("39.53", "1.20.38"). DNS/DNF lines
+  carry no place and are not read.
+- **2012** is one table with an Event column (half, 10 km, 5 km). Two rows
+  print name and town single-spaced (town taken as the last word: Auckland,
+  Whangaparaoa). One 5 km row wraps over three lines and reads "Alyssa NO
+  SURNAME (Aspire Cambridge Gym)": stored as "Alyssa", listed in
+  incomplete-records.json.
+- **2013–2018** are one table with an Event column. Walks, the wheelchair
+  entry and the 2 km kids' run are excluded. **2013 and 2014 publish the 10 km
+  and 5 km as single "Run/Walk" fields**, which are the only fields for those
+  distances and are taken whole, so they probably include walkers.
+  2014 5 km place 88 (bib 636) has no name and is dropped.
+  Grade codes (MM40, SW, YM U18, B14 …) aren't the archive's age bands, so
+  rows carry gender only.
+- **2022** appends the gym to the name where one is given (9 rows, removed).
+  The 10 km is won by Heather Brand (70–74) in 33:24 and Richard Brand
+  (75–79) in 33:27 — world-class times for those ages; kept as published and
+  queried in TODO.md.
+- **2025** files mix walkers into the run fields (Category "Walker"; 15 half
+  and 33 quarter finishers excluded); runners keep their published places.
+  Runner categories are just "Runner". The 2025 short course is a "Quarter
+  Marathon", kept apart from the earlier 10 km.
