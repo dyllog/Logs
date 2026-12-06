@@ -127,6 +127,17 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       100 km, 50 km, marathon, half, 10 km). Copied to `Race Files/Northburn
       100/`, not ingested. Is there a better source (the timer's own pages)?
 
+- [ ] **Taupō Ultramarathon — parked.** Drive has only a "normalised" folder
+      (earlier tooling, 13 Sep 2026): no categories in any year and no gender
+      in 2022–2025. Copied to `Race Files/Taupo Ultramarathon/`, not
+      ingested. Are the timer's original exports anywhere? If not, publish
+      2017–2019 only, or all years with 2022–25 ungendered?
+
+- [ ] **Shotover Moonlight — parked.** No CSVs: PDFs for 2012–2020 and 2025,
+      saved web pages for 2023 and 2026, xlsx for the 2024–25 vertical km.
+      Worth building readers for, or is there a CSV source (the timer's
+      pages)?
+
 - [ ] **Ring of Fire:** 2023's PDF is raceresult's "LIVE" list printed
       1 April 2023 at 10:44 — final or a mid-event snapshot? If final, its 73 km
       and 50 km can be read (overall ranks printed). 2026's PDF (100 km, 60 km)
@@ -195,12 +206,13 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 - [ ] 62% of athletes have exactly one result — indicates over-splitting.
 
 ## 6. Google Drive archive
-- [ ] Inventory the Drive folder (30+ race folders, hundreds of CSVs) against
-      `Race Files/` — races in Drive but not the site include
-      Shotover, Taupō Ultra (Northburn
-      parked, see §2). WUU2K done (2017–2026); Ring of Fire done (2018–19 CSVs); Race Tekapo done (2022–2025); Crater Rim done (2017–2025); Kepler done (1988–2025); Old Ghost done (2016–2026); Motatapu done 2016–2026
-      (CSVs) — its 2005–2015 PDFs are still to do (see the question in §2). (Road races all done:
-      South Island Half, Nelson, North Shore and Kaikōura added.)
+- [ ] Inventory the Drive folder against `Race Files/`. Trail races ingested:
+      Kepler (1988–2025), Motatapu (2016–2026, CSVs), Old Ghost (2016–2026),
+      Crater Rim (2017–2025), Race Tekapo (2022–2025), WUU2K (2017–2026),
+      Ring of Fire (2018–19). Parked (see §2): Shotover, Taupō Ultra,
+      Northburn, and the older PDFs of Motatapu, Crater Rim, WUU2K 2016 and
+      Ring of Fire 2023/2026. Road races all done (South Island Half, Nelson,
+      North Shore and Kaikōura added).
 - [ ] Agree the archive layout (see proposal in chat 2026-12-06), then sync.
 - [ ] Review the Race Register's Anomalies sheet (~2,100 rows from earlier tooling).
 

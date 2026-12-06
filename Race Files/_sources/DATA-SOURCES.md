@@ -876,3 +876,58 @@ b36fac1a…ea205df6  2018/70K Results - 2018.csv (Drive 1yyzM-Tn6cPiY59jInuhKmpR
 - **2026 not ingested:** the PDF ("02-Results", 100 km and 60 km) prints
   places within each age category only; no overall place is published.
 - Nothing for 2020–2022 or 2024–2025.
+
+### Taupō Ultramarathon — copied, not ingested
+
+Only a "normalised" folder exists on Drive (`1xKe3GRKUPSBGs8-rg0_LNC1JmE1R-_NO`,
+all files modified 2026-09-13 by earlier tooling); no raw Race Data folder was
+found. The runner files are copied unchanged under `{year}/`; walk and relay
+files (24K/50K Walk, 14K Walk 2017, Relay 2017–25) are not copied.
+
+```
+a274e2c2…622e65cf  2017/100K Results - 2017.csv (Drive 1gErS5hhxz0WWhLPZRfnrxmOttfLLviEB)
+ac97f161…51b45424  2018/100K Results - 2018.csv (Drive 1Sg5k1CR5_McJDvymHgxh8E9F7AGgQaCM)
+60c4c573…8a63fff0  2019/100K Results - 2019.csv (Drive 1BEl0eJuxwTR1XecUKu5ptNTCUHcQiHT_)
+60ea6020…a54ef517  2022/100K Results - 2022.csv (Drive 1krxexsbMmvo39ikuUg7s-7EpDefNUvIr)
+e495a52d…4e659e19  2023/100K Results - 2023.csv (Drive 14vJinv1vs5Q2vLNIzrdgFjm5FJ_QA6PG)
+29cca7f6…2f79606d  2024/100K Results - 2024.csv (Drive 1p_SwT738gUYDY6xG6XHN6C61Ky3yiIF1)
+1fc9c70f…3c6e0f1f  2025/100K Results - 2025.csv (Drive 1dc3Hj1Cp9E44RNy-Mpqa23ZjnQXDYCVk)
+fdce0865…497f695c  2017/74K Results - 2017.csv (Drive 1tgH2V4lo9MKtoiC8qAVm8TZ1hv8a70vj)
+7f41818b…46e481d8  2018/74K Results - 2018.csv (Drive 1hAHHn5hF5FN4SBGOB2WGKy6YdpZnmDn1)
+1b26c7d0…a8c9de33  2019/74K Results - 2019.csv (Drive 12XnHiPK4HXJm3U2smKiJnoIikpvkcTlm)
+61b803b6…ee8a654f  2022/74K Results - 2022.csv (Drive 1lno3wAAkmZdLWxGl8a4QcleUi2uktz5R)
+8a713193…33ea1fde  2023/70K Results - 2023.csv (Drive 1S5vSEQXYeXO4UuYsuGeKQ51Bre-hxV3h)
+7d90a54e…522e1399  2024/70K Results - 2024.csv (Drive 1CaP58YcefAk9DrYm-x-mRc03dYYZ1gQe)
+a9c320f2…b938fb6c  2025/70K Results - 2025.csv (Drive 1hmlbFUx3NCiZmylPTgWuvKWUV4RrBif1)
+6dee7d24…e55a3f57  2017/50K Results - 2017.csv (Drive 1NSuRqB9eqUjsi5-JWTgz1VRLSmFid8u-)
+e75b82ef…2d2ccefa  2018/50K Results - 2018.csv (Drive 16aVdv4gHagoh79x4GDmSlXcR0RCIaAgD)
+abb9617f…f3ccda3f  2019/50K Results - 2019.csv (Drive 1_EqvwV_KRjdJ7VHg8EkSVWOP5jNrTYeM)
+b5001a66…d6bdb0ab  2022/50K Results - 2022.csv (Drive 1XevJA_pkHh3VtXAPf7gpMkHYoeZaEGWy)
+96519926…f376b65d  2023/50K Results - 2023.csv (Drive 10ulSk5DE2EQWQba88a3CufIPc9Y88pl4)
+a2e0ee3c…23cb969c  2024/50K Results - 2024.csv (Drive 1H05tA4aBq-OBaGtwnutPXVipbOExZHLJ)
+a38d6b48…d9cbc936  2025/50K Results - 2025.csv (Drive 1UOXPwtSYza1-0QgLpxDJFQrSY_Pzuuq8)
+662c0e6a…2ee4d603  2017/24K Results - 2017.csv (Drive 10XBJna88T5d3VHjwn5ArUZl1D2Vx1Y5C)
+6deb9dca…9e472007  2018/24K Results - 2018.csv (Drive 127AeNmVSy75iGCRRf8S6xagkCbitxNTL)
+35be6262…dcce24b1  2019/24K Results - 2019.csv (Drive 1Xmt_MrzlOlUVWYX9fM-nWQJ6PrT7_1lr)
+c1f108f8…8956429f  2022/24K Results - 2022.csv (Drive 1pBbnVQaBbZv3rU-vMFBrnrLjK6Be2m67)
+a362b2f7…bae419cc  2023/24K Results - 2023.csv (Drive 11ufq2aPqycyPQhcNqxBhHIlkEWAEAm8b)
+a20b362b…ebe1ddb7  2024/24K Results - 2024.csv (Drive 1Gaj_LvXHNTP698MA1aVAXGU6pSgDTrXC)
+258973c5…5466de02  2025/24K Results - 2025.csv (Drive 12-_PcTC7QieQihHLHjxAZZ4kZ0yMB6uL)
+44ff12aa…2d6a707b  2017/14K Results - 2017.csv (Drive 136CN039_YR5OrP4i__-qUsrgYQ3p3j8i)
+```
+
+- Distances: 100K, 74K (2017–19, 2022) → 70K (2023–25), 50K, 24K; 14K in 2017
+  only. Nothing for 2020–21 or 2026.
+- Every file has an empty Category column. 2017–2019 carry gender; **2022–2025
+  carry none** (one row in 2025). Places run 1..n and no non-finisher rows
+  remain, so the files have already been filtered.
+- Not ingested: derived files, not the timer's, and four of seven years would
+  show no gender, categories or winners. See TODO.
+
+### Shotover Moonlight Mountain Marathon — not copied, not ingested
+
+Drive's Race Data folder (`1BeP1PnRePmuEOyBCkVT32bBC822r3CHx`) holds no CSVs:
+"All Results" PDFs for 2012–2020 and 2025; 2020 per-event PDFs (Marathon,
+Half, 37K, 30K, Moke Lake Run); "All Results - 2023.html" and "- 2026.html"
+saved web pages with their `_files` folders; and "Verticle Kilometre Results"
+xlsx for 2024 and 2025. Each format needs its own reader. See TODO.
