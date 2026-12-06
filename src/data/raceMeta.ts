@@ -1129,8 +1129,8 @@ export const RACE_META: RaceMeta[] = [
     // Facts from the organiser's site (hamiltonhalfmarathon.co.nz, read
     // 2026-12-06). No elevation trace: the organiser publishes GPX files but
     // none is held in the repo, and a hand-estimated profile would be invented.
-    // The site does not state when the event was first run; the archive holds
-    // 2024-2026, the three years the organiser publishes results for.
+    // First held in 2024 (Dylan, 2026-12-06); the archive holds every edition,
+    // 2024-2026.
     // Times are chip ("mat") time — see ROAD_FAMILIES in scripts/roadToJson.mjs.
     slug: 'hamilton-half-marathon',
     eyebrow: 'Road · Waikato · Hamilton',
@@ -1143,7 +1143,7 @@ export const RACE_META: RaceMeta[] = [
     overviewRight: 'Road and riverside path · Hamilton Gardens, Hamilton',
     surface: 'Sealed road and smooth paved path · flat with small undulations',
     secondaryLabel: 'Character',
-    secondaryBody: "Starts and finishes on the Rhododendron Lawn at Hamilton Gardens, on the south side of the city, and runs along the banks of the Waikato River through parks, landmarks and historic neighbourhoods. The organiser describes easy running on a flat course with some small undulations, on a mix of sealed road and smooth paved surfaces, and the half uses part of the Te Awa River Ride trail. Run by First Tier Sports Productions, who also stage the Mount Maunganui Half Marathon. Results are timed on chip (mat) time.",
+    secondaryBody: "Starts and finishes on the Rhododendron Lawn at Hamilton Gardens, on the south side of the city, and runs along the banks of the Waikato River through parks, landmarks and historic neighbourhoods. The organiser describes easy running on a flat course with some small undulations, on a mix of sealed road and smooth paved surfaces, and the half uses part of the Te Awa River Ride trail. Run by First Tier Sports Productions, who also stage the Mount Maunganui Half Marathon. Results are timed on chip (mat) time. First held in 2024.",
     distances: [
       {
         key: 'hamilton-half', raceId: 'hamilton-half', matchRace: 'hamilton-half',
@@ -1246,7 +1246,7 @@ export const RACE_META: RaceMeta[] = [
     title: 'South Island Half Marathon',
     location: 'Ashburton, Canterbury',
     secondaryLabel: 'Character',
-    secondaryBody: "Run in Ashburton, Canterbury, since 2017. The archive holds the half marathon runners' field: 2017–2022 from the organiser's results PDFs and 2023–2025 from the results CSVs. 2020 is not held: its results mix virtual and on-course entrants with nothing to tell them apart. Walkers and virtual entrants are excluded; runners keep their published places.",
+    secondaryBody: "Run in Ashburton, Canterbury, since 2017. The archive holds the half marathon, runners and hybrid (run/walk) entrants together: 2017–2022 from the organiser's results PDFs and 2023–2025 from the results CSVs. 2020 is not held: its results mix virtual and on-course entrants with nothing to tell them apart. Walkers and virtual entrants are excluded. 2023–2025 keep their published places; in 2018–2022 the runners and hybrids were placed separately, so their combined places are worked out from time.",
     distances: [
       {
         key: 'southisland-half', raceId: 'southisland-half', matchRace: 'southisland-half',

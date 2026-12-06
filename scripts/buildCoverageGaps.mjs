@@ -60,18 +60,6 @@ const GAPS = [
     note: 'Confirm first whether these distances were run in 2019 at all.',
   },
   {
-    raceSlug: 'hamilton-half-marathon',
-    race: 'Hamilton Half Marathon',
-    missing: 'Half marathon, 10 km and 5 km, 2011–2023 (at least)',
-    held: '2024–2026',
-    evidence: 'The LOGS Phase 1 race inventory records editions on Timing Sports '
-            + '(results.timingsports.com/hamiltonhalfmarathon) back to at least 2011, possibly '
-            + 'earlier. The organiser\'s own site publishes results for 2024–2026 only.',
-    lead: 'https://results.timingsports.com/hamiltonhalfmarathon',
-    note: 'Results appear to be public on the timing provider; check which years exist and '
-        + 'whether 2020–21 ran.',
-  },
-  {
     raceSlug: 'cambridge-half-marathon',
     race: 'Cambridge Half Marathon',
     missing: 'All distances, 2023 and 2024',

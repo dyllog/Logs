@@ -12,10 +12,10 @@
  *   7km - Runners | Walkers                        (2019–2022)
  *   Kidz Dash - 3km / 1.5km
  *
- * Every section is its own leaderboard: places restart at 1st in each. Only
- * "1/2 Marathon - 21km - Runners" is the half marathon run. Hybrid (run/walk)
- * and Walkers are separate fields with separate places in these years, and
- * are not taken; the 7 km and the kids' dash are not archived distances.
+ * Every section is its own leaderboard: places restart at 1st in each. The
+ * half marathon is "1/2 Marathon - 21km - Runners" plus "- Hybrid" (run/walk),
+ * bundled into one field and placed by time (see the end of tables()).
+ * Walkers, the 7 km and the kids' dash are not taken.
  *
  * 2020's sections are headed "Virtual & Actual …": virtual entrants, who ran
  * wherever they chose, are listed among those who ran the course, and nothing
@@ -50,7 +50,9 @@ export function resolveSouthIslandSection(label) {
   if (/^kidz dash/.test(l))         return { exclude: "kids' dash" };
   if (/7km/.test(l))                return { exclude: '7 km — not an archived distance' };
   if (/- walkers$/.test(l))         return { exclude: 'walk — different discipline' };
-  if (/- hybrid$/.test(l))          return { exclude: 'hybrid (run/walk) — its own field and placings' };
+  // Hybrid (run/walk) is bundled with the runners (Dylan, 2026-12-06), as
+  // the 2023–25 CSVs already place them on one leaderboard.
+  if (/^1\/2 marathon - 21km - hybrid$/.test(l)) return { distKey: 'half' };
   if (/^1\/2 marathon - 21km - runners$/.test(l)) return { distKey: 'half' };
   return null;
 }
@@ -108,7 +110,13 @@ function tables(pdfPath) {
       const prev = t.rows[i - 1];
       if (!prev) { if (r.pos !== 1) throw new Error(`South Island ${pdfPath} "${t.label}": first row prints place ${r.pos}`); run = 1; return; }
       if (r.pos < prev.pos) throw new Error(`South Island ${pdfPath} "${t.label}": row ${i + 1} prints place ${r.pos} after ${prev.pos}`);
-      if (t.distKey && toSec(r.time) < toSec(prev.time)) throw new Error(`South Island ${pdfPath} "${t.label}": row ${i + 1} (${r.time}) is faster than the row above (${prev.time})`);
+      if (t.distKey && toSec(r.time) < toSec(prev.time)) {
+        // The Hybrid places are re-derived from time when bundled, so an
+        // out-of-order Hybrid row (2021: 2:06:39 placed 2nd behind 2:08:54)
+        // is reported, not fatal. In the Runners field it stops the read.
+        if (!/hybrid$/i.test(t.label)) throw new Error(`South Island ${pdfPath} "${t.label}": row ${i + 1} (${r.time}) is faster than the row above (${prev.time})`);
+        notes.push(`${r.time} printed below ${prev.time}`);
+      }
       if (r.pos === prev.pos) {
         if (r.time !== prev.time) notes.push(`${r.pos}th shared by ${prev.time} and ${r.time}`);
         run++;
@@ -119,8 +127,27 @@ function tables(pdfPath) {
       run = 1;
     });
     if (notes.length && t.distKey) {
-      console.log(`  ${pdfPath.split('/').pop()} "${t.label}": published places — ${notes.join('; ')} — kept as printed`);
+      const fate = /hybrid$/i.test(t.label) ? 're-placed by time when bundled' : 'kept as printed';
+      console.log(`  ${pdfPath.split('/').pop()} "${t.label}": published places — ${notes.join('; ')} — ${fate}`);
     }
+  }
+  // Runners and Hybrid are printed as two fields with their own places.
+  // Bundled, they are merged into one table in time order and placed again:
+  // equal times share a place (as the PDFs' own "equal" places do). These
+  // places are DERIVED, not published; the label says so.
+  const halves = out.filter((t) => t.distKey === 'half');
+  if (halves.length > 1) {
+    const rows = halves.flatMap((t) => t.rows.map((r) => ({ ...r })));
+    rows.sort((a, b) => toSec(a.time) - toSec(b.time)); // stable: runners first on equal times
+    rows.forEach((r, i) => {
+      const prev = rows[i - 1];
+      r.pos = prev && toSec(prev.time) === toSec(r.time) ? prev.pos : i + 1;
+    });
+    const merged = {
+      evidence: 'heading', distKey: 'half', rows,
+      label: `${halves.map((t) => `${t.label} (${t.rows.length})`).join(' + ')} → places derived from time`,
+    };
+    return [...out.filter((t) => t.distKey !== 'half'), merged];
   }
   return out;
 }
