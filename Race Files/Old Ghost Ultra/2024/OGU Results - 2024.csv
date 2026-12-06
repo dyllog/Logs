@@ -1,0 +1,267 @@
+Position,Name,Bib,Time,Nationality,Category,Gender,City,Gun Time
+1,Thomas Barnes,60,07:04:14,New Zealand,Open Male,Male,Wellington,07:04:14
+2,Nat Anglem,11,07:18:24,New Zealand,Vet Male,Male,Christchurch,07:18:24
+3,Chris Dunell,13,07:24:13,New Zealand,Open Male,Male,Christchurch,07:24:13
+4,Kate Loye,67,07:31:59,New Zealand,Open Female,Female,Christchurch,07:31:59
+5,Bobby Dean,243,07:34:41,New Zealand,Open Male,Male,Paengaroa,07:34:41
+6,Alison Wilson,27,07:35:50,New Zealand,Open Female,Female,Lower Hutt,07:35:50
+7,Louis Schindler,133,07:40:20,New Zealand,Vet Male,Male,Nelson,07:40:20
+8,Nancy Jiang,304,07:44:12,New Zealand,Open Female,Female,Queenstown,07:44:12
+9,Ewan Giraud,286,07:46:11,France,Open Male,Male,Taninges,07:46:11
+10,Tim Ensor,28,07:48:36,New Zealand,Vet Male,Male,Christchurch,07:48:36
+11,Mike Jones,122,07:51:51,New Zealand,Vet Male,Male,Christchurch,07:51:51
+12,Ben Williams,128,07:54:05,New Zealand,Open Male,Male,Greynouth,07:54:05
+13,Emma Timmis,294,08:25:21,New Zealand,Vet Female,Female,Reefton,08:25:21
+14,Steven Gibson,70,08:27:03,New Zealand,Open Male,Male,Westport,08:27:03
+15,Alistair Richardson,215,08:31:13,New Zealand,Open Male,Male,Wellington,08:31:13
+16,Bernard Robinson,6,08:34:12,New Zealand,Vet Male,Male,Queenstown,08:34:12
+17,Leif Christensen,284,08:34:36,Australia,Open Male,Male,Brighton,08:34:36
+18,Julian Gray,270,08:39:43,New Zealand,Vet Male,Male,Rotorua,08:39:43
+19,Sam Corbett,160,08:40:16,New Zealand,Vet Male,Male,Featherston,08:40:16
+20,Dominic Harrison,171,08:43:15,New Zealand,Open Male,Male,Dunedin,08:43:15
+21,Nicholas Bagnall,117,08:45:39,New Zealand,Vet Male,Male,Wellington,08:45:39
+22,Andrew Thompson,248,08:47:10,New Zealand,Vet Male,Male,Wellington,08:47:10
+23,Jack Reid,158,08:53:20,New Zealand,Open Male,Male,Lower Shotover,08:53:20
+24,Cain Soole,211,08:53:51,New Zealand,Open Male,Male,Wellington,08:53:51
+25,Brooke Cox,302,08:55:24,New Zealand,Open Female,Female,Christchurch,08:55:24
+26,Dean Lamplough,118,08:57:04,New Zealand,Vet Male,Male,Westport,08:57:04
+27,Luke Johnston,242,08:58:24,New Zealand,Open Male,Male,Nelson,08:58:24
+28,Nigel Pinkerton,299,09:06:32,New Zealand,Open Male,Male,Te Awamutu,09:06:32
+29,Jasmine Vollmer,254,09:10:54,Australia,Open Female,Female,Geelong,09:10:54
+30,Nathan Vile,287,09:17:06,New Zealand,Open Male,Male,Blenheim,09:17:06
+31,Rasool Porhemmat,244,09:17:07,New Zealand,Open Male,Male,Christchurch,09:17:07
+32,Stephen Fearon,109,09:17:10,New Zealand,Vet Male,Male,Auckland,09:17:10
+33,Yonni Kepes,2,09:18:35,New Zealand,Open Male,Male,Christchurch,09:18:35
+34,Duncan Moore,175,09:21:25,Australia,Vet Male,Male,Adelaide,09:21:25
+35,Ryan McCone,283,09:23:50,New Zealand,Open Male,Male,Christchurch,09:23:50
+36,Bruce Putt,115,09:24:46,New Zealand,Vet Male,Male,Reporoa,09:24:46
+37,Anna Dean,172,09:27:41,New Zealand,Open Female,Female,Paengaroa,09:27:41
+38,Ben Kepes,1,09:27:42,New Zealand,Vet Male,Male,Christchurch,09:27:42
+39,Arron Perriam,234,09:30:15,New Zealand,Vet Male,Male,Rolleston,09:30:15
+40,Cécile Clet,227,09:30:54,France,Vet Female,Female,Clénay,09:30:54
+41,Ben Clark,290,09:30:54,New Zealand,Vet Male,Male,Eastbourne,09:30:54
+42,Alex McFarlane,56,09:34:12,New Zealand,Open Male,Male,Reefton,09:34:12
+43,Rhys Hamilton,208,09:34:15,New Zealand,Open Male,Male,Oamaru,09:34:15
+44,Maka Angyalova,307,09:35:29,New Zealand,Vet Female,Female,Christchurch,09:35:29
+45,Cedreece Tamagushiku,42,09:36:49,New Zealand,Vet Male,Male,Christchurch,09:36:49
+46,Tim Lester,253,09:36:49,New Zealand,Vet Male,Male,Lincoln,09:36:49
+47,Luke Bayne,308,09:39:40,Australia,Open Male,Male,Canberra,09:39:40
+48,Mark Samson,80,09:40:09,New Zealand,Super Vet Male,Male,Waihi,09:40:09
+49,Graham Ellwood,202,09:40:28,New Zealand,Vet Male,Male,Tawa,09:40:28
+50,Alex Ker,235,09:41:58,New Zealand,Open Male,Male,Wellington,09:41:58
+51,Robyn Hansen,34,09:44:03,Australia,Vet Female,Female,Novar Gardens,09:44:03
+52,Monique Kearns,14,09:48:04,New Zealand,Vet Female,Female,Christchurch,09:48:04
+53,James Kearns,15,09:48:06,New Zealand,Vet Male,Male,Christchurch,09:48:06
+54,Adam Brown,75,09:48:22,Australia,Vet Male,Male,Corlette,09:48:22
+55,Ryan Hughes,53,09:51:01,New Zealand,Vet Male,Male,WESTPORT,09:51:01
+56,Josh Simpson,106,09:53:12,New Zealand,Open Male,Male,Christchurch,09:53:12
+57,Mark Rigby,59,09:53:20,New Zealand,Super Vet Male,Male,Christchurch,09:53:20
+58,Brad Geen,201,09:55:49,New Zealand,Open Male,Male,Queenstown,09:55:49
+59,Crystal Bartlett,291,09:55:56,New Zealand,Open Female,Female,Te Awamutu,09:55:56
+60,Nicholas O'Brien,98,09:56:34,New Zealand,Vet Male,Male,Cambridge,09:56:34
+61,Dave Heatley,85,09:58:42,New Zealand,Super Vet Male,Male,Lower Hutt,09:58:42
+62,Paul Gurney,174,10:00:22,New Zealand,Vet Male,Male,Greymouth,10:00:22
+63,Vaughan Kingi,309,10:00:24,New Zealand,Vet Male,Male,Coal Creek,10:00:24
+64,Jan Salke,197,10:01:32,Australia,Vet Male,Male,Berowra Heights,10:01:32
+65,Chris Tubb,268,10:01:32,Australia,Vet Male,Male,Berowra,10:01:32
+66,Shane Thrower,213,10:02:16,New Zealand,Super Vet Male,Male,Reefton,10:02:16
+67,Hannah Lowe,267,10:04:24,New Zealand,Open Female,Female,Rotorua,10:04:24
+68,Kane Aitken,276,10:09:30,New Zealand,Open Male,Male,Christchurch,10:09:30
+69,Michael Lee,110,10:11:10,New Zealand,Super Vet Male,Male,Rotorua,10:11:10
+70,Nigel Riley,301,10:11:31,New Zealand,Super Vet Male,Male,Wellington,10:11:31
+71,Joshua Wynniatt,238,10:13:18,New Zealand,Open Male,Male,Whangarei,10:13:18
+72,Jordan Perry,277,10:13:25,New Zealand,Open Male,Male,Christchurch,10:13:25
+73,Brian Kemp,199,10:14:55,New Zealand,Vet Male,Male,Nelson,10:14:55
+74,Donny Aitken,240,10:18:34,New Zealand,Vet Male,Male,Christchurch,10:18:34
+75,Lee Butts,24,10:20:35,New Zealand,Vet Male,Male,Christchurch,10:20:35
+76,Daniel Beswick,269,10:21:57,New Zealand,Vet Male,Male,Lower Hutt,10:21:57
+77,Hilary Bristowe,189,10:22:41,New Zealand,Vet Female,Female,Greymouth,10:22:41
+78,Kirsty Gilmour,296,10:23:02,New Zealand,Open Female,Female,Ashburton,10:23:02
+79,Ben Walker,204,10:23:03,New Zealand,Vet Male,Male,Dunedin,10:23:03
+80,Chris White,278,10:23:09,New Zealand,Open Male,Male,Christchurch,10:23:09
+81,Gavin Haussmann,207,10:26:14,New Zealand,Vet Male,Male,Westport,10:26:14
+82,Ellie Norris,223,10:26:21,Australia,Vet Female,Female,Alice Springs,10:26:21
+83,Michael Woodcock,257,10:27:16,Australia,Vet Male,Male,Mooloolaba,10:27:16
+84,Jaimie Masters,39,10:27:17,New Zealand,Vet Female,Female,Tisbury,10:27:17
+85,Shamini Mahadevan,192,10:27:34,New Zealand,Open Female,Female,Nelson,10:27:34
+86,Sarah Coxon,260,10:30:10,New Zealand,Open Female,Female,Christchurch,10:30:10
+87,Kieran Shanahan,258,10:36:32,New Zealand,Open Male,Male,Christchurch,10:36:32
+88,Chris Trudgeon,119,10:37:37,New Zealand,Super Vet Male,Male,Auckland,10:37:37
+89,Leigh Halkett,297,10:38:28,New Zealand,Open Female,Female,Nelson,10:38:28
+90,Matt Watts,76,10:38:28,New Zealand,Vet Male,Male,Westport,10:38:28
+91,Liz Mcdougall,40,10:39:22,New Zealand,Vet Female,Female,Lower Hutt,10:39:22
+92,Chris Jack,152,10:41:51,New Zealand,Open Male,Male,Christchurch,10:41:51
+93,Nicholas Lane,20,10:42:42,New Zealand,Open Male,Male,Nelson,10:42:42
+94,Naomi Louisa,73,10:43:39,New Zealand,Open Female,Female,Auckland,10:43:39
+95,Conrad Langridge,35,10:43:47,New Zealand,Vet Male,Male,Auckland,10:43:47
+96,Mikey Ball,178,10:43:48,New Zealand,Open Male,Male,Blenheim,10:43:48
+97,Sarah Higgins,48,10:44:23,New Zealand,Vet Female,Female,Greytown,10:44:23
+98,Mike Mcmanaway,165,10:47:46,New Zealand,Super Vet Male,Male,Pohara,10:47:46
+99,Robert Anderson,4,10:50:04,New Zealand,Vet Male,Male,Spencerville,10:50:04
+100,Anthony Grant,26,10:52:50,New Zealand,Open Male,Male,Wellington,10:52:50
+101,Matthieu Brégand,226,10:54:49,France,Vet Male,Male,Clénay,10:54:49
+102,Simon Bartlett,292,10:55:16,New Zealand,Vet Male,Male,Te Awamutu,10:55:16
+103,Christina Lee,217,10:55:17,New Zealand,Vet Female,Female,Hamilton,10:55:17
+104,Stephen Dorey,167,10:56:01,New Zealand,Vet Male,Male,Westport,10:56:01
+105,Sally Fitzgerald,261,10:56:57,New Zealand,Vet Female,Female,Christchurch,10:56:57
+106,Andy Gibson,264,11:00:17,United Kingdom,Vet Male,Male,Oxted,11:00:17
+107,Daniel De Rose,130,11:01:09,New Zealand,Vet Male,Male,Christchurch,11:01:09
+108,Manon Boudet,146,11:05:45,New Zealand,Open Female,Female,Christchurch,11:05:45
+109,Jack Morris,205,11:05:46,New Zealand,Open Male,Male,Wellington,11:05:46
+110,Jamie Linehan,221,11:05:48,New Zealand,Vet Male,Male,Auckland,11:05:48
+111,Alex Leigh-Gilchrist,256,11:05:49,New Zealand,Open Male,Male,Christchurch,11:05:49
+112,Brianna Adams,101,11:05:59,Australia,Open Female,Female,Bethungra,11:05:59
+113,Yvette Shaw,148,11:06:12,New Zealand,Open Female,Female,Gisborne,11:06:12
+114,James Mcleod,65,11:07:08,New Zealand,Open Male,Male,Ashburton,11:07:08
+115,Brent Marshall,300,11:07:18,New Zealand,Vet Male,Male,Christchurch,11:07:18
+116,Yohann Bossard,282,11:07:37,France,Vet Male,Male,Rezé,11:07:37
+117,Michael Reid,185,11:08:12,New Zealand,Vet Male,Male,Havelock North,11:08:12
+118,Joe Johansen,166,11:08:55,New Zealand,Vet Male,Male,Auckland,11:08:55
+119,Jim Mcilraith,3,11:09:57,New Zealand,Vet Male,Male,Westport,11:09:57
+120,Rupert Wockner,193,11:10:04,New Zealand,Open Male,Male,Nelson,11:10:04
+121,Josh Canton,295,11:10:05,New Zealand,Open Male,Male,Hope,11:10:05
+122,Billie Marshall,232,11:10:58,New Zealand,Super Vet Female,Female,Wellington,11:10:58
+123,Sam Mckenzie,184,11:11:31,New Zealand,Vet Male,Male,Wellington,11:11:31
+124,Robert Tomkies,209,11:12:54,New Zealand,Open Male,Male,Wellington,11:12:54
+125,Andrew Butler,123,11:15:27,New Zealand,Vet Male,Male,Tauranga,11:15:27
+126,Laura Crossan,36,11:15:27,New Zealand,Open Female,Female,Te Puke,11:15:27
+127,Kristina Anglem,159,11:16:43,New Zealand,Vet Female,Female,Christchurch,11:16:43
+128,Kelly Randall,51,11:19:03,New Zealand,Vet Female,Female,Christchurch,11:19:03
+129,Scott Whitaker,66,11:19:04,New Zealand,Vet Male,Male,Christchurch,11:19:04
+130,Wayne Campbell,181,11:22:23,New Zealand,Super Vet Male,Male,Christchurch,11:22:23
+131,Kim Loane,186,11:23:51,Australia,Super Vet Male,Male,Lane Cove,11:23:51
+132,Fahd Hussain,225,11:24:13,New Zealand,Open Male,Male,Auckland,11:24:13
+133,David Spencer,81,11:24:26,Australia,Open Male,Male,BOKARINA,11:24:26
+134,Andie Lowry,281,11:25:55,New Zealand,Vet Female,Female,Queenstown,11:25:55
+135,Birte Kleinloog,142,11:26:22,New Zealand,Vet Female,Female,Nelson,11:26:22
+136,Rhys Hogg,41,11:26:25,New Zealand,Vet Male,Male,Auckland,11:26:25
+137,Vicky Havill,305,11:27:25,New Zealand,Open Female,Female,Christchurch,11:27:25
+138,Christine McKinlay,29,11:27:30,New Zealand,Vet Female,Female,Greymouth,11:27:30
+139,Megan Hinton,44,11:29:43,New Zealand,Vet Female,Female,Rolleston,11:29:43
+140,Ian Dawson,131,11:30:13,Australia,Vet Male,Male,Canberra,11:30:13
+141,Joshua Reynolds,91,11:32:05,New Zealand,Vet Male,Male,Westport,11:32:05
+142,Nick Keen,220,11:33:14,New Zealand,Vet Male,Male,Westport,11:33:14
+143,Simon Hoar,194,11:34:21,New Zealand,Vet Male,Male,Wellington,11:34:21
+144,Emma Tanzer,112,11:37:00,Australia,Vet Female,Female,VISTA,11:37:00
+145,Cath Casey,279,11:37:17,New Zealand,Vet Female,Female,Westport,11:37:17
+146,Frances Mills,62,11:40:00,New Zealand,Vet Female,Female,Peel Forest,11:40:00
+147,Craig Adams,111,11:40:15,New Zealand,Open Male,Male,Westport,11:40:15
+148,Mark Ford,259,11:40:24,New Zealand,Vet Male,Male,Christchurch,11:40:24
+149,John Verney,293,11:40:43,New Zealand,Vet Male,Male,Oxford,11:40:43
+150,Dave Fogg,298,11:42:21,Australia,Super Vet Male,Male,Quorrobolong,11:42:21
+151,Ben Lamb,32,11:42:46,New Zealand,Vet Male,Male,Christchurch,11:42:46
+152,Josh Lamb,47,11:42:46,New Zealand,Open Male,Male,Christchurch,11:42:46
+153,Josh Lee,74,11:44:17,New Zealand,Open Male,Male,Wellington,11:44:17
+154,Amy Greaves,263,11:44:36,United Kingdom,Open Female,Female,Rode,11:44:36
+155,John Hind,38,11:44:40,New Zealand,Super Vet Male,Male,Taupo,11:44:40
+156,Jennifer Hancock,43,11:45:42,New Zealand,Open Female,Female,Te Miro,11:45:42
+157,Mikayla Sweetman,132,11:48:39,New Zealand,Open Female,Female,Greymouth,11:48:39
+158,Graham Hazelwood,214,11:50:05,Australia,Super Vet Male,Male,Runaway Bay,11:50:05
+159,Paul Sharwood,150,11:50:05,Australia,Vet Male,Male,Suffolk Park,11:50:05
+160,Phil Richards,198,11:52:48,New Zealand,Vet Male,Male,Coatesville,11:52:48
+161,Janine Couchman,168,11:57:17,New Zealand,Vet Female,Female,Havelock North,11:57:17
+162,David Porter,31,11:57:21,New Zealand,Vet Male,Male,Hamilton,11:57:21
+163,Sarah Manders,280,11:58:56,New Zealand,Vet Female,Female,Tokoroa,11:58:56
+164,Jared Maxted,285,11:58:56,New Zealand,Open Male,Male,Waihi Beach,11:58:56
+165,Stephanie Barker,222,12:03:03,New Zealand,Vet Female,Female,Nelson,12:03:03
+166,Kane Brisco,7,12:04:02,New Zealand,Open Male,Male,Inglewood,12:04:02
+167,Chris Gates,147,12:04:23,New Zealand,Super Vet Male,Male,Nelson,12:04:23
+168,Hayley Armstrong,236,12:06:25,New Zealand,Vet Female,Female,New Plymouth,12:06:25
+169,Tania Don,84,12:06:40,New Zealand,Open Female,Female,Wellington,12:06:40
+170,Rudin-Maria Zerfas,239,12:08:33,New Zealand,Open Female,Female,Nelson,12:08:33
+171,Jared Smith,157,12:08:38,New Zealand,Vet Male,Male,Westport,12:08:38
+172,Johnny Davison,266,12:09:56,New Zealand,Vet Male,Male,Clevedon,12:09:56
+173,Dan Simmons,23,12:10:20,Australia,Open Male,Male,Sydney,12:10:20
+174,Jamie Stewart,245,12:10:33,New Zealand,Vet Male,Male,Christchurch,12:10:33
+175,Kirstin Foley,18,12:12:33,New Zealand,Vet Female,Female,New Plymouth,12:12:33
+176,Nathan Foley,19,12:12:33,New Zealand,Vet Male,Male,New Plymouth,12:12:33
+177,Robin Podevyn,306,12:14:00,Belgium,Vet Male,Male,Affligem,12:14:00
+178,Mette Christensen,154,12:14:45,New Zealand,Vet Female,Female,Cambridge,12:14:45
+179,Jodie Nicholls,54,12:16:12,Australia,Vet Female,Female,Camden,12:16:12
+180,Gordon Ricketts,93,12:20:38,New Zealand,Super Vet Male,Male,Westport,12:20:38
+181,Benjamin Wakeling,262,12:20:44,United Kingdom,Open Male,Male,Frome,12:20:44
+182,Toby Nielsen,273,12:24:23,New Zealand,Super Vet Male,Male,Christchurch,12:24:23
+183,Michael Tagell,94,12:26:23,Australia,Super Vet Male,Male,Glandore,12:26:23
+184,Helena Kirkham,90,12:29:11,New Zealand,Vet Female,Female,Hamilton,12:29:11
+185,Tatsuru Ito,230,12:29:44,New Zealand,Super Vet Male,Male,Auckland,12:29:44
+186,Tanya Langhorne,105,12:30:41,Australia,Vet Female,Female,Indooroopilly,12:30:41
+187,Christina Needham,79,12:32:01,New Zealand,Vet Female,Female,Paraparaumu,12:32:01
+188,Tracey McMillan,57,12:32:01,New Zealand,Vet Female,Female,Auckland,12:32:01
+189,Steven Franc,37,12:32:04,New Zealand,Open Male,Male,Woodend,12:32:04
+190,Karen Elliott,179,12:32:04,New Zealand,Vet Female,Female,Christchurch,12:32:04
+191,Darryl Roughan,275,12:32:31,New Zealand,Vet Male,Male,Karamea,12:32:31
+192,Erin Wansbrough,191,12:33:28,New Zealand,Vet Female,Female,Hamilton,12:33:28
+193,Ben Ashton,151,12:33:29,Australia,Vet Male,Male,Gosford,12:33:29
+194,Stacey Coleman,162,12:38:26,New Zealand,Open Female,Female,Tahawai,12:38:26
+195,Melissa Burnett,265,12:38:27,New Zealand,Open Female,Female,Westport,12:38:27
+196,Tracey Whitford,188,12:39:18,New Zealand,Vet Female,Female,Taupo,12:39:18
+197,Dean Harvey,173,12:42:00,New Zealand,Open Male,Male,Nelson,12:42:00
+198,Amanda Gibson,33,12:42:04,New Zealand,Vet Female,Female,Nelson,12:42:04
+199,Kieran Read,12,12:51:59,New Zealand,Open Male,Male,Christchurch,12:51:59
+200,Julian Procaccini,61,12:53:34,New Zealand,Open Male,Male,Auckland,12:53:34
+201,Chris Haar,52,12:53:35,New Zealand,Vet Male,Male,Auckland,12:53:35
+202,Toni Charles,216,12:56:36,New Zealand,Vet Female,Female,Nelson,12:56:36
+203,Miriam Clark,219,12:56:36,New Zealand,Vet Female,Female,Nelson,12:56:36
+204,Stephen Adams,46,12:58:06,New Zealand,Vet Male,Male,Tamahere,12:58:06
+205,Jim Jones,141,12:58:15,New Zealand,Super Vet Male,Male,Wellington,12:58:15
+206,Shelley Dorey,45,13:00:49,Australia,Vet Female,Female,Hackett,13:00:49
+207,Paul Thoroughgood,137,13:00:51,New Zealand,Super Vet Male,Male,Lincoln,13:00:51
+208,Rachel Whitcombe,55,13:00:51,New Zealand,Open Female,Female,R D 1 Dobson,13:00:51
+209,David Mortimer,144,13:01:42,New Zealand,Super Vet Male,Male,Christchurch,13:01:42
+210,Claire Sims,30,13:01:45,Australia,Open Female,Female,Netherby,13:01:45
+211,Sharon Donoghue,63,13:02:33,Australia,Vet Female,Female,Ballina,13:02:33
+212,Angela Sanderson,206,13:04:05,Australia,Vet Female,Female,Adelaide,13:04:05
+213,James Dempster,182,13:05:02,New Zealand,Vet Male,Male,Waikouaiti,13:05:02
+214,Emily Stonehouse,155,13:07:07,New Zealand,Open Female,Female,Wanaka,13:07:07
+215,Jeremy Bray,116,13:07:18,New Zealand,Vet Male,Male,Lower Hutt,13:07:18
+216,Raechel Keepa,250,13:07:19,New Zealand,Vet Female,Female,Christchurch,13:07:19
+217,Tara Woodcock,229,13:09:17,Australia,Vet Female,Female,Sunshine Coast,13:09:17
+218,Mark Cornell,195,13:10:15,New Zealand,Super Vet Male,Male,Christchurch,13:10:15
+219,Bill Emmens,169,13:10:42,New Zealand,Vet Male,Male,Lower Hutt,13:10:42
+220,Sharyn Morin,125,13:11:20,New Zealand,Vet Female,Female,Lower Hutt,13:11:20
+221,Ben Hyde,170,13:11:41,New Zealand,Open Male,Male,westport,13:11:41
+222,Tania Gover,218,13:12:27,Australia,Vet Female,Female,Sunshine Coast,13:12:27
+223,Rowan Pollock,138,13:13:36,New Zealand,Vet Female,Female,Christchurch,13:13:36
+224,Brent Oldham,50,13:15:50,New Zealand,Super Vet Male,Male,Charleston,13:15:50
+225,Sarah Kearns,49,13:15:50,New Zealand,Vet Female,Female,Westport,13:15:50
+226,Annemieke Lewis,249,13:16:48,New Zealand,Vet Female,Female,Richmond,13:16:48
+227,Paulette Birchfield,5,13:16:50,New Zealand,Vet Female,Female,Greymouth,13:16:50
+228,David Riddell,127,13:17:24,New Zealand,Super Vet Male,Male,Nelson,13:17:24
+229,Matthew Northwood,271,13:17:25,New Zealand,Open Male,Male,Auckland,13:17:25
+230,Tim Richards,78,13:19:32,New Zealand,Vet Male,Male,Auckland,13:19:32
+231,Ricky Hull,176,13:20:57,New Zealand,Open Female,Female,Timaru,13:20:57
+232,Tim Saywell,134,13:25:40,New Zealand,Vet Male,Male,Geraldine,13:25:40
+233,Joseph Milich,16,13:25:54,New Zealand,Super Vet Male,Male,Auckland,13:25:54
+234,Sarah Mather,64,13:29:02,New Zealand,Vet Female,Female,Nelson,13:29:02
+235,Barbara Nieh,145,13:29:29,New Zealand,Vet Female,Female,Christchurch,13:29:29
+236,Jo Hicks-Beach,246,13:30:27,New Zealand,Vet Female,Female,Queenstown,13:30:27
+237,Kirstin Brown,103,13:31:13,New Zealand,Vet Female,Female,Lyttelton,13:31:13
+238,Sheree Lavender,203,13:31:57,New Zealand,Vet Female,Female,Nelson,13:31:57
+239,Yvonne Cohen,190,13:32:50,Australia,Vet Female,Female,Glen Waverley,13:32:50
+240,Mike Hill,124,13:34:16,Australia,Super Vet Male,Male,Adelaide,13:34:16
+241,Matthew Whittaker,96,13:48:02,New Zealand,Super Vet Male,Male,Paekakariki,13:48:02
+242,Alan Aitchison,8,13:51:38,New Zealand,Vet Male,Male,Christchurch,13:51:38
+243,Nicholas Rowe,99,13:52:26,New Zealand,Vet Male,Male,Mangakino,13:52:26
+244,Jo Sims,97,13:53:41,New Zealand,Vet Female,Female,Auckland,13:53:41
+245,Michelle Brigham,140,13:56:58,Australia,Vet Female,Female,Keswick,13:56:58
+246,Kate Corner,113,13:56:58,Australia,Vet Female,Female,Adelaide,13:56:58
+247,Scott Komarinski,87,13:58:11,United States,Vet Male,Male,Swarthmore,13:58:11
+248,Allen Komarinski,102,13:58:11,New Zealand,Vet Male,Male,Auckland,13:58:11
+249,Derrick Komarinski,69,13:58:11,United States,Vet Male,Male,Scotia,13:58:11
+250,Keith Saulsbury,255,13:58:13,New Zealand,Super Vet Male,Male,Christchurch,13:58:13
+251,Natalie Kay,72,13:58:37,New Zealand,Open Female,Female,Auckland,13:58:37
+252,Bimbi Gray,77,14:01:15,Australia,Vet Female,Female,Lismore,14:01:15
+253,Sarah Dempster,183,14:02:19,New Zealand,Vet Female,Female,Waikouaiti,14:02:19
+254,Gina Healey,252,14:19:38,New Zealand,Open Female,Female,Richmond,14:19:38
+255,Nicky Francis,251,14:19:39,New Zealand,Vet Female,Female,Nelson,14:19:39
+256,Ziad Rahman,135,14:22:20,New Zealand,Open Male,Male,Auckland,14:22:20
+257,Mohammed Dragh,153,14:22:23,New Zealand,Open Male,Male,Auckland,14:22:23
+258,Kate Dobbie,224,14:22:28,New Zealand,Open Female,Female,Haast,14:22:28
+259,Jo Demmler,68,14:22:30,Australia,Vet Female,Female,Adelaide,14:22:30
+260,Gareth Clendinning,21,14:27:23,New Zealand,Open Male,Male,Lyttelton,14:27:23
+261,Tim Giles,177,14:27:24,New Zealand,Open Male,Male,Christchurch,14:27:24
+262,Gerry Fitzgerald,149,14:38:25,New Zealand,Super Vet Male,Male,Auckland,14:38:25
+263,Catherine O'Shaughnessy,247,14:43:41,New Zealand,Vet Female,Female,Wellington,14:43:41
+264,Josh McAtamney,139,14:53:04,New Zealand,Open Male,Male,Ashburton,14:53:04
+265,Colin Little,180,14:54:22,New Zealand,Vet Male,Male,Taupo,14:54:22
+266,Heather Park,95,14:54:57,Australia,Super Vet Female,Female,Gold Coast,14:54:57

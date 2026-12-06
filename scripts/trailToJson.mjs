@@ -39,6 +39,9 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { normalizeCat } from './normalizeCats.mjs';
 import { TRAIL_EVENT_FAMILIES, trailResultsFile } from '../src/data/trailEvents.mjs';
+import { readOldGhostPdf } from './lib/oldGhostPdf.mjs';
+
+const PDF_READERS = { oldGhost: readOldGhostPdf };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, '..');
@@ -124,7 +127,15 @@ function convertCourse(family, edition, ci) {
     process.exit(1);
   }
 
-  const table = parseCsv(fs.readFileSync(srcFile, 'utf8'));
+  // A PDF source names its reader; the reader returns the table a CSV would.
+  let table;
+  if (ci.pdfReader) {
+    const reader = PDF_READERS[ci.pdfReader];
+    if (!reader) { console.error(`❌  Unknown pdfReader "${ci.pdfReader}" for ${srcFile}`); process.exit(1); }
+    table = reader(srcFile);
+  } else {
+    table = parseCsv(fs.readFileSync(srcFile, 'utf8'));
+  }
   if (table.length < 2) {
     console.error(`❌  ${path.basename(srcFile)}: no data rows parsed`);
     process.exit(1);
@@ -161,11 +172,13 @@ function convertCourse(family, edition, ci) {
       if (clean(cells[iDate]) !== ci.sourceDate) continue;
       dateRows++;
     }
-    const posRaw = clean(cells[iPos]);
+    // "T41": a tie, sharing 41st (Old Ghost 2018–19).
+    const posRaw = clean(cells[iPos]).replace(/^T(?=\d+$)/, '');
     const pos = parseInt(posRaw, 10);
     if (!pos || pos <= 0 || isNaN(pos) || !/^\d+$/.test(posRaw)) { nonFinishers++; continue; }
 
-    const time = clean(cells[iTime]);
+    // Tenths of a second (Old Ghost 2018–19: "07:00:31.6") are truncated, as on road.
+    const time = clean(cells[iTime]).replace(/(:\d\d)\.\d+$/, '$1');
     if (!time.includes(':')) { nonFinishers++; continue; }
     const sec = toSec(time);
     if (sec <= 0) { nonFinishers++; continue; }
@@ -174,7 +187,9 @@ function convertCourse(family, edition, ci) {
     // Category spellings reduced to the band: "Run Male 18-39" (Motatapu 2016),
     // "40-49yrs" (2017–18); a category that only names the gender is Open.
     const catRaw  = (iCat >= 0 ? clean(cells[iCat]) : '')
-      .replace(/^run\s+(?:male|female)\s+/i, '').replace(/\s*yrs$/i, '').replace(/^(?:male|female)$/i, '');
+      .replace(/^run\s+(?:male|female)\s+/i, '').replace(/\s*yrs$/i, '').replace(/^(?:male|female)$/i, '')
+      // Named categories carry the gender as a word ("Open Female", "Veteran Men"); the row's gender says it.
+      .replace(/\s+(?:male|female|men|women)$/i, '');
     const gender  = clean(cells[iGender]);
     if (isRelayRow(catRaw, gender, rawName)) { relayExcluded++; continue; }
     // Walkers ranked among the runners (Motatapu's "Walker" / "Walk" category):
@@ -189,6 +204,12 @@ function convertCourse(family, edition, ci) {
     let ageCat;
     if (/^solo$/i.test(catRaw) || catRaw === '') ageCat = 'Open';
     else if (KNOWN_CAT.test(catRaw)) ageCat = catRaw;
+    // Named categories with no ages printed (Old Ghost: Open / Vet / Super Vet;
+    // from 2025 Open / Masters / Veteran / Super Veteran). Kept by name: the
+    // ages behind them are not in the files, so no band is invented.
+    else if (/^(vet|veteran|super ?vet|super ?veteran|sveteran|masters?)$/i.test(catRaw)) {
+      ageCat = titleCase(catRaw.replace(/^sveteran$/i, 'super veteran'));
+    }
     // Named open-ended bands (Kepler: "Veteran 40+", "Veteran 50+", "Legend 60+").
     else if (/^(veteran|legend|master|masters)\s+\d{2}\s*\+$/i.test(catRaw)) ageCat = catRaw.replace(/^\D+/, '').replace(/\s+/g, '');
     else {

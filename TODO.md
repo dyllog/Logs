@@ -114,6 +114,11 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       road); 2018's 8th (3:40:05) is in the Walker category and goes with them.
       Distances drafted at 42 km (marathon) and 51 km (ultra).
 
+- [ ] **Old Ghost Ultra:** 2022 — held, cancelled or missing (nothing on
+      Drive)? First held 2015 — are there 2015 results? Categories carry no
+      ages (Open / Vet / Super Vet; Masters added 2025): what ages are they?
+      Distance drafted at 85 km.
+
 ## 3. Data you'll supply later
 - [x] Taupō 2026 (all distances) — ingested from Drive: 535 / 2,040 / 1,031 /
       426 finishers (the "Marathon" file is the all-contest export; filtered).
@@ -160,8 +165,8 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 ## 6. Google Drive archive
 - [ ] Inventory the Drive folder (30+ race folders, hundreds of CSVs) against
       `Race Files/` — races in Drive but not the site include
-      Old Ghost, Shotover, Northburn, Crater Rim, Race Tekapo, Ring of Fire,
-      WUU2K, Taupō Ultra. Kepler done (1988–2025); Motatapu done 2016–2026
+      Shotover, Northburn, Crater Rim, Race Tekapo, Ring of Fire, WUU2K,
+      Taupō Ultra. Kepler done (1988–2025); Old Ghost done (2016–2026); Motatapu done 2016–2026
       (CSVs) — its 2005–2015 PDFs are still to do (see the question in §2). (Road races all done:
       South Island Half, Nelson, North Shore and Kaikōura added.)
 - [ ] Agree the archive layout (see proposal in chat 2026-12-06), then sync.

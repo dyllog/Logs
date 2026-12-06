@@ -663,3 +663,38 @@ fcfd3f3a…8a575d0c  2024/Motatapu Ultra Results - 2024.csv      (Drive 1S_0Oeat
   (2005, 2010 checked) are unranked lists sorted by surname, mountain bike
   first, with categories that don't match the names ("Bike Open Female …
   Blackhurst Darren") — the columns look scrambled. See TODO.
+
+### Old Ghost Ultra — 2016–2021, 2023–2026
+
+From Drive's Old Ghost "Race Data" folder (`1A3Urg728MyjCbA4sg4SiGVkIjNXvL7J-`).
+CSVs for 2018 on; 2016 and 2017 only as "All Results" PDFs. Copied unchanged
+under `{year}/`. (The folder also has All Results PDFs for 2020–2026, which
+duplicate the CSVs and are not used.)
+
+```
+90da6ad8…26bb8283  2016/All Results - 2016.pdf   (Drive 1jTYXLUqylP5OPt5UzQ9WQoEWEWC3HA-U)
+4eb7687e…5d65214a  2017/All Results - 2017.pdf   (Drive 1di-YIIAmrAi4qItDBQsvhMRvV_RTs0JR)
+13e68a27…21f0d3f3  2018/OGU Results - 2018.csv   (Drive 1rvtieKLyxqMee_50XmNCQF7U6EZF0NG0)
+985522e1…b7251078  2019/OGU Results - 2019.csv   (Drive 1z--zQyqLk09d6vtEm07U4M-YHdqOscee)
+271f52fe…b7ccf5d6  2020/OGU Results - 2020.csv   (Drive 11j6uiL9dDdsR1oPZG44ybd30JI8nX9gr)
+65838f42…33d58fb7  2021/OGU Results - 2021.csv   (Drive 1pE2y6Is-pArtdkZ9GBD4mv3e9PAZbv6t)
+2509f471…5557ff2c  2023/OGU Results - 2023.csv   (Drive 15kj9-MQ8JRtLmaWZrmo6UguJ2EiX1vcL)
+ce021343…c74f07f9  2024/OGU Results - 2024.csv   (Drive 1Uc956eidx_4_YqLcgV92omaA7rHlFlkM)
+d501c93d…97744735  2025/OGU Results - 2025.csv   (Drive 1ZD_B_JxMqnkm-rt5WjiiHgNpTODIxb1q)
+7a984157…99115ed7  2026/OGU Results - 2026.csv   (Drive 1x2lnh38DCaUJpbNkhHIWJQStHIiIDKSN)
+```
+
+- **2016–2017 PDFs** (`scripts/lib/oldGhostPdf.mjs`): split-timing reports
+  grouped by category, each row ending Overall place · Overall time ·
+  Category place. The overall place is taken; rows are put back in overall
+  order. DNF and the 2016 relay section are excluded. 2016's 1st is shared by
+  Ruby Muir and Ben Aynsley (7:53:21; there is no 2nd), and the relay team
+  shared 20th (there is no 21st individual). 2017 prints "=" on six shared
+  places.
+- **2018–2019 CSVs:** times in tenths ("07:00:31.6"), truncated to seconds
+  as on road. Shared places print as "T41"; read as 41.
+- **Categories** have no ages: Open / Vet / Super Vet to 2024; Open /
+  Masters / Veteran / Super Veteran ("SVeteran" in 2026) from 2025. Kept by
+  name — no band is invented.
+- **Time vs Gun Time** (2020 on) are identical in every row.
+- 2022: no file on Drive.
