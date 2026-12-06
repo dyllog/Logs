@@ -116,6 +116,12 @@ export const ROAD_EVENTS = {
   // net, which positions do not follow. Half marathon held for 2026 only.
   "kirikiriroa-mar":  { label: "Kirikiriroa Marathon",   raceSlug: "kirikiriroa-marathon",              dist: "42.2 km", distId: "mar" },
   "kirikiriroa-half": { label: "Kirikiriroa Half",       raceSlug: "kirikiriroa-marathon",              dist: "21.1 km", distId: "half" },
+
+  // Buller Gorge: 10 km held for 2023 only (from the all-event file); 2024-26
+  // 10 km results exist at the timing providers but are not yet in the archive.
+  "buller-mar":       { label: "Buller Gorge Marathon",  raceSlug: "buller-gorge-marathon",             dist: "42.2 km", distId: "mar" },
+  "buller-half":      { label: "Buller Gorge Half",      raceSlug: "buller-gorge-marathon",             dist: "21.1 km", distId: "half" },
+  "buller-10k":       { label: "Buller Gorge 10k",       raceSlug: "buller-gorge-marathon",             dist: "10 km",   distId: "10k" },
 };
 
 /**
