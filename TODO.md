@@ -37,6 +37,8 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 - [x] **North Shore Marathon (new race, from Drive)** — 2007 half & 10 km (CSV),
       2019 half/quarter/5 km and 2022–25 marathon/half/quarter/5 km (PDF);
       5,221 results; page at `/races/north-shore-marathon`.
+- [x] **Kaikōura Marathon (Whale Run, new race, from Drive)** — half 2019 and
+      2022–25; 416 results; page at `/races/kaikoura-marathon`.
 - [ ] **Dunedin Marathon (new race)** — ~100 MB of PDFs, all with a text layer:
       - Marathon 1979–2025 (no 2020–21)
       - Half 1984–2025
@@ -85,6 +87,8 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 - [ ] **North Shore:** which years 2008–2021 were held, and are there results
       (Drive has nothing for 2008–18 and no 2019 marathon file)? Race page
       details (venue, course, website). Also, is the "quarter marathon" 10.5 km?
+- [ ] **Kaikōura:** Drive has the half only. Are there marathon (or other
+      distance) results? Race page details (course, website).
 - [ ] **South Island Half — three questions.** (a) **Hybrid** (run/walk):
       2023–25 put Hybrid entrants on the one leaderboard with the runners, so
       they're kept; 2017–22 list them as a separate field with its own places,
@@ -142,8 +146,8 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 - [ ] Inventory the Drive folder (30+ race folders, hundreds of CSVs) against
       `Race Files/` — races in Drive but not the site include
       Kepler, Motatapu, Old Ghost, Shotover, Northburn,
-      Crater Rim, Race Tekapo, Ring of Fire, WUU2K,
-      Kaikōura. (South Island Half, Nelson and North Shore done.)
+      Crater Rim, Race Tekapo, Ring of Fire, WUU2K. (Road races all done:
+      South Island Half, Nelson, North Shore and Kaikōura added.)
 - [ ] Agree the archive layout (see proposal in chat 2026-12-06), then sync.
 - [ ] Review the Race Register's Anomalies sheet (~2,100 rows from earlier tooling).
 

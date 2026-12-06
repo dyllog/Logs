@@ -512,3 +512,23 @@ Reader for the PDFs: `scripts/lib/northShorePdf.mjs` (`pdftotext -layout`).
 - 61 entrants are published with a first name only, and are listed in
   incomplete-records.json.
 - The quarter marathon is filed as 10.5 km, as at Cambridge and Whanganui.
+
+### Kaikōura Marathon (Whale Run) — half marathon 2019, 2022–2025
+
+Copied unchanged from Drive (`Kaikōura/Race Data/Half Marathon/…`, folder
+`1BX9j9AAcrZTZFsDe8soz0X25CAbNHlMb`) on 2026-12-06. Full hashes:
+`sha256sum "Race Files/Kaikoura Marathon/"*`.
+
+```
+23538f9b…fa667d4b  Half Results - 2019.csv   (Drive 1uGyQ-Chgjf0vtH1i9AAr-7qgJ2DKe8bu)
+b70e4040…5606e27d  Half Results - 2022.csv   (Drive 1ETBb0jpzEbKz9El_xOwYHelBPRjit3I7)
+094b427b…e2883c24  Half Results - 2023.csv   (Drive 150vDx4aKcBbTG9CAsjRss4TVG1In4UYy)
+bdef8ded…70c517cf  Half Results - 2024.csv   (Drive 1lMVMkRKPI_kb2I8D1shsBANnE2X1jvbY)
+f61dec7f…172e078e  Half Results - 2025.csv   (Drive 1nXZ0vT-9TtTW8VXwrWISGkvjhSHxE82r)
+```
+
+- **2019:** ordinal places ("1st"), no gender column. Categories "M 19-39",
+  "F 40-99", "M  0-18" give the gender; the open "40-99" band is stored as 40+.
+- **2022–2025:** Position, Bib, Time (to tenths, truncated), Category, Gender,
+  Age. 2025's categories read "17 to 39" and are written as a range.
+- Only the half marathon is in Drive; the marathon is a coverage gap.
