@@ -239,7 +239,17 @@ function RoadRaceProfile() {
                 {active.distLabel} records not yet archived.
               </div>
             </div>
-          ) : recordM && recordW && (
+          ) : !(recordM && recordW) ? (
+            // Records are authored per race, not derived: the fastest time in
+            // the archive is only the course record if the archive holds every
+            // edition on the current course. Until that is confirmed, say so
+            // rather than render an empty section under a "current marks" title.
+            <div style={{ padding: '64px 0', borderTop: '0.5px solid var(--rule)', borderBottom: '0.5px solid var(--rule)' }}>
+              <div className="dimmed" style={{ fontSize: 13, textAlign: 'center' }}>
+                {active.distLabel} course records not yet confirmed.
+              </div>
+            </div>
+          ) : (
             <div className="card-dark">
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0, marginTop: 8 }}>
                 {([['Men · Open', recordM], ['Women · Open', recordW]] as [string, typeof recordM][]).map(([label, rec], col) => (
