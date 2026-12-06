@@ -29,7 +29,7 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { normalizeCat } from './normalizeCats.mjs';
 import { splitByHeading, describeSplit } from './lib/splitMultiEvent.mjs';
-import { pdfLines, taupoHeadingOf, resolveTaupoHeading, parseTaupoRow } from './lib/taupoPdf.mjs';
+import { pdfLines, taupoHeadingOf, resolveTaupoHeading, parseTaupoRow, repairTruncatedPositions } from './lib/taupoPdf.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT     = path.resolve(__dirname, '..');
@@ -834,6 +834,11 @@ function convertFamily(famKey) {
 
         const table = tables.find(x => x.distKey === take.distKey);
         if (!table) { warn(`${family.pdf.file(year)}: no "${take.distKey}" table`); continue; }
+
+        // Positions past 999 are truncated in the PDF's text layer — see
+        // repairTruncatedPositions. Done before anything keys on r.pos.
+        const restored = repairTruncatedPositions(table.rows, `${family.pdf.file(year)} [${take.distKey}]`);
+        if (restored) console.log(`  ${year}: ${restored} position(s) past 999 restored from row order (the PDF prints three digits)`);
 
         const incomplete = [];
         const rows = table.rows.map(r => {
