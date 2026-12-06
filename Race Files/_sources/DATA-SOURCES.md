@@ -698,3 +698,26 @@ d501c93d…97744735  2025/OGU Results - 2025.csv   (Drive 1ZD_B_JxMqnkm-rt5WjiiH
   name — no band is invented.
 - **Time vs Gun Time** (2020 on) are identical in every row.
 - 2022: no file on Drive.
+
+### Northburn 100 — copied, not ingested
+
+From Drive's Northburn "Race Data" folder (`1gGp0bjjCdq2k6P7owTeHUk3mEEKhUiVE`).
+All seven files are here unchanged; none is ingested yet (see TODO §2).
+
+```
+139505b7…93ea46cf  2015/50K Results - 2015.csv   (Drive 1rFc5uzHcZdwr0V15LwozLHXNqKrh4apq)
+0badc2ca…6302f58f  2015/Half Results - 2015.csv  (Drive 118CGnJTQ9XVDAOYbdoYoxf6GDOMWlQJe)
+07aceda4…c7693914  2016/Half Results - 2016.csv  (Drive 1s9Sd-EMPMpqUpgIJwPJSLimQ1xIHDof6)
+86ad28e7…ef396389  2021/All Results - 2021.pdf   (Drive 11WfNrpi202nOUiaKjWPgZjNtVSt97xey)
+46a0a53e…66bd8623  2022/All Results - 2022.pdf   (Drive 1RVMwsvkcMt0laxmaoDMIZRmJK4NmF1l1)
+85ef05b8…d28b4899  2024/All Results - 2024.xlsx  (Drive 1fs50xubcO1_s6suG59F7k00ezVNO4NHZ)
+38f08fb1…77ae7877  2026/All Results - 2026.xlsx  (Drive 1afXY_DCJtpw9HGdRU3X-DCAFsmE6OktE)
+```
+
+- 2015–2016 CSVs: Position · Name · Bib · Time (tenths) · Category; the
+  category carries the distance ("50km - 40-49yrs", "Half 18 - 39yrs") and,
+  from 2016, a gender letter ("M 35-49yrs"); 2015 has no gender.
+- 2024 and 2026 xlsx: conversions of the timer's PDF, one sheet, each event
+  headed "100 km 23rd March 2024 - Overall" etc. The Age column is filled on
+  some rows only, so the later columns shift; names carry stray text ("Matthew
+  Gummer 2").
