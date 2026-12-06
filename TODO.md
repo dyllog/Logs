@@ -127,6 +127,12 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
       100 km, 50 km, marathon, half, 10 km). Copied to `Race Files/Northburn
       100/`, not ingested. Is there a better source (the timer's own pages)?
 
+- [ ] **Ring of Fire:** 2023's PDF is raceresult's "LIVE" list printed
+      1 April 2023 at 10:44 — final or a mid-event snapshot? If final, its 73 km
+      and 50 km can be read (overall ranks printed). 2026's PDF (100 km, 60 km)
+      has category places only: derive overall from time, or leave it out?
+      Nothing on Drive for 2020–22 or 2024–25. 70K→72K drafted as one lineage.
+
 - [ ] **WUU2K:** nothing on Drive for 2020 or 2023–2025 — held, cancelled, or
       missing? 2021 has only the 21K (was it the only race that year?). 2016's
       PDF has separate women's and men's tables with no overall place: derive
@@ -191,8 +197,8 @@ For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 ## 6. Google Drive archive
 - [ ] Inventory the Drive folder (30+ race folders, hundreds of CSVs) against
       `Race Files/` — races in Drive but not the site include
-      Shotover, Ring of Fire, Taupō Ultra (Northburn
-      parked, see §2). WUU2K done (2017–2026); Race Tekapo done (2022–2025); Crater Rim done (2017–2025); Kepler done (1988–2025); Old Ghost done (2016–2026); Motatapu done 2016–2026
+      Shotover, Taupō Ultra (Northburn
+      parked, see §2). WUU2K done (2017–2026); Ring of Fire done (2018–19 CSVs); Race Tekapo done (2022–2025); Crater Rim done (2017–2025); Kepler done (1988–2025); Old Ghost done (2016–2026); Motatapu done 2016–2026
       (CSVs) — its 2005–2015 PDFs are still to do (see the question in §2). (Road races all done:
       South Island Half, Nelson, North Shore and Kaikōura added.)
 - [ ] Agree the archive layout (see proposal in chat 2026-12-06), then sync.

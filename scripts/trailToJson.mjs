@@ -188,7 +188,7 @@ function convertCourse(family, edition, ci) {
     // Category spellings reduced to the band: "Run Male 18-39" (Motatapu 2016),
     // "40-49yrs" (2017–18); a category that only names the gender is Open.
     const catRaw  = (iCat >= 0 ? clean(cells[iCat]) : '')
-      .replace(/^(?:run\s+)?(?:male|female)\s+/i, '').replace(/\s*yrs$/i, '').replace(/^(?:male|female|all ages)$/i, '')
+      .replace(/^(?:run\s+)?(?:male|female)\s+/i, '').replace(/\s*(?:yrs|years)$/i, '').replace(/\s+plus$/i, '+').replace(/^(?:male|female|all ages)$/i, '')
       // Named categories carry the gender as a word ("Open Female", "Veteran Men"); the row's gender says it.
       .replace(/\s+(?:male|female|men|women)$/i, '')
       // "-": no category given (WUU2K).
