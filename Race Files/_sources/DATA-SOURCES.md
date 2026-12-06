@@ -555,3 +555,66 @@ bcda6c27…67248b93  Half Results - 2026.csv      (Drive 1OztlD3f-O6i-lV2jTxU0PR
 - RaceTime ranks non-finishers after the finishers, by furthest split; rows
   whose Last Split is not "Finish" are non-finishers. Finishers: marathon 535,
   half 2,040, 10 km 1,031, 5 km 426, matching the trial conversion.
+
+### Kepler Challenge — first trail race from Drive (1988–2025)
+
+From Drive's Kepler "Race Data" folder (`1CI_woYQKPHZbZsFmDxkZM6B1JGKz4sG8`):
+the organisers' two combined all-years exports, and per-year Challenge and
+Grunt files from 2014 (subfolders Challenge `1YuJutkvaNz0HLYAzMtUj3_qUqUMlyHHe`,
+Grunt `1rP_2-pXuP5UQPpGEM7VrNCQeeBYrkgNr`). Copied unchanged; the per-year
+files go under `{year}/` with their Drive names, the combined files under
+`_combined/`. Drive's "normalised" copies were not used (they drop Nationality).
+
+```
+57dbd970…86bd4402  _combined/All Results - 1988-2007.csv  (Drive 14rL8TN_LAQdI00DnRGzOKC-Bpaujzvj9)
+11a5f3d1…215f8270  _combined/All Results - 2008-2021.csv  (Drive 1JKpi3k2g097BV8BKbERnsC1M3kG6v7Bk)
+6d3013b6…2b63d3d8  2014/Challenge Results - 2014.csv       (Drive 1Wu107D-brNpafPx8OCiK8RouP7rsuomP)
+9b4a20b4…0790f6ec  2014/Grunt Results - 2014.csv           (Drive 1bNAh1rmJdUAAiEC-8y65_MntB_YasvuN)
+3ae6a111…020b89c0  2015/Challenge Results - 2015.csv       (Drive 1x1rzrGc0wVWdRzelc-8kFPjujuJv1cWg)
+0eacb8ad…00ddb7e6  2015/Grunt Results - 2015.csv           (Drive 1xrtoEwXmZC4oehQ6I8j8TmZqZE6bUZUR)
+694c22ec…b078c2e9  2016/Challenge Results - 2016.csv       (Drive 170YcbcaFEgSt33kyDpFqSr4r1LJBfd1y)
+b8ff10c5…a38a679a  2016/Grunt Results - 2016.csv           (Drive 1dDVbYoxK6vyeYNwvImNuQ_Da65PIyKGt)
+b361c822…917b465e  2017/Challenge Results - 2017.csv       (Drive 1zjIqvK_4j01kMYJIl6XBPLisvyYsHuq8)
+f0e068ba…921891ab  2017/Grunt Results - 2017.csv           (Drive 1TGQLyhC0ulZ3fEPvUe3rCFrulPmh-B0P)
+f979840f…5cf8d722  2018/Challenge Results - 2018.csv       (Drive 1mJXukHxgY2f-DrT1AJv5e8S7iTOiITot)
+8e28cf90…9e1e92fe  2018/Grunt Results - 2018.csv           (Drive 1zSs2CJwPD8MvrVnIEwQCeFFr9u1CVNM2)
+c7c900d1…4b5b2ec8  2019/Challenge Results - 2019.csv       (Drive 1b2UvIuuCPkTErfNGAtb_PUQl0bVCE_7l)
+216b075f…c52a2c10  2019/Grunt Results - 2019.csv           (Drive 18wB0aoCky3xBQ5IONPE6SuoJBZnWU2nV)
+18624ed0…501eed78  2020/Challenge Results - 2020.csv       (Drive 1MuhQBd1vYT3S-s0I7JTh1_mfvGrGxOpn)
+e52fa09e…08f275e6  2020/Grunt Results - 2020.csv           (Drive 1Tzt7o5KJcgHQji7CXWY371juGloEwXlH)
+0f2cdcf9…26b96621  2021/Challenge Results - 2021 2022.csv  (Drive 1xmvpwVvW7YyUAfYxCyVA_eOMq5oPBycU)
+d94192eb…4233433a  2021/Grunt Results - 2021 2022.csv      (Drive 1piD_vWFc2WhJyg46_g5aVttCDopYKa6z)
+9faf1295…24a960fb  2022/Challenge Results - 2022.csv       (Drive 1UyjxJXEjMXa0egvBxJPewgj5o0-tP11h)
+fff49141…0367b46e  2022/Grunt Results - 2022.csv           (Drive 1v27vFFDliVLygaZv9r4WjtypzzgO93XL)
+6c5ca88d…93afc16f  2023/Challenge Results - 2023.csv       (Drive 1Ev1mH5Lu_qYw5giP6SDAiI58_-mb5-wq)
+cf684f31…ab7a5386  2023/Grunt Results - 2023.csv           (Drive 1pJ4n90_EYAlNtSYUFP0wYV5wU-o8mhKT)
+e0a74b1a…bbbc436c  2024/Challenge Results - 2024.csv       (Drive 1ANX7pxCMa6q4SX8okVwuOXnYBX4sBGL2)
+606f4266…2e189153  2024/Grunt Results - 2024.csv           (Drive 1fmI_Ze0emt5VScn3dMj-JE6kpo7Bz3Vk)
+0f314277…e839ba53  2025/Challenge Results - 2025.csv       (Drive 1XJyaTAKM1AQPhYrDrkWATdhSsy7894YB)
+d2a09694…4867aa35  2025/Grunt Results - 2025.csv           (Drive 12tR-7kzr2_rx7cxV-5AoC90lkbBxhNm-)
+```
+
+- **Combined exports (1988–2013 used):** FirstName · LastName · Gender · City ·
+  [BibNo] · Category · Date · Time · Overall. One row per entrant, all years;
+  the converter takes one edition by its race Date. No age categories (the
+  2008–21 file puts "Kepler Challenge" in Category), so these years are all
+  Open. Bibs from 2008 only. Places run 1..n in every year; DNF/DNS rows
+  (time "DNF") are numbered after the finishers and skipped. They hold the
+  Challenge only — no Grunt before 2014.
+- **Per-year files (2014 on):** Position · Name · Bib · Time · [Nationality] ·
+  Category · … · [Run]. Categories Open / Veteran 40+ / Veteran 50+ / Legend
+  60+ are stored as Open / 40+ / 50+ / 60+. Where both sources cover a year
+  (2014–2021), the finisher counts agree; winners' times agree except 2017
+  (4:49:59 per-year, 4:50:00 combined). The per-year files are used.
+- **2021** was run on 15 January 2022; Drive's files say "2021 2022". Archived
+  as the 2021 edition.
+- **2024 Challenge:** Drive's download first returned the 2025 file under the
+  2024 file's id (16,523 bytes against Drive's 27,790). Re-downloaded; the
+  hash above is the correct 27,790-byte file.
+- **2025 Challenge** stops at 300th (9:19:26), with no DNF rows and no final
+  newline — probably truncated when it was saved. Taken as it stands.
+- **Alternate course (assumed):** 2004, 2019 and 2020 Challenge winners and
+  medians are far faster than the course record (Martin Dent 4:33:37, 2013)
+  and the usual ~8:20 median, so these years are marked as the bad-weather
+  alternate course and set no records. To confirm.
+- `"O,Malley"` (2001) is kept as printed — probably O'Malley.

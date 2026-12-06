@@ -34,9 +34,9 @@
  * `CURATION:` comment at the exact line it affects. Nothing tagged is final.
  */
 
-/** @typedef {import('./trailEventConfig').TrailEventFamily} TrailEventFamily */
+/** @typedef {import('./trailEventConfig').AuthoredTrailEventFamily} AuthoredTrailEventFamily */
 
-/** @type {TrailEventFamily[]} */
+/** @type {AuthoredTrailEventFamily[]} */
 export const TRAIL_EVENT_FAMILIES = [
   {
     familySlug: 'tarawera-ultra',
@@ -264,6 +264,299 @@ export const TRAIL_EVENT_FAMILIES = [
           { subEventId: 't50',   distanceKm: 50,  label: 'T50'    },
           { subEventId: 't21',   distanceKm: 21,  label: 'T21'    },
           { subEventId: 't16',   distanceKm: 16,  label: 'T16'    },
+        ],
+      },
+    ],
+  },
+  {
+    familySlug: 'kepler-challenge',
+    name: 'Kepler Challenge',
+    shortName: 'Kepler',
+    location: 'Te Anau, Fiordland',
+    surface: 'Trail',
+    seasonMonth: 12,                // first Saturday of December
+    established: 1988,
+    // CURATION: next edition date and entry link to confirm.
+    nextEdition: 'December 2027',
+    entryUrl: 'https://www.keplerchallenge.co.nz/',
+    entryText: 'keplerchallenge.co.nz',
+    blurb: 'Sixty kilometres around the Kepler Track in Fiordland National Park, over Mount Luxmore and back to the Waiau River.',
+    sourceDir: 'Kepler Challenge',
+    mapX: 30, mapY: 240,            // Te Anau, west of Queenstown on the Races map
+
+    subEvents: [
+      {
+        id: 'challenge',
+        displayName: 'Challenge',
+        aliases: ['Kepler Challenge'],
+        // CURATION: distance drafted at the published 60 km.
+      },
+      {
+        id: 'grunt',
+        displayName: 'Luxmore Grunt',
+        aliases: ['Grunt', 'Luxmore Grunt'],
+        // CURATION: distance drafted at the published 27 km (out to Luxmore Hut
+        // and back). Archive files start 2014; the Grunt is older.
+      },
+    ],
+
+    // 1988–2013: the Challenge only, from the organisers' combined all-years
+    // exports (no age categories, no bib before 2008; everyone is Open).
+    // 2014 on: the per-year Challenge and Grunt files.
+    editions: [
+      {
+        year: 1988, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '17/12/1988', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 1989, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '2/12/1989', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 1990, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '1/12/1990', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 1991, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '7/12/1991', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 1992, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '5/12/1992', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 1993, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '4/12/1993', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 1994, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '3/12/1994', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 1995, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '2/12/1995', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 1996, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '7/12/1996', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 1997, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '6/12/1997', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 1998, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '5/12/1998', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 1999, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '4/12/1999', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2000, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '2/12/2000', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2001, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '1/12/2001', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2002, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '7/12/2002', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2003, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '6/12/2003', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2004, status: 'held',
+        // CURATION: alternate course assumed — winner 4:10:13 and median 7:11 are far
+        // inside the course record (4:33:37, 2013) and the usual ~8:20 median.
+        note: 'Alternate course',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '4/12/2004', ignoreCategory: true, contingency: true, courseNote: 'alternate (bad-weather) course' },
+        ],
+      },
+      {
+        year: 2005, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '3/12/2005', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2006, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '2/12/2006', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2007, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 1988-2007.csv', sourceDate: '1/12/2007', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2008, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 2008-2021.csv', sourceDate: '6/12/2008', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2009, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 2008-2021.csv', sourceDate: '5/12/2009', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2010, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 2008-2021.csv', sourceDate: '4/12/2010', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2011, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 2008-2021.csv', sourceDate: '3/12/2011', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2012, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 2008-2021.csv', sourceDate: '1/12/2012', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2013, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Kepler Challenge', sourceFile: '_combined/All Results - 2008-2021.csv', sourceDate: '7/12/2013', ignoreCategory: true },
+        ],
+      },
+      {
+        year: 2014, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Challenge' },
+          { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt' },
+        ],
+      },
+      {
+        year: 2015, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Challenge' },
+          { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt' },
+        ],
+      },
+      {
+        year: 2016, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Challenge' },
+          { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt' },
+        ],
+      },
+      {
+        year: 2017, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Challenge' },
+          { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt' },
+        ],
+      },
+      {
+        year: 2018, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Challenge' },
+          { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt' },
+        ],
+      },
+      {
+        year: 2019, status: 'held',
+        // CURATION: alternate course assumed — winners 4:26:34 (2019) and 4:05:23
+        // (2020) beat the course record (4:33:37, 2013); medians 7:48 / 7:18 against
+        // the usual ~8:25. The Grunt's times look normal and are left as normal.
+        note: 'Challenge on its alternate course',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Challenge', contingency: true, courseNote: 'alternate (bad-weather) course' },
+          { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt' },
+        ],
+      },
+      {
+        year: 2020, status: 'held',
+        // CURATION: alternate course assumed — winners 4:26:34 (2019) and 4:05:23
+        // (2020) beat the course record (4:33:37, 2013); medians 7:48 / 7:18 against
+        // the usual ~8:25. The Grunt's times look normal and are left as normal.
+        note: 'Challenge on its alternate course',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Challenge', contingency: true, courseNote: 'alternate (bad-weather) course' },
+          { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt' },
+        ],
+      },
+      {
+        year: 2021, status: 'held',
+        note: 'Held 15 January 2022 (postponed from December 2021)',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Challenge', sourceFile: '2021/Challenge Results - 2021 2022.csv' },
+          { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt', sourceFile: '2021/Grunt Results - 2021 2022.csv' },
+        ],
+      },
+      {
+        year: 2022, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Challenge' },
+          { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt' },
+        ],
+      },
+      {
+        year: 2023, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Challenge' },
+          { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt' },
+        ],
+      },
+      {
+        year: 2024, status: 'held',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Challenge' },
+          { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt' },
+        ],
+      },
+      {
+        year: 2025, status: 'held',
+        // CURATION: the Challenge file stops at 300th (9:19:26) with no DNF rows —
+        // probably a truncated download. Ingested as it stands; see TODO.
+        note: 'Challenge: first 300 finishers only',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Challenge' },
+          { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt' },
         ],
       },
     ],
