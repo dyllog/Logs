@@ -752,6 +752,118 @@ export const TRAIL_EVENT_FAMILIES = [
       },
     ],
   },
+  {
+    familySlug: 'crater-rim-ultra',
+    name: 'Crater Rim Ultra',
+    shortName: 'Crater Rim',
+    location: 'Port Hills, Christchurch',
+    surface: 'Trail',
+    seasonMonth: 10,                // October
+    // CURATION: first year to confirm — Drive also holds "All Results" PDFs
+    // for 2007–2016 (not ingested; see TODO).
+    established: 2007,
+    // CURATION: next edition date and entry link to confirm.
+    nextEdition: 'October 2027',
+    entryUrl: 'https://www.craterrimultra.co.nz/',
+    entryText: 'craterrimultra.co.nz',
+    blurb: 'Along the rim of the old volcano above Christchurch and Lyttelton Harbour.',
+    sourceDir: 'Crater Rim Ultra',
+    mapX: 74, mapY: 206,            // Port Hills, south-east of Christchurch
+
+    subEvents: [
+      {
+        id: '80k',
+        displayName: '80K',
+        aliases: ['Crater Rim 80K'],
+        oneOff: true,               // CURATION: held 2023 only on Drive — confirm.
+      },
+      {
+        id: '53k',
+        displayName: '53K',
+        aliases: ['Crater Rim 50K', 'Crater Rim Ultra'],
+        // CURATION: 50K (2017–18) and 53K (2019 on) drafted as one lineage.
+      },
+      {
+        id: '30k',
+        displayName: '30K',
+        aliases: [],
+      },
+      {
+        id: '22k',
+        displayName: '22K',
+        aliases: ['Crater Rim 21K'],
+        // CURATION: 21K (2017–19) and 22K (2020 on) drafted as one lineage.
+      },
+    ],
+
+    // CURATION: no 2021 files on Drive — held, cancelled (COVID), or missing?
+    editions: [
+      {
+        year: 2017, status: 'held',
+        courses: [
+          { subEventId: '53k', distanceKm: 50, label: '50K' },
+          { subEventId: '22k', distanceKm: 21, label: '21K' },
+        ],
+      },
+      {
+        year: 2018, status: 'held',
+        courses: [
+          { subEventId: '53k', distanceKm: 50, label: '50K' },
+          { subEventId: '30k', distanceKm: 30, label: '30K' },
+          { subEventId: '22k', distanceKm: 21, label: '21K' },
+        ],
+      },
+      {
+        year: 2019, status: 'held',
+        courses: [
+          { subEventId: '53k', distanceKm: 53, label: '53K' },
+          { subEventId: '30k', distanceKm: 30, label: '30K' },
+          { subEventId: '22k', distanceKm: 21, label: '21K' },
+        ],
+      },
+      {
+        year: 2020, status: 'held',
+        courses: [
+          { subEventId: '53k', distanceKm: 53, label: '53K' },
+          { subEventId: '30k', distanceKm: 30, label: '30K' },
+          { subEventId: '22k', distanceKm: 22, label: '22K' },
+        ],
+      },
+      {
+        year: 2022, status: 'held',
+        courses: [
+          { subEventId: '53k', distanceKm: 53, label: '53K' },
+          { subEventId: '30k', distanceKm: 30, label: '30K' },
+          { subEventId: '22k', distanceKm: 22, label: '22K' },
+        ],
+      },
+      {
+        year: 2023, status: 'held',
+        courses: [
+          { subEventId: '80k', distanceKm: 80, label: '80K' },
+          { subEventId: '53k', distanceKm: 53, label: '53K' },
+          { subEventId: '30k', distanceKm: 30, label: '30K' },
+          { subEventId: '22k', distanceKm: 22, label: '22K' },
+        ],
+      },
+      {
+        year: 2024, status: 'held',
+        courses: [
+          { subEventId: '53k', distanceKm: 53, label: '53K' },
+          { subEventId: '30k', distanceKm: 30, label: '30K' },
+          { subEventId: '22k', distanceKm: 22, label: '22K' },
+        ],
+      },
+      {
+        year: 2025, status: 'held',
+        courses: [
+          { subEventId: '53k', distanceKm: 53, label: '53K' },
+          { subEventId: '30k', distanceKm: 30, label: '30K' },
+          { subEventId: '22k', distanceKm: 22, label: '22K' },
+        ],
+      },
+    ],
+  },
 ];
 
 /**

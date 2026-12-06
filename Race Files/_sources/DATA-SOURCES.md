@@ -721,3 +721,47 @@ All seven files are here unchanged; none is ingested yet (see TODO §2).
   headed "100 km 23rd March 2024 - Overall" etc. The Age column is filled on
   some rows only, so the later columns shift; names carry stray text ("Matthew
   Gummer 2").
+
+### Crater Rim Ultra — 2017–2020, 2022–2025
+
+From Drive's Crater Rim "Race Data" folder (`1g3A8tQOW7St_rhSGGQvzpkZ1HuDZ_BBu`),
+one subfolder per year. Copied unchanged under `{year}/`. The Race Register's
+Data Sources sheet gives the original pages (sportsplits.com).
+
+```
+005af86f…ea1dc310  2017/50K Results - 2017.csv (Drive 10HABamyBbdauTImtmw6BaycgR2qqy3Th)
+a4e49d49…80a5ef3e  2017/21K Results - 2017.csv (Drive 1jnIgXT0lxCRRt30W88-WjVzK1HSqNH9G)
+883ec1a1…752a8764  2018/21K Results - 2018.csv (Drive 1CZzrQeqIOIngnUnP2eyMbtQcwD4etTt6)
+706de10d…d6a79c7a  2018/30K Results - 2018.csv (Drive 1rwb3HLhfzSXu0Uw_kiw4NRJBz7iZ3SBj)
+70485dd6…ff3ca365  2018/50K Results - 2018.csv (Drive 1I8l6HVyakbAIHZl14qI0NZoJ_oV_-Ga7)
+8f6d3c66…8ad4c772  2019/53K Results - 2019.csv (Drive 1ZYfEsdx3R0VizXc2N1FElQY8h1zeKm58)
+6af8ae8f…77375634  2019/21K Results - 2019.csv (Drive 18EEn6DsT3voToB7LFweFVgocrq4DtrFc)
+52d07032…9f39e829  2019/30K Results - 2019.csv (Drive 1t2mnPpl0tzBk1z_5wIiT0n-VDQm2bqrY)
+8d3e9979…5b7fa5a3  2020/53K Results - 2020.csv (Drive 1CRnm_8_zHgQdLJO_RO8CCoZKXSx9f3gt)
+2653e7d7…9a1c92ba  2020/30K Results - 2020.csv (Drive 1ykql6V86Um0j22mB6uREU1BqtqtGF8WI)
+a28836b2…e089dc72  2020/22K Results - 2020.csv (Drive 1fs2V9Z8PFiR1WKXiQh7zN2Xzakl0od1K)
+2fd1424e…8cc12239  2022/53K Results - 2022.csv (Drive 1DiZ-BFqAwIndKiPhYSsMzQXrmpDPjMK5)
+9f19b1df…c6da49f6  2022/30K Results - 2022.csv (Drive 1uIkjMTdQ4fUOKdF_Mqly5C6ljZO1MrwF)
+45df9b06…f06c0613  2022/22K Results - 2022.csv (Drive 1VmxcsVKPnCuVhrYJYcc59J_1g9DX_8gr)
+64acfd5b…09709c84  2023/80K Results - 2023.csv (Drive 1Hd9-j1U4TZoRZUjZMrQ1-aAuxwPmDgTz)
+1e8dd820…fe571ed6  2023/53K Results - 2023.csv (Drive 1EgNlUIxIyx8o3REl57luewywevgY4uCb)
+87f6a965…b24ddfed  2023/30K Results - 2023.csv (Drive 1SntdlnmY7UdrxWf4zJ7JIhX6eOUZX-Dx)
+2af4fa02…c4e9e3b5  2023/22K Results - 2023.csv (Drive 1omn8xwGxBuEhfqYJ0A-kGDyscfDtoLsr)
+455bc038…89dae3b3  2024/22K Results - 2024.csv (Drive 1DziCgM42DuFYVuBAy8pKFj8MWv-Cmgpq)
+8d7b1ca5…6c9e5f51  2024/53K Results - 2024.csv (Drive 1zhwPWlW5sU0hLk7TXfB-3gqiLF7yc8N7)
+22dcd092…03994e5b  2024/30K Results - 2024.csv (Drive 1uAkB7F3Eds-FdAmvPhPtzAquFleIagYe)
+3bd40007…b0068b6c  2025/53K Results - 2025.csv (Drive 1jsp6_bMBjbjZ7GKZpjrUk3SpqOBEuUmZ)
+c021fb33…b0298518  2025/30K Results - 2025.csv (Drive 13sBOQk3vYClplOUGQSZWTMgzED-Ddotx)
+aa63aa37…900a93d5  2025/22K Results - 2025.csv (Drive 1T15OpjsoJaYr19eEEfqnM9-NRVPmXZfy)
+```
+
+- Places run 1..n in every file; non-finishers (DNS, DNF, DQ, NYS, "Not yet
+  started", "Withdrawn during race", "Started and running") are skipped.
+- Two-person teams (category "Team", gender "Mixed"; 2018 and 2019 long
+  course) are excluded; the individuals keep their published places.
+- 2017's category is "All Ages" throughout — stored as Open.
+- Lineages drafted: 21K (2017–19) → 22K (2020 on); 50K (2017–18) → 53K (2019
+  on); 30K from 2018; 80K in 2023 only. Each distance change starts a new
+  course era, so records are per distance.
+- **Not ingested:** `All Results - 2007…2016.pdf` in the Race Data folder
+  (2007–2014 and 2016 seen; earlier era of the event). See TODO.
