@@ -12,6 +12,7 @@ import {
 } from '@/components/RacePageSections';
 import { getTrailFamily } from '@/data/trailEventConfig';
 import NotFound from './NotFound';
+import { fmtTime } from '@/lib/formatTime';
 import '@/styles/race-page.css';
 
 // Dispatcher: trail families (Event Family → Sub-Event → Edition → Course
@@ -84,8 +85,8 @@ function RoadRaceProfile() {
   // Course records are authored, never derived (see RecordsTwoUp). Without
   // them the page shows the fastest times on file, labelled as such.
   const confirmed = hasConfirmedRecords(active.recordM, active.recordW);
-  const markM = confirmed ? active.recordM!.time : di?.men?.record.time;
-  const markW = confirmed ? active.recordW!.time : di?.women?.record.time;
+  const markM = fmtTime(confirmed ? active.recordM!.time : di?.men?.record.time) || undefined;
+  const markW = fmtTime(confirmed ? active.recordW!.time : di?.women?.record.time) || undefined;
   const order = ROAD_ORDER.findIndex(m => m.slug === meta.slug);
   const prev = order > 0 ? ROAD_ORDER[order - 1] : null;
   const next = order >= 0 && order < ROAD_ORDER.length - 1 ? ROAD_ORDER[order + 1] : null;

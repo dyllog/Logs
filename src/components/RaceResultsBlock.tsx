@@ -22,6 +22,7 @@ import FullResultsOverlay from './FullResultsOverlay';
 import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athleteProfiles';
 import type { RaceResultsId } from '@/data/raceMeta';
 import { titleCaseName } from '@/lib/nameCase';
+import { fmtTime } from '@/lib/formatTime';
 import '../styles/race-results.css';
 
 interface RaceResultsBlockProps {
@@ -363,7 +364,7 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
                     {(bibSearch || isHighlighted) && r.bib ? ` · Bib ${r.bib}` : ''}
                   </div>
                 </td>
-                <td className="num time res-tcol">{r.time}</td>
+                <td className="num time res-tcol">{fmtTime(r.time)}</td>
                 <td className="num time dimmed res-gcol">{gap(r.sec)}</td>
               </tr>
             );

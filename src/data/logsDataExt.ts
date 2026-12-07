@@ -1,5 +1,6 @@
 import { toSec } from './logsData';
 import type { Result } from './logsData';
+import { fmtSec } from '@/lib/formatTime';
 
 export interface ResultRow extends Result {
   bib: number;
@@ -473,10 +474,7 @@ export const courseStats = {
 };
 
 export function formatTime(s: number): string {
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const ss = Math.floor(s % 60);
-  return `${h}:${String(m).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+  return fmtSec(Math.floor(s));
 }
 
 export { toSec };

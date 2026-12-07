@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { fmtTime } from '@/lib/formatTime';
 
 const results = [
   { pos: 1, name: "James Mwangi", category: "M Open", club: "Auckland City Runners", time: "2:28:14" },
@@ -160,7 +161,7 @@ const RecentResults = () => {
                       fontVariantNumeric: "tabular-nums",
                     }}
                   >
-                    {row.time}
+                    {fmtTime(row.time)}
                   </td>
                 </tr>
               ))}

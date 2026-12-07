@@ -4,6 +4,7 @@ import { getAthleteSlug, preloadAthleteIndex } from '@/data/athleteProfiles';
 import { loadSearchShard, displayFromKey, loadHitResults, letterOf, type SearchResult, type NameHit } from '@/lib/searchIndex';
 import { SharedNameChip, useSharedNames } from '@/lib/sharedNames';
 import { raceHrefFor } from '@/lib/raceLinks';
+import { fmtTime } from '@/lib/formatTime';
 
 const PAGE_SIZE = 100;
 
@@ -167,7 +168,7 @@ export default function AthleteIndex() {
                               style={{ paddingLeft: 36 }}
                               onClick={href ? () => navigate(href) : undefined}
                             >
-                              <span className="lp-search-dropdown-time">{res.t}</span>
+                              <span className="lp-search-dropdown-time">{fmtTime(res.t)}</span>
                               <span className="lp-search-dropdown-race">
                                 {res.r} <span className="lp-search-dropdown-year">{res.y}</span>
                               </span>

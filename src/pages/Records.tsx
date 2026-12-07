@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { fmtTime } from '@/lib/formatTime';
 
 const records = [
   { race: 'Auckland Marathon',      href: '/races/auckland-marathon',  distance: '42.2 km', gender: 'M', holder: 'Stephen Kogo',       time: '2:08:31', year: 2023, nationality: 'KEN' },
@@ -67,7 +68,7 @@ export default function Records() {
                     <td className="dimmed">{rec.gender}</td>
                     <td style={{ fontSize: 13 }}>{rec.holder}</td>
                     <td className="dimmed hide-mobile">{rec.nationality}</td>
-                    <td className="num time serif" style={{ fontSize: 15 }}>{rec.time}</td>
+                    <td className="num time serif" style={{ fontSize: 15 }}>{fmtTime(rec.time)}</td>
                     <td className="dimmed hide-mobile">{rec.year}</td>
                   </tr>
                 ))}
