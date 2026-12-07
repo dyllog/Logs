@@ -1,0 +1,403 @@
+/* Race page — editorial chrome from the LOGS.html design (styles.css
+   "EDITORIAL CHROME"), scoped to .race-page so its generic names (.portrait,
+   .twoup, .num inside cards) cannot leak into other pages. */
+
+.race-page a { color: inherit; }
+.race-page .athlete-link {
+  color: inherit; text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: var(--rule); transition: text-decoration-color 100ms;
+}
+.race-page .athlete-link:hover { text-decoration-color: var(--ink); }
+
+/* Crumb / back / pager rule */
+.race-page .crumb-rule {
+  border-bottom: 0.5px solid var(--rule);
+  padding: 12px 40px;
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--meta);
+}
+.race-page .crumb-rule a { color: var(--meta); text-decoration: none; transition: color 100ms; }
+.race-page .crumb-rule a:hover { color: var(--ink); }
+.race-page .crumb-rule a.back::before { content: "← "; }
+.race-page .crumb-rule .pager { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.race-page .crumb-rule .pager .sep { color: var(--rule); }
+
+/* Section running rule — "—— · TITLE · ——" */
+.race-page .race-sect { padding: 72px 0 0; scroll-margin-top: 80px; }
+.race-page .race-sect-last { padding-bottom: 24px; }
+.race-page .section-rule-bar {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: 24px; margin-bottom: 36px;
+}
+.race-page .section-rule-bar .line { height: 1px; background: var(--ink); }
+.race-page .section-rule-bar .title {
+  margin: 0; font-weight: 400;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink); white-space: nowrap;
+}
+.race-page .sect-lead {
+  text-align: center; font-family: 'DM Mono', monospace;
+  font-size: 13px; color: var(--meta);
+  margin: -16px auto 36px; max-width: 600px; line-height: 1.6;
+}
+.race-page .race-empty {
+  padding: 56px 0; text-align: center; font-size: 13px; color: var(--meta);
+  border-top: 0.5px solid var(--rule); border-bottom: 0.5px solid var(--rule);
+}
+
+/* Nameplate */
+.race-page .nameplate { padding: 56px 0 48px; border-bottom: 0.5px solid var(--ink); }
+.race-page .nameplate-grid {
+  display: grid; grid-template-columns: 168px 1fr 300px; gap: 40px; align-items: start;
+}
+.race-page .portrait {
+  width: 168px; height: 250px;
+  border: 0.5px solid var(--ink);
+  background: repeating-linear-gradient(135deg, var(--bg-alt) 0 5px, var(--bg-deep) 5px 10px);
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.race-page .portrait .id {
+  align-self: flex-start;
+  background: var(--ink); color: var(--bg);
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 4px 8px; margin: -0.5px 0 0 -0.5px;
+}
+/* The map takes whatever height the badge leaves, so the card stays a
+   sealed rectangle. */
+.race-page .nzloc { display: block; width: 100%; flex: 1 1 0; min-height: 0; padding: 6px 10px 10px; overflow: visible; }
+.race-page .nzloc .nzmap-land { fill: var(--bg); fill-opacity: 0.7; }
+.race-page .nzloc-other { fill: var(--meta); fill-opacity: 0.45; }
+.race-page .nzloc-lbl {
+  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; fill: var(--ink);
+  paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round;
+}
+
+.race-page .name-block h1 {
+  font-family: 'DM Serif Display', Georgia, serif; font-weight: 400;
+  font-size: clamp(48px, 6.5vw, 96px); line-height: 0.92; letter-spacing: -0.03em;
+  margin: 0; color: var(--ink);
+}
+.race-page .epithet {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-style: italic; color: var(--meta);
+  font-size: 22px; line-height: 1.3; letter-spacing: -0.005em;
+  margin: 18px 0 0; max-width: 640px;
+}
+.race-page .epithet-mark { color: var(--accent); font-style: normal; font-variant-numeric: tabular-nums; }
+.race-page .name-meta {
+  margin-top: 32px;
+  display: flex; flex-wrap: wrap; gap: 20px 32px;
+  font-family: 'DM Mono', monospace; font-size: 12.5px;
+}
+.race-page .name-meta .label { display: block; margin-bottom: 6px; }
+.race-page .name-meta .v { color: var(--ink); }
+
+/* Index card */
+.race-page .id-card { border: 0.5px solid var(--rule); background: var(--bg); }
+.race-page .id-card .head {
+  padding: 11px 16px;
+  border-bottom: 0.5px solid var(--ink);
+  background: var(--bg-alt);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink);
+  display: flex; justify-content: space-between;
+}
+.race-page .id-card .row {
+  display: grid; grid-template-columns: auto 1fr; gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 0.5px solid var(--rule-soft);
+  font-family: 'DM Mono', monospace; font-size: 12px; align-items: baseline;
+}
+.race-page .id-card .row:last-of-type { border-bottom: 0; }
+.race-page .id-card .row .k { color: var(--meta); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+.race-page .id-card .row .v { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+.race-page .id-card a.v { text-decoration: none; }
+.race-page .id-card a.v:hover { color: var(--accent); }
+.race-page .id-card .actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 0.5px solid var(--ink); }
+.race-page .id-card .actions a {
+  padding: 12px 14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none; text-align: center;
+  transition: background 100ms, color 100ms;
+}
+.race-page .id-card .actions a:hover { background: var(--ink); color: var(--bg); }
+.race-page .id-card .actions a + a { border-left: 0.5px solid var(--rule); }
+
+/* Course strip */
+.race-page .pb-strip {
+  border-bottom: 0.5px solid var(--ink);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--bg);
+}
+.race-page .pb-cell { padding: 28px 28px 26px; border-right: 0.5px solid var(--rule); }
+.race-page .pb-cell:last-child { border-right: 0; }
+.race-page .pb-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 16px; }
+.race-page .pb-label .k {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--meta);
+}
+.race-page .pb-label .tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--meta); border: 0.5px solid var(--rule);
+  padding: 1px 7px; line-height: 1.4; border-radius: 999px; cursor: help;
+}
+.race-page .race-chart { padding-top: 18px; }
+.race-page .nameplate-grid > *, .race-page .twoup .cell, .race-page .pb-cell { min-width: 0; }
+.race-page .pb-time {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 54px; line-height: 1; letter-spacing: -0.02em;
+  margin-top: 14px; font-variant-numeric: tabular-nums;
+}
+.race-page .pb-unit { font-size: 24px; color: var(--meta); letter-spacing: 0; margin-left: 8px; }
+.race-page .pb-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px; color: var(--meta);
+  margin-top: 12px; letter-spacing: 0.02em; line-height: 1.55;
+}
+
+/* Results control bar (design classes; not defined in the handoff CSS) */
+.race-page .res-bar {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  padding: 14px 0; margin-bottom: 8px;
+  border-top: 0.5px solid var(--ink); border-bottom: 0.5px solid var(--rule);
+}
+.race-page .res-year { display: flex; align-items: center; gap: 6px; }
+.race-page .res-step {
+  width: 30px; height: 30px; border: 0.5px solid var(--rule); background: transparent;
+  color: var(--ink); font-size: 16px; line-height: 1; cursor: pointer; transition: border-color 100ms;
+}
+.race-page .res-step:hover:not(:disabled) { border-color: var(--ink); }
+.race-page .res-step:disabled { opacity: 0.3; cursor: default; }
+.race-page .res-select {
+  appearance: none; border: 0.5px solid var(--rule); background: transparent;
+  font-family: 'DM Mono', monospace; font-size: 13px; color: var(--ink);
+  padding: 6px 28px 6px 12px; height: 30px; cursor: pointer; letter-spacing: 0.04em;
+}
+.race-page .res-select:hover { border-color: var(--ink); }
+.race-page .res-select option { background: var(--bg); color: var(--ink); }
+.race-page .res-search { position: relative; flex: 1 1 220px; max-width: 360px; }
+.race-page .res-search .input { padding-top: 6px; padding-bottom: 6px; font-size: 13px; }
+.race-page .res-full {
+  margin-left: auto; background: none; border: 0; padding: 0 0 2px; cursor: pointer;
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink); border-bottom: 0.5px solid var(--ink);
+}
+.race-page .res-full:hover { color: var(--accent); border-color: var(--accent); }
+.race-page .res-compact td { padding-top: 10px; padding-bottom: 10px; vertical-align: middle; }
+.race-page .res-pos { color: var(--meta); font-variant-numeric: tabular-nums; }
+.race-page .res-podium { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.race-page .res-name { font-size: 16px; }
+.race-page a.res-name { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+.race-page .res-sub { font-size: 11px; color: var(--meta); margin-top: 2px; letter-spacing: 0.02em; }
+.race-page .res-tcol { width: 110px; }
+.race-page .res-gcol { width: 100px; }
+
+/* Records two-up */
+.race-page .twoup {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-top: 0.5px solid var(--ink); border-bottom: 0.5px solid var(--ink);
+}
+.race-page .twoup .cell { padding: 36px 40px 40px; }
+.race-page .twoup .cell + .cell { border-left: 0.5px solid var(--rule); background: var(--bg-alt); }
+.race-page .twoup .kicker {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--meta);
+  padding-bottom: 18px; border-bottom: 0.5px solid var(--rule-soft);
+}
+.race-page .twoup h3 {
+  font-family: 'DM Serif Display', Georgia, serif; font-weight: 400;
+  font-size: 32px; line-height: 1.05; letter-spacing: -0.015em; margin: 22px 0 6px;
+}
+.race-page .twoup h3 em { font-style: italic; color: var(--meta); }
+.race-page .twoup .lede {
+  font-family: 'DM Mono', monospace; font-size: 13px; line-height: 1.6;
+  color: var(--ink-soft); margin: 12px 0 24px; max-width: 520px;
+}
+.race-page .feat-time {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 78px; line-height: 1; letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums; margin: 4px 0 0;
+}
+.race-page .feat-time.accent { color: var(--accent); }
+.race-page .feat-meta {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.8fr;
+  border-top: 0.5px solid var(--rule-soft); margin-top: 22px;
+}
+.race-page .feat-meta > div { padding: 14px 14px 16px 0; border-right: 0.5px solid var(--rule-soft); min-width: 0; }
+.race-page .feat-meta > div + div { padding-left: 14px; }
+.race-page .feat-meta > div:last-child { border-right: 0; }
+.race-page .feat-meta .label { display: block; }
+.race-page .feat-meta .v {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 22px; line-height: 1; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums; margin-top: 8px;
+}
+.race-page .feat-meta .vm { font-family: 'DM Mono', monospace; font-size: 11.5px; color: var(--ink); margin-top: 6px; }
+.race-page .feat-meta .feat-holder {
+  font-family: 'DM Serif Display', Georgia, serif; font-size: 20px; letter-spacing: -0.01em;
+  margin-top: 8px; line-height: 1.1;
+}
+.race-page .read-more {
+  display: inline-block;
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none; border-bottom: 0.5px solid var(--ink);
+  padding-bottom: 2px; margin-top: 24px;
+}
+.race-page .read-more:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Course notes */
+.race-page .race-notes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px;
+  margin-top: 28px; max-width: 900px;
+}
+.race-page .race-notes p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--ink-soft); }
+.race-page .race-note {
+  margin: 24px 0 0; border-left: 2px solid var(--ink); padding-left: 16px;
+  font-size: 13px; line-height: 1.6; max-width: 720px;
+  font-family: 'DM Serif Display', Georgia, serif; font-style: italic; color: var(--ink-soft);
+}
+
+/* Chart shell */
+.race-page .prog-shell { border: 0.5px solid var(--rule); background: var(--bg); padding: 36px 40px 30px; }
+.race-page .prog-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 28px; gap: 24px; flex-wrap: wrap;
+}
+.race-page .prog-head h2 {
+  font-family: 'DM Serif Display', Georgia, serif; font-weight: 400;
+  font-size: 32px; line-height: 1; letter-spacing: -0.015em; margin: 6px 0 0;
+}
+.race-page .prog-footer {
+  display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  margin-top: 18px; font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--meta); letter-spacing: 0.06em;
+}
+
+/* Through this race */
+.race-page .career-holes {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 0.5px solid var(--ink); border-left: 0.5px solid var(--rule);
+}
+.race-page .career-hole {
+  border-right: 0.5px solid var(--rule); border-bottom: 0.5px solid var(--rule);
+  padding: 26px 26px 30px; background: var(--bg); transition: background 120ms;
+  min-width: 0;
+}
+.race-page .career-hole:hover { background: var(--bg-alt); }
+.race-page .career-hole .num {
+  text-align: left;
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--meta);
+}
+.race-page .career-hole h4 {
+  font-family: 'DM Serif Display', Georgia, serif; font-weight: 400;
+  font-size: 22px; line-height: 1.12; letter-spacing: -0.01em; margin: 10px 0 14px;
+}
+.race-page .career-hole .desc {
+  font-family: 'DM Mono', monospace; font-size: 11.5px; line-height: 1.55;
+  color: var(--meta); margin-bottom: 18px;
+}
+.race-page .career-hole ol {
+  list-style: none; counter-reset: hl; padding: 0; margin: 0;
+  border-top: 0.5px solid var(--rule-soft);
+}
+.race-page .career-hole ol li {
+  counter-increment: hl;
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 8px; padding: 9px 0; border-bottom: 0.5px solid var(--rule-soft);
+  font-family: 'DM Mono', monospace; font-size: 12px; font-variant-numeric: tabular-nums;
+  align-items: baseline;
+}
+.race-page .career-hole ol li:last-child { border-bottom: 0; }
+.race-page .career-hole ol li::before {
+  content: counter(hl, decimal-leading-zero);
+  color: var(--meta); font-size: 10px; letter-spacing: 0.06em;
+}
+.race-page .career-hole ol li .nm {
+  font-family: 'DM Serif Display', Georgia, serif; font-size: 15px; letter-spacing: -0.005em;
+  color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.race-page .career-hole ol li .vv { white-space: nowrap; }
+.race-page .career-hole ol li.faded .nm,
+.race-page .career-hole ol li.faded .vv { color: var(--meta); }
+.race-page .career-hole .more {
+  background: none; border: 0; cursor: pointer; padding: 0 0 2px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--meta);
+  margin-top: 18px; display: inline-block; border-bottom: 0.5px dashed var(--rule);
+}
+.race-page .career-hole:hover .more,
+.race-page .career-hole .more:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* Adjacent in the archive */
+.race-page .neighbours {
+  display: grid; grid-template-columns: 1.2fr 2fr; gap: 48px; align-items: start; padding: 0 0 12px;
+}
+.race-page .neighbours h3 {
+  font-family: 'DM Serif Display', Georgia, serif; font-weight: 400;
+  font-size: 32px; line-height: 1; letter-spacing: -0.015em; margin: 8px 0 0;
+}
+.race-page .neighbours p {
+  font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.6;
+  color: var(--ink-soft); margin: 12px 0 0; max-width: 360px;
+}
+.race-page .neighbour-list { border-top: 0.5px solid var(--ink); border-bottom: 0.5px solid var(--ink); }
+.race-page .neighbour-list .nrow {
+  display: grid; grid-template-columns: 24px 1fr auto auto; gap: 16px; align-items: baseline;
+  padding: 12px 0; border-bottom: 0.5px solid var(--rule-soft);
+  font-family: 'DM Mono', monospace; font-size: 12.5px;
+  text-decoration: none; transition: background 80ms;
+}
+.race-page .neighbour-list .nrow:last-child { border-bottom: 0; }
+.race-page .neighbour-list a.nrow:hover { background: var(--hover); }
+.race-page .neighbour-list .nrow.current { background: var(--bg-alt); }
+.race-page .neighbour-list .nrow::before { content: " "; grid-column: 1; color: var(--ink); font-size: 10px; text-align: center; }
+.race-page .neighbour-list .nrow.current::before { content: "●"; color: var(--accent); }
+.race-page .neighbour-list .nm {
+  font-family: 'DM Serif Display', Georgia, serif; font-size: 17px; letter-spacing: -0.005em; color: var(--ink);
+}
+.race-page .neighbour-list .ct { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; color: var(--meta); }
+.race-page .neighbour-list .pb { font-variant-numeric: tabular-nums; color: var(--ink); font-size: 13px; padding-right: 8px; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .race-page .nameplate-grid { grid-template-columns: 140px 1fr; }
+  .race-page .portrait { width: 140px; height: 220px; }
+  .race-page .nameplate-grid .id-card { grid-column: 1 / -1; }
+  .race-page .pb-strip { grid-template-columns: repeat(2, 1fr); }
+  .race-page .pb-cell { border-bottom: 0.5px solid var(--rule); }
+  .race-page .twoup { grid-template-columns: 1fr; }
+  .race-page .twoup .cell + .cell { border-left: 0; border-top: 0.5px solid var(--rule); }
+  .race-page .career-holes { grid-template-columns: repeat(2, 1fr); }
+  .race-page .feat-meta { grid-template-columns: repeat(2, 1fr); }
+  .race-page .feat-meta > div:nth-child(2) { border-right: 0; }
+  .race-page .feat-meta > div:nth-child(3) { padding-left: 0; }
+}
+@media (max-width: 700px) {
+  .race-page .crumb-rule { padding: 12px 20px; flex-wrap: wrap; gap: 8px; }
+  .race-page .crumb-rule .pager:not(:last-child) { display: none; }
+  .race-page .race-sect { padding-top: 48px; }
+  .race-page .nameplate { padding: 36px 0 32px; }
+  .race-page .nameplate-grid { grid-template-columns: 1fr; gap: 28px; }
+  .race-page .portrait { display: none; }
+  .race-page .epithet { font-size: 18px; }
+  .race-page .pb-strip, .race-page .career-holes { grid-template-columns: 1fr; }
+  .race-page .pb-time { font-size: 42px; }
+  .race-page .twoup .cell { padding: 28px 20px; }
+  .race-page .twoup h3 { font-size: 26px; }
+  .race-page .feat-time { font-size: 56px; }
+  .race-page .neighbours { grid-template-columns: 1fr; gap: 24px; }
+  .race-page .neighbour-list .ct { display: none; }
+  .race-page .prog-shell { padding: 24px 20px; }
+  .race-page .res-full { margin-left: 0; }
+  .race-page .res-gcol { display: none; }
+}

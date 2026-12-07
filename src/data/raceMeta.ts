@@ -95,6 +95,11 @@ export interface RaceMeta {
   slug: string;
   eyebrow: string;
   title: string;
+  /**
+   * One-line italic standfirst under the race page title. Optional: the page
+   * falls back to the first sentence of a 'Character' secondaryBody.
+   */
+  epithet?: string;
   /** Defaults to 'clamp(36px,5vw,64px)'. */
   titleClamp?: string;
   location: string;
@@ -493,6 +498,7 @@ export const RACE_META: RaceMeta[] = [
     slug: 'auckland-marathon',
     eyebrow: `${race.surface} · Established ${race.established} · ${race.editions} editions`,
     title: 'Auckland Marathon',
+    epithet: "New Zealand's largest field marathon — Devonport to Victoria Park, across the Harbour Bridge.",
     location: race.location,
     courseFieldLabel: 'Distances',
     courseField: race.distances.join(' · '),
