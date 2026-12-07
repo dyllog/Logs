@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import NZMap, { PLACE_OF } from '../components/NZMap';
 
 type FilterCat = 'all' | 'road' | 'trail' | 'ultra';
 type SortOpt = 'est-asc' | 'est-desc' | 'alpha' | 'editions';
@@ -15,13 +16,8 @@ interface Race {
   editions: number;
   tagline: string;
   cat: FilterCat;
-  mx: number;
-  my: number;
 }
 
-// Map coordinate formula (viewBox 0 0 140 290):
-// x = (lon - 166) / 13 * 135 + 2.5
-// y = (|lat| - 34) / 13 * 275 + 2.5
 const RACES: Race[] = [
   {
     name: 'Auckland Marathon', slug: 'auckland-marathon',
@@ -29,7 +25,7 @@ const RACES: Race[] = [
     distances: ['42.2 km', '21.1 km', '11 km', '5 km'],
     surface: 'Road', since: 1992, editions: 33,
     tagline: "New Zealand's largest field marathon.",
-    cat: 'road', mx: 90, my: 64,
+    cat: 'road',
   },
   {
     name: 'Christchurch Marathon', slug: 'christchurch-marathon',
@@ -37,7 +33,7 @@ const RACES: Race[] = [
     distances: ['42.2 km', '21.1 km'],
     surface: 'Road', since: 2007, editions: 19,
     tagline: "South Island's premier marathon.",
-    cat: 'road', mx: 70, my: 203,
+    cat: 'road',
   },
   {
     name: 'Coatesville Half Marathon', slug: 'coatesville-half-marathon',
@@ -45,7 +41,7 @@ const RACES: Race[] = [
     distances: ['21.1 km'],
     surface: 'Road & trail', since: 2011, editions: 14,
     tagline: 'Scenic countryside run through Rodney.',
-    cat: 'trail', mx: 87, my: 59,
+    cat: 'road',
   },
   {
     name: 'Devonport Half Marathon', slug: 'devonport-half-marathon',
@@ -53,7 +49,7 @@ const RACES: Race[] = [
     distances: ['21.1 km', '10 km', '5 km'],
     surface: 'Mixed', since: 2015, editions: 11,
     tagline: 'Harbour views and rolling climbs.',
-    cat: 'trail', mx: 91, my: 64,
+    cat: 'road',
   },
   {
     name: "Hawke's Bay Marathon", slug: 'hawkes-bay-marathon',
@@ -61,7 +57,7 @@ const RACES: Race[] = [
     distances: ['42.2 km', '21.1 km'],
     surface: 'Road', since: 2016, editions: 10,
     tagline: 'Flat and fast along the coast.',
-    cat: 'road', mx: 115, my: 123,
+    cat: 'road',
   },
   {
     name: 'Kerikeri Half Marathon', slug: 'kerikeri-half-marathon',
@@ -69,7 +65,7 @@ const RACES: Race[] = [
     distances: ['21.1 km'],
     surface: 'Road', since: 2003, editions: 21,
     tagline: 'Bay of Islands running classic.',
-    cat: 'road', mx: 83, my: 27,
+    cat: 'road',
   },
   {
     name: 'Maraetai Half Marathon', slug: 'maraetai-half-marathon',
@@ -77,7 +73,7 @@ const RACES: Race[] = [
     distances: ['21.1 km', '10 km'],
     surface: 'Road', since: 2019, editions: 8,
     tagline: "Coastal run on Auckland's eastern shore.",
-    cat: 'road', mx: 94, my: 65,
+    cat: 'road',
   },
   {
     name: 'Mount Maunganui Half Marathon', slug: 'mount-maunganui-half-marathon',
@@ -85,7 +81,7 @@ const RACES: Race[] = [
     distances: ['21.1 km', '10 km', '5 km'],
     surface: 'Road', since: 2016, editions: 9,
     tagline: 'Ocean and harbour course at the Mount.',
-    cat: 'road', mx: 106, my: 83,
+    cat: 'road',
   },
   {
     name: 'Omaha Half Marathon', slug: 'omaha-half-marathon',
@@ -93,7 +89,7 @@ const RACES: Race[] = [
     distances: ['21.1 km', '10 km'],
     surface: 'Road', since: 2015, editions: 11,
     tagline: 'Beach, estuary and farmland.',
-    cat: 'road', mx: 91, my: 55,
+    cat: 'road',
   },
   {
     name: 'Onehunga Half Marathon', slug: 'onehunga-half-marathon',
@@ -101,7 +97,7 @@ const RACES: Race[] = [
     distances: ['21.1 km', '10 km'],
     surface: 'Road', since: 2021, editions: 5,
     tagline: 'Auckland inner-city half marathon.',
-    cat: 'road', mx: 90, my: 66,
+    cat: 'road',
   },
   {
     name: 'Orewa Half Marathon', slug: 'orewa-half-marathon',
@@ -109,7 +105,7 @@ const RACES: Race[] = [
     distances: ['21.1 km', '10 km'],
     surface: 'Road', since: 2021, editions: 5,
     tagline: 'North Shore coastal road race.',
-    cat: 'road', mx: 89, my: 57,
+    cat: 'road',
   },
   {
     name: 'Queenstown Marathon', slug: 'queenstown-marathon',
@@ -117,7 +113,7 @@ const RACES: Race[] = [
     distances: ['42.2 km', '21.1 km', '10 km'],
     surface: 'Mixed', since: 2014, editions: 12,
     tagline: 'Scenic alpine marathon through Queenstown.',
-    cat: 'trail', mx: 43, my: 232,
+    cat: 'road',
   },
   {
     name: 'Rotorua Marathon', slug: 'rotorua-marathon',
@@ -125,7 +121,7 @@ const RACES: Race[] = [
     distances: ['42.2 km', '21.1 km'],
     surface: 'Road', since: 1967, editions: 58,
     tagline: "New Zealand's oldest marathon.",
-    cat: 'road', mx: 107, my: 95,
+    cat: 'road',
   },
   {
     name: 'Tamaki River Half Marathon', slug: 'tamaki-river-half-marathon',
@@ -133,7 +129,7 @@ const RACES: Race[] = [
     distances: ['21.1 km', '10 km'],
     surface: 'Road', since: 2021, editions: 5,
     tagline: 'East Auckland riverside course.',
-    cat: 'road', mx: 91, my: 64,
+    cat: 'road',
   },
   {
     name: 'Tarawera Ultramarathon', slug: 'tarawera-ultra',
@@ -141,7 +137,7 @@ const RACES: Race[] = [
     distances: ['161 km', '102 km', '50 km', '21 km', '16 km'],
     surface: 'Trail', since: 2009, editions: 14,
     tagline: "New Zealand's flagship trail ultra.",
-    cat: 'ultra', mx: 108, my: 96,
+    cat: 'ultra',
   },
   {
     name: 'Waterfront Half Marathon', slug: 'waterfront-half-marathon',
@@ -149,7 +145,7 @@ const RACES: Race[] = [
     distances: ['21.1 km', '10 km'],
     surface: 'Road', since: 2018, editions: 8,
     tagline: 'Auckland waterfront and Tāmaki Estuary.',
-    cat: 'road', mx: 90, my: 63,
+    cat: 'road',
   },
   {
     name: 'Wellington Marathon', slug: 'wellington-marathon',
@@ -157,104 +153,9 @@ const RACES: Race[] = [
     distances: ['42.2 km', '21.1 km', '10 km'],
     surface: 'Road', since: 1996, editions: 28,
     tagline: 'Capital city course with harbour views.',
-    cat: 'road', mx: 91, my: 162,
+    cat: 'road',
   },
 ];
-
-function NZMap() {
-  return (
-    <svg
-      viewBox="0 0 140 290"
-      width="140"
-      height="290"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/*
-        Coordinate system — matches RACES mx/my values:
-          x = (lon − 166) / 13 × 135 + 2.5
-          y = (|lat| − 34) / 13 × 275 + 2.5
-        Key points derived from actual NZ coastline coordinates.
-      */}
-
-      {/* North Island — clockwise from Cape Reinga */}
-      <path
-        d={[
-          'M 70 12',   // Cape Reinga (NW tip)
-          'L 74 10',   // NE cape
-          'L 80 22',   // Bay of Islands
-          'L 90 42',   // Whangarei
-          'L 89 56',   // N of Auckland
-          'L 90 64',   // Auckland / Waitemata
-          'L 97 61',   // Coromandel tip
-          'L 106 83',  // Tauranga / Bay of Plenty
-          'L 115 99',  // East of Bay of Plenty
-          'L 108 115', // Gisborne area
-          'L 115 123', // Napier / Hawke Bay
-          'L 96 168',  // Cape Palliser (SE)
-          'L 91 162',  // Wellington
-          'L 92 153',  // Kapiti Coast
-          'L 93 134',  // Wanganui
-          'L 80 120',  // Cape Egmont / Taranaki (W bulge)
-          'L 83 113',  // New Plymouth
-          'L 87 107',  // N Taranaki coast
-          'L 92 91',   // Kawhia
-          'L 93 84',   // Raglan
-          'L 84 50',   // Kaipara entrance
-          'L 81 42',   // Dargaville / W Northland
-          'L 76 33',   // Hokianga
-          'L 72 24',   // W Northland coast
-          'Z',
-        ].join(' ')}
-        stroke="var(--rule)"
-        strokeWidth="1"
-        fill="var(--bg-alt)"
-      />
-
-      {/* South Island — clockwise from Cape Farewell */}
-      <path
-        d={[
-          'M 70 147',  // Cape Farewell (NW)
-          'L 76 160',  // Nelson
-          'L 86 168',  // Marlborough / Blenheim
-          'L 80 182',  // Kaikoura
-          'L 74 210',  // Banks Peninsula (E)
-          'L 59 222',  // Timaru
-          'L 53 256',  // Dunedin
-          'L 34 267',  // Invercargill
-          'L 24 249',  // Fiordland (SW)
-          'L 38 213',  // Haast
-          'L 57 190',  // Hokitika / Westland
-          'L 61 172',  // Westport
-          'L 73 149',  // Golden Bay
-          'Z',
-        ].join(' ')}
-        stroke="var(--rule)"
-        strokeWidth="1"
-        fill="var(--bg-alt)"
-      />
-
-      {/* Stewart Island */}
-      <ellipse
-        cx="22" cy="281" rx="8" ry="4.5"
-        stroke="var(--rule)" strokeWidth="0.8" fill="var(--bg-alt)"
-      />
-
-      {/* Race location dots */}
-      {RACES.map(r => (
-        <circle
-          key={r.slug}
-          cx={r.mx}
-          cy={r.my}
-          r="3"
-          fill="var(--accent)"
-          opacity="0.9"
-        />
-      ))}
-    </svg>
-  );
-}
 
 const FILTERS: { key: FilterCat; label: string }[] = [
   { key: 'all', label: 'All' },
@@ -270,6 +171,7 @@ export default function Races() {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<FilterCat>('all');
   const [sort, setSort] = useState<SortOpt>('est-asc');
+  const [place, setPlace] = useState<string | null>(null);
 
   const displayed = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -278,7 +180,8 @@ export default function Races() {
         r.name.toLowerCase().includes(q) ||
         r.location.toLowerCase().includes(q);
       const matchFilter = filter === 'all' || r.cat === filter;
-      return matchSearch && matchFilter;
+      const matchPlace = !place || PLACE_OF[r.slug] === place;
+      return matchSearch && matchFilter && matchPlace;
     });
     out.sort((a, b) => {
       switch (sort) {
@@ -290,7 +193,7 @@ export default function Races() {
       }
     });
     return out;
-  }, [search, filter, sort]);
+  }, [search, filter, sort, place]);
 
   const toggleFilter = (cat: FilterCat) =>
     setFilter(prev => (prev === cat ? 'all' : cat));
@@ -318,7 +221,7 @@ export default function Races() {
         {/* Right: map + stats */}
         <div className="races-hero-right">
           <div className="races-hero-map hide-tablet">
-            <NZMap />
+            <NZMap races={RACES} selected={place} onSelect={setPlace} />
           </div>
 
           <div className="races-hero-stats">
@@ -401,6 +304,17 @@ export default function Races() {
                 </button>
               ))}
             </div>
+
+            {/* Place chosen on the map */}
+            {place && (
+              <button
+                className="pill active races-place-chip"
+                onClick={() => setPlace(null)}
+                aria-label={`Clear place filter: ${place}`}
+              >
+                {place} <span aria-hidden="true">×</span>
+              </button>
+            )}
 
             {/* Sort dropdown */}
             <div className="races-sort">
@@ -497,7 +411,7 @@ export default function Races() {
                     colSpan={7}
                     style={{ textAlign: 'center', padding: '56px 12px', color: 'var(--meta)', fontStyle: 'italic', fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 15 }}
                   >
-                    No races match that search.
+                    {place ? `No ${place} races match that search.` : 'No races match that search.'}
                   </td>
                 </tr>
               )}

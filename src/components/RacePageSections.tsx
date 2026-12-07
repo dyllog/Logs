@@ -1,0 +1,283 @@
+// Race page sections (design: LOGS.html → RacePage). Everything numeric here
+// comes from public/data/race-insights, i.e. from the results on file; copy is
+// assembled from those figures rather than written per race, so a newly
+// ingested race gets the same page without new prose.
+
+import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import type {
+  DistInsight, MostFinishes, Performance, RaceIndexEntry, RaceInsights, SexInsight,
+} from '@/data/raceInsights';
+import type { RaceMeta } from '@/data/raceMeta';
+
+// ── Shared bits ─────────────────────────────────────────────────────────────
+
+export function RuleHead({ title, lead }: { title: string; lead?: ReactNode }) {
+  return (
+    <>
+      <div className="section-rule-bar">
+        <div className="line" />
+        <h2 className="title">{title}</h2>
+        <div className="line" />
+      </div>
+      {lead && <p className="sect-lead">{lead}</p>}
+    </>
+  );
+}
+
+/** "−64s" under two minutes, "−2:03" above. */
+export function fmtDelta(sec: number) {
+  const s = Math.round(sec);
+  if (s < 120) return `−${s}s`;
+  return `−${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+export function fmtClock(sec: number) {
+  const s = Math.round(sec);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  return h ? `${h}:${String(m).padStart(2, '0')}:${String(ss).padStart(2, '0')}` : `${m}:${String(ss).padStart(2, '0')}`;
+}
+
+function AthleteName({ p, className }: { p: { name: string; slug: string | null }; className?: string }) {
+  return p.slug
+    ? <Link to={`/athletes/${p.slug}`} className={`${className ?? ''} athlete-link`}>{p.name}</Link>
+    : <span className={className}>{p.name}</span>;
+}
+
+// ── Course records two-up ───────────────────────────────────────────────────
+
+function recordLede(sexWord: string, s: SexInsight, d: DistInsight, firstYear: number, lastYear: number) {
+  const r = s.record, prev = s.previous;
+  const field = `Fastest of ${s.finishes.toLocaleString()} ${sexWord}'s finishes on file since ${firstYear}`;
+  if (!prev) {
+    const since = lastYear - r.year;
+    return `Set at the first edition on file, ${r.year}, and unbeaten ${since === 0 ? 'so far' : `in the ${d.years.filter(y => y > r.year).length} editions since`}. ${field}.`;
+  }
+  const own = prev.slug && prev.slug === r.slug;
+  const by = own
+    ? `improving on ${r.name}'s own ${prev.time} from ${prev.year}`
+    : `${(s.improvement ?? 0) < 120 ? `${s.improvement} seconds` : fmtClock(s.improvement ?? 0)} inside ${prev.name}'s ${prev.time} from ${prev.year}`;
+  return `${r.name} set it in ${r.year}, ${by}. ${field}.`;
+}
+
+function RecordCell({ sexWord, label, s, d, insights }: {
+  sexWord: string; label: string; s: SexInsight; d: DistInsight; insights: RaceInsights;
+}) {
+  const r = s.record;
+  const fresh = r.year === insights.lastYear;
+  return (
+    <div className="cell">
+      <div className="kicker">
+        <span>{label}</span>
+        <span>{fresh
+          ? <span style={{ color: 'var(--accent)' }}>● Set {r.year}</span>
+          : `Set ${r.year}`}</span>
+      </div>
+      <h3>The standing {sexWord}'s mark. <em>{r.time}.</em></h3>
+      <p className="lede">{recordLede(sexWord, s, d, insights.firstYear, insights.lastYear)}</p>
+      <div className="feat-time accent">{r.time}</div>
+      <div className="feat-meta">
+        <div>
+          <span className="label">Holder</span>
+          <div className="vm feat-holder"><AthleteName p={r} /></div>
+          <div className="vm" style={{ color: 'var(--meta)', fontSize: 11 }}>
+            {[r.cat, r.nat].filter(Boolean).join(' · ')}
+          </div>
+        </div>
+        <div>
+          <span className="label">Previous</span>
+          <div className="v">{s.previous ? s.previous.time : '—'}</div>
+          <div className="vm">{s.previous ? `${s.previous.name} · ${s.previous.year}` : 'none on file'}</div>
+        </div>
+        <div>
+          <span className="label">Improvement</span>
+          <div className="v">{s.improvement ? fmtDelta(s.improvement) : '—'}</div>
+          <div className="vm">{s.previous ? `on the ${s.previous.year} mark` : ''}</div>
+        </div>
+        <div>
+          <span className="label">Set in</span>
+          <div className="v">{r.year}</div>
+          <div className="vm">of {d.years.length} on file</div>
+        </div>
+      </div>
+      {r.slug && <Link className="read-more" to={`/athletes/${r.slug}`}>Open athlete page →</Link>}
+    </div>
+  );
+}
+
+export function RecordsTwoUp({ insights, dist }: { insights: RaceInsights; dist: string }) {
+  const d = insights.dists[dist];
+  if (!d || (!d.men && !d.women)) return null;
+  return (
+    <div className="twoup">
+      {d.men && <RecordCell sexWord="men" label={`Men · Open · ${dist}`} s={d.men} d={d} insights={insights} />}
+      {d.women && <RecordCell sexWord="women" label={`Women · Open · ${dist}`} s={d.women} d={d} insights={insights} />}
+    </div>
+  );
+}
+
+// ── Through this race ───────────────────────────────────────────────────────
+
+interface Row { key: string; nm: ReactNode; vv: ReactNode }
+
+/** One "rabbit hole" card: five rows, expandable in place to the full list. */
+function Hole({ num, title, desc, rows, more, controls }: {
+  num: string; title: string; desc: ReactNode; rows: Row[]; more: string; controls?: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const shown = open ? rows : rows.slice(0, 5);
+  return (
+    <div className="career-hole">
+      <div className="num">{num}</div>
+      <h4>{title}</h4>
+      {controls}
+      <div className="desc">{desc}</div>
+      {rows.length === 0
+        ? <div className="desc" style={{ fontStyle: 'italic' }}>Nothing on file yet.</div>
+        : (
+          <ol>
+            {shown.map((r, i) => (
+              <li key={r.key} className={!open && i >= 3 ? 'faded' : undefined}>
+                <span className="nm">{r.nm}</span><span className="vv">{r.vv}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+      {rows.length > 5 && (
+        <button className="more" onClick={() => setOpen(o => !o)} aria-expanded={open}>
+          {open ? 'Show fewer ↑' : `${more.replace('{n}', String(rows.length))} →`}
+        </button>
+      )}
+    </div>
+  );
+}
+
+const perfRows = (ps: Performance[]): Row[] =>
+  ps.map(p => ({
+    key: `${p.year}-${p.sec}-${p.name}`,
+    nm: <AthleteName p={p} />,
+    vv: `${p.time} · ${p.year}`,
+  }));
+
+function SexToggle({ value, onChange }: { value: 'M' | 'W'; onChange: (v: 'M' | 'W') => void }) {
+  return (
+    <div className="flex gap-8" style={{ margin: '-4px 0 12px' }} role="group" aria-label="Men or women">
+      {(['M', 'W'] as const).map(k => (
+        <button key={k} className={`pill ${value === k ? 'active' : ''}`} aria-pressed={value === k}
+                style={{ fontSize: 9.5, padding: '2px 9px' }} onClick={() => onChange(k)}>
+          {k === 'M' ? 'Men' : 'Women'}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function ThroughThisRace({ insights, dist, title }: { insights: RaceInsights; dist: string; title: string }) {
+  const d = insights.dists[dist];
+  const [progSex, setProgSex] = useState<'M' | 'W'>('M');
+  if (!d) return null;
+  const span = insights.firstYear === insights.lastYear
+    ? `${insights.firstYear}`
+    : `${insights.firstYear}–${insights.lastYear}`;
+
+  const prog = (progSex === 'M' ? d.men : d.women)?.progression ?? [];
+  const progRows: Row[] = prog.map(p => ({
+    key: `${p.year}`, nm: p.year, vv: <>{p.time} · <AthleteName p={p} /></>,
+  }));
+
+  const fields = insights.fields.slice().sort((a, b) => b.finishers - a.finishers);
+  const fieldRows: Row[] = fields.map(f => ({
+    key: `${f.year}`, nm: f.year, vv: f.finishers.toLocaleString(),
+  }));
+
+  const masters = [
+    ...(d.men?.masters ?? []).map(m => ({ ...m, sx: 'M' })),
+    ...(d.women?.masters ?? []).map(m => ({ ...m, sx: 'W' })),
+  ].sort((a, b) => a.cls.localeCompare(b.cls) || a.sx.localeCompare(b.sx));
+  const masterRows: Row[] = masters.map(m => ({
+    key: `${m.sx}${m.cls}`,
+    nm: <>{m.sx} {m.cls} · <AthleteName p={m} /></>,
+    vv: `${m.time} · ${m.year}`,
+  }));
+
+  const most = insights.mostFinishes;
+  const mostRows: Row[] = most.top.map((m: MostFinishes) => ({
+    key: m.slug,
+    nm: <Link to={`/athletes/${m.slug}`} className="athlete-link">{m.name}</Link>,
+    vv: `×${m.count}`,
+  }));
+
+  const multiDist = insights.distances.length > 1;
+
+  return (
+    <div className="career-holes">
+      <Hole num="No. 01 · All-time" title="Fastest men's performances"
+            desc={`The quickest men's ${dist} times on file at ${title}, ${span}.`}
+            rows={perfRows(d.men?.top ?? [])} more="See the top {n}" />
+      <Hole num="No. 02 · All-time" title="Fastest women's performances"
+            desc={`The quickest women's ${dist} times on file at ${title}, ${span}.`}
+            rows={perfRows(d.women?.top ?? [])} more="See the top {n}" />
+      <Hole num="No. 03 · Longevity" title="Most finishes on file"
+            desc={most.everyEdition > 0
+              ? `${most.everyEdition.toLocaleString()} ${most.everyEdition === 1 ? 'athlete has' : 'athletes have'} finished every one of the ${insights.editions} editions on file${multiDist ? ', at any distance' : ''}.`
+              : `Athletes with the most finishes here${multiDist ? ', across every distance' : ''}.`}
+            rows={mostRows} more="See the top {n}" />
+      <Hole num="No. 04 · Progression" title={`Best on file — ${progSex === 'M' ? 'men' : 'women'}`}
+            controls={<SexToggle value={progSex} onChange={setProgSex} />}
+            desc={`Each edition that lowered the ${progSex === 'M' ? "men's" : "women's"} ${dist} best, from the first on file in ${insights.firstYear}.`}
+            rows={progRows} more="All {n} steps" />
+      <Hole num="No. 05 · Field size" title="Largest fields, by year"
+            desc={`Finishers on file per edition${multiDist ? `, across ${insights.distances.join(' · ')}` : ''}.`}
+            rows={fieldRows} more="All {n} editions" />
+      <Hole num="No. 06 · Age class" title="Standing masters marks"
+            desc={`Best ${dist} on file in each masters decade. Source age bands that straddle a decade are left out.`}
+            rows={masterRows} more="All {n} marks" />
+    </div>
+  );
+}
+
+// ── Adjacent in the archive ─────────────────────────────────────────────────
+
+export function Neighbours({ current, all, index, dist }: {
+  current: RaceMeta; all: RaceMeta[]; index: Record<string, RaceIndexEntry> | null; dist: string;
+}) {
+  if (!index) return null;
+  // Races holding this page's headline distance, alphabetical, two either side.
+  const peers = all
+    .filter(m => index[m.slug]?.records[dist])
+    .sort((a, b) => a.title.localeCompare(b.title));
+  const at = peers.findIndex(m => m.slug === current.slug);
+  if (at < 0 || peers.length < 2) return null;
+  const start = Math.max(0, Math.min(at - 2, peers.length - 5));
+  const win = peers.slice(start, start + 5);
+  const noun = dist === '42.2 km' ? 'marathons' : dist === '21.1 km' ? 'half marathons' : `${dist} races`;
+
+  return (
+    <div className="neighbours">
+      <div>
+        <div className="eyebrow">Adjacent in the archive</div>
+        <h3>Other New&nbsp;Zealand {noun}, indexed.</h3>
+        <p>
+          {peers.length} races in the archive hold {dist} results. Each opens to a full profile with
+          results, records, and the course. <Link to="/races" className="athlete-link">Full race index →</Link>
+        </p>
+      </div>
+      <div className="neighbour-list">
+        {win.map(m => {
+          const e = index[m.slug];
+          const cur = m.slug === current.slug;
+          const row = (
+            <>
+              <div className="nm">{m.title}</div>
+              <div className="ct">{e.editions} editions · {e.firstYear}–{e.lastYear}</div>
+              <div className="pb">Best {e.records[dist]?.men ?? '—'}</div>
+            </>
+          );
+          return cur
+            ? <div key={m.slug} className="nrow current" aria-current="page">{row}</div>
+            : <Link key={m.slug} className="nrow" to={`/races/${m.slug}`}>{row}</Link>;
+        })}
+      </div>
+    </div>
+  );
+}

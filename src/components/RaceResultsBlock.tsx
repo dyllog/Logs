@@ -30,10 +30,12 @@ interface RaceResultsBlockProps {
   /** This distance's own per-year stats. */
   stats?: YearStat[];
   initialYear?: number;
+  /** Race + distance name, for the full-results overlay header. */
+  title?: string;
   onOpenAthlete?: (name: string) => void;
 }
 
-export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yearsProp, stats: statsProp, initialYear, onOpenAthlete }: RaceResultsBlockProps) {
+export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yearsProp, stats: statsProp, initialYear, title, onOpenAthlete }: RaceResultsBlockProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const isRotorua = raceId === 'rotorua';
   const isRotoruaHalf = raceId === 'rotorua-half';
@@ -120,6 +122,7 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
   const [q, setQ] = useState(urlPos ? '' : urlQ);
   // Jump straight to the page containing the highlighted position
   const [page, setPage] = useState(urlPos ? Math.ceil(urlPos / 10) : 1);
+  const [sex, setSex] = useState<'all' | 'M' | 'W'>('all');
   const [fullOpen, setFullOpen] = useState(false);
   const [fullQ, setFullQ] = useState('');
   const [all, setAll] = useState<ResultRow[]>([]);
@@ -170,16 +173,25 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
   }, [year, dist, hasData, isRotorua, isRotoruaHalf, isChc, isChcHalf, isHb, isHbHalf, isQt, isQtHalf, isWfHalf, isWf10k, isDevHalf, isDev10k, isCoastHalf, isOmahaHalf, isOmaha10k, isMaraetaiHalf, isMaraetai10k, isKerikeriHalf, isWellingtonMar, isWellingtonHalf, isOnehungaHalf, isOnehunga10k, isOrewaHalf, isOrewa10k, isTamakiHalf, isTamaki10k, isMtmHalf, isMtm10k, isMtm5k]);
 
   const ql = normalise(q.trim());
+  const bibSearch = /^\d+$/.test(ql);
+  // The field the table ranks within: everyone, or one sex. Places and gaps
+  // are counted inside it, so "Women" shows women's places, not overall ones.
+  const field = useMemo(
+    () => (sex === 'all' ? all : all.filter(r => r.cat.startsWith(sex))),
+    [all, sex],
+  );
+  const placeOf = useMemo(() => new Map(field.map((r, i) => [r, i + 1])), [field]);
+  const leadSec = field.length ? field[0].sec : 0;
   const filtered = useMemo(() => {
-    if (!ql) return all;
-    if (/^\d+$/.test(ql)) {
-      return all.filter(r => String(r.bib).includes(ql) || String(r.pos) === ql);
+    if (!ql) return field;
+    if (bibSearch) {
+      return field.filter(r => String(r.bib).includes(ql) || String(r.pos) === ql);
     }
-    return all.filter(r =>
+    return field.filter(r =>
       normalise(r.name).includes(ql) ||
       r.nat.toLowerCase().includes(ql)
     );
-  }, [all, ql]);
+  }, [field, ql, bibSearch]);
 
   // Reset to latest year when the *distance* prop changes (skip the initial mount so URL params survive)
   useEffect(() => {
@@ -244,129 +256,132 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
   const activeStats = statsProp ?? (isChcHalf ? chcHalfStats : isChc ? chcStats : isRotoruaHalf ? rotoruaHalfStats : isRotorua ? rotoruaStats : isHbHalf ? hbHalfStats : isHb ? hbStats : isQtHalf ? qtHalfStats : isQt ? qtStats : isWf10k ? wf10kStats : isWfHalf ? wfHalfStats : isDevHalf ? devHalfStats : isDev10k ? dev10kStats : isCoastHalf ? coastStats : isOmahaHalf ? omahaHalfStats : isOmaha10k ? omaha10kStats : isMaraetaiHalf ? maraetaiHalfStats : isMaraetai10k ? maraetai10kStats : isKerikeriHalf ? kerikeriStats : isWellingtonMar ? wellingtonMarStats : isWellingtonHalf ? wellingtonHalfStats : isOnehungaHalf ? onehungaHalfStats : isOnehunga10k ? onehunga10kStats : isOrewaHalf ? orewaHalfStats : isOrewa10k ? orewa10kStats : isTamakiHalf ? tamakiHalfStats : isTamaki10k ? tamaki10kStats : isMtmHalf ? mtmHalfStats : isMtm10k ? mtm10kStats : isMtm5k ? mtm5kStats : (dist === '21.1 km' ? halfStats : yearStats));
   const stat = activeStats.find(s => s.year === year)!;
 
+  const yi = years.indexOf(year);
+  const changeYear = (y: number) => {
+    setYear(y);
+    setPage(1);
+    setSearchParams(prev => {
+      const p = new URLSearchParams(prev);
+      p.set('year', String(y));
+      p.delete('q');   // clear deep-link filter
+      p.delete('pos'); // clear position highlight
+      return p;
+    }, { replace: true });
+  };
+  const gap = (sec: number) => {
+    const d = Math.round(sec - leadSec);
+    if (d <= 0) return '—';
+    const h = Math.floor(d / 3600), m = Math.floor((d % 3600) / 60), s2 = d % 60;
+    return '+' + (h ? `${h}:${String(m).padStart(2, '0')}` : m) + ':' + String(s2).padStart(2, '0');
+  };
+  const sexLabel = sex === 'all' ? 'finishers' : sex === 'M' ? 'men' : 'women';
+  const fieldCount = loading ? stat?.finishers ?? 0 : field.length;
+
   return (
     <div>
       <div className="mb-24">
-        <div className="eyebrow mb-8">Results</div>
-        <div className="flex ai-baseline gap-16" style={{ flexWrap: 'wrap' }}>
-          <h2 className="serif" style={{ fontSize: 28, margin: 0, letterSpacing: '-0.01em', lineHeight: 1.1 }}>
-            {hasData
-              ? <>{year} edition <span style={{ color: 'var(--meta)', fontStyle: 'italic' }}>— {stat.finishers.toLocaleString()} finishers</span></>
-              : <>{dist} results</>
-            }
-          </h2>
-          {hasData && (
-            <select
-              className="pill-select"
-              value={year}
-              onChange={e => {
-                const y = Number(e.target.value);
-                setYear(y);
-                setPage(1);
-                setSearchParams(prev => {
-                  const p = new URLSearchParams(prev);
-                  p.set('year', String(y));
-                  p.delete('q');   // clear deep-link filter
-                  p.delete('pos'); // clear position highlight
-                  return p;
-                }, { replace: true });
-              }}
-            >
-              {years.map(y => (
-                <option key={y} value={y}>{y}</option>
-              ))}
-            </select>
-          )}
-        </div>
+        <div className="eyebrow mb-8">Results · {dist}</div>
+        <h2 className="serif" style={{ fontSize: 28, margin: 0, letterSpacing: '-0.01em', lineHeight: 1.1 }}>
+          {year} edition{' '}
+          <span style={{ color: 'var(--meta)', fontStyle: 'italic' }}>
+            — {fieldCount.toLocaleString()} {sexLabel}
+          </span>
+        </h2>
       </div>
 
-      {!hasData ? (
-        <div style={{ padding: '64px 0', borderTop: '0.5px solid var(--rule)', borderBottom: '0.5px solid var(--rule)' }}>
-          <div className="dimmed" style={{ fontSize: 13, textAlign: 'center' }}>
-            {dist} results not yet archived.
+      {/* One control bar: year · field · search · full results */}
+      <div className="res-bar">
+        <div className="res-year">
+          <button className="res-step" disabled={yi >= years.length - 1} onClick={() => changeYear(years[yi + 1])} aria-label="Previous edition">‹</button>
+          <div style={{ position: 'relative' }}>
+            <select className="res-select" value={year} onChange={e => changeYear(Number(e.target.value))} aria-label="Edition">
+              {years.map(y => <option key={y} value={y}>{y}</option>)}
+            </select>
+            <svg width="8" height="5" viewBox="0 0 8 5" aria-hidden="true" style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: 'var(--meta)' }}><path d="M0 0l4 5 4-5z" fill="currentColor" /></svg>
           </div>
+          <button className="res-step" disabled={yi <= 0} onClick={() => changeYear(years[yi - 1])} aria-label="Next edition">›</button>
         </div>
-      ) : (
-        <>
-          <div className="flex gap-16 mb-16 ai-end" style={{ flexWrap: 'wrap' }}>
-            <div style={{ flex: '1 1 360px', maxWidth: 520, position: 'relative' }}>
-              <div className="label mb-8">Search · name, bib, nationality</div>
-              <div style={{ position: 'relative' }}>
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1"
-                     style={{ position: 'absolute', left: 0, top: 14, opacity: 0.5 }}>
-                  <circle cx="5" cy="5" r="3.5"/><line x1="7.6" y1="7.6" x2="10.5" y2="10.5"/>
-                </svg>
-                <input className="input" style={{ paddingLeft: 20 }}
-                       placeholder="e.g. Balchin · 11036 · IRL"
-                       value={q} onChange={e => { setQ(e.target.value); setPage(1); }} />
-              </div>
-              {ql && !loading && (
-                <div className="label mt-8">
-                  {filtered.length.toLocaleString()} match{filtered.length === 1 ? '' : 'es'} in {year}
-                </div>
-              )}
-            </div>
-            <button className="btn-ghost" onClick={() => { setFullQ(q); setFullOpen(true); }}>
-              View full results ({stat.finishers.toLocaleString()}) →
-            </button>
-          </div>
+        <div className="flex gap-8" role="group" aria-label="Field">
+          {([['all', 'All'], ['M', 'Men'], ['W', 'Women']] as const).map(([k, l]) => (
+            <button key={k} className={`pill ${sex === k ? 'active' : ''}`} aria-pressed={sex === k}
+                    onClick={() => { setSex(k); setPage(1); }}>{l}</button>
+          ))}
+        </div>
+        <div className="res-search">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"
+               style={{ position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }}>
+            <circle cx="5" cy="5" r="3.5" /><line x1="7.6" y1="7.6" x2="10.5" y2="10.5" />
+          </svg>
+          <input className="input" style={{ paddingLeft: 20 }} placeholder="Name, bib or nationality" aria-label="Search results"
+                 value={q} onChange={e => { setQ(e.target.value); setPage(1); }} />
+        </div>
+        <button className="res-full" onClick={() => { setFullQ(q); setFullOpen(true); }}>Full results →</button>
+      </div>
+      {ql && !loading && (
+        <div className="label mb-16">
+          {filtered.length.toLocaleString()} match{filtered.length === 1 ? '' : 'es'} in {year}
+        </div>
+      )}
 
-          <table className="tbl">
-            <thead>
-              <tr>
-                <th style={{ width: 50 }}>Pos</th>
-                <th style={{ width: 70 }}>Bib</th>
-                <th>Name</th>
-                <th>Category</th>
-                <th className="num">Time</th>
+      <table className="tbl res-compact">
+        <thead>
+          <tr>
+            <th style={{ width: 56 }}>Pos</th>
+            <th>Athlete</th>
+            <th className="num res-tcol">Time</th>
+            <th className="num res-gcol">Gap</th>
+          </tr>
+        </thead>
+        <tbody>
+          {loading ? (
+            <tr><td colSpan={4} className="dimmed" style={{ padding: 40, textAlign: 'center' }}>
+              Loading {year} results…
+            </td></tr>
+          ) : pageRows.length === 0 ? (
+            <tr><td colSpan={4} className="dimmed" style={{ padding: 40, textAlign: 'center' }}>
+              {ql ? `No results match "${q}" in ${year}.` : `No ${sexLabel} recorded in ${year}.`}
+            </td></tr>
+          ) : pageRows.map(r => {
+            const slug = getAthleteSlug(r.name);
+            const place = placeOf.get(r) ?? r.pos;
+            const isHighlighted = r.pos === urlPos && !ql && sex === 'all';
+            return (
+              <tr key={r.pos} className={`row${isHighlighted ? ' row-hl' : ''}`}>
+                <td className={place <= 3 ? 'res-podium' : 'res-pos'}>{place}</td>
+                <td>
+                  <div>
+                    {slug
+                      ? <Link to={`/athletes/${slug}`} className="serif res-name">{r.name}</Link>
+                      : <span className="serif res-name">{r.name}</span>}
+                    {r.nat && r.nat !== '—' && <span className="dimmed" style={{ marginLeft: 8, fontSize: 11 }}>{r.nat}</span>}
+                  </div>
+                  <div className="res-sub">
+                    {r.cat}
+                    {sex !== 'all' && ` · ${r.pos.toLocaleString()} overall`}
+                    {(bibSearch || isHighlighted) && r.bib ? ` · Bib ${r.bib}` : ''}
+                  </div>
+                </td>
+                <td className="num time res-tcol">{r.time}</td>
+                <td className="num time dimmed res-gcol">{gap(r.sec)}</td>
               </tr>
-            </thead>
-            <tbody>
-              {loading ? (
-                <tr><td colSpan={5} className="dimmed" style={{ padding: 40, textAlign: 'center' }}>
-                  Loading {year} results…
-                </td></tr>
-              ) : pageRows.length === 0 ? (
-                <tr><td colSpan={5} className="dimmed" style={{ padding: 40, textAlign: 'center' }}>
-                  {ql ? `No results match "${q}" in ${year}.` : `No results for ${year}.`}
-                </td></tr>
-              ) : pageRows.map(r => {
-                const slug = getAthleteSlug(r.name);
-                const isHighlighted = r.pos === urlPos && !ql;
-                return (
-                  <tr key={r.pos} className={`row${isHighlighted ? ' row-hl' : ''}`}>
-                    <td className={`pos ${r.pos === 1 ? 'pos-1' : ''}`}>{r.pos}</td>
-                    <td className="dimmed time">{r.bib || '—'}</td>
-                    <td>
-                      {slug
-                        ? <Link to={`/athletes/${slug}`} className="serif" style={{ fontSize: 16, color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--rule)' }}>{r.name}</Link>
-                        : <span className="serif" style={{ fontSize: 16 }}>{r.name}</span>
-                      }
-                      <span className="dimmed" style={{ marginLeft: 8, fontSize: 11 }}>{r.nat}</span>
-                    </td>
-                    <td className="dimmed">{r.cat}</td>
-                    <td className="num time">{r.time}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+            );
+          })}
+        </tbody>
+      </table>
 
-          {!loading && (
-            <div className="flex between ai-center mt-24" style={{ flexWrap: 'wrap', gap: 12 }}>
-              <div className="label">
-                {filtered.length === 0
-                  ? 'No results'
-                  : `Showing ${(page - 1) * perPage + 1}–${Math.min(page * perPage, filtered.length)} of ${filtered.length.toLocaleString()}`}
-              </div>
-              <div className="flex gap-8 ai-center">
-                <button className="btn-ghost" disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))}>← Prev</button>
-                <span className="label" style={{ padding: '0 8px' }}>Page {page} / {pages}</span>
-                <button className="btn-ghost" disabled={page >= pages} onClick={() => setPage(p => Math.min(pages, p + 1))}>Next →</button>
-              </div>
+      {!loading && filtered.length > 0 && (
+        <div className="flex between ai-center mt-24" style={{ flexWrap: 'wrap', gap: 12 }}>
+          <div className="label">
+            Showing {((page - 1) * perPage + 1).toLocaleString()}–{Math.min(page * perPage, filtered.length).toLocaleString()} of {filtered.length.toLocaleString()}
+          </div>
+          {pages > 1 && (
+            <div className="flex gap-8 ai-center">
+              <button className="btn-ghost" disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))}>← Prev</button>
+              <span className="label" style={{ padding: '0 8px' }}>Page {page} / {pages.toLocaleString()}</span>
+              <button className="btn-ghost" disabled={page >= pages} onClick={() => setPage(p => Math.min(pages, p + 1))}>Next →</button>
             </div>
           )}
-        </>
+        </div>
       )}
 
       <FullResultsOverlay
@@ -374,6 +389,8 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
         year={year}
         dist={(isRotoruaHalf || isHbHalf || isQtHalf || isWfHalf || isWf10k || isDevHalf || isDev10k || isCoastHalf || isOmahaHalf || isOmaha10k || isWellingtonHalf || isOnehungaHalf || isOnehunga10k || isOrewaHalf || isOrewa10k || isTamakiHalf || isTamaki10k || isMtmHalf || isMtm10k || isMtm5k) ? '21.1 km' : (isRotorua || isHb || isQt || isWellingtonMar) ? '42.2 km' : dist as '42.2 km' | '21.1 km'}
         raceId={raceId}
+        title={title}
+        years={years}
         initialQ={fullQ}
         onClose={() => setFullOpen(false)}
         onOpenAthlete={name => { setFullOpen(false); onOpenAthlete?.(name); }}
