@@ -14,20 +14,26 @@ const LAND =
 const LATS: [string, number][] = [['35°S', 45.7], ['40°S', 139.1], ['45°S', 232.5]];
 
 // Projected positions per place (same projection as LAND). The first eight came
-// with the design handoff; Huntly, Taupō, Whanganui and Blenheim were placed by
-// a least-squares fit of that projection to those eight (residuals < 0.3).
+// with the design handoff; the rest were placed by a least-squares fit of that
+// projection to those eight (residuals < 0.3).
 const PLACES: Record<string, { x: number; y: number }> = {
   Kerikeri:       { x: 128.9, y: 50.1 },
   Auckland:       { x: 140.7, y: 80.5 },
   Huntly:         { x: 146.4, y: 94.0 },
+  Hamilton:       { x: 148.1, y: 98.3 },
+  Cambridge:      { x: 150.8, y: 100.3 },
   'Mt Maunganui': { x: 161.5, y: 95.9 },
   Rotorua:        { x: 162.2, y: 105.2 },
   Taupō:          { x: 159.2, y: 115.4 },
   Napier:         { x: 170.8, y: 130.8 },
   Whanganui:      { x: 143.7, y: 138.0 },
   Wellington:     { x: 139.4, y: 163.5 },
+  Nelson:         { x: 117.5, y: 163.4 },
   Blenheim:       { x: 126.4, y: 167.1 },
+  Westport:       { x: 94.9,  y: 171.4 },
+  Kaikōura:       { x: 123.8, y: 184.0 },
   Christchurch:   { x: 109.5, y: 205.1 },
+  Ashburton:      { x: 97.6,  y: 212.4 },
   Queenstown:     { x: 57.1,  y: 234.6 },
 };
 
@@ -47,6 +53,13 @@ export const PLACE_OF: Record<string, string> = {
   'taupo-marathon': 'Taupō',
   'whanganui-three-bridges-marathon': 'Whanganui',
   'saint-clair-vineyard-half-marathon': 'Blenheim',
+  'north-shore-marathon': 'Auckland',
+  'hamilton-half-marathon': 'Hamilton', 'kirikiriroa-marathon': 'Hamilton',
+  'cambridge-half-marathon': 'Cambridge',
+  'nelson-half-marathon': 'Nelson',
+  'buller-gorge-marathon': 'Westport',
+  'kaikoura-marathon': 'Kaikōura',
+  'south-island-half-marathon': 'Ashburton',
 };
 
 /**
