@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 import type {
   DistInsight, MostFinishes, Performance, RaceIndexEntry, RaceInsights, SexInsight,
 } from '@/data/raceInsights';
-import type { RaceMeta } from '@/data/raceMeta';
+import type { RaceMeta, RaceRecord } from '@/data/raceMeta';
 
 // ── Shared bits ─────────────────────────────────────────────────────────────
 
@@ -45,13 +45,35 @@ function AthleteName({ p, className }: { p: { name: string; slug: string | null 
 }
 
 // ── Course records two-up ───────────────────────────────────────────────────
+//
+// Course records are AUTHORED per race in raceMeta (recordM / recordW): the
+// fastest time in the archive is only the course record if the archive holds
+// every edition on the current course, so it is never promoted on its own.
+//   · Authored record present → shown as the course record. Where the fastest
+//     time on file differs (a newer edition not yet reviewed, or a result from
+//     an older course), the authored mark stands and the faster one is noted.
+//   · No authored record → the section is "Best on file" and says the course
+//     record is unconfirmed; the figures are the computed fastest on file.
 
-function recordLede(sexWord: string, s: SexInsight, d: DistInsight, firstYear: number, lastYear: number) {
+interface MarkView {
+  time: string;
+  holder: { name: string; slug: string | null };
+  sub: string;
+  year: number;
+  prevTime: string | null;
+  prevSub: string;
+  improvement: number | null;
+  lede: string;
+}
+
+const toSec = (t: string) => t.split(':').map(Number).reduce((a, b) => a * 60 + b, 0);
+
+function computedLede(sexWord: string, s: SexInsight, d: DistInsight, firstYear: number) {
   const r = s.record, prev = s.previous;
   const field = `Fastest of ${s.finishes.toLocaleString()} ${sexWord}'s finishes on file since ${firstYear}`;
   if (!prev) {
-    const since = lastYear - r.year;
-    return `Set at the first edition on file, ${r.year}, and unbeaten ${since === 0 ? 'so far' : `in the ${d.years.filter(y => y > r.year).length} editions since`}. ${field}.`;
+    const since = d.years.filter(y => y > r.year).length;
+    return `Set at the first edition on file, ${r.year}, and unbeaten ${since === 0 ? 'so far' : `in the ${since} editions since`}. ${field}.`;
   }
   const own = prev.slug && prev.slug === r.slug;
   const by = own
@@ -60,58 +82,114 @@ function recordLede(sexWord: string, s: SexInsight, d: DistInsight, firstYear: n
   return `${r.name} set it in ${r.year}, ${by}. ${field}.`;
 }
 
-function RecordCell({ sexWord, label, s, d, insights }: {
-  sexWord: string; label: string; s: SexInsight; d: DistInsight; insights: RaceInsights;
-}) {
+function fromComputed(sexWord: string, s: SexInsight, d: DistInsight, firstYear: number): MarkView {
   const r = s.record;
-  const fresh = r.year === insights.lastYear;
+  return {
+    time: r.time,
+    holder: r,
+    sub: [r.cat, r.nat].filter(Boolean).join(' · '),
+    year: r.year,
+    prevTime: s.previous?.time ?? null,
+    prevSub: s.previous ? `${s.previous.name} · ${s.previous.year}` : 'none on file',
+    improvement: s.improvement,
+    lede: computedLede(sexWord, s, d, firstYear),
+  };
+}
+
+/** Authored record, enriched from the computed one when they are the same mark. */
+function fromAuthored(sexWord: string, a: RaceRecord, s: SexInsight | null, d: DistInsight | undefined, firstYear: number): MarkView {
+  const r = s?.record;
+  const same = r && Math.abs(r.sec - toSec(a.time)) <= 1 && r.year === a.year;
+  if (same && s && d) {
+    const v = fromComputed(sexWord, s, d, firstYear);
+    return { ...v, time: a.time };
+  }
+  // "2:20:36 — Oska Baynes (NZL) 2016" → time, and the rest as its caption.
+  const [prevTime, prevRest] = a.previous && a.previous !== '—'
+    ? a.previous.split(/\s+—\s+/, 2) : [null, ''];
+  const faster = r && r.sec < toSec(a.time)
+    ? ` A faster ${sexWord}'s time is on file — ${r.time} by ${r.name} in ${r.year} — and is not yet confirmed as the course record.`
+    : '';
+  return {
+    time: a.time,
+    holder: { name: a.holder, slug: null },
+    sub: [a.club !== '—' ? a.club : '', a.nationality !== '—' ? a.nationality : ''].filter(Boolean).join(' · '),
+    year: a.year,
+    prevTime: prevTime ?? null,
+    prevSub: prevRest ? prevRest.replace(/\s*\(([A-Z]{3})\)\s*/, ' · ').trim() : 'none recorded',
+    improvement: prevTime ? toSec(prevTime) - toSec(a.time) : null,
+    lede: `${a.holder} set the course record in ${a.year}.${faster}`,
+  };
+}
+
+function RecordCell({ label, sexWord, v, confirmed, fresh, editions }: {
+  label: string; sexWord: string; v: MarkView; confirmed: boolean; fresh: boolean; editions: number | null;
+}) {
   return (
     <div className="cell">
       <div className="kicker">
         <span>{label}</span>
         <span>{fresh
-          ? <span style={{ color: 'var(--accent)' }}>● Set {r.year}</span>
-          : `Set ${r.year}`}</span>
+          ? <span style={{ color: 'var(--accent)' }}>● Set {v.year}</span>
+          : `Set ${v.year}`}</span>
       </div>
-      <h3>The standing {sexWord}'s mark. <em>{r.time}.</em></h3>
-      <p className="lede">{recordLede(sexWord, s, d, insights.firstYear, insights.lastYear)}</p>
-      <div className="feat-time accent">{r.time}</div>
+      <h3>{confirmed ? `The standing ${sexWord}'s mark.` : `The fastest ${sexWord}'s time on file.`} <em>{v.time}.</em></h3>
+      <p className="lede">{v.lede}</p>
+      <div className="feat-time accent">{v.time}</div>
       <div className="feat-meta">
         <div>
           <span className="label">Holder</span>
-          <div className="vm feat-holder"><AthleteName p={r} /></div>
-          <div className="vm" style={{ color: 'var(--meta)', fontSize: 11 }}>
-            {[r.cat, r.nat].filter(Boolean).join(' · ')}
-          </div>
+          <div className="vm feat-holder"><AthleteName p={v.holder} /></div>
+          <div className="vm" style={{ color: 'var(--meta)', fontSize: 11 }}>{v.sub}</div>
         </div>
         <div>
           <span className="label">Previous</span>
-          <div className="v">{s.previous ? s.previous.time : '—'}</div>
-          <div className="vm">{s.previous ? `${s.previous.name} · ${s.previous.year}` : 'none on file'}</div>
+          <div className="v">{v.prevTime ?? '—'}</div>
+          <div className="vm">{v.prevSub}</div>
         </div>
         <div>
           <span className="label">Improvement</span>
-          <div className="v">{s.improvement ? fmtDelta(s.improvement) : '—'}</div>
-          <div className="vm">{s.previous ? `on the ${s.previous.year} mark` : ''}</div>
+          <div className="v">{v.improvement && v.improvement > 0 ? fmtDelta(v.improvement) : '—'}</div>
+          <div className="vm">{v.prevTime && v.improvement ? 'on the previous mark' : ''}</div>
         </div>
         <div>
           <span className="label">Set in</span>
-          <div className="v">{r.year}</div>
-          <div className="vm">of {d.years.length} on file</div>
+          <div className="v">{v.year}</div>
+          <div className="vm">{editions ? `of ${editions} on file` : ''}</div>
         </div>
       </div>
-      {r.slug && <Link className="read-more" to={`/athletes/${r.slug}`}>Open athlete page →</Link>}
+      {v.holder.slug && <Link className="read-more" to={`/athletes/${v.holder.slug}`}>Open athlete page →</Link>}
     </div>
   );
 }
 
-export function RecordsTwoUp({ insights, dist }: { insights: RaceInsights; dist: string }) {
-  const d = insights.dists[dist];
-  if (!d || (!d.men && !d.women)) return null;
+/** True when this distance has authored (confirmed) course records. */
+export const hasConfirmedRecords = (m?: RaceRecord, w?: RaceRecord) =>
+  !!(m && w && m.time && m.time !== '—' && w.time && w.time !== '—');
+
+export function RecordsTwoUp({ insights, dist, recordM, recordW }: {
+  insights: RaceInsights | null; dist: string; recordM?: RaceRecord; recordW?: RaceRecord;
+}) {
+  const d = insights?.dists[dist];
+  const confirmed = hasConfirmedRecords(recordM, recordW);
+  const first = insights?.firstYear ?? 0;
+  const cells: [string, string, MarkView | null][] = confirmed
+    ? [
+        ['men', `Men · Open · ${dist}`, fromAuthored('men', recordM!, d?.men ?? null, d, first)],
+        ['women', `Women · Open · ${dist}`, fromAuthored('women', recordW!, d?.women ?? null, d, first)],
+      ]
+    : [
+        ['men', `Men · Fastest on file · ${dist}`, d?.men ? fromComputed('men', d.men, d, first) : null],
+        ['women', `Women · Fastest on file · ${dist}`, d?.women ? fromComputed('women', d.women, d, first) : null],
+      ];
+  if (!cells.some(c => c[2])) return null;
   return (
     <div className="twoup">
-      {d.men && <RecordCell sexWord="men" label={`Men · Open · ${dist}`} s={d.men} d={d} insights={insights} />}
-      {d.women && <RecordCell sexWord="women" label={`Women · Open · ${dist}`} s={d.women} d={d} insights={insights} />}
+      {cells.map(([sx, label, v]) => v && (
+        <RecordCell key={sx} sexWord={sx} label={label} v={v} confirmed={confirmed}
+                    fresh={!!insights && v.year === insights.lastYear}
+                    editions={d ? d.years.length : null} />
+      ))}
     </div>
   );
 }

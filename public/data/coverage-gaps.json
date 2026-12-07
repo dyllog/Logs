@@ -1,7 +1,7 @@
 {
   "note": "Editions known to exist but not held by the archive. Authored, not derived — a gap cannot be computed from the data that is missing. Each entry records how the edition is known to exist and where it might be recovered from.",
   "authoredIn": "scripts/buildCoverageGaps.mjs",
-  "count": 5,
+  "count": 10,
   "gaps": [
     {
       "raceSlug": "huntly-half-marathon",
@@ -31,22 +31,67 @@
       "note": "Confirm first whether these distances were run in 2019 at all."
     },
     {
-      "raceSlug": "saint-clair-vineyard-half-marathon",
-      "race": "Saint Clair Vineyard Half",
-      "missing": "Half marathon, 2007",
-      "held": "2008–2010, 2012–2019, 2021–2026",
-      "evidence": "Held as a PDF in the source set and not yet ingested. 2011 and 2020 appear to be editions that did not run rather than missing data.",
-      "lead": "Race Files/Saint Clair Vineyard Half/Half Results - 2007.pdf",
-      "note": "Recoverable from a source already in hand, via the PDF path built for Taupō."
+      "raceSlug": "cambridge-half-marathon",
+      "race": "Cambridge Half Marathon",
+      "missing": "All distances, 2023 and 2024",
+      "held": "2011–2018, 2022, 2025",
+      "evidence": "The Race Register lists 2023 and 2024 as missing years for this race.",
+      "lead": "",
+      "note": "Not established whether 2019–2021 were held."
     },
     {
-      "raceSlug": "whanganui-three-bridges-marathon",
-      "race": "Whanganui Three Bridges",
-      "missing": "All distances, 2016",
-      "held": "2017–2020, 2022–2025",
-      "evidence": "Held as \"All Results - 2016.pdf\" in the source set and not yet ingested. 2021 appears to be an edition that did not run.",
-      "lead": "Race Files/Whanganui Three Bridges Marathon/All Results - 2016.pdf",
-      "note": "Recoverable from a source already in hand; a multi-event PDF, so it needs a heading map."
+      "raceSlug": "south-island-half-marathon",
+      "race": "South Island Half Marathon",
+      "missing": "Half marathon, 2020",
+      "held": "2017–2019, 2021–2025",
+      "evidence": "The 2020 PDF's sections are \"Virtual & Actual\": virtual entrants are listed among those who ran the course with nothing to tell them apart, so it is not ingested.",
+      "lead": "https://results.raceroster.com/v3/events/z5sj23muc4rtam5m/race/139418",
+      "note": "The Race Register's Data Sources sheet links Race Roster pages for 2017–2023; they may mark virtual entries."
+    },
+    {
+      "raceSlug": "nelson-half-marathon",
+      "race": "Nelson Half Marathon",
+      "missing": "Half and 10 km, 2019–2021",
+      "held": "2017, 2018, 2022–2025",
+      "evidence": "Drive holds 2019 men-only and 2020 women-only half marathon extracts (gender places, not the overall leaderboard); the \"10K\" files are a copy of the 2019 half and a 2020 5 km. No 2021 files.",
+      "lead": "https://www.thenelsonhalf.co.nz",
+      "note": "Needs the full (both-gender) 2019 and 2020 results; check whether 2021 was held."
+    },
+    {
+      "raceSlug": "north-shore-marathon",
+      "race": "North Shore Marathon",
+      "missing": "All distances 2008–2018; the 2019 marathon",
+      "held": "2007 (half, 10 km), 2019 (half, quarter, 5 km), 2022–2025",
+      "evidence": "Drive holds no files for 2008–2018, and no marathon file for 2019.",
+      "lead": "",
+      "note": "Not established which years between 2008 and 2021 were held."
+    },
+    {
+      "raceSlug": "kaikoura-marathon",
+      "race": "Kaikōura Marathon",
+      "missing": "Marathon (and any other distances), all years",
+      "held": "Half marathon 2019, 2022–2025",
+      "evidence": "Drive's Kaikōura folder holds only a Half Marathon subfolder.",
+      "lead": "",
+      "note": "The Race Register lists 2020 and 2021 as not held."
+    },
+    {
+      "raceSlug": "buller-gorge-marathon",
+      "race": "Buller Gorge Marathon",
+      "missing": "10 km, 2024–2026",
+      "held": "10 km 2023 only",
+      "evidence": "The Race Register's Data Sources sheet lists the 10 km results pages for 2024 (OneTime Sport) and 2025–2026 (Barefoot Sport); the Drive 10K folder is empty.",
+      "lead": "https://events.barefootsport.co.nz/event/1284/results?round=3743",
+      "note": "2024: events.onetime.sport/event/1546/results?round=8906; 2025: events.barefootsport.co.nz/event/964/results?round=2619."
+    },
+    {
+      "raceSlug": "buller-gorge-marathon",
+      "race": "Buller Gorge Marathon",
+      "missing": "Full fields, 1983–2022",
+      "held": "2023–2026",
+      "evidence": "The Race Register records the race as first held in 1983; the race site publishes only each year's winning times for earlier editions.",
+      "lead": "https://bgm.nz/results/",
+      "note": "Winning times alone cannot populate a results page; full fields would need the organiser."
     }
   ]
 }
