@@ -23,6 +23,7 @@ import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athletePr
 import type { RaceResultsId } from '@/data/raceMeta';
 import { titleCaseName } from '@/lib/nameCase';
 import { fmtTime } from '@/lib/formatTime';
+import { raceDayLong } from '@/data/raceDates';
 import '../styles/race-results.css';
 
 interface RaceResultsBlockProps {
@@ -35,10 +36,12 @@ interface RaceResultsBlockProps {
   initialYear?: number;
   /** Race + distance name, for the full-results overlay header. */
   title?: string;
+  /** Race page slug, for the race day shown under the heading. */
+  raceSlug?: string;
   onOpenAthlete?: (name: string) => void;
 }
 
-export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yearsProp, stats: statsProp, initialYear, title, onOpenAthlete }: RaceResultsBlockProps) {
+export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yearsProp, stats: statsProp, initialYear, title, raceSlug, onOpenAthlete }: RaceResultsBlockProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const isRotorua = raceId === 'rotorua';
   const isRotoruaHalf = raceId === 'rotorua-half';
@@ -279,6 +282,7 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
   };
   const sexLabel = sex === 'all' ? 'finishers' : sex === 'M' ? 'men' : 'women';
   const fieldCount = loading ? stat?.finishers ?? 0 : field.length;
+  const raceDay = raceDayLong(raceSlug, year, dist);
 
   return (
     <div className="res-block">
@@ -290,6 +294,7 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
             — {fieldCount.toLocaleString()} {sexLabel}
           </span>
         </h2>
+        {raceDay && <div className="res-date">{raceDay}</div>}
       </div>
 
       {/* One control bar: year · field · search · full results */}

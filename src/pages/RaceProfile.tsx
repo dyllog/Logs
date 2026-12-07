@@ -256,6 +256,7 @@ function RoadRaceProfile() {
               stats={active.stats}
               initialYear={initYear}
               title={`${meta.title} · ${active.distLabel}`}
+              raceSlug={meta.slug}
               onOpenAthlete={() => navigate('/athletes')}
             />
           ) : (
