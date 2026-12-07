@@ -17,6 +17,8 @@ import { tamakiHalfStats, tamaki10kStats, TAMAKI_HALF_YEARS, TAMAKI_10K_YEARS } 
 import { mtmHalfStats, mtm10kStats, mtm5kStats, MTM_HALF_YEARS, MTM_10K_YEARS, MTM_5K_YEARS } from '@/data/mtmData';
 import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athleteProfiles';
 import type { RaceResultsId } from '@/data/raceMeta';
+import { titleCaseName } from '@/lib/nameCase';
+import '../styles/race-results.css';
 
 interface FullResultsOverlayProps {
   open: boolean;
@@ -217,7 +219,7 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
 
   return (
     <div style={{ position: 'fixed', inset: 0, background: 'rgba(20,20,16,0.45)', zIndex: 150, display: 'flex', alignItems: 'stretch', justifyContent: 'center' }} onClick={onClose}>
-      <div onClick={e => e.stopPropagation()} className="fro-modal" style={{ width: 'min(1100px, 96vw)', margin: '32px 0', background: 'var(--bg)', border: '0.5px solid var(--ink)', display: 'flex', flexDirection: 'column' }}>
+      <div onClick={e => e.stopPropagation()} className="fro-modal res-block" style={{ width: 'min(1100px, 96vw)', margin: '32px 0', background: 'var(--bg)', border: '0.5px solid var(--ink)', display: 'flex', flexDirection: 'column' }}>
         {/* Header */}
         <div className="fro-section" style={{ padding: '20px 28px', borderBottom: '0.5px solid var(--rule)' }}>
           <div className="flex between ai-baseline">
@@ -320,20 +322,20 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
               {slice.map((r, i) => {
                 const slug = getAthleteSlug(r.name);
                 return (
-                  <div key={startIdx + i}
+                  <div key={startIdx + i} className="res-row"
                        style={{ display: 'grid', gridTemplateColumns: grid, padding: '0 28px', alignItems: 'center', height: rowH, borderBottom: '0.5px solid var(--rule-soft)', fontSize: 13, fontVariantNumeric: 'tabular-nums' }}
                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = 'var(--hover)'}
                        onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'transparent'}>
-                    <div className={`pos ${r.pos === 1 ? 'pos-1' : ''}`}>{r.pos}</div>
+                    <div className={`pos ${r.pos <= 3 ? 'res-podium' : ''}`}>{r.pos}</div>
                     <div className="dimmed">{r.bib || '—'}</div>
                     <div>
                       {slug
-                        ? <Link to={`/athletes/${slug}`} onClick={onClose} className="serif" style={{ fontSize: 15, color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--rule)' }}>{r.name}</Link>
-                        : <span className="serif" style={{ fontSize: 15 }}>{r.name}</span>
+                        ? <Link to={`/athletes/${slug}`} onClick={onClose} className="res-name" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--rule)' }}>{titleCaseName(r.name)}</Link>
+                        : <span className="res-name">{titleCaseName(r.name)}</span>
                       }
                       <span className="dimmed" style={{ marginLeft: 8, fontSize: 10.5 }}>{r.nat}</span>
                     </div>
-                    <div className="dimmed">{r.cat}</div>
+                    <div className="dimmed res-sub">{r.cat}</div>
                     <div className="num time">{r.time}</div>
                   </div>
                 );
