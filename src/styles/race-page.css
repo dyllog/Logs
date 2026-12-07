@@ -192,11 +192,9 @@
 }
 .race-page .res-full:hover { color: var(--accent); border-color: var(--accent); }
 .race-page .res-compact td { padding-top: 10px; padding-bottom: 10px; vertical-align: middle; }
-.race-page .res-pos { color: var(--meta); font-variant-numeric: tabular-nums; }
-.race-page .res-podium { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
-.race-page .res-name { font-size: 16px; }
+/* Name / category / podium type: src/styles/race-results.css (results type 1d). */
 .race-page a.res-name { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
-.race-page .res-sub { font-size: 11px; color: var(--meta); margin-top: 2px; letter-spacing: 0.02em; }
+.race-page .res-sub { color: var(--meta); margin-top: 2px; }
 .race-page .res-tcol { width: 110px; }
 .race-page .res-gcol { width: 100px; }
 

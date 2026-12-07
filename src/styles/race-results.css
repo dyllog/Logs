@@ -1,0 +1,36 @@
+/* Results type (1d): IBM Plex Sans for names and categories, IBM Plex Mono for
+   figures, labels and controls. Scoped to the race page results block and the
+   full-results overlay; the edition heading stays in DM Serif Display. */
+.res-block {
+  --res-sans: 'IBM Plex Sans', Helvetica, Arial, sans-serif;
+  --res-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+.res-block .eyebrow,
+.res-block .pill,
+.res-block .pill-select,
+.res-block .input,
+.res-block .tbl th,
+.res-block .label,
+.res-block .btn-ghost { font-family: var(--res-mono); }
+.res-block .input::placeholder { font-family: var(--res-mono); }
+
+.res-block .tbl td,
+.res-block .res-row { font-family: var(--res-mono); letter-spacing: 0; }
+
+.res-block .res-name {
+  font-family: var(--res-sans);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.res-block .res-sub,
+.res-block .tbl td.res-sub,
+.res-block .res-row .res-sub {
+  font-family: var(--res-sans);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.res-block .time { letter-spacing: 0; }
+.res-block .pos { color: var(--meta); font-weight: 400; }
+.res-block .pos.res-podium { color: var(--ink); font-weight: 500; }
+.res-block .num.time { color: var(--ink); }

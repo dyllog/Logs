@@ -101,8 +101,12 @@ function mastersClass(cat) {
 const profileName = new Map(profiles.map(p => [p.slug, p.name]));
 function displayName(raw, slug) {
   if (slug && profileName.has(slug)) return profileName.get(slug);
-  if (raw !== raw.toUpperCase()) return raw;
-  return raw.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (_, sep, c) => sep + c.toUpperCase());
+  // Same rules as src/lib/nameCase.ts (titleCaseName), which the results
+  // table uses, so a name reads identically in both places.
+  if (!raw || /\p{Ll}/u.test(raw)) return raw;
+  return raw.toLowerCase()
+    .replace(/(^|[\s'’-])(\p{Ll})/gu, (_, sep, c) => sep + c.toUpperCase())
+    .replace(/(^|[\s'’-])Mc(\p{Ll})/gu, (_, sep, c) => `${sep}Mc${c.toUpperCase()}`);
 }
 
 const fmt = s => {

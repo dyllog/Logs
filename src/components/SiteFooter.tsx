@@ -4,7 +4,7 @@ export default function SiteFooter() {
   return (
     <footer className="footer">
       <div>
-        <div className="serif">LOGS</div>
+        <div className="wordmark-title">LOGS</div>
         <div className="mt-8" style={{ maxWidth: 340, fontSize: 12, lineHeight: 1.6 }}>
           {/* Not "field-verified" — the archive records results as published by
               each event; it runs no verification process of its own. */}
