@@ -9,14 +9,62 @@
 .athlete-profile .section-rule-bar .line { height: 1px; background: var(--ink); }
 .athlete-profile .section-rule-bar .title { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
 
-/* Identity header */
-.ap-ident { padding: 52px 0 40px; border-bottom: 0.5px solid var(--ink); }
-.ap-ident h1 { font-family: 'DM Serif Display', Georgia, serif; font-size: 86px; line-height: 0.94; letter-spacing: -0.03em; margin: 0; color: var(--ink); }
-.ap-ident .idmeta { margin-top: 26px; font-family: 'DM Mono', monospace; font-size: 12.5px; color: var(--meta); letter-spacing: 0.04em; display: flex; flex-wrap: wrap; gap: 0 10px; }
-.ap-ident .idmeta .v { color: var(--ink); }
-.ap-ident .idmeta .dot { color: var(--rule); }
-.ap-ident .chiprow { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
-.ap-ident .actions { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+/* Breadcrumb bar — full-bleed, matches the race page */
+.ap-crumb { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 12px 40px; border-bottom: 0.5px solid var(--rule); font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--meta); }
+.ap-crumb a { color: inherit; text-decoration: none; transition: color 100ms; }
+.ap-crumb a:hover { color: var(--ink); }
+.ap-crumb .mid { display: flex; gap: 18px; flex-wrap: wrap; }
+.ap-crumb .sep { color: var(--rule); }
+
+/* Nameplate */
+.ap-ident { padding: 56px 0 48px; border-bottom: 0.5px solid var(--ink); }
+.ap-ident-in { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+.ap-name { flex: 1 1 520px; min-width: 0; }
+.ap-name .eyebrow { margin-bottom: 20px; }
+.ap-ident h1 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: clamp(48px, 6.5vw, 86px); line-height: 0.94; letter-spacing: -0.03em; margin: 0; color: var(--ink); }
+.ap-summary { font-family: 'DM Serif Display', Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.3; letter-spacing: -0.005em; color: var(--meta); margin: 18px 0 0; max-width: 640px; text-wrap: pretty; }
+.ap-summary .mark { color: var(--accent); font-style: normal; font-variant-numeric: tabular-nums; }
+.ap-facts { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 20px 32px; }
+.ap-facts .label { display: block; margin-bottom: 6px; }
+.ap-facts .v { font-family: 'DM Mono', monospace; font-size: 12.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ap-ident .chiprow { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; }
+.ap-ident .actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Index card */
+.ap-card { flex: 0 0 300px; border: 0.5px solid var(--rule); background: var(--bg); font-family: 'DM Mono', monospace; }
+.ap-card .hd { display: flex; justify-content: space-between; padding: 11px 16px; border-bottom: 0.5px solid var(--ink); background: var(--bg-alt); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
+.ap-card .row { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: baseline; padding: 11px 16px; border-bottom: 0.5px solid var(--rule-soft); }
+.ap-card .row:last-of-type { border-bottom: 0; }
+.ap-card .k { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta); white-space: nowrap; }
+.ap-card .v { font-size: 12px; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.ap-card .acts { display: grid; grid-template-columns: 1fr 1fr; border-top: 0.5px solid var(--ink); }
+.ap-card .acts.one { grid-template-columns: 1fr; }
+.ap-card .acts a { padding: 12px 14px; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; color: var(--ink); text-decoration: none; transition: background 100ms, color 100ms; }
+.ap-card .acts a + a { border-left: 0.5px solid var(--rule); }
+.ap-card .acts a:hover { background: var(--ink); color: var(--bg); }
+
+/* Colour marks: terracotta = personal best, sage = podium. Sage is for
+   shapes only, never text (about 3:1 on the page background). */
+.athlete-profile .mk { display: inline-block; flex: none; width: 14px; height: 2px; }
+.athlete-profile .mk-pb { background: var(--mark-a); }
+.athlete-profile .mk-pod { background: var(--sage); }
+.ap-legend { display: inline-flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.ap-legend .it { display: inline-flex; gap: 8px; align-items: center; }
+
+/* Seasons strip — full-bleed */
+.ap-seasons { border-bottom: 0.5px solid var(--ink); }
+.ap-seasons .ss-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 40px; border-bottom: 0.5px solid var(--rule); font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--meta); }
+.ap-seasons .ss-grid { display: grid; grid-template-columns: repeat(var(--ss-n), minmax(0, 1fr)); }
+.ap-seasons .ss-cell { padding: 18px 0 14px; border-right: 0.5px solid var(--rule-soft); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ap-seasons .ss-cell:last-child { border-right: 0; }
+.ap-seasons .ss-stack { display: flex; flex-direction: column-reverse; gap: 4px; width: 22px; }
+.ap-seasons .ss-grid.long .ss-stack { width: min(22px, 70%); }
+.ap-seasons .ss-bar { display: block; width: 100%; height: 4px; flex: none; background: var(--ink); }
+.ap-seasons .ss-bar.pod { background: var(--sage); }
+.ap-seasons .ss-bar.pb { background: var(--mark-a); }
+.ap-seasons .ss-yr { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: var(--meta); font-variant-numeric: tabular-nums; }
+
+.athlete-profile .ap-anchor { scroll-margin-top: 80px; }
 
 /* Shared-name chip — mono, terracotta, no icon. Also used in index + search. */
 .shared-chip { display: inline-flex; align-items: center; padding: 3px 9px; border: 0.5px solid var(--accent); color: var(--accent); font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
@@ -31,7 +79,7 @@
 .ap-perf .tile { padding: 30px 32px 28px; border-right: 0.5px solid var(--rule); }
 .ap-perf .tile:last-child { border-right: 0; }
 .ap-perf.n1 .tile { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; padding: 36px 40px 34px; }
-.ap-perf .tk { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--meta); }
+.ap-perf .tk { display: flex; align-items: center; gap: 10px; font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--meta); }
 .ap-perf .tt { font-family: 'DM Serif Display', Georgia, serif; font-size: 56px; line-height: 1; letter-spacing: -0.02em; margin-top: 14px; font-variant-numeric: tabular-nums; }
 .ap-perf.n1 .tt { font-size: 76px; }
 .ap-perf .tw { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--meta); margin-top: 12px; line-height: 1.55; }
@@ -42,6 +90,7 @@
 .ap-perf .diffs .dk { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--meta); }
 .ap-perf .diffs .dv { font-family: 'DM Serif Display', Georgia, serif; font-size: 24px; line-height: 1; margin-top: 7px; font-variant-numeric: tabular-nums; }
 .ap-perf .diffs .dn { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--meta); margin-top: 6px; line-height: 1.5; }
+.ap-perf .diffs .dk.dk-mark { display: flex; align-items: center; gap: 8px; }
 .ap-perf .dk.has-def { border-bottom: 0.5px dotted var(--rule); cursor: help; display: inline-block; }
 
 .ag-note { font-family: 'DM Mono', monospace; font-size: 11px; line-height: 1.6; color: var(--meta); margin: 16px 0 0; max-width: 660px; padding-bottom: 4px; }
@@ -92,7 +141,9 @@
 .res-tbl td.ev { font-family: 'DM Serif Display', Georgia, serif; font-size: 16.5px; letter-spacing: -0.005em; color: var(--ink); }
 .res-tbl td.ev .subev { color: var(--meta); font-family: 'DM Mono', monospace; font-size: 12px; }
 .res-tbl td.ev .sub { display: block; font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--meta); letter-spacing: 0.06em; margin-top: 4px; }
-.res-tbl td.ti { font-variant-numeric: tabular-nums; font-size: 14px; }
+.res-tbl td.ti { font-variant-numeric: tabular-nums; font-size: 14px; white-space: nowrap; }
+.res-tbl .pb-tag { display: inline-flex; margin-left: 10px; padding: 1px 6px; border: 0.5px solid var(--accent); color: var(--accent); font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; vertical-align: 1px; }
+.res-tbl .pod-sq { display: inline-block; width: 6px; height: 6px; background: var(--sage); margin-right: 8px; vertical-align: 1px; }
 .res-tbl td.pos { font-variant-numeric: tabular-nums; color: var(--meta); white-space: nowrap; }
 .res-tbl td.pos .x { color: var(--ink); font-size: 14px; }
 .res-tbl td.dt, .res-tbl td.ds, .res-tbl td.cat { font-variant-numeric: tabular-nums; color: var(--meta); }
@@ -128,7 +179,10 @@
   .ap-perf.n4, .ap-perf.n3 { grid-template-columns: repeat(2, 1fr); }
   .ap-perf .tile { border-bottom: 0.5px solid var(--rule); }
   .ap-mods { grid-template-columns: repeat(2, 1fr); }
-  .ap-ident h1 { font-size: 64px; }
+}
+
+@media (max-width: 940px) {
+  .ap-card { flex: 1 1 300px; }
 }
 
 @media (max-width: 760px) {
@@ -137,7 +191,10 @@
   .ap-trail .tb-cum > div, .ap-trail .tcell { border-right: 0; border-bottom: 0.5px solid var(--rule-soft); }
   .ap-trail .tb-head, .ap-trail .tb-foot { padding-left: 20px; padding-right: 20px; }
   .ap-ident { padding: 32px 0 28px; }
-  .ap-ident h1 { font-size: 40px; }
+  .ap-crumb, .ap-seasons .ss-head { padding-left: 20px; padding-right: 20px; }
+  .ap-seasons .ss-body { overflow-x: auto; }
+  .ap-seasons .ss-grid { grid-template-columns: repeat(var(--ss-n), minmax(44px, 1fr)); }
+  .ap-crumb .mid.hide-mobile { display: none; }
   .ap-perf, .ap-perf.n1, .ap-perf.n2, .ap-perf.n3, .ap-perf.n4 { grid-template-columns: 1fr; }
   .ap-perf.n1 .tile { grid-template-columns: 1fr; gap: 18px; }
   .ap-perf.n1 .tt { font-size: 52px; }

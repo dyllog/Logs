@@ -176,6 +176,7 @@ export interface RoadBest {
   label: string;
   time: string;
   race: string;
+  raceSlug: string;
   year: number;
   pos: number;
   total: number;
@@ -210,6 +211,7 @@ export function roadBests(p: CanonProfile, opts: { withAgeGrade: boolean }): Roa
       label: ROAD_DIST_LABEL[distId] ?? r.dist,
       time: r.time,
       race: r.race,
+      raceSlug: r.raceSlug,
       year: r.year,
       pos: r.pos,
       total: r.total,
@@ -510,6 +512,40 @@ export function multiSubModule(p: CanonProfile): ModuleList | null {
   };
 }
 
+// ── Personal-best and podium marks ───────────────────────────────────────────
+// A result is a current PB when it is the very result a road-best tile shows:
+// same distance, year, race and time. Trail results never are (they never
+// reach roadBests). A podium is a per-result fact: 1st–3rd in its field.
+
+export const isPodium = (r: { pos: number }) => r.pos >= 1 && r.pos <= 3;
+
+export function isCurrentPB(r: CanonResult, bests: RoadBest[]): boolean {
+  if (r.trail) return false;
+  return bests.some(b =>
+    b.distId === r.distId && b.year === r.year && b.raceSlug === r.raceSlug && b.time === r.time);
+}
+
+// ── Seasons strip ────────────────────────────────────────────────────────────
+// One column per calendar year from first to latest result, empty years
+// included. Within a year: plain results first (drawn at the bottom), then
+// podiums, then the PB on top.
+
+export interface SeasonMark { isPB: boolean; podium: boolean; }
+export interface Season { year: number; results: SeasonMark[]; }
+
+export function seasons(chrono: CanonResult[], yearFrom: number, yearTo: number, pbs: Set<CanonResult>): Season[] {
+  const rank = (m: SeasonMark) => (m.isPB ? 2 : m.podium ? 1 : 0);
+  const out: Season[] = [];
+  for (let y = yearFrom; y <= yearTo; y++) {
+    const results = chrono
+      .filter(r => r.year === y)
+      .map(r => ({ isPB: pbs.has(r), podium: isPodium(r) }))
+      .sort((a, b) => rank(a) - rank(b));
+    out.push({ year: y, results });
+  }
+  return out;
+}
+
 // ── Assembled model ──────────────────────────────────────────────────────────
 
 export interface ProfileModel {
@@ -532,6 +568,10 @@ export interface ProfileModel {
   transition: TransitionFact[] | null;
   modules: ModuleList[];
   chrono: CanonResult[];
+  /** Results that are a current road PB. Always empty on flagged profiles. */
+  pbResults: Set<CanonResult>;
+  /** Every calendar year from yearFrom to yearTo, with one mark per result. */
+  seasons: Season[];
 }
 
 export function buildProfileModel(p: CanonProfile, cohorts: NatCohorts = {}): ProfileModel {
@@ -548,17 +588,24 @@ export function buildProfileModel(p: CanonProfile, cohorts: NatCohorts = {}): Pr
     : [winsModule(p), repeatsModule(p), sameCourseModule(p), multiSubModule(p)]
         .filter((m): m is ModuleList => m != null);
 
+  const yearFrom = Math.min(...years);
+  const yearTo = Math.max(...years);
+  const bests = roadBests(p, { withAgeGrade: !flagged });
+  // Flagged profiles mark no PBs: nothing licenses calling the fastest time
+  // under a shared name one runner's personal best.
+  const pbResults = new Set(flagged ? [] : chrono.filter(r => isCurrentPB(r, bests)));
+
   return {
     state: profileState(p),
     flagged,
     multiSurface: new Set(p.results.map(r => (r.trail ? 'trail' : 'road'))).size > 1,
-    yearFrom: Math.min(...years),
-    yearTo: Math.max(...years),
+    yearFrom,
+    yearTo,
     roadCount: p.results.filter(isRoad).length,
     trailCount: p.results.filter(isTrail).length,
     conflictBands: p.conflictBands ?? [],
     currentBand: flagged ? null : (chrono.find(r => r.cat)?.cat ?? null),
-    bests: roadBests(p, { withAgeGrade: !flagged }),
+    bests,
     progressions: flagged ? [] : progressions(p),
     // Every figure in the trail block — distance covered, time on feet, best
     // percentile, event loyalty — is an aggregate across the whole record. On a
@@ -570,5 +617,7 @@ export function buildProfileModel(p: CanonProfile, cohorts: NatCohorts = {}): Pr
     transition: flagged ? null : transition(p),
     modules,
     chrono,
+    pbResults,
+    seasons: seasons(chrono, yearFrom, yearTo, pbResults),
   };
 }
