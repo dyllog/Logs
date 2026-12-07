@@ -1,259 +1,16 @@
 import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import NZMap, { PLACE_OF } from '../components/NZMap';
+import { RACE_INDEX, type RaceCat } from '@/data/raceIndex';
+import { SITE_STATS } from '@/data/siteStats';
 
-type FilterCat = 'all' | 'road' | 'trail' | 'ultra';
+type FilterCat = 'all' | RaceCat;
 type SortOpt = 'est-asc' | 'est-desc' | 'alpha' | 'editions';
 
-interface Race {
-  name: string;
-  slug: string;
-  location: string;
-  date: string;
-  distances: string[];
-  surface: string;
-  since: number;
-  editions: number;
-  tagline: string;
-  cat: FilterCat;
-}
+// Derived from the race pages that exist (src/data/raceIndex.ts): a new race
+// appears here without a separate edit.
+const RACES = RACE_INDEX;
 
-const RACES: Race[] = [
-  {
-    name: 'Auckland Marathon', slug: 'auckland-marathon',
-    location: 'Auckland', date: '1 Nov 2026',
-    distances: ['42.2 km', '21.1 km', '11 km', '5 km'],
-    surface: 'Road', since: 1992, editions: 33,
-    tagline: "New Zealand's largest field marathon.",
-    cat: 'road',
-  },
-  {
-    name: 'Christchurch Marathon', slug: 'christchurch-marathon',
-    location: 'Christchurch', date: '12 Jul 2026',
-    distances: ['42.2 km', '21.1 km'],
-    surface: 'Road', since: 2007, editions: 19,
-    tagline: "South Island's premier marathon.",
-    cat: 'road',
-  },
-  {
-    name: 'Coatesville Half Marathon', slug: 'coatesville-half-marathon',
-    location: 'Coatesville, Rodney', date: '2027',
-    distances: ['21.1 km'],
-    surface: 'Road & trail', since: 2011, editions: 14,
-    tagline: 'Scenic countryside run through Rodney.',
-    cat: 'road',
-  },
-  {
-    name: 'Devonport Half Marathon', slug: 'devonport-half-marathon',
-    location: 'Devonport', date: '27 Sep 2026',
-    distances: ['21.1 km', '10 km', '5 km'],
-    surface: 'Mixed', since: 2015, editions: 11,
-    tagline: 'Harbour views and rolling climbs.',
-    cat: 'road',
-  },
-  {
-    name: "Hawke's Bay Marathon", slug: 'hawkes-bay-marathon',
-    location: 'Napier', date: '7 Jun 2026',
-    distances: ['42.2 km', '21.1 km'],
-    surface: 'Road', since: 2016, editions: 10,
-    tagline: 'Flat and fast along the coast.',
-    cat: 'road',
-  },
-  {
-    name: 'Kerikeri Half Marathon', slug: 'kerikeri-half-marathon',
-    location: 'Kerikeri, Northland', date: '2026',
-    distances: ['21.1 km'],
-    surface: 'Road', since: 2003, editions: 21,
-    tagline: 'Bay of Islands running classic.',
-    cat: 'road',
-  },
-  {
-    name: 'Maraetai Half Marathon', slug: 'maraetai-half-marathon',
-    location: 'Maraetai Beach', date: '2027',
-    distances: ['21.1 km', '10 km'],
-    surface: 'Road', since: 2019, editions: 8,
-    tagline: "Coastal run on Auckland's eastern shore.",
-    cat: 'road',
-  },
-  {
-    name: 'Mount Maunganui Half Marathon', slug: 'mount-maunganui-half-marathon',
-    location: 'Mount Maunganui, Bay of Plenty', date: '2026',
-    distances: ['21.1 km', '10 km', '5 km'],
-    surface: 'Road', since: 2016, editions: 9,
-    tagline: 'Ocean and harbour course at the Mount.',
-    cat: 'road',
-  },
-  {
-    name: 'Omaha Half Marathon', slug: 'omaha-half-marathon',
-    location: 'Omaha Beach, Rodney', date: '2026',
-    distances: ['21.1 km', '10 km'],
-    surface: 'Road', since: 2015, editions: 11,
-    tagline: 'Beach, estuary and farmland.',
-    cat: 'road',
-  },
-  {
-    name: 'Onehunga Half Marathon', slug: 'onehunga-half-marathon',
-    location: 'Onehunga, Auckland', date: '2026',
-    distances: ['21.1 km', '10 km'],
-    surface: 'Road', since: 2021, editions: 5,
-    tagline: 'Auckland inner-city half marathon.',
-    cat: 'road',
-  },
-  {
-    name: 'Orewa Half Marathon', slug: 'orewa-half-marathon',
-    location: 'Orewa, Auckland', date: '2026',
-    distances: ['21.1 km', '10 km'],
-    surface: 'Road', since: 2021, editions: 5,
-    tagline: 'North Shore coastal road race.',
-    cat: 'road',
-  },
-  {
-    name: 'Queenstown Marathon', slug: 'queenstown-marathon',
-    location: 'Queenstown', date: '21 Nov 2026',
-    distances: ['42.2 km', '21.1 km', '10 km'],
-    surface: 'Mixed', since: 2014, editions: 12,
-    tagline: 'Scenic alpine marathon through Queenstown.',
-    cat: 'road',
-  },
-  {
-    name: 'Rotorua Marathon', slug: 'rotorua-marathon',
-    location: 'Rotorua', date: '2 May 2027',
-    distances: ['42.2 km', '21.1 km'],
-    surface: 'Road', since: 1967, editions: 58,
-    tagline: "New Zealand's oldest marathon.",
-    cat: 'road',
-  },
-  {
-    name: 'Tamaki River Half Marathon', slug: 'tamaki-river-half-marathon',
-    location: 'Panmure, Auckland', date: '2026',
-    distances: ['21.1 km', '10 km'],
-    surface: 'Road', since: 2021, editions: 5,
-    tagline: 'East Auckland riverside course.',
-    cat: 'road',
-  },
-  {
-    name: 'Tarawera Ultramarathon', slug: 'tarawera-ultra',
-    location: 'Rotorua', date: 'February 2027',
-    distances: ['161 km', '102 km', '50 km', '21 km', '16 km'],
-    surface: 'Trail', since: 2009, editions: 14,
-    tagline: "New Zealand's flagship trail ultra.",
-    cat: 'ultra',
-  },
-  {
-    name: 'Waterfront Half Marathon', slug: 'waterfront-half-marathon',
-    location: 'Auckland', date: '2027',
-    distances: ['21.1 km', '10 km'],
-    surface: 'Road', since: 2018, editions: 8,
-    tagline: 'Auckland waterfront and Tāmaki Estuary.',
-    cat: 'road',
-  },
-  {
-    name: 'Wellington Marathon', slug: 'wellington-marathon',
-    location: 'Wellington', date: '7 Jun 2026',
-    distances: ['42.2 km', '21.1 km', '10 km'],
-    surface: 'Road', since: 1996, editions: 28,
-    tagline: 'Capital city course with harbour views.',
-    cat: 'road',
-  },
-  // Below: "since" is the founding year where the race states it, otherwise the
-  // first year on file; "editions" counts editions on file.
-  {
-    name: 'Buller Gorge Marathon', slug: 'buller-gorge-marathon',
-    location: 'Westport', date: '—',
-    distances: ['42.2 km', '21.1 km', '10 km'],
-    surface: 'Road', since: 1983, editions: 4,
-    tagline: 'West Coast marathon run near Westport since 1983.',
-    cat: 'road',
-  },
-  {
-    name: 'Cambridge Half Marathon', slug: 'cambridge-half-marathon',
-    location: 'Cambridge, Waikato', date: '—',
-    distances: ['21.1 km', '10.5 km', '10 km', '5 km'],
-    surface: 'Road', since: 2011, editions: 10,
-    tagline: 'Waikato town half marathon.',
-    cat: 'road',
-  },
-  {
-    name: 'Hamilton Half Marathon', slug: 'hamilton-half-marathon',
-    location: 'Hamilton', date: '14 Mar 2027',
-    distances: ['21.1 km', '10 km', '5 km'],
-    surface: 'Road', since: 2024, editions: 3,
-    tagline: 'Hamilton Gardens and the Waikato River banks.',
-    cat: 'road',
-  },
-  {
-    name: 'Huntly Half Marathon', slug: 'huntly-half-marathon',
-    location: 'Huntly, Waikato', date: '2027',
-    distances: ['21.1 km'],
-    surface: 'Road & trail', since: 1981, editions: 6,
-    tagline: "New Zealand's longest-running standalone half marathon.",
-    cat: 'road',
-  },
-  {
-    name: 'Kaikōura Marathon', slug: 'kaikoura-marathon',
-    location: 'Kaikōura', date: '—',
-    distances: ['21.1 km'],
-    surface: 'Road', since: 2019, editions: 5,
-    tagline: 'The Whale Run, on the Kaikōura coast.',
-    cat: 'road',
-  },
-  {
-    name: 'Kirikiriroa Marathon', slug: 'kirikiriroa-marathon',
-    location: 'Hamilton', date: '—',
-    distances: ['42.2 km', '21.1 km'],
-    surface: 'Road', since: 2016, editions: 8,
-    tagline: 'Kirikiriroa is the Māori name for Hamilton.',
-    cat: 'road',
-  },
-  {
-    name: 'Nelson Half Marathon', slug: 'nelson-half-marathon',
-    location: 'Saxton Field, Nelson', date: '—',
-    distances: ['21.1 km', '10 km'],
-    surface: 'Road', since: 2017, editions: 8,
-    tagline: 'The Nelson Half Festival of Running.',
-    cat: 'road',
-  },
-  {
-    name: 'North Shore Marathon', slug: 'north-shore-marathon',
-    location: 'North Shore, Auckland', date: '—',
-    distances: ['42.2 km', '21.1 km', '10.5 km', '10 km', '5 km'],
-    surface: 'Road', since: 2007, editions: 6,
-    tagline: "Marathon on Auckland's North Shore.",
-    cat: 'road',
-  },
-  {
-    name: 'Saint Clair Vineyard Half Marathon', slug: 'saint-clair-vineyard-half-marathon',
-    location: 'Blenheim, Marlborough', date: '2027',
-    distances: ['21.1 km', '12 km'],
-    surface: 'Mixed', since: 2007, editions: 18,
-    tagline: 'Vineyard rows, stop banks and river tracks.',
-    cat: 'road',
-  },
-  {
-    name: 'South Island Half Marathon', slug: 'south-island-half-marathon',
-    location: 'Ashburton, Canterbury', date: '—',
-    distances: ['21.1 km'],
-    surface: 'Road', since: 2017, editions: 8,
-    tagline: 'Mid-Canterbury half marathon in Ashburton.',
-    cat: 'road',
-  },
-  {
-    name: 'Taupō Marathon', slug: 'taupo-marathon',
-    location: 'Taupō', date: '2026',
-    distances: ['42.2 km', '21.1 km', '10 km', '5 km'],
-    surface: 'Road', since: 2019, editions: 8,
-    tagline: 'Lake Taupō shoreline and the Great Lake Pathway.',
-    cat: 'road',
-  },
-  {
-    name: 'Whanganui Three Bridges Marathon', slug: 'whanganui-three-bridges-marathon',
-    location: 'Whanganui', date: '2026',
-    distances: ['42.2 km', '21.1 km', '10.5 km', '5 km'],
-    surface: 'Road', since: 2016, editions: 9,
-    tagline: 'Along the Whanganui River banks from Kowhai Park.',
-    cat: 'road',
-  },
-];
 
 const FILTERS: { key: FilterCat; label: string }[] = [
   { key: 'all', label: 'All' },
@@ -262,7 +19,6 @@ const FILTERS: { key: FilterCat; label: string }[] = [
   { key: 'ultra', label: 'Ultra' },
 ];
 
-const TOTAL_RESULTS = 366_921;
 
 export default function Races() {
   const navigate = useNavigate();
@@ -277,7 +33,8 @@ export default function Races() {
       const matchSearch = !q ||
         r.name.toLowerCase().includes(q) ||
         r.location.toLowerCase().includes(q);
-      const matchFilter = filter === 'all' || r.cat === filter;
+      // Trail ultras are trail races too, so Trail lists both.
+      const matchFilter = filter === 'all' || r.cat === filter || (filter === 'trail' && r.cat === 'ultra');
       const matchPlace = !place || PLACE_OF[r.slug] === place;
       return matchSearch && matchFilter && matchPlace;
     });
@@ -332,7 +89,7 @@ export default function Races() {
 
             <div style={{ marginTop: 28 }}>
               <div className="serif" style={{ fontSize: 34, color: 'var(--accent)', lineHeight: 1, margin: 0 }}>
-                {TOTAL_RESULTS.toLocaleString()}
+                {SITE_STATS.finisherRecords.toLocaleString()}
               </div>
               <div className="label" style={{ marginTop: 5 }}>results indexed</div>
             </div>
@@ -340,7 +97,7 @@ export default function Races() {
             <div style={{ marginTop: 24 }}>
               <div className="label">Updated</div>
               <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 12, color: 'var(--ink)', letterSpacing: '0.04em', marginTop: 4 }}>
-                25 May 2026
+                {SITE_STATS.updated}
               </div>
             </div>
           </div>

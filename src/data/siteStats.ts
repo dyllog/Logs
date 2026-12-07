@@ -12,4 +12,6 @@ export const SITE_STATS = {
   courseRecords: 69,
   /** Oldest edition on file (kepler-challenge-challenge-1988). */
   earliestEdition: 1988,
+  /** Day these figures last changed (New Zealand time). */
+  updated: '7 Dec 2026',
 } as const;

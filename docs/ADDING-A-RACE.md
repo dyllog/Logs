@@ -48,6 +48,13 @@ club, nationality, exact age.
 
 ## B. Build checklist
 
+**Automatic on every `npm run generate` (and so on every deploy):** athlete
+pages (new athletes created, existing ones re-linked to their new results),
+search, race insights, the home page figures (results, races tracked, athletes,
+course records) and the `/races` index and its hero figures. **Checked:** the
+build fails if a results file, race page, search entry or map position is
+missing for any race.
+
 Done in this order; each step has a check.
 
 1. **Sources in place.** Files in `Race Files/{Race Name}/`, named per A1.
@@ -67,12 +74,19 @@ Done in this order; each step has a check.
    with aliases for former or sponsor names.
 7. **Race page.** One entry in `RACE_META`, `src/data/raceMeta.ts`, plus its
    ids in `RaceResultsId`. Fill in only what part A supplied.
-8. **/races index.** One entry in `RACES`, `src/pages/Races.tsx`
-   (needs year first held, number of editions, date, map position).
+8. **Map position.** One line in `PLACE_OF`, `src/data/racePlaces.mjs`, plus a
+   `PLACES` entry if the town is new. The `/races` row itself needs no edit:
+   the index is derived from `RACE_META` (`src/data/raceIndex.ts`). Optional:
+   an `INDEX_NOTES` entry there for the year first held, total editions held
+   and a tagline. Without one, the row shows the first year on file, editions
+   on file and the race's epithet.
 9. **Gaps and provenance.** Missing editions go in
    `scripts/buildCoverageGaps.mjs`; anything unusual about the source goes in
    `Race Files/_sources/DATA-SOURCES.md`.
-10. **Rebuild and verify.** `npm run generate`, then
+10. **Rebuild and verify.** `npm run generate`. It rebuilds athlete pages,
+    search, race insights and the home page figures from every results file,
+    and `scripts/auditRaceRegistry.mjs` stops it with a list of what to add if
+    any step above was missed. Then
     `node scripts/verifyMultiEventSplit.mjs`,
     `node scripts/verifySlugContinuity.mjs` and `npx vite build`. Open the page
     and check every distance and year loads.
