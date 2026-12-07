@@ -24,10 +24,12 @@ export default function Nav({ onOpenSearch }: NavProps) {
   return (
     <>
       <nav className="nav">
-        <Link to="/" className="wordmark" onClick={close}>
+        <Link to="/" className="wordmark" onClick={close} aria-label="LOGS home">
           <span className="wordmark-inner">
+            <span className="wordmark-mark" aria-hidden="true">
+              <i /><i /><i /><i />
+            </span>
             <span className="wordmark-title">LOGS</span>
-            <span className="wordmark-sub">est 2026</span>
           </span>
         </Link>
         {/* Desktop nav */}

@@ -21,6 +21,8 @@ import { mtmHalfStats, mtm10kStats, mtm5kStats, MTM_HALF_YEARS, MTM_10K_YEARS, M
 import FullResultsOverlay from './FullResultsOverlay';
 import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athleteProfiles';
 import type { RaceResultsId } from '@/data/raceMeta';
+import { titleCaseName } from '@/lib/nameCase';
+import '../styles/race-results.css';
 
 interface RaceResultsBlockProps {
   dist: string;
@@ -278,7 +280,7 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
   const fieldCount = loading ? stat?.finishers ?? 0 : field.length;
 
   return (
-    <div>
+    <div className="res-block">
       <div className="mb-24">
         <div className="eyebrow mb-8">Results · {dist}</div>
         <h2 className="serif" style={{ fontSize: 28, margin: 0, letterSpacing: '-0.01em', lineHeight: 1.1 }}>
@@ -347,12 +349,12 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
             const isHighlighted = r.pos === urlPos && !ql && sex === 'all';
             return (
               <tr key={r.pos} className={`row${isHighlighted ? ' row-hl' : ''}`}>
-                <td className={place <= 3 ? 'res-podium' : 'res-pos'}>{place}</td>
+                <td className={`pos ${place <= 3 ? 'res-podium' : ''}`}>{place}</td>
                 <td>
                   <div>
                     {slug
-                      ? <Link to={`/athletes/${slug}`} className="serif res-name">{r.name}</Link>
-                      : <span className="serif res-name">{r.name}</span>}
+                      ? <Link to={`/athletes/${slug}`} className="res-name">{titleCaseName(r.name)}</Link>
+                      : <span className="res-name">{titleCaseName(r.name)}</span>}
                     {r.nat && r.nat !== '—' && <span className="dimmed" style={{ marginLeft: 8, fontSize: 11 }}>{r.nat}</span>}
                   </div>
                   <div className="res-sub">
