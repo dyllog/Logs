@@ -8,6 +8,7 @@ import TrailRaceProfile from './TrailRaceProfile';
 import { getRaceMeta } from '@/data/raceMeta';
 import { getTrailFamily } from '@/data/trailEventConfig';
 import NotFound from './NotFound';
+import { fmtTime } from '@/lib/formatTime';
 
 // Dispatcher: trail families (Event Family → Sub-Event → Edition → Course
 // Instance model) get their own layout; everything else is the road page.
@@ -245,7 +246,7 @@ function RoadRaceProfile() {
                 {([['Men · Open', recordM], ['Women · Open', recordW]] as [string, typeof recordM][]).map(([label, rec], col) => (
                   <div key={label} style={{ paddingRight: col === 0 ? 40 : 0, paddingLeft: col === 1 ? 40 : 0, borderRight: col === 0 ? '0.5px solid var(--on-dark-rule)' : 'none' }}>
                     <div className="label mb-16" style={{ color: 'var(--on-dark-meta)' }}>{label}</div>
-                    <div className="serif" style={{ fontSize: 56, lineHeight: 0.95, letterSpacing: '-0.02em' }}>{rec.time}</div>
+                    <div className="serif" style={{ fontSize: 56, lineHeight: 0.95, letterSpacing: '-0.02em' }}>{fmtTime(rec.time)}</div>
                     <div className="mt-20">
                       <div className="serif" style={{ fontSize: 22, lineHeight: 1.15 }}>{rec.holder}</div>
                       <div className="label mt-8" style={{ color: 'var(--on-dark-meta)' }}>

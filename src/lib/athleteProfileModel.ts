@@ -19,6 +19,7 @@
 import { ageGradeForResult, type AgeGradeResult } from './athleteMetrics';
 import { getRaceMeta } from '../data/raceMeta';
 import { getTrailFamily, getSubEvent } from '../data/trailEventConfig';
+import { fmtTime } from './formatTime';
 
 // ── Canon shard shape (public/data/athletes/{xx}.json) ───────────────────────
 
@@ -321,7 +322,7 @@ export function trailSummary(p: CanonProfile, cohorts: NatCohorts): TrailSummary
     cells.push({
       k: 'Longest finish',
       v: `${distKm(longest)} km`,
-      n: `${sub ? `${ev} ${sub}` : ev} ${longest.year} · ${longest.time}`,
+      n: `${sub ? `${ev} ${sub}` : ev} ${longest.year} · ${fmtTime(longest.time)}`,
     });
   }
 
@@ -388,7 +389,7 @@ export function transition(p: CanonProfile): TransitionFact[] | null {
   const marathons = road.filter(r => r.distId === 'mar');
   if (marathons.length) {
     const last = marathons.reduce((a, r) => (r.year > a.year ? r : a));
-    facts.push({ k: 'Last road marathon', v: `${last.race} · ${last.year} · ${last.time}` });
+    facts.push({ k: 'Last road marathon', v: `${last.race} · ${last.year} · ${fmtTime(last.time)}` });
   }
 
   const years = [...new Set(p.results.map(r => r.year))].sort((a, b) => a - b);
@@ -473,7 +474,7 @@ export function sameCourseModule(p: CanonProfile): ModuleList | null {
     const { ev, sub } = eventLabel(sorted[0]);
     rows.push([
       `${sub ? `${ev} ${sub}` : ev} · ${distKm(sorted[0])} km`,
-      sorted.map(r => `${r.year} ${r.time}`).join(' → '),
+      sorted.map(r => `${r.year} ${fmtTime(r.time)}`).join(' → '),
     ]);
   }
   if (!rows.length) return null;
@@ -500,7 +501,7 @@ export function multiSubModule(p: CanonProfile): ModuleList | null {
     const fam = getTrailFamily(rs[0].raceSlug);
     rows.push([
       `${fam?.name ?? rs[0].race} ${rs[0].year}`,
-      rs.map(r => `${eventLabel(r).sub ?? r.dist} ${r.time}`).join(' · '),
+      rs.map(r => `${eventLabel(r).sub ?? r.dist} ${fmtTime(r.time)}`).join(' · '),
     ]);
   }
   if (!rows.length) return null;
