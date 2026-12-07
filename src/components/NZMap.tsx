@@ -6,6 +6,9 @@
 // filters its table to that place.
 
 import { useState } from 'react';
+import { PLACES as PLACES_RAW, PLACE_OF } from '@/data/racePlaces.mjs';
+
+const PLACES: Record<string, { x: number; y: number }> = PLACES_RAW;
 
 const LAND =
   'M169.9,141.5L164.1,151.4L156.6,163.9L145.6,171.0L143.3,166.1L137.5,163.3L146.0,148.1L141.6,137.7L126.2,130.0L126.7,123.2L137.3,116.8L140.0,102.5L139.6,90.4L133.7,77.8L134.2,74.5L127.1,66.7L115.2,50.1L108.7,36.9L114.5,35.4L122.8,45.8L134.7,50.8L138.7,67.5L149.2,87.4L149.7,74.6L156.4,79.9L158.2,94.1L169.9,100.6L179.8,102.6L188.6,95.9L196,98.5L191.4,114.8L186.4,125.5L175.3,124.6L171.2,130.1L172.2,138.1Z' +
@@ -13,54 +16,9 @@ const LAND =
 
 const LATS: [string, number][] = [['35°S', 45.7], ['40°S', 139.1], ['45°S', 232.5]];
 
-// Projected positions per place (same projection as LAND). The first eight came
-// with the design handoff; the rest were placed by a least-squares fit of that
-// projection to those eight (residuals < 0.3).
-const PLACES: Record<string, { x: number; y: number }> = {
-  Kerikeri:       { x: 128.9, y: 50.1 },
-  Auckland:       { x: 140.7, y: 80.5 },
-  Huntly:         { x: 146.4, y: 94.0 },
-  Hamilton:       { x: 148.1, y: 98.3 },
-  Cambridge:      { x: 150.8, y: 100.3 },
-  'Mt Maunganui': { x: 161.5, y: 95.9 },
-  Rotorua:        { x: 162.2, y: 105.2 },
-  Taupō:          { x: 159.2, y: 115.4 },
-  Napier:         { x: 170.8, y: 130.8 },
-  Whanganui:      { x: 143.7, y: 138.0 },
-  Wellington:     { x: 139.4, y: 163.5 },
-  Nelson:         { x: 117.5, y: 163.4 },
-  Blenheim:       { x: 126.4, y: 167.1 },
-  Westport:       { x: 94.9,  y: 171.4 },
-  Kaikōura:       { x: 123.8, y: 184.0 },
-  Christchurch:   { x: 109.5, y: 205.1 },
-  Ashburton:      { x: 97.6,  y: 212.4 },
-  Queenstown:     { x: 57.1,  y: 234.6 },
-};
-
-// Race slug → place. Add a line here when a new race is ingested.
-export const PLACE_OF: Record<string, string> = {
-  'kerikeri-half-marathon': 'Kerikeri',
-  'auckland-marathon': 'Auckland', 'coatesville-half-marathon': 'Auckland', 'devonport-half-marathon': 'Auckland',
-  'maraetai-half-marathon': 'Auckland', 'omaha-half-marathon': 'Auckland', 'onehunga-half-marathon': 'Auckland',
-  'orewa-half-marathon': 'Auckland', 'tamaki-river-half-marathon': 'Auckland', 'waterfront-half-marathon': 'Auckland',
-  'mount-maunganui-half-marathon': 'Mt Maunganui',
-  'rotorua-marathon': 'Rotorua', 'tarawera-ultra': 'Rotorua',
-  'hawkes-bay-marathon': 'Napier',
-  'wellington-marathon': 'Wellington',
-  'christchurch-marathon': 'Christchurch',
-  'queenstown-marathon': 'Queenstown',
-  'huntly-half-marathon': 'Huntly',
-  'taupo-marathon': 'Taupō',
-  'whanganui-three-bridges-marathon': 'Whanganui',
-  'saint-clair-vineyard-half-marathon': 'Blenheim',
-  'north-shore-marathon': 'Auckland',
-  'hamilton-half-marathon': 'Hamilton', 'kirikiriroa-marathon': 'Hamilton',
-  'cambridge-half-marathon': 'Cambridge',
-  'nelson-half-marathon': 'Nelson',
-  'buller-gorge-marathon': 'Westport',
-  'kaikoura-marathon': 'Kaikōura',
-  'south-island-half-marathon': 'Ashburton',
-};
+// Places and race → place live in src/data/racePlaces.mjs, shared with the
+// build's registry audit.
+export { PLACE_OF };
 
 /**
  * Static locator for a single race — the race page's nameplate "portrait".
