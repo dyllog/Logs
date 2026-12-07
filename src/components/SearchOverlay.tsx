@@ -4,6 +4,7 @@ import { searchNames, loadHitResults, type NameHit, type SearchResult } from '@/
 import { racesForYear } from '@/data/raceDirectory';
 import { SharedNameChip, useSharedNames } from '@/lib/sharedNames';
 import { raceHrefFor } from '@/lib/raceLinks';
+import { fmtTime } from '@/lib/formatTime';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -62,7 +63,7 @@ function bestResult(results: ResultEntry[]): string {
   const best = sorted[0];
   const count = results.length;
   const suffix = count > 1 ? ` · ${count} results on record` : '';
-  return `${best.r} ${best.y} · ${best.t}${suffix}`;
+  return `${best.r} ${best.y} · ${fmtTime(best.t)}${suffix}`;
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -303,7 +304,7 @@ export default function SearchOverlay({ open, onClose, initialQuery = '' }: Sear
                           onMouseEnter={e => { if (href) (e.currentTarget as HTMLElement).style.background = 'var(--hover)'; }}
                           onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = ''; }}
                         >
-                          <span style={{ fontFamily: "'DM Mono', monospace", minWidth: 60 }}>{res.t}</span>
+                          <span style={{ fontFamily: "'DM Mono', monospace", minWidth: 60 }}>{fmtTime(res.t)}</span>
                           <span style={{ flex: 1 }}>{res.r} <span style={{ color: 'var(--meta)' }}>{res.y}</span></span>
                           <span style={{ color: 'var(--meta)' }}>{res.p}/{res.tot}</span>
                         </div>

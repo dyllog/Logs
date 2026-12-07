@@ -4,6 +4,7 @@ import { searchNames, loadHitResults, type NameHit, type SearchResult } from '@/
 import { racesForYear, RACE_DIRECTORY } from '@/data/raceDirectory';
 import { raceHrefFor } from '@/lib/raceLinks';
 import { useSharedNames } from '@/lib/sharedNames';
+import { fmtTime } from '@/lib/formatTime';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -268,7 +269,7 @@ export default function InlineSearchDropdown({ query, onClose }: InlineSearchDro
                       className={`lp-search-dropdown-result-row${href ? ' clickable' : ''}`}
                       onClick={href ? () => pick(href) : undefined}
                     >
-                      <span className="lp-search-dropdown-time">{res.t}</span>
+                      <span className="lp-search-dropdown-time">{fmtTime(res.t)}</span>
                       <span className="lp-search-dropdown-race">
                         {res.r} <span className="lp-search-dropdown-year">{res.y}</span>
                       </span>

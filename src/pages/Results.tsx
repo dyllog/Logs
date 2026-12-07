@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { fmtTime } from '@/lib/formatTime';
 
 const allResults = [
   { event: 'Auckland Marathon',     slug: '/races/auckland-marathon',    dist: '42', year: 2025, distance: '42.2 km', pos: 1,  name: 'Daniel Balchin',      category: 'M Elite',  club: '—', time: '2:19:55' },
@@ -67,7 +68,7 @@ export default function Results() {
                     <td>{row.name}</td>
                     <td className="dimmed">{row.category}</td>
                     <td className="dimmed">{row.club}</td>
-                    <td className="num time">{row.time}</td>
+                    <td className="num time">{fmtTime(row.time)}</td>
                   </tr>
                 ))}
               </tbody>

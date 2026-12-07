@@ -9,6 +9,7 @@ import type {
   DistInsight, MostFinishes, Performance, RaceIndexEntry, RaceInsights, SexInsight,
 } from '@/data/raceInsights';
 import type { RaceMeta, RaceRecord } from '@/data/raceMeta';
+import { fmtTime } from '@/lib/formatTime';
 
 // ── Shared bits ─────────────────────────────────────────────────────────────
 
@@ -133,9 +134,9 @@ function RecordCell({ label, sexWord, v, confirmed, fresh, editions }: {
           ? <span style={{ color: 'var(--accent)' }}>● Set {v.year}</span>
           : `Set ${v.year}`}</span>
       </div>
-      <h3>{confirmed ? `The standing ${sexWord}'s mark.` : `The fastest ${sexWord}'s time on file.`} <em>{v.time}.</em></h3>
+      <h3>{confirmed ? `The standing ${sexWord}'s mark.` : `The fastest ${sexWord}'s time on file.`} <em>{fmtTime(v.time)}.</em></h3>
       <p className="lede">{v.lede}</p>
-      <div className="feat-time accent">{v.time}</div>
+      <div className="feat-time accent">{fmtTime(v.time)}</div>
       <div className="feat-meta">
         <div>
           <span className="label">Holder</span>
