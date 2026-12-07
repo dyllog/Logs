@@ -34,3 +34,12 @@
 .res-block .pos { color: var(--meta); font-weight: 400; }
 .res-block .pos.res-podium { color: var(--ink); font-weight: 500; }
 .res-block .num.time { color: var(--ink); }
+
+/* Race day under the edition heading: "Sunday 2 November 2025". */
+.res-block .res-date {
+  font-family: var(--res-mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--meta);
+  margin-top: 8px;
+}
