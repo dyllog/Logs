@@ -21,6 +21,8 @@ import { mtmHalfStats, mtm10kStats, mtm5kStats, MTM_HALF_YEARS, MTM_10K_YEARS, M
 import FullResultsOverlay from './FullResultsOverlay';
 import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athleteProfiles';
 import type { RaceResultsId } from '@/data/raceMeta';
+import { titleCaseName } from '@/lib/nameCase';
+import '../styles/race-results.css';
 
 interface RaceResultsBlockProps {
   dist: string;
@@ -245,7 +247,7 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
   const stat = activeStats.find(s => s.year === year)!;
 
   return (
-    <div>
+    <div className="res-block">
       <div className="mb-24">
         <div className="eyebrow mb-8">Results</div>
         <div className="flex ai-baseline gap-16" style={{ flexWrap: 'wrap' }}>
@@ -335,16 +337,16 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
                 const isHighlighted = r.pos === urlPos && !ql;
                 return (
                   <tr key={r.pos} className={`row${isHighlighted ? ' row-hl' : ''}`}>
-                    <td className={`pos ${r.pos === 1 ? 'pos-1' : ''}`}>{r.pos}</td>
+                    <td className={`pos ${r.pos <= 3 ? 'res-podium' : ''}`}>{r.pos}</td>
                     <td className="dimmed time">{r.bib || '—'}</td>
                     <td>
                       {slug
-                        ? <Link to={`/athletes/${slug}`} className="serif" style={{ fontSize: 16, color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--rule)' }}>{r.name}</Link>
-                        : <span className="serif" style={{ fontSize: 16 }}>{r.name}</span>
+                        ? <Link to={`/athletes/${slug}`} className="res-name" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--rule)' }}>{titleCaseName(r.name)}</Link>
+                        : <span className="res-name">{titleCaseName(r.name)}</span>
                       }
                       <span className="dimmed" style={{ marginLeft: 8, fontSize: 11 }}>{r.nat}</span>
                     </td>
-                    <td className="dimmed">{r.cat}</td>
+                    <td className="dimmed res-sub">{r.cat}</td>
                     <td className="num time">{r.time}</td>
                   </tr>
                 );

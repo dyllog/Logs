@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Serif+Display:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -19,7 +19,11 @@
   --on-dark: #f5f4f0;
   --on-dark-meta: #8f8d85;
   --on-dark-rule: #2e2e2a;
+  /* Brand colours: terracotta (--accent) and sage (--sage). */
   --accent: #b9552a;
+  --sage: #7f9a7b;
+  --mark-a: #b9552a;   /* logo bar 1, terracotta */
+  --mark-b: #7f9a7b;   /* logo bar 2, sage */
   --accent-good: #3a7a4a;
   --accent-good-soft: #eaf3ec;
   --hover: #eeecea;
@@ -48,6 +52,9 @@ html[data-theme="dark"] {
   --rule: #2e2e28;
   --rule-soft: #23231e;
   --surface-dark: #0a0a08;
+  --sage: #93ad8f;
+  --mark-a: #d27c54;
+  --mark-b: #93ad8f;
   --on-dark: #ece9df;
   --on-dark-meta: #8a887f;
   --on-dark-rule: #2e2e28;
@@ -174,22 +181,31 @@ body {
 }
 .wordmark-inner {
   display: inline-flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 1px;
+  gap: 9px;
 }
+.wordmark-mark {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 3px;
+  width: 20px;
+}
+.wordmark-mark i {
+  display: block;
+  height: 2px;
+  background: var(--ink);
+}
+.wordmark-mark i:nth-child(1) { width: 20px; background: var(--mark-a); }
+.wordmark-mark i:nth-child(2) { width: 15px; background: var(--mark-b); }
+.wordmark-mark i:nth-child(3) { width: 17px; }
+.wordmark-mark i:nth-child(4) { width: 10px; }
 .wordmark-title {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 22px;
-  letter-spacing: -0.01em;
-  line-height: 1;
-}
-.wordmark-sub {
-  font-family: 'DM Mono', ui-monospace, Menlo, monospace;
-  font-size: 7px;
-  letter-spacing: 0.06em;
-  color: var(--meta);
-  text-transform: uppercase;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 29px;
+  letter-spacing: 0.02em;
   line-height: 1;
 }
 .nav-items {
@@ -381,6 +397,7 @@ html[data-theme="dark"] .tbl tr.row-hl:hover { background: rgba(185, 85, 42, 0.2
   background: var(--bg);
 }
 .footer .serif { font-size: 28px; color: var(--ink); }
+.footer .wordmark-title { font-size: 28px; color: var(--ink); }
 
 /* ── Tweaks panel ── */
 .tweaks {
