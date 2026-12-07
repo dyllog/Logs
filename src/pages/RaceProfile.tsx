@@ -8,7 +8,7 @@ import { getRaceMeta, RACE_META } from '@/data/raceMeta';
 import { useRaceInsights, useRaceIndex } from '@/data/raceInsights';
 import { NZLocator } from '@/components/NZMap';
 import {
-  RuleHead, RecordsTwoUp, ThroughThisRace, Neighbours, fmtClock,
+  RuleHead, RecordsTwoUp, ThroughThisRace, Neighbours, fmtClock, hasConfirmedRecords,
 } from '@/components/RacePageSections';
 import { getTrailFamily } from '@/data/trailEventConfig';
 import NotFound from './NotFound';
@@ -81,6 +81,11 @@ function RoadRaceProfile() {
   const hasCourseProfile = (active.elevation?.length ?? 0) > 0;
 
   const di = insights?.dists[active.distLabel];
+  // Course records are authored, never derived (see RecordsTwoUp). Without
+  // them the page shows the fastest times on file, labelled as such.
+  const confirmed = hasConfirmedRecords(active.recordM, active.recordW);
+  const markM = confirmed ? active.recordM!.time : di?.men?.record.time;
+  const markW = confirmed ? active.recordW!.time : di?.women?.record.time;
   const order = ROAD_ORDER.findIndex(m => m.slug === meta.slug);
   const prev = order > 0 ? ROAD_ORDER[order - 1] : null;
   const next = order >= 0 && order < ROAD_ORDER.length - 1 ? ROAD_ORDER[order + 1] : null;
@@ -133,7 +138,7 @@ function RoadRaceProfile() {
               {epithet && (
                 <p className="epithet">
                   {epithet}
-                  {di?.men && <> Fastest {active.distLabel} on file: <span className="epithet-mark">{di.men.record.time}</span>.</>}
+                  {markM && <> {confirmed ? `${active.distLabel} course record` : `Fastest ${active.distLabel} on file`}: <span className="epithet-mark">{markM}</span>.</>}
                 </p>
               )}
 
@@ -167,8 +172,8 @@ function RoadRaceProfile() {
                 <span>{active.distLabel}</span>
               </div>
               <div className="row"><span className="k">Distances</span><span className="v">{meta.distances.map(d => d.distLabel.replace(' km', '')).join(' · ')} km</span></div>
-              <div className="row"><span className="k">Men's best</span><span className="v">{di?.men?.record.time ?? '—'}</span></div>
-              <div className="row"><span className="k">Women's best</span><span className="v">{di?.women?.record.time ?? '—'}</span></div>
+              <div className="row"><span className="k">{confirmed ? "Men's CR" : "Men's best on file"}</span><span className="v">{markM ?? '—'}</span></div>
+              <div className="row"><span className="k">{confirmed ? "Women's CR" : "Women's best on file"}</span><span className="v">{markW ?? '—'}</span></div>
               <div className="row"><span className="k">Fastest field</span><span className="v">{di?.fastestField ? `${di.fastestField.year} · ${fmtClock(di.fastestField.median)} median` : '—'}</span></div>
               <div className="row"><span className="k">Largest field</span><span className="v">{di ? `${di.largestField.finishers.toLocaleString()} · ${di.largestField.year}` : '—'}</span></div>
               <div className="row"><span className="k">Finishes on file</span><span className="v">{di ? di.finishers.toLocaleString() : '—'}</span></div>
@@ -262,11 +267,13 @@ function RoadRaceProfile() {
       <section id="records" className="race-sect">
         <div className="page">
           <RuleHead
-            title={`Course records · ${active.distLabel}`}
-            lead={insights && di ? `The best marks on file, ${span}. Editions before the archive's first are not held, so these are archive bests rather than all-time records.` : undefined}
+            title={`${confirmed ? 'Course records' : 'Best on file'} · ${active.distLabel}`}
+            lead={confirmed
+              ? (insights ? `Confirmed course records. Results on file cover ${span}.` : undefined)
+              : (di ? `${active.distLabel} course records are not yet confirmed: the archive may not hold every edition on the current course. These are the fastest times on file, ${span}.` : undefined)}
           />
-          {insights && di
-            ? <RecordsTwoUp insights={insights} dist={active.distLabel} />
+          {(confirmed || di)
+            ? <RecordsTwoUp insights={insights} dist={active.distLabel} recordM={active.recordM} recordW={active.recordW} />
             : <div className="race-empty">
                 {insightsLoading ? 'Loading records…' : `${active.distLabel} records not yet archived.`}
               </div>}

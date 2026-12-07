@@ -3,9 +3,10 @@
 
 import type { YearStat } from './logsDataExt';
 
-export const WHANGANUI_MAR_YEARS = [2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025] as const;
+export const WHANGANUI_MAR_YEARS = [2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025] as const;
 
 export const whanganuiMarStats: YearStat[] = [
+  { year: 2016, finishers:   53, avg: 16523, avgMen: 16444, avgWomen: 17751, winnerM: 10595, winnerW: 13498, top10M: 13191, top10W: 15546 },
   { year: 2017, finishers:   46, avg: 16424, avgMen: 15129, avgWomen: 18524, winnerM: 10152, winnerW: 14873, top10M: 11719, top10W: 16248 },
   { year: 2018, finishers:   66, avg: 16410, avgMen: 16361, avgWomen: 17577, winnerM: 10763, winnerW: 11997, top10M: 11862, top10W: 14519 },
   { year: 2019, finishers:   75, avg: 16740, avgMen: 15943, avgWomen: 19203, winnerM: 10080, winnerW: 14262, top10M: 10915, top10W: 15954 },
@@ -16,9 +17,10 @@ export const whanganuiMarStats: YearStat[] = [
   { year: 2025, finishers:  102, avg: 14674, avgMen: 14537, avgWomen: 17928, winnerM: 10090, winnerW: 12564, top10M: 11164, top10W: 14149 },
 ];
 
-export const WHANGANUI_HALF_YEARS = [2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025] as const;
+export const WHANGANUI_HALF_YEARS = [2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025] as const;
 
 export const whanganuiHalfStats: YearStat[] = [
+  { year: 2016, finishers:  107, avg:  7663, avgMen:  7433, avgWomen:  8194, winnerM:  5214, winnerW:  5718, top10M:  5669, top10W:  6387 },
   { year: 2017, finishers:  112, avg:  7257, avgMen:  6862, avgWomen:  8034, winnerM:  4579, winnerW:  5655, top10M:  5248, top10W:  6159 },
   { year: 2018, finishers:  125, avg:  7341, avgMen:  7038, avgWomen:  7989, winnerM:  4834, winnerW:  5817, top10M:  5134, top10W:  6323 },
   { year: 2019, finishers:  120, avg:  7236, avgMen:  6923, avgWomen:  8166, winnerM:  4730, winnerW:  6138, top10M:  5067, top10W:  6692 },
@@ -29,9 +31,10 @@ export const whanganuiHalfStats: YearStat[] = [
   { year: 2025, finishers:  251, avg:  7559, avgMen:  7245, avgWomen:  8385, winnerM:  4196, winnerW:  4925, top10M:  5109, top10W:  5763 },
 ];
 
-export const WHANGANUI_QUARTER_YEARS = [2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025] as const;
+export const WHANGANUI_QUARTER_YEARS = [2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025] as const;
 
 export const whanganuiQuarterStats: YearStat[] = [
+  { year: 2016, finishers:   87, avg:  3883, avgMen:  3593, avgWomen:  4152, winnerM:  2223, winnerW:  3150, top10M:  2735, top10W:  3336 },
   { year: 2017, finishers:   80, avg:  3925, avgMen:  3567, avgWomen:  4406, winnerM:  2663, winnerW:  2726, top10M:  3017, top10W:  3204 },
   { year: 2018, finishers:  110, avg:  3965, avgMen:  3507, avgWomen:  4353, winnerM:  2435, winnerW:  2543, top10M:  2644, top10W:  3052 },
   { year: 2019, finishers:  101, avg:  3989, avgMen:  3713, avgWomen:  4365, winnerM:  2323, winnerW:  2854, top10M:  2855, top10W:  3375 },
@@ -42,9 +45,10 @@ export const whanganuiQuarterStats: YearStat[] = [
   { year: 2025, finishers:  248, avg:  4056, avgMen:  3687, avgWomen:  4353, winnerM:  2381, winnerW:  2574, top10M:  2498, top10W:  3097 },
 ];
 
-export const WHANGANUI_5K_YEARS = [2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025] as const;
+export const WHANGANUI_5K_YEARS = [2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025] as const;
 
 export const whanganui5kStats: YearStat[] = [
+  { year: 2016, finishers:   36, avg:  1909, avgMen:  1751, avgWomen:  2104, winnerM:  1219, winnerW:  1425, top10M:  1420, top10W:  1867 },
   { year: 2017, finishers:   56, avg:  1872, avgMen:  1675, avgWomen:  2054, winnerM:  1219, winnerW:  1556, top10M:  1326, top10W:  1641 },
   { year: 2018, finishers:   67, avg:  1862, avgMen:  1778, avgWomen:  2168, winnerM:  1212, winnerW:  1455, top10M:  1377, top10W:  1643 },
   { year: 2019, finishers:   78, avg:  1853, avgMen:  1868, avgWomen:  2044, winnerM:  1072, winnerW:  1247, top10M:  1357, top10W:  1458 },

@@ -29,7 +29,20 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { normalizeCat } from './normalizeCats.mjs';
 import { splitByHeading, describeSplit } from './lib/splitMultiEvent.mjs';
-import { pdfLines, taupoHeadingOf, resolveTaupoHeading, parseTaupoRow } from './lib/taupoPdf.mjs';
+import { pdfLines, taupoHeadingOf, resolveTaupoHeading, parseTaupoRow, repairTruncatedPositions } from './lib/taupoPdf.mjs';
+import { sc2007HeadingOf, resolveSc2007Heading, parseSc2007Row } from './lib/saintClair2007Pdf.mjs';
+import { cambridgeReader } from './lib/cambridgePdf.mjs';
+import { southIslandReader } from './lib/southIslandPdf.mjs';
+import { nelsonReader } from './lib/nelsonPdf.mjs';
+import { northShoreReader } from './lib/northShorePdf.mjs';
+import { wh2016Lines, wh2016HeadingOf, resolveWh2016Heading, parseWh2016Row, combineWh2016Tables } from './lib/whanganui2016Pdf.mjs';
+
+// PDF layouts differ per organiser, so a family's `pdf.reader` names its own
+// heading detector, heading resolver and row parser — and optionally its own
+// text extraction (`lines`) and a `combine` step run on the split tables (used
+// where one race is published as several tables, e.g. per gender). Taupō's was
+// the first and stays the default.
+const TAUPO_PDF_READER = { headingOf: taupoHeadingOf, resolve: resolveTaupoHeading, parseRow: parseTaupoRow };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT     = path.resolve(__dirname, '..');
@@ -66,6 +79,18 @@ export const ROAD_FAMILIES = {
     tsFile:   'whanganuiData.ts',
     tsPrefix: 'WHANGANUI',
     tsVar:    'whanganui',
+    // 2016 exists only as an all-distance PDF, published per gender with no
+    // overall placing. Read by scripts/lib/whanganui2016Pdf.mjs, which merges
+    // each race's two tables into time order; walks and the relay excluded.
+    pdf: {
+      file: (year) => `All Results - ${year}.pdf`,
+      reader: { lines: wh2016Lines, headingOf: wh2016HeadingOf, resolve: resolveWh2016Heading,
+                parseRow: parseWh2016Row, combine: combineWh2016Tables },
+      take: [
+        { distKey: 'mar', years: [2016] }, { distKey: 'half', years: [2016] },
+        { distKey: 'quarter', years: [2016] }, { distKey: '5k', years: [2016] },
+      ],
+    },
     distances: [
       { distKey: 'mar',  distId: 'mar',  dist: '42.2 km', label: 'Whanganui Marathon', match: [/^Marathon Results - (\d{4})\.csv$/i] },
       { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Whanganui Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
@@ -118,6 +143,14 @@ export const ROAD_FAMILIES = {
     // CURATION: Saint Clair times are net where other road families are gun,
     // so they read very slightly fast in cross-race comparison (~1 min on the
     // half). Flagged rather than silently normalised.
+    // 2007 exists only as a PDF of the organiser's spreadsheet: walkers then
+    // runners, with no gender or category column. Read by its own reader —
+    // scripts/lib/saintClair2007Pdf.mjs — and the walk table excluded.
+    pdf: {
+      file: (year) => `Half Results - ${year}.pdf`,
+      reader: { headingOf: sc2007HeadingOf, resolve: resolveSc2007Heading, parseRow: parseSc2007Row },
+      take: [{ distKey: 'half', years: [2007] }],
+    },
     distances: [
       { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Saint Clair Half', match: [/^Half Results - (\d{4})\.csv$/i] },
       // 12 km, as the filename states. Checked rather than assumed, using the
@@ -146,6 +179,17 @@ export const ROAD_FAMILIES = {
     tsFile:   'taupoData.ts',
     tsPrefix: 'TAUPO',
     tsVar:    'taupo',
+    // 2026 moved to RaceTime NZ (exported with scraper v34). Its "Marathon
+    // Results - 2026.csv" is the ALL-CONTEST export (a Contest column naming
+    // each row's event; places run per contest), so the marathon is filtered
+    // from it by contest. The half, 10 km and 5 km files are single contests
+    // with no Contest column. RaceTime ranks non-finishers after the finishers
+    // by furthest split; the "Last Split" column (not "Finish") marks them.
+    courseFilter: true,
+    courseMap: (v) => {
+      if (/walk|kids/i.test(v)) return 'exclude';
+      return ({ 'Marathon Run': 'mar', 'Half Marathon Run': 'half', '10km Run': '10k', '5km Run': '5k' })[v] ?? null;
+    },
     // Five header shapes across seven years, differing only in where the split
     // columns sit and whether the club column is "Club" or "Team/Club". Name
     // resolution absorbs all five; the splits are simply not columns this
@@ -213,6 +257,317 @@ export const ROAD_FAMILIES = {
     },
     distances: [
       { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Huntly Half', match: [/^Half Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
+  hamilton: {
+    label:    'Hamilton Half Marathon',
+    dir:      'Hamilton Half Marathon',
+    key:      'hamilton',
+    raceSlug: 'hamilton-half-marathon',
+    tsFile:   'hamiltonData.ts',
+    tsPrefix: 'HAMILTON',
+    tsVar:    'hamilton',
+    // One CSV per distance per year, one consistent layout across 2024-2026.
+    // Each year also ships an all-distance PDF ("All Results - YYYY.pdf") that
+    // carries exactly the same rows: checked row by row on position, bib and
+    // time (4,142 rows, 0 mismatches), and its "Number of records" footer
+    // equals the three CSVs combined, so the PDFs hold no walk or other tables
+    // the CSVs omit. The CSVs are the source; the PDFs are kept as provenance.
+    //
+    // TIME CONVENTION. A single `Time` column, and the organiser states results
+    // are "based on participant's mat time" — chip (net) time, not gun. Published
+    // positions follow it with zero inversions in all nine files. Like Saint
+    // Clair, Hamilton is therefore recorded on NET time where most road families
+    // are gun. CURATION: flagged rather than silently normalised.
+    distances: [
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Hamilton Half', match: [/^Half Results - (\d{4})\.csv$/i] },
+      { distKey: '10k',  distId: '10k',  dist: '10 km',   label: 'Hamilton 10k',  match: [/^10K Results - (\d{4})\.csv$/i] },
+      { distKey: '5k',   distId: '5k',   dist: '5 km',    label: 'Hamilton 5k',   match: [/^5K Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
+  kirikiriroa: {
+    label:    'Kirikiriroa Marathon',
+    dir:      'Kirikiriroa Marathon',
+    key:      'kirikiriroa',
+    raceSlug: 'kirikiriroa-marathon',
+    tsFile:   'kirikiriroaData.ts',
+    tsPrefix: 'KIRIKIRIROA',
+    tsVar:    'kirikiriroa',
+    // Three timing providers across the series, three layouts:
+    //   2016       Webscorer       — NO header row (see assumedHeader)
+    //   2018       OneTime Sport   — club appended to the name (see nameCarries)
+    //   2019–2026  Timing Sports   — Position, Name, Bib, Time[, Net Time], Category, …
+    // No edition in 2017, 2021 or 2022 has been found. The half marathon is held
+    // only for 2026; whether earlier years ran one is an open question.
+    //
+    // TIME CONVENTION. Positions follow `Time` with zero inversions in every
+    // file. 2019 and 2020 also carry a Net Time, which positions do NOT follow
+    // (7 and 14 inversions), so `Time` is the leaderboard time and net is kept
+    // alongside it.
+    //
+    // 2018 also holds one junk line (position "8286006", no name, two split
+    // times) between places 96 and 97; it has no name and is dropped by the
+    // ordinary no-name rule. Unplaced rows in the Timing Sports files have no
+    // time and are non-finishers.
+    assumedHeader: {
+      // Inferred from the data: 1,63,Gene Rand,M,02:56:28. The Race Register's
+      // Anomalies sheet inferred the same order independently.
+      2016: ['Position', 'Bib', 'Name', 'Gender', 'Time'],
+    },
+    nameCarries: { 2018: 'Club/Company/Sponsor' },
+    distances: [
+      { distKey: 'mar',  distId: 'mar',  dist: '42.2 km', label: 'Kirikiriroa Marathon', match: [/^Marathon Results - (\d{4})\.csv$/i] },
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Kirikiriroa Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
+  cambridge: {
+    label:    'Cambridge Half Marathon',
+    dir:      'Cambridge Half Marathon',
+    key:      'cambridge',
+    raceSlug: 'cambridge-half-marathon',
+    tsFile:   'cambridgeData.ts',
+    tsPrefix: 'CAMBRIDGE',
+    tsVar:    'cambridge',
+    // 2011–2018 exist only as all-results PDFs (three layouts — see
+    // scripts/lib/cambridgePdf.mjs); 2022 is OneTime Sport CSVs; 2025 is
+    // SportSplits CSVs. No results found for 2019–2021, 2023 or 2024.
+    //
+    // 2022 appends the runner's gym to the name ("Karen McLaughlin Fastlane
+    // Fitness", Gym "Fastlane Fitness") — 9 rows, cut by nameCarries. Its
+    // categories are age bands plus "Senior" and "U18".
+    //
+    // 2025 puts WALKERS in the run files, marked only by Category "Walker"
+    // (18 in the half, 35 in the quarter); they are excluded, and the runners
+    // keep the places published on the shared leaderboard. Every 2025 runner's
+    // category is just "Runner", so 2025 rows carry gender only.
+    //
+    // DISTANCES. 2022 ran a "10K"; 2025 a "Quarter Marathon" (filed as the
+    // quarter, 10.5 km, as at Whanganui). They are kept apart: nothing held
+    // says they are the same course.
+    nameCarries: { 2022: 'Gym' },
+    excludeCategory: /^walker$/i,
+    catMap: (v) => /^runner$/i.test(v) ? '' : v,
+    pdf: {
+      file: (year) => `All Results - ${year}.pdf`,
+      reader: cambridgeReader,
+      take: [
+        { distKey: 'half', years: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018] },
+        { distKey: '10k',  years: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018] },
+        { distKey: '5k',   years: [2012, 2013, 2014, 2015, 2016, 2017, 2018] },
+      ],
+    },
+    distances: [
+      { distKey: 'half',    distId: 'half',    dist: '21.1 km', label: 'Cambridge Half',    match: [/^Half Results - (\d{4})\.csv$/i] },
+      { distKey: '10k',     distId: '10k',     dist: '10 km',   label: 'Cambridge 10k',     match: [/^10K Results - (\d{4})\.csv$/i] },
+      { distKey: '5k',      distId: '5k',      dist: '5 km',    label: 'Cambridge 5k',      match: [/^5K Results - (\d{4})\.csv$/i] },
+      { distKey: 'quarter', distId: 'quarter', dist: '10.5 km', label: 'Cambridge Quarter', match: [/^Quarter Marathon Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
+  southisland: {
+    label:    'South Island Half Marathon',
+    dir:      'South Island Half Marathon',
+    key:      'southisland',
+    raceSlug: 'south-island-half-marathon',
+    tsFile:   'southIslandData.ts',
+    tsPrefix: 'SOUTHISLAND',
+    tsVar:    'southIsland',
+    // 2017–2022 exist only as "Overall Results" PDFs, one section per field
+    // (see scripts/lib/southIslandPdf.mjs); the half marathon Runners and
+    // Hybrid sections are taken, merged and placed by time. 2020 is not taken: its sections are "Virtual &
+    // Actual", virtual entrants mixed in with no mark to tell them apart.
+    //
+    // 2023–2025 are one CSV each, a single leaderboard for every 21.1 km
+    // entrant — runners, Hybrid (run/walk) and Walk categories together.
+    //   2023, 2024  Name, Time, Category, Gender, Placing ("1st"), Race
+    //   2025        Position, Name, Time, Category, Gender, Race
+    // Walk categories and VIRTUAL entrants (2024: category "… Virtual";
+    // 2025: Race "21.1km Virtual") are excluded; everyone else keeps the
+    // place published on the shared leaderboard. Hybrid (run/walk) entrants
+    // are kept in every year (Dylan, 2026-12-06).
+    //
+    // Categories: "20-39 OM", "40-49 VetF", "70+ SeaM" — an age band plus
+    // the organiser's band name; 2024–25 prefix sort keys ("1.HybridOF",
+    // ".WalkOM"). Hybrid rows carry gender only.
+    courseFilter: true,
+    courseMap: (v) => {
+      const l = v.toLowerCase();
+      if (/virtual/.test(l)) return 'exclude';
+      if (/^21\.1(00| ?km)$/.test(l)) return 'half';
+      return null;
+    },
+    excludeCategory: /walk|virtual/i,
+    catMap: (v) => {
+      const c = v.replace(/^\d*\./, '').replace(/\s*virtual$/i, '').trim();
+      return /^hybrid/i.test(c) ? '' : c;
+    },
+    pdf: {
+      file: (year) => `Half Results - ${year}.pdf`,
+      reader: southIslandReader,
+      take: [
+        { distKey: 'half', years: [2017, 2018, 2019, 2021, 2022] },
+      ],
+    },
+    distances: [
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'South Island Half', match: [/^Half Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
+  nelson: {
+    label:    'Nelson Half Marathon',
+    dir:      'Nelson Half Marathon',
+    key:      'nelson',
+    raceSlug: 'nelson-half-marathon',
+    tsFile:   'nelsonData.ts',
+    tsPrefix: 'NELSON',
+    tsVar:    'nelson',
+    // The Nelson Half Festival of Running (Saxton Field). Sportscore PDFs for
+    // 2017, 2018, 2022 and 2023–2025 (scripts/lib/nelsonPdf.mjs). The 2019
+    // and 2020 CSVs are each ONE GENDER's results (2019 men only, 2020 women
+    // only), numbered as gender places — partial fields whose positions are
+    // not the overall leaderboard — and are not used (see coverage gaps).
+    // No 2021 results held.
+    skipFiles: {
+      'Half Results - 2019.csv': "men only (109 rows, every Gender 'M'), numbered 1-109 as men's places — not the overall leaderboard",
+      'Half Results - 2020.csv': "women only (92 rows, every Gender 'Female'), numbered 1-92 as women's places — not the overall leaderboard",
+      '10K Results - 2019.csv': 'byte-for-byte the same file as Half Results - 2019.csv (every row "Half Marathon Run")',
+      '10K Results - 2020.csv': 'every row is "Running | 5km Event" — a 5 km, not a 10 km',
+    },
+    courseMap: (v) => {
+      const l = v.toLowerCase();
+      if (/half marathon run$/.test(l)) return 'half';
+      if (/10 ?km/.test(l)) return '10k';
+      if (/5 ?km/.test(l)) return '5k';
+      return null;
+    },
+    pdf: {
+      file: (year, distKey) => year === 2022
+        ? (distKey === 'half' ? 'Half Results - 2022.pdf' : '10K Results - 2022.pdf')
+        : `All Results - ${year}.pdf`,
+      reader: nelsonReader,
+      take: [
+        { distKey: 'half', years: [2017, 2018, 2022, 2023, 2024, 2025] },
+        { distKey: '10k',  years: [2017, 2018, 2022, 2023, 2024, 2025] },
+      ],
+    },
+    distances: [
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Nelson Half', match: [/^Half Results - (\d{4})\.csv$/i] },
+      { distKey: '10k',  distId: '10k',  dist: '10 km',   label: 'Nelson 10k',  match: [/^10K Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
+  northshore: {
+    label:    'North Shore Marathon',
+    dir:      'North Shore Marathon',
+    key:      'northshore',
+    raceSlug: 'north-shore-marathon',
+    tsFile:   'northShoreData.ts',
+    tsPrefix: 'NORTHSHORE',
+    tsVar:    'northShore',
+    // 2007: half and 10 km CSVs (names in capitals; Category "M30-39").
+    // 2019: RaceResult PDFs per event (half, quarter, 5 km; no marathon file).
+    // 2022–2025: one RaceResult PDF for all events. See
+    // scripts/lib/northShorePdf.mjs: the time used is "Official" (gun), Net
+    // kept alongside it; official pacers are dropped, places kept as published.
+    //
+    // DISTANCES. The quarter marathon is filed as 'quarter' (10.5 km), as at
+    // Cambridge and Whanganui; 2007's 10 km is kept apart from it.
+    pdf: {
+      file: (year, distKey) => year === 2019
+        ? ({ half: 'Half Results - 2019.pdf', quarter: 'Quarter Marathon - 2019.pdf', '5k': '5K - 2019.pdf' })[distKey]
+        : `All Results - ${year}.pdf`,
+      reader: northShoreReader,
+      take: [
+        { distKey: 'mar',     years: [2022, 2023, 2024, 2025] },
+        { distKey: 'half',    years: [2019, 2022, 2023, 2024, 2025] },
+        { distKey: 'quarter', years: [2019, 2022, 2023, 2024, 2025] },
+        { distKey: '5k',      years: [2019, 2022, 2023, 2024, 2025] },
+      ],
+    },
+    distances: [
+      { distKey: 'mar',     distId: 'mar',     dist: '42.2 km', label: 'North Shore Marathon', match: [] },
+      { distKey: 'half',    distId: 'half',    dist: '21.1 km', label: 'North Shore Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
+      { distKey: 'quarter', distId: 'quarter', dist: '10.5 km', label: 'North Shore Quarter',  match: [] },
+      { distKey: '10k',     distId: '10k',     dist: '10 km',   label: 'North Shore 10k',      match: [/^10K Results - (\d{4})\.csv$/i] },
+      { distKey: '5k',      distId: '5k',      dist: '5 km',    label: 'North Shore 5k',       match: [] },
+    ],
+  },
+
+  kaikoura: {
+    label:    'Kaikōura Marathon',
+    dir:      'Kaikoura Marathon',
+    key:      'kaikoura',
+    raceSlug: 'kaikoura-marathon',
+    tsFile:   'kaikouraData.ts',
+    tsPrefix: 'KAIKOURA',
+    tsVar:    'kaikoura',
+    // Kaikōura Marathon (the Whale Run). Drive holds the half marathon only:
+    // 2019 (ordinal places "1st", categories "M 19-39", no gender column) and
+    // 2022–2025 (Position, Bib, Time to tenths, Category, Gender, Age). No
+    // edition 2020–2021 per the Race Register.
+    //
+    // 2025's categories read "17 to 39"; written as a range for the band.
+    // 2019's oldest band is "40-99", an open band written with a top of 99;
+    // stored as 40+.
+    catMap: (v) => v.replace(/(\d+)\s+to\s+(\d+)/i, '$1-$2').replace(/(\d+)\s*-\s*99\b/, '$1+'),
+    distances: [
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Kaikōura Half', match: [/^Half Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
+  buller: {
+    label:    'Buller Gorge Marathon',
+    dir:      'Buller Gorge Marathon',
+    key:      'buller',
+    raceSlug: 'buller-gorge-marathon',
+    tsFile:   'bullerData.ts',
+    tsPrefix: 'BULLER',
+    tsVar:    'buller',
+    // Three timing providers, 2023–2026: the race's own site (bgm.nz, 2023),
+    // OneTime Sport (2024) and Barefoot Sport (2025–2026).
+    //
+    // 2023 IS ONE ALL-EVENT FILE. "Half Results - 2023.csv" holds every event,
+    // named per row in a Contest column — marathon, half, 10 km, both walks,
+    // the relay and wheelchair — with positions restarting per event. It is read
+    // once per distance through courseFilter. "Marathon Results - 2023.csv" is
+    // the same 133 marathon rows with the HOURS DROPPED from every time (the
+    // winner's 2:46:46.5 reads "46:46.5", and the field's median comes out at
+    // 29 minutes), so it is not used.
+    //
+    // 2024 appends the runner's town to the name where a town was given
+    // ("Steven Gibson Westport", City "Westport") — 54 rows; cut off by nameCarries.
+    //
+    // CATEGORIES. 2023 lists most runners under a prize label ("Overall Male
+    // Runner: 1") instead of an age group; those carry gender only. 2024's
+    // categories are the organiser's prize groupings ("Vet Male Overall 40yrs+")
+    // and are kept as the band they state.
+    //
+    // DISTANCE. The 2025 split columns are labelled "21.5km" (half) and
+    // "42.5km" (marathon) at the finish. Whether the course measures long is
+    // not established; the events are filed as the half and marathon they are
+    // entered as. TIME: one Time column per year; positions follow it with no
+    // inversions; published ties kept.
+    courseFilter: true,
+    courseMap: (value) => {
+      const v = value.toLowerCase();
+      if (v === 'marathon run') return 'mar';
+      if (v === 'half marathon run') return 'half';
+      if (v === '10km') return '10k';
+      if (/walk|relay|wheelchair/.test(v)) return 'exclude';
+      return null;
+    },
+    skipFiles: {
+      'Marathon Results - 2023.csv': 'hours dropped from every time; the 2023 marathon is read from the all-event file',
+    },
+    nameCarries: { 2024: 'City' },
+    catMap: (v) => /^overall\b/i.test(v) ? '' : v.replace(/:\s*\d+\s*$/, ''),
+    distances: [
+      { distKey: 'mar',  distId: 'mar',  dist: '42.2 km', label: 'Buller Gorge Marathon', match: [/^Marathon Results - (\d{4})\.csv$/i, /^Half Results - (2023)\.csv$/i] },
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Buller Gorge Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
+      { distKey: '10k',  distId: '10k',  dist: '10 km',   label: 'Buller Gorge 10k',      match: [/^Half Results - (2023)\.csv$/i] },
     ],
   },
 };
@@ -323,7 +678,7 @@ const COLUMNS = {
   // published finish order. Saint Clair's 2022 exports drop Position entirely
   // and carry only Net Pos, which without this alias would fail the required-
   // column check and skip the file.
-  pos:     ['position', 'place', 'pos', 'overall', 'net pos'],
+  pos:     ['position', 'place', 'pos', 'overall', 'net pos', 'placing'],
   name:    ['name', 'athlete', 'full name'],
   bib:     ['bib', 'race number', 'number', 'no'],
   time:    ['time', 'gun time', 'finish time', 'chip time', 'nett time', 'net time'],
@@ -331,9 +686,13 @@ const COLUMNS = {
   cat:     ['category', 'division', 'age group', 'grade'],
   gender:  ['gender', 'sex'],
   age:     ['age'],
-  club:    ['club', 'team/club', 'team'],
+  club:    ['club', 'team/club', 'team', 'club/company/sponsor'],
   nat:     ['nationality', 'country', 'nat'],
   course:  ['course', 'contest', 'event', 'race'],
+  // RaceTime NZ (Taupō from 2026) RANKS non-finishers after the finishers by
+  // the furthest split reached, with their time at that split. Its "Last
+  // Split" column is the only thing that tells them apart: "Finish" or not.
+  lastSplit: ['last split', 'lastsplit'],
 };
 
 const normHeader = (h) => clean(h).toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -416,7 +775,10 @@ function buildCat(rawCat, rawGender, rawAge) {
     // fabrication this pipeline is meant to avoid.
     const band = rest.match(/(\d{1,3})\s*[-–—]\s*(\d{1,3})/);
     if (band) return gFinal ? normalizeCat(`${gFinal} ${band[1]}-${band[2]}`) : `${band[1]}–${band[2]}`;
-    const open = rest.match(/(\d{1,3})\s*\+/);
+    // "65+" and also "65yrs+" (Barefoot Sport and OneTime exports put the
+    // unit before the plus; without it "Vet Male Overall 40yrs+" was stored
+    // whole as the category).
+    const open = rest.match(/(\d{1,3})\s*(?:yrs?|years?)?\s*\+/i);
     if (open) return gFinal ? normalizeCat(`${gFinal} ${open[1]}+`) : `${open[1]}+`;
     // "Junior (U13 Years)" / "U20" — an upper bound, recorded literally as
     // 0-(n-1). Not narrowed to a competitive junior band: U13 at a community
@@ -426,7 +788,7 @@ function buildCat(rawCat, rawGender, rawAge) {
     // latter with the gender AFTER the band ("Under 20 Male"), which the
     // leading-gender strip cannot see and the hyphen-band match does not fit —
     // it became the category "M Under 20 Male".
-    const under = rest.match(/\b(?:U|under)\s*(\d{1,3})\b/i);
+    const under = rest.match(/\b(?:U|under)\s*(\d{1,3})(?:\s*(?:yrs?|years?))?\b/i);
     if (under) {
       const hi = Math.max(0, parseInt(under[1], 10) - 1);
       return gFinal ? normalizeCat(`${gFinal} 0-${hi}`) : `0–${hi}`;
@@ -466,13 +828,25 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   // across the family so the copy is caught wherever it appears.
   const hash = crypto.createHash('sha1').update(raw).digest('hex');
   const prior = seenContent.get(hash);
-  if (prior) {
+  // The same FILE claimed by two distances is not a copy: an all-event export
+  // read once per distance under courseFilter (Buller Gorge 2023).
+  if (prior && prior !== path.basename(filePath)) {
     warn(`${path.basename(filePath)}: byte-identical to ${prior} — SKIPPED (one event cannot be two distances; the source needs re-issuing)`);
     return null;
   }
   seenContent.set(hash, path.basename(filePath));
   const grid = parseCsv(raw);
   const rel = path.basename(filePath);
+  // ── Headerless exports ────────────────────────────────────────────────────
+  // A few sources start straight on the first result row. The raw file is
+  // never edited (Drive holds it as downloaded), so the family declares the
+  // header that year SHOULD have had. Only applied when row 1 really is data —
+  // a position in its first cell — so a later re-export with a header wins.
+  const assumed = family.assumedHeader?.[year];
+  if (assumed) {
+    if (/^\s*\d+\s*$/.test(grid[0]?.[0] ?? '')) grid.unshift(assumed);
+    else warn(`${rel}: assumedHeader declared for ${year} but row 1 is not data — ignored`);
+  }
   if (grid.length < 2) { warn(`${rel}: no data rows`); return null; }
 
   const idx = resolveColumns(grid[0]);
@@ -485,17 +859,62 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   if (idx._timeIsNet) warn(`${rel}: only a net/chip time column present; using it as the recorded time`);
 
   const rows = [];
-  let dnf = 0, badTime = 0, noCat = 0;
+  let dnf = 0, badTime = 0, noCat = 0, excludedByCat = 0;
   const seen = new Set();
+
+  const suffixHeader = family.nameCarries?.[year];
+  const suffixCol = suffixHeader ? grid[0].map(normHeader).indexOf(normHeader(suffixHeader)) : -1;
+  if (suffixHeader && suffixCol === -1) {
+    warn(`${rel}: nameCarries names "${suffixHeader}" but the header has no such column — SKIPPED`);
+    return null;
+  }
+
+  // ── Course filter ─────────────────────────────────────────────────────────
+  // An all-event export (one file, a course column naming each row's event)
+  // is read once per distance, keeping only that distance's rows. Every
+  // course value must map to a distance or to 'exclude'; an unknown one stops
+  // the file, as in the verify-only path below.
+  const filtering = family.courseFilter && idx.course !== undefined && family.courseMap;
+  const dropped = new Map();
+  if (filtering) {
+    for (const g of grid.slice(1)) {
+      const v = clean(g[idx.course]);
+      if (family.courseMap(v) === null) { warn(`${rel}: unrecognised Course value ${JSON.stringify(v)} — cannot attribute, SKIPPED`); return null; }
+    }
+  }
 
   for (let i = 1; i < grid.length; i++) {
     const g = grid[i];
-    const name = titleCase(clean(g[idx.name] ?? ''));
+    let rawName = clean(g[idx.name] ?? '');
+    // ── Another column appended to the name ─────────────────────────────────
+    // Some exports write "Gene Rand YMCA Auckland Marathon Club" in Name with
+    // the club again, cut to 30 characters plus ".", in its own column
+    // (Kirikiriroa 2018), or "Steven Gibson Westport" with Westport in City
+    // (Buller Gorge 2024). `nameCarries` names, per year, the header of the
+    // column whose text was appended. It is cut off the name only where it is
+    // actually found there, so names without one are untouched.
+    if (suffixCol !== -1) {
+      const stem = clean(g[suffixCol]).replace(/\.$/, '').trim();
+      if (stem) {
+        const at = rawName.toLowerCase().indexOf(' ' + stem.toLowerCase());
+        if (at > 0) rawName = rawName.slice(0, at).trim();
+        else warn(`${rel} row ${i + 1}: "${stem}" not found in name "${rawName}" — name kept as published`);
+      }
+    }
+    const name = titleCase(rawName);
     if (!name) continue;
+
+    if (filtering) {
+      const v = clean(g[idx.course]);
+      if (family.courseMap(v) !== dist.distKey) { dropped.set(v, (dropped.get(v) ?? 0) + 1); continue; }
+    }
 
     // Declared non-finishers are excluded even when a time is recorded — the
     // organiser's own position cell is the authority on whether this counts.
     if (NON_FINISH_POS.test(String(g[idx.pos] ?? ''))) { dnf++; continue; }
+    // A last split other than the finish is a runner who stopped (or never
+    // started), whatever place and time the source gave them.
+    if (idx.lastSplit !== undefined && !/^finish/i.test(clean(g[idx.lastSplit]))) { dnf++; continue; }
 
     const sec = toSec(g[idx.time]);
     if (sec <= 0) { dnf++; continue; }
@@ -503,7 +922,14 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
     // any distance in this archive; it is a mis-parsed cell.
     if (sec < 600 || sec > 12 * 3600) { badTime++; warn(`${rel} row ${i + 1}: implausible time ${clean(g[idx.time])} for ${name}`); continue; }
 
-    const cat = buildCat(g[idx.cat], g[idx.gender], g[idx.age]);
+    // Walkers published inside a run field, told apart only by category
+    // (Cambridge 2025: "Walker"). Excluded like every other walk; their
+    // places are left as published, so the runners keep the official ones.
+    if (family.excludeCategory && idx.cat !== undefined && family.excludeCategory.test(clean(g[idx.cat]))) {
+      excludedByCat++; continue;
+    }
+    const rawCat = family.catMap ? family.catMap(clean(g[idx.cat])) : g[idx.cat];
+    const cat = buildCat(rawCat, g[idx.gender], g[idx.age]);
     if (cat === '—') noCat++;
 
     // Same person, same time, listed twice — a source duplicate, not a result.
@@ -550,7 +976,10 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   // This verifies rather than reattributes: a file whose rows belong to a
   // different distance is skipped with its evidence, because moving them
   // silently would be the same guessing this exists to prevent.
-  if (idx.course !== undefined && family.courseMap) {
+  if (excludedByCat) console.log(`  ${rel}: ${excludedByCat} row(s) set aside by category (${family.excludeCategory})`);
+  if (filtering) {
+    console.log(`  ${rel} → ${dist.distKey}: kept by course; set aside ${[...dropped].map(([v, n]) => `${v} ${n}`).join(', ')}`);
+  } else if (idx.course !== undefined && family.courseMap) {
     const byCourse = new Map();
     for (const g of grid.slice(1)) {
       const v = clean(g[idx.course]);
@@ -657,10 +1086,22 @@ function finaliseAndWrite(family, dist, year, rows, rel, warn, counts) {
 
   // A duplicated position means two finishers share a recordId slot. Report it
   // loudly: the canon would silently treat them as one result.
-  const posCount = new Map();
-  for (const r of rows) posCount.set(r.pos, (posCount.get(r.pos) ?? 0) + 1);
-  const dupes = [...posCount.entries()].filter(([, n]) => n > 1);
-  if (dupes.length) warn(`${rel}: ${dupes.length} duplicated position(s), e.g. ${dupes.slice(0, 3).map(([p, n]) => `p${p}×${n}`).join(', ')}`);
+  //
+  // A shared position with an IDENTICAL time is a published tie (Kirikiriroa
+  // 2026 places two runners at 123, 125 and 132, each pair on the same second)
+  // — reported, not warned about. The canon's recordId index already holds a
+  // list per id, so a tie cannot merge two runners. A shared position with
+  // DIFFERENT times is a source error and stays a warning.
+  const atPos = new Map();
+  for (const r of rows) {
+    if (!atPos.has(r.pos)) atPos.set(r.pos, []);
+    atPos.get(r.pos).push(r);
+  }
+  const shared = [...atPos.entries()].filter(([, rs]) => rs.length > 1);
+  const ties  = shared.filter(([, rs]) => rs.every(r => r.sec === rs[0].sec));
+  const dupes = shared.filter(([, rs]) => !rs.every(r => r.sec === rs[0].sec));
+  if (ties.length) console.log(`  ${rel}: ${ties.length} published tie(s) — ${ties.map(([p, rs]) => `p${p}×${rs.length}`).join(', ')}`);
+  if (dupes.length) warn(`${rel}: ${dupes.length} duplicated position(s) with different times, e.g. ${dupes.slice(0, 3).map(([p, rs]) => `p${p}×${rs.length}`).join(', ')}`);
 
   // Position should agree with time order. Disagreement is normal in small
   // doses (net-time ordering, manual corrections); a lot of it means the
@@ -756,12 +1197,18 @@ function convertFamily(famKey) {
       }
     }
     matches.sort((a, b) => a.year - b.year);
-    if (!matches.length) { warn(`${dist.label}: no source files matched`); continue; }
+    if (!matches.length) {
+      // A distance read only from PDFs (pdf.take) has no CSVs by design.
+      if (!family.pdf?.take?.some(t => t.distKey === dist.distKey)) warn(`${dist.label}: no source files matched`);
+      continue;
+    }
 
     console.log(`\n── ${dist.label} (${dist.dist}) ──`);
     statsByDist[dist.distKey] = [];
     for (const { file, year } of matches) {
       claimed.add(file);
+      const why = family.skipFiles?.[file];
+      if (why) { console.log(`  ${year}: ${file} not used — ${why}`); continue; }
       const stat = convertFile(family, dist, year, path.join(dir, file), warn, seenContent);
       if (!stat) continue;
       statsByDist[dist.distKey].push(stat);
@@ -793,24 +1240,41 @@ function convertFamily(famKey) {
       console.log(`
 ── ${dist.label} (${dist.dist}) · from PDF ──`);
       for (const year of take.years) {
-        const pdfPath = path.join(dir, family.pdf.file(year));
-        if (!fs.existsSync(pdfPath)) { warn(`${family.pdf.file(year)}: not found`); continue; }
+        const pdfPath = path.join(dir, family.pdf.file(year, take.distKey));
+        if (!fs.existsSync(pdfPath)) { warn(`${family.pdf.file(year, take.distKey)}: not found`); continue; }
 
-        const tables = splitByHeading(pdfLines(pdfPath), taupoHeadingOf, resolveTaupoHeading, parseTaupoRow);
+        // `reader` may depend on the year (Cambridge has three layouts), and
+        // may split the file itself (`split`) where events are a per-row
+        // column rather than headings.
+        const reader = typeof family.pdf.reader === 'function' ? family.pdf.reader(year)
+                     : (family.pdf.reader ?? TAUPO_PDF_READER);
+        let tables = reader.split
+          ? reader.split(pdfPath)
+          : splitByHeading((reader.lines ?? pdfLines)(pdfPath), reader.headingOf, reader.resolve, reader.parseRow);
+        if (reader.combine) tables = reader.combine(tables);
         const unknown = tables.filter(x => x.note === 'UNRECOGNISED');
         if (unknown.length) {
-          throw new Error(`${family.pdf.file(year)}: ${unknown.length} table(s) with an unrecognised heading `
+          throw new Error(`${family.pdf.file(year, take.distKey)}: ${unknown.length} table(s) with an unrecognised heading `
             + `(${unknown.map(x => JSON.stringify(x.label)).join(', ')}) — refusing to attribute by guesswork`);
         }
         console.log('');
-        console.log(describeSplit(family.pdf.file(year), tables));
+        console.log(describeSplit(family.pdf.file(year, take.distKey), tables));
 
         const table = tables.find(x => x.distKey === take.distKey);
-        if (!table) { warn(`${family.pdf.file(year)}: no "${take.distKey}" table`); continue; }
+        if (!table) { warn(`${family.pdf.file(year, take.distKey)}: no "${take.distKey}" table`); continue; }
+
+        // Positions past 999 are truncated in the PDF's text layer — see
+        // repairTruncatedPositions. Done before anything keys on r.pos.
+        // A reader that checks its own places (shared tie places included)
+        // opts out with `placesChecked`.
+        const restored = reader.placesChecked ? 0 : repairTruncatedPositions(table.rows, `${family.pdf.file(year, take.distKey)} [${take.distKey}]`);
+        if (restored) console.log(`  ${year}: ${restored} position(s) past 999 restored from row order (the PDF prints three digits)`);
 
         const incomplete = [];
         const rows = table.rows.map(r => {
-          if (!/\s/.test(r.name)) incomplete.push(r);
+          // An empty name is a row published with no name at all; it is
+          // dropped below, not recorded as a name missing its surname.
+          if (r.name && !/\s/.test(r.name)) incomplete.push(r);
           return {
             pos: r.pos,
             name: titleCase(clean(r.name)),
@@ -820,22 +1284,24 @@ function convertFamily(famKey) {
             club: r.club || '—',
             time: fmtSec(toSec(r.time)),
             sec: toSec(r.time),
+            // A reader may also give a net time; kept, as for CSVs, where it differs.
+            ...(r.netTime && toSec(r.netTime) > 0 && toSec(r.netTime) !== toSec(r.time) ? { netSec: toSec(r.netTime) } : {}),
           };
         }).filter(r => r.sec > 0 && r.name);
         if (incomplete.length) {
-          warn(`${family.pdf.file(year)} ${take.distKey}: ${incomplete.length} name(s) have no surname in the PDF text layer`);
+          warn(`${family.pdf.file(year, take.distKey)} ${take.distKey}: ${incomplete.length} name(s) have no surname in the PDF text layer`);
           for (const r of incomplete) {
             INCOMPLETE_RECORDS.push({
               recordId: `${family.raceSlug}:${year}:${dist.distId}:p${r.pos}:${toSec(r.time)}`,
               race: dist.label, year, name: titleCase(clean(r.name)), bib: parseBib(r.bibRaw),
               issue: 'name-incomplete',
               detail: 'published without a surname in the PDF text layer',
-              source: family.pdf.file(year),
+              source: family.pdf.file(year, take.distKey),
             });
           }
         }
 
-        const rel = `${family.pdf.file(year)} [${take.distKey}]`;
+        const rel = `${family.pdf.file(year, take.distKey)} [${take.distKey}]`;
         maybeInvertNames(rows, rel, warn);
         const stat = finaliseAndWrite(family, dist, year, rows, rel, warn, {});
         if (!stat) continue;

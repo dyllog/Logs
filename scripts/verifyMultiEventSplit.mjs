@@ -101,6 +101,14 @@ for (const [key, dists] of editions) {
     series.get(k).push({ year: d.year, n: d.rows.length, file: d.file });
   }
 }
+// Field-size outliers that have been checked against the source and found to be
+// what was published. Each says why; anything not listed here is still flagged.
+const EXPLAINED_FIELD_SIZES = {
+  'saint-clair-vineyard-half-marathon:half 2007':
+    'complete first-year field — places 1–123 contiguous in the source PDF (DATA-SOURCES.md)',
+};
+const explained = [];
+
 for (const [k, pts] of series) {
   if (pts.length < 3) continue;
   pts.sort((a, b) => a.year - b.year);
@@ -108,6 +116,8 @@ for (const [k, pts] of series) {
   const median = sizes[Math.floor(sizes.length / 2)];
   for (const p of pts) {
     if (p.n < median / 4 || p.n > median * 4) {
+      const why = EXPLAINED_FIELD_SIZES[`${k} ${p.year}`];
+      if (why) { explained.push(`${k} ${p.year}: ${p.n} vs median ${median} — ${why}`); continue; }
       problems.push(`${k} ${p.year}: ${p.n} finishers against a series median of ${median} — worth confirming the file is complete (${p.file})`);
     }
   }
@@ -121,5 +131,9 @@ if (!problems.length) {
 } else {
   console.log(`   ⚠️  ${problems.length} to review:`);
   for (const p of problems) console.log(`      · ${p}`);
+}
+if (explained.length) {
+  console.log(`   ✓  ${explained.length} field-size outlier(s) checked and explained:`);
+  for (const e of explained) console.log(`      · ${e}`);
 }
 console.log('─────────────────────────────────────────────────────────────\n');

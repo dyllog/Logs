@@ -1,0 +1,412 @@
+Position,Name,Bib,Time,Nationality,Category,Gender,City
+1,Blair McWhirter,2234,1:10:09,NZL,35-44yrs,Male,Christchurch
+2,Richie Boon,2082,1:13:05,NZL,20-34yrs,Male,Canterbury
+3,Vajin Armstrong,2235,1:13:49,NZL,45-54yrs,Male,Christchurch
+4,Kyle Simpson,1952,1:15:19,NZL,20-34yrs,Male,Christchurch
+5,Jonathan Roughan,2064,1:15:45,NZL,35-44yrs,Male,Christchurch
+6,Morgan Lumsden,2188,1:18:18,NZL,35-44yrs,Male,Wakatu
+7,Tom Fahey,2062,1:18:34,NZL,20-34yrs,Male,Dunedin
+8,Brett Tingay,2138,1:20:19,NZL,45-54yrs,Male,Christchurch
+9,Shaun McWhirter,2228,1:20:51,NZL,45-54yrs,Male,Christchurch
+10,Sarah Bryant,2189,1:21:56,NZL,35-44yrs,Female,Christchurch
+11,Clara Fergus,2091,1:22:04,NZL,20-34yrs,Female,Christchurch
+12,Aaron Mitchell,2209,1:23:00,NZL,35-44yrs,Male,Nelson
+13,Mackenzie Manton,2092,1:23:42,NZL,Under 20yrs,Male,Nelson
+14,Wayne Glover,1993,1:23:42,NZL,35-44yrs,Male,Christchurch
+15,Simon Kerr,2242,1:23:49,NZL,35-44yrs,Male,Christchurch
+16,Andrew Jones,2047,1:23:58,NZL,20-34yrs,Male,Christchurch
+17,Hendrik Bakker,2043,1:24:18,NZL,20-34yrs,Male,Rolleston
+18,Laurence Cohen,1834,1:24:26,GBR,35-44yrs,Male,Greymouth
+19,Kirsten Hall,2142,1:25:11,NZL,35-44yrs,Female,Christchurch
+20,Ben Sutton,2083,1:25:14,NZL,45-54yrs,Male,Christchurch
+21,Maggie McInnes,2191,1:25:14,NZL,20-34yrs,Female,Christchurch
+22,Gary Bowden,2031,1:26:00,NZL,45-54yrs,Male,Westport
+23,Kerry Faass,2183,1:27:20,NZL,55-64yrs,Male,Motueka
+24,Danny Carmine,1821,1:29:26,NZL,45-54yrs,Male,Christchurch
+25,Jason Riach,2161,1:29:35,NZL,35-44yrs,Male,Christchurch
+26,Nova Sutherland,1979,1:29:37,NZL,35-44yrs,Male,Nelson
+27,Emily Oliver,1891,1:30:00,NZL,35-44yrs,Female,Christchurch
+28,GERARD CLEARY,1876,1:30:05,NZL,45-54yrs,Male,Rangiora
+29,Jared Avery,2230,1:30:19,NZL,45-54yrs,Male,Westport
+30,Luke Bailey,1934,1:30:25,NZL,35-44yrs,Male,Christchurch
+31,Callum Cleary,1823,1:31:28,NZL,20-34yrs,Male,Ikamatua
+32,Shannon Mytton,2170,1:31:51,NZL,35-44yrs,Male,Nelson
+33,Dino Spiteri,2028,1:31:59,ENG,20-34yrs,Male,Nelson
+34,Todd Lambie,2033,1:32:28,NZL,35-44yrs,Male,Christchurch
+35,Tim de Ridder,2008,1:32:53,NZL,45-54yrs,Male,Prebbleton
+36,Paul Sullivan,1965,1:32:55,IRL,35-44yrs,Male,Christchurch
+37,Jessica Percasky,2120,1:33:10,NZL,35-44yrs,Female,Christchurch
+38,Joe Marshall,2050,1:33:12,NZL,20-34yrs,Male,Christchurch
+39,Tom Dasler,2056,1:33:45,NZL,20-34yrs,Male,Nelson
+40,Jake Bell,2180,1:33:50,NZL,20-34yrs,Male,Greymouth
+41,Luke Sturkenboom,1827,1:33:50,NZL,20-34yrs,Male,Greymouth
+42,Sam Lineham,2175,1:33:57,NZL,20-34yrs,Male,Lincoln
+43,Greg Pugh,2060,1:34:03,NZL,35-44yrs,Male,Murchison
+44,Graeme Henderson,2022,1:34:07,NZL,55-64yrs,Male,Christchurch
+45,John Rudge,2205,1:34:25,NZL,65yrs+,Male,Hamilton
+46,Kyle Knowles,1873,1:34:48,NZL,20-34yrs,Male,Christchurch
+47,Shaun Fauth,2063,1:35:00,NZL,35-44yrs,Male,Rangiora
+48,Callum Hodgson,2229,1:35:10,NZL,20-34yrs,Male,Nelson
+49,Matt Mazzucchelli,2169,1:35:12,AUS,45-54yrs,Male,Richmond
+50,Fergus Wallace,2179,1:35:18,NZL,20-34yrs,Male,Greymouth
+51,George Read,2176,1:35:24,NZL,20-34yrs,Male,Christchurch
+52,Fiona Crombie,2137,1:35:51,NZL,35-44yrs,Female,Christchurch
+53,Ellen Cavanagh,1877,1:36:08,NZL,20-34yrs,Female,Lincoln
+54,Alex Quayle,2190,1:36:14,NZL,35-44yrs,Male,Timaru
+55,Kelvyn Pugh,2195,1:36:24,NZL,45-54yrs,Male,"flat 3, 80 osborne st"
+56,charl philipse,2244,1:36:27,NED,55-64yrs,Male,christchurch
+57,David Ball,2221,1:36:48,NZL,20-34yrs,Male,Nelson
+58,Sarah Langer,1856,1:36:56,NZL,35-44yrs,Female,Christchurch
+59,Andrew Board,1909,1:36:57,NZL,35-44yrs,Male,Nelson
+60,Andrew Macdonald,1943,1:37:28,NZL,45-54yrs,Male,Christchurch
+61,Colette Read,1998,1:37:44,NZL,55-64yrs,Female,Motueka
+62,Teresa Blackmore,1947,1:37:51,NZL,45-54yrs,Female,Lincoln
+63,Abraham Daniels,2011,1:38:16,NZL,20-34yrs,Male,Motueka
+64,Sam Lim,2187,1:38:27,NZL,35-44yrs,Male,Christchurch
+65,Bevan Hoyt,2039,1:38:35,NZL,35-44yrs,Male,Christchurch
+66,Jamila Milne,1920,1:39:00,NZL,20-34yrs,Female,Nelson
+67,Oliver Wroe,2178,1:39:07,NZL,20-34yrs,Male,Rolleston
+68,Joel Richardson,1932,1:39:30,NZL,20-34yrs,Male,Christchurch
+69,Dylan Alison,1928,1:39:30,NZL,20-34yrs,Male,Auckland
+70,Hayden Reid,2109,1:40:34,NZL,35-44yrs,Male,Christchurch
+71,Ryan Turnbull,2103,1:40:42,NZL,35-44yrs,Male,Greymouth
+72,James Whitehouse,1874,1:40:55,NZL,20-34yrs,Male,Christchurch
+73,Jo Perrott,1872,1:41:15,NZL,35-44yrs,Female,Kaikoura
+74,Rosa Hickey,2239,1:41:41,NZL,20-34yrs,Female,Whataroa
+75,Stuart Denton,1931,1:41:47,GBR,20-34yrs,Male,Christchurch
+76,Erwin Vos,2123,1:42:37,NZL,Under 20yrs,Male,Greymouth
+77,Fraser Goodmanson,1899,1:43:05,NZL,20-34yrs,Male,Nelson
+78,Cam Smith,1907,1:43:31,NZL,20-34yrs,Male,nelson
+79,Daniel Gethin,1862,1:43:32,GBR,20-34yrs,Male,London
+80,Rene Kempf,2182,1:43:36,NZL,55-64yrs,Male,TIMARU
+81,Gordon Ricketts,1911,1:43:47,NZL,55-64yrs,Male,Westport
+82,Jesh Scheib,2241,1:44:09,NZL,35-44yrs,Male,Motueka
+83,Brittany Thomas,1835,1:44:24,NZL,20-34yrs,Female,Christchurch
+84,Dan Climo,2171,1:44:37,NZL,35-44yrs,Male,Nelson
+85,Nate Baxter,2164,1:44:49,NZL,20-34yrs,Male,Nelson
+86,Connie Searle,2148,1:44:57,NZL,20-34yrs,Female,Christchurch
+87,Whitney Coull,1980,1:44:59,NZL,35-44yrs,Female,Christchurch
+88,Katherine Reardon,1997,1:44:59,NZL,35-44yrs,Female,Christchurch
+89,Jack Osborne,2166,1:45:14,NZL,20-34yrs,Male,Christchurch
+90,Cory Elley,2105,1:45:15,NZL,35-44yrs,Male,Christchurch
+91,Andrew Backhouse,2184,1:46:21,NZL,55-64yrs,Male,Christchurch
+92,Nicola Whalley,1973,1:46:29,NZL,55-64yrs,Female,Christchurch
+93,Hayden Kerr,2113,1:46:34,NZL,20-34yrs,Male,Timaru
+94,Bevan Murdoch,2017,1:46:35,NZL,35-44yrs,Male,christchurch
+95,Logan Gill,2037,1:46:37,NZL,35-44yrs,Male,Tasman
+96,James Coyle,2240,1:46:50,NZL,45-54yrs,Male,Wellington
+97,Kate Aitken,2186,1:46:53,NZL,35-44yrs,Female,Christchurch
+98,Geoff Roe,2102,1:47:16,NZL,35-44yrs,Male,Nelson
+99,Nick O'Connor,1885,1:47:18,NZL,20-34yrs,Male,Westport
+100,Jed Comber,2167,1:47:20,NZL,20-34yrs,Male,Greymouth
+101,Shannon O’Connell-Inns,2115,1:47:21,NZL,20-34yrs,Male,Christchurch
+102,Manie Bruwer,1813,1:47:39,RSA,35-44yrs,Male,Christchurch
+103,Hamish Scott,2243,1:47:42,NZL,20-34yrs,Male,Christchurch
+104,Richard Leonard,2013,1:47:44,NZL,35-44yrs,Male,Christchurch
+105,Nathan Keys,2128,1:47:48,NZL,35-44yrs,Male,Christchurch
+106,Rebecca Henderson,2172,1:47:52,NZL,20-34yrs,Female,Christchurch
+107,Wendy Sare,1964,1:48:04,NZL,45-54yrs,Female,Christchurch
+108,Chris McClay,1935,1:48:36,NZL,45-54yrs,Male,Lyttelton
+109,Rachel Quigley,2034,1:48:56,NZL,55-64yrs,Female,Christchurch
+110,Sebastian Edwards,2044,1:48:56,NZL,20-34yrs,Male,Christchurch
+111,Steph Rumble,2197,1:49:04,NZL,45-54yrs,Female,Christchurch
+112,David Hood,2085,1:49:10,NZL,65yrs+,Male,Upper Hutt
+113,Alvin Tan,1914,1:49:28,NZL,45-54yrs,Male,Lyttelton
+114,Robert Potts,2158,1:49:32,NZL,35-44yrs,Male,Christchurch
+115,Alison Gordon,2016,1:49:40,NZL,35-44yrs,Female,Wellington
+116,Will Searle,2117,1:49:58,NZL,35-44yrs,Male,Christchurch
+117,Marcella Wood,2165,1:50:11,NZL,35-44yrs,Female,Christchurch
+118,Ed O’Brien,2157,1:50:16,NZL,20-34yrs,Male,Christchurch
+119,Gavin Lambert,1906,1:50:24,NZL,55-64yrs,Male,Richmond
+120,Darren Williamson,1983,1:50:36,NZL,45-54yrs,Male,Lower Hutt
+121,Donald Bate,2202,1:50:43,NZL,55-64yrs,Male,Christchurch
+122,Billy Thomas,2125,1:51:25,NZL,20-34yrs,Male,Linton Military Camp
+123,Kelly Smith,1894,1:51:41,NZL,45-54yrs,Male,Christchurch
+124,Amber Francis,2193,1:51:50,NZL,20-34yrs,Female,Nelson
+125,Jessica Chick,1900,1:51:55,NZL,20-34yrs,Female,Christchurch
+126,dom fastest cleary,1843,1:51:55,NZL,20-34yrs,Male,Christchurch
+127,Devon Else,2025,1:52:02,NZL,20-34yrs,Male,Christchurch
+128,Karl McNae,2030,1:52:06,NZL,45-54yrs,Male,Rangiora
+129,Phil Black,2106,1:52:11,NZL,35-44yrs,Male,Christchurch
+130,Barry Dewar,1805,1:52:15,NZL,65yrs+,Male,Nelson
+131,Gary Prest,1910,1:52:15,NZL,65yrs+,Male,Christchurch
+132,Michelle Harris,1845,1:52:19,NZL,45-54yrs,Female,Blenheim
+133,Ella Keys,2127,1:52:20,NZL,35-44yrs,Female,Christchurch
+134,Jack Alsweiler,2143,1:52:31,NZL,35-44yrs,Male,Nelson
+135,Anna Semple,1863,1:52:47,GBR,20-34yrs,Female,London
+136,Tony Andrews,2136,1:52:52,NZL,45-54yrs,Male,Nelson
+137,Phil Lees,1991,1:52:53,NZL,65yrs+,Male,Pleasant Point
+138,Susan Watts,2217,1:53:16,NZL,55-64yrs,Female,Greymouth
+139,Dave Millson,2196,1:53:28,NZL,35-44yrs,Male,Nelson
+140,Tyler Pracz,2216,1:53:38,NZL,20-34yrs,Male,Christchurch
+141,Sarah Coxon,2246,1:53:42,NZL,35-44yrs,Female,Christchurch
+142,Axel Coppins,1918,1:53:53,NZL,20-34yrs,Male,Christchurch
+143,Tim Jeffries,1826,1:53:59,NZL,35-44yrs,Male,Christchurch
+144,Julie Kennedy,2116,1:54:42,NZL,35-44yrs,Female,Reefton
+145,Brennan Clarke,2177,1:54:51,NZL,20-34yrs,Male,Christchurch
+146,Gareth Wells,1936,1:54:54,AUS,45-54yrs,Male,Beerwah
+147,Bob Webster,1922,1:55:15,NZL,65yrs+,Male,Christchurch
+148,Karla McKenzie,2126,1:55:35,NZL,35-44yrs,Female,Nelson
+149,Jocelyn Brown,2204,1:55:41,NZL,35-44yrs,Female,Nelson
+150,Jon Nicholls,2203,1:55:41,NZL,45-54yrs,Male,Nelson
+151,HELEN O'CONNOR,2245,1:55:51,NZL,20-34yrs,Female,Westport
+152,Tegan Weston,2154,1:56:05,NZL,20-34yrs,Female,Westport
+153,Stu Neighbours,1959,1:56:28,NZL,35-44yrs,Male,Westport
+154,Morgan Strong,1808,1:56:32,NZL,45-54yrs,Male,Christchurch
+155,Emma Jarvie,2052,1:56:46,NZL,20-34yrs,Female,Timaru
+156,Mathew Harris,1960,1:56:51,NZL,20-34yrs,Male,Christchurch
+157,Rhys Burridge,1945,1:56:54,NZL,Under 20yrs,Male,Westport
+158,Josh Thompson,2080,1:56:55,NZL,20-34yrs,Male,Christchurch
+159,Bayley Murcott,2108,1:56:57,NZL,20-34yrs,Male,Reefton
+160,Tracey Colligan,2207,1:56:57,NZL,35-44yrs,Female,Westport
+161,Jo Edwards,2076,1:56:59,NZL,45-54yrs,Female,Nelson
+162,Logan McLean,1859,1:57:05,NZL,20-34yrs,Male,Christchurch
+163,Mandy Ross,1985,1:57:23,NZL,20-34yrs,Female,Christchurch
+164,Jaime Spencer,2194,1:57:24,NZL,20-34yrs,Female,Christchurch
+165,Mona Steensbro,2119,1:57:27,DEN,55-64yrs,Female,Frederiksberg
+166,Grace Copeland,2226,1:57:37,NZL,20-34yrs,Female,christchurch
+167,Tessa Holland,1972,1:57:55,NZL,55-64yrs,Female,Christchurch
+168,Shell Stewart,2094,1:58:00,NZL,45-54yrs,Female,Christchurch
+169,OLIVER MARTIN,2219,1:58:04,NZL,20-34yrs,Male,Nelson
+170,Kayla Gill,2036,1:58:05,NZL,35-44yrs,Female,Tasman
+171,Peter Ross,2211,1:58:07,NZL,65yrs+,Male,Richmond
+172,Matt Batt,2213,1:58:13,NZL,35-44yrs,Male,Westport
+173,Stephen Graham,2121,1:58:17,NZL,55-64yrs,Male,Christchurch
+174,Yoshiko Lowry,2139,1:58:24,JPN,45-54yrs,Female,Christchurch
+175,Joss Rhodes,1966,1:58:28,NZL,55-64yrs,Female,Christchurch
+176,Jared Hibbs,2075,1:58:44,NZL,20-34yrs,Male,Greymouth
+177,Jasmine Dodemaide,2074,1:58:44,NZL,20-34yrs,Female,Greymouth
+178,Baily Musson,2232,1:59:01,NZL,20-34yrs,Male,Christchurch
+179,Carrie Fowler,2118,1:59:05,NZL,35-44yrs,Female,Christchurch
+180,Ashleigh Collier,2070,1:59:07,NZL,20-34yrs,Female,Darfield
+181,Chris Musson,1968,1:59:12,NZL,55-64yrs,Male,Christchurch
+182,Hannah Kelly,1886,1:59:19,NZL,20-34yrs,Female,Motueka
+183,Chris Johnston,2100,1:59:27,NZL,20-34yrs,Male,Woodend
+184,Kurt Straker,2111,1:59:30,NZL,35-44yrs,Male,Christchurch
+185,Molly Goodisson,2147,1:59:34,NZL,20-34yrs,Female,Christchurch
+186,Nami Nitta,2015,2:00:13,NZL,20-34yrs,Female,Christchurch
+187,Brad Grooby,1810,2:00:28,NZL,20-34yrs,Male,Christchurch
+188,Lucy Miller,2149,2:00:30,NZL,20-34yrs,Female,Christchurch
+189,Hannah Soper,1801,2:00:30,NZL,35-44yrs,Female,Christchurch
+190,Teresa Kilkenny,2163,2:00:43,NZL,55-64yrs,Female,Christchurch
+191,Sam Shevlin,1923,2:01:09,GBR,35-44yrs,Female,Christchurch
+192,Alexa Kliebenstein,2104,2:01:26,USA,35-44yrs,Female,Westport
+193,Jacob Hawes,1842,2:01:26,NZL,35-44yrs,Male,Westport
+194,Kayla Rodger,2152,2:01:39,NZL,35-44yrs,Female,Westport
+195,Declan O’Connell,1981,2:01:42,IRL,20-34yrs,Male,St Albans
+196,Jess Davies,1982,2:01:42,ENG,20-34yrs,Female,St Albans
+197,Ellen Collins,1806,2:01:44,GBR,20-34yrs,Female,Barnard Castle
+198,Rosie Crew,1883,2:01:56,NZL,20-34yrs,Female,Christchurch
+199,David Goslin,1814,2:01:58,NZL,65yrs+,Male,Christchurch
+200,Stuart Hague,1879,2:02:11,NZL,65yrs+,Male,Nelson
+201,Fabiana de Arantes Basso,2101,2:02:34,BRA,45-54yrs,Female,Blenheim
+202,vanessa smith,1816,2:02:35,NZL,45-54yrs,Female,Christchurch
+203,Alex Neilson,2026,2:02:40,NZL,35-44yrs,Male,Westport
+204,Anna Scarth,2081,2:02:44,NZL,45-54yrs,Female,Nelson
+205,Wayne Scowen,2010,2:03:05,NZL,45-54yrs,Male,Nelson
+206,Reid Trewin,2145,2:03:09,NZL,20-34yrs,Male,Christchurch
+207,Taylor Allsop,1850,2:03:15,NZL,20-34yrs,Male,Christchurch
+208,Holly Rae,1971,2:03:21,NZL,35-44yrs,Female,Canterbury
+209,Brooklyn Stewart,1902,2:03:36,NZL,20-34yrs,Male,Christchurch
+210,Jaskirat Kaur,1841,2:04:11,NZL,20-34yrs,Female,Wellington
+211,Grant Bryce,1970,2:04:13,NZL,35-44yrs,Male,Canterbury
+212,Lulu McCann,1903,2:04:45,NZL,20-34yrs,Female,Motueka
+213,Neil Hay,1829,2:04:59,NZL,55-64yrs,Male,CHRISTCHURCH
+214,Jennifer Jones,2199,2:05:06,NZL,65yrs+,Female,Nelson
+215,Tomas Ogilvie,1967,2:05:19,NZL,20-34yrs,Male,Nelson
+216,Johanna Church,1995,2:05:33,NZL,20-34yrs,Female,Christchurch
+217,Karen Griffiths,1880,2:05:38,NZL,65yrs+,Female,Nelson
+218,Alastair Byrne,2215,2:05:54,NZL,45-54yrs,Male,Mapua
+219,Elrike Hoyt,2040,2:06:04,RSA,35-44yrs,Female,Christchurch
+220,Vico Pastor,1890,2:06:06,PHI,20-34yrs,Male,Rangiora
+221,Leksi Drain,1938,2:06:35,NZL,20-34yrs,Female,Christchurch
+222,Carmen Lionnet,2023,2:06:38,NZL,20-34yrs,Female,Christchurch
+223,Julia Martin,1961,2:06:42,NZL,35-44yrs,Female,Richmond
+224,Haydin Martin,1962,2:06:42,NZL,35-44yrs,Male,Richmond
+225,Sarah Stevens,1882,2:06:51,NZL,20-34yrs,Female,Riversdale
+226,Georgia Woollett,1861,2:07:01,NZL,20-34yrs,Female,Christchurch
+227,Matthew O'Dea,1855,2:07:03,NZL,45-54yrs,Male,Christchurch
+228,Will Aldridge,1803,2:07:28,NZL,Under 20yrs,Male,Westport
+229,Brendon Williamson,2236,2:07:28,NZL,45-54yrs,Male,Christchurch
+230,Ruth Peacock,1927,2:07:30,AUS,65yrs+,Female,South Brisbane
+231,Will Stock,1948,2:07:36,AUS,45-54yrs,Male,Westport
+232,Kat Lange,2174,2:07:42,GER,20-34yrs,Female,Lucerne
+233,Bailey Coller,2009,2:07:47,AUS,Under 20yrs,Male,BERWICK
+234,Diana Queen-Lucas,2014,2:08:07,NZL,55-64yrs,Female,Christchurch
+235,Dave Walsh,2222,2:08:13,IRL,45-54yrs,Male,Westport
+236,Emma Brockway,2049,2:08:15,GBR,20-34yrs,Female,Timaru
+237,Sarah Denmead,2096,2:08:47,NZL,35-44yrs,Female,Nelson
+238,Michelle McConchie,2227,2:09:06,NZL,45-54yrs,Female,Christchurch
+239,Michelle Black,2233,2:09:07,NZL,65yrs+,Female,Charleston
+240,Annabel Hurst,2134,2:09:33,NZL,Under 20yrs,Female,Christchurch
+241,Joshua Gerrets,2098,2:09:51,NZL,20-34yrs,Male,Christchurch
+242,Ngaio bell,1853,2:10:02,NZL,20-34yrs,Female,Marlborough
+243,Robert Scott,1824,2:10:11,NZL,55-64yrs,Male,Auckland
+244,Pip Nimmo,1925,2:10:15,NZL,35-44yrs,Female,Greymouth
+245,Josh Nimmo,1926,2:10:52,NZL,35-44yrs,Male,Greymouth
+246,Jim Luff,2214,2:10:57,NZL,55-64yrs,Male,Blenheim
+247,Cath Christmas,2112,2:11:24,NZL,55-64yrs,Female,Nelson
+248,Thomas PIOT,1940,2:11:26,NZL,35-44yrs,Male,Christchurch
+249,Kirsten Doak,1912,2:11:29,NIR,20-34yrs,Female,Christchurch
+250,Bryan Pryde,1838,2:11:30,NZL,55-64yrs,Male,Christchurch
+251,Daniel Ball,2220,2:12:06,NZL,35-44yrs,Male,Christchurch
+252,Tracey Sims,2208,2:12:13,NZL,55-64yrs,Female,Blenheim
+253,Samuel Mulholland,1857,2:12:28,NZL,20-34yrs,Male,Christchurch
+254,Alex Baker,1858,2:12:30,NZL,20-34yrs,Male,Christchurch
+255,Belinda Thompson,2007,2:12:44,NZL,55-64yrs,Female,Christchurch
+256,Richard Hill,2231,2:13:05,NZL,35-44yrs,Male,Rolleston
+257,Rory Crosbie,2150,2:13:14,NZL,45-54yrs,Male,Christchurch
+258,Renee Curtin,2129,2:13:26,NZL,20-34yrs,Female,Darfield
+259,Kendall Garing,2046,2:13:32,GBR,20-34yrs,Female,Westport
+260,Liam Lotter,1989,2:13:47,NZL,20-34yrs,Male,Rangiora
+261,Caitlin Cleary,1875,2:13:56,NZL,20-34yrs,Female,Dunedin
+262,Carey Bishop,1892,2:13:59,NZL,35-44yrs,Male,Christchurch
+263,Andrew Ward,2156,2:14:19,NZL,45-54yrs,Male,Richmond
+264,Natasha Dawn Harnett,1849,2:14:21,NZL,20-34yrs,Female,Auckland
+265,Amy Hofman,2093,2:14:29,NZL,35-44yrs,Female,Nelson
+266,Natasha Hewson,1840,2:14:49,NZL,20-34yrs,Female,Wellington
+267,Neville Gollan,1868,2:15:19,NZL,55-64yrs,Male,Lincoln
+268,Bruce Ward,2057,2:15:30,NZL,65yrs+,Male,christchurch
+269,Megan McConville,1896,2:15:45,NZL,35-44yrs,Female,Christchurch
+270,Emma Lowry,2140,2:16:17,NZL,Under 20yrs,Female,Christchurch
+271,Petar Filipovic,2141,2:16:19,NZL,Under 20yrs,Male,Christchurch
+272,Andrew Thom,2224,2:16:27,NZL,20-34yrs,Male,Wellington
+273,Caroline Bain,2223,2:16:29,NZL,20-34yrs,Female,Wellington
+274,Debra Johnson,2159,2:16:30,NZL,35-44yrs,Female,Westport
+275,Eddie Gavin,1994,2:17:04,NZL,65yrs+,Male,Christchurch
+276,Danielle Watson,1942,2:17:05,NZL,20-34yrs,Female,Christchurch
+277,Monique Boddy,1831,2:17:11,NZL,45-54yrs,Female,Christchurch
+278,Georgia Tan,1913,2:17:31,NZL,Under 20yrs,Female,Lyttelton
+279,Sue Gollan,1869,2:17:43,NZL,55-64yrs,Female,Lincoln
+280,Michelle Schatzmann,1847,2:17:49,AUT,20-34yrs,Female,"Struba 28, 6811 Göfis"
+281,Sophie Kilkenny-Brown,2162,2:18:05,NZL,35-44yrs,Female,Christchurch
+282,Christopher Littlewood,2099,2:18:06,NZL,65yrs+,Male,Christchurch
+283,Mischa Wislang,1930,2:18:12,NZL,20-34yrs,Male,Auckland
+284,Glen Black,1884,2:18:35,NZL,55-64yrs,Male,Christchurch
+285,Megan Stirling,2155,2:18:40,NZL,35-44yrs,Female,Ashburton
+286,Stephen Hamilton,2238,2:18:46,NZL,20-34yrs,Male,Christchurch
+287,Bronny Trewin,2110,2:18:50,NZL,35-44yrs,Female,Christchurch
+288,May Anne Love Deseo,1929,2:18:52,PHI,20-34yrs,Female,Davao City
+289,Craig White,2151,2:18:55,NZL,35-44yrs,Male,Nelson
+290,Justine Baker,2084,2:19:06,NZL,20-34yrs,Female,Blenheim
+291,Richard Sissons,1832,2:19:21,NZL,65yrs+,Male,Christchurch
+292,Jo Wilson,1837,2:19:21,NZL,45-54yrs,Female,Christchurch
+293,Simon Spence,2124,2:19:29,NZL,65yrs+,Male,Christchurch
+294,Elaine Baxter,2198,2:19:45,NZL,65yrs+,Female,New Zealand
+295,Lyn Smith,1889,2:20:08,NZL,55-64yrs,Female,Nelson
+296,Chris O’Regan,2035,2:20:43,NZL,35-44yrs,Male,Nelson
+297,Rachel Montgomery,2038,2:20:58,NZL,35-44yrs,Female,Renwick
+298,Annie Tonks,2054,2:21:05,NZL,20-34yrs,Female,Nelson
+299,Shaun New,2114,2:21:38,NZL,55-64yrs,Male,Christchurch
+300,Alice Foord,2146,2:21:42,NZL,20-34yrs,Female,Christchurch
+301,Erin Bradley,2089,2:22:13,NZL,35-44yrs,Female,Christchurch
+302,George Crossan,1974,2:22:30,NZL,20-34yrs,Male,Christchurch
+303,Macey Hunter,1819,2:22:37,NZL,20-34yrs,Female,Nelson
+304,Mark Fuller,1888,2:23:10,NZL,65yrs+,Male,Christchurch
+305,Sally-Anne Jones,1957,2:23:10,NZL,55-64yrs,Female,Tasman
+306,Siân White,1844,2:23:11,NZL,45-54yrs,Female,Woodend
+307,Richard Pattenden,2192,2:23:25,NZL,55-64yrs,Male,Christchurch
+308,Sandra Sangster,2042,2:23:28,NZL,45-54yrs,Female,Blenheim
+309,Leanne Simmons,2206,2:23:35,NZL,55-64yrs,Female,Blenheim
+310,Michael Malone,1996,2:23:39,NZL,20-34yrs,Male,Christchurch
+311,Nicki Rampton,1955,2:23:41,NZL,45-54yrs,Female,Nelson
+312,Karen An,2072,2:23:44,NZL,35-44yrs,Female,Selwyn
+313,Joseph Yu,2071,2:23:44,NZL,35-44yrs,Male,Selwyn
+314,Helene Lynds,1887,2:23:58,NZL,20-34yrs,Female,Christchurch
+315,Mieke Holtrop,2053,2:23:59,NZL,65yrs+,Female,"St Arnaud, R D 2, Nelson"
+316,Rob Vallentine,2247,2:24:09,NZL,35-44yrs,Male,Christchurch
+317,Christel Dunshea-Mooij,1937,2:24:09,NZL,55-64yrs,Female,Auckland
+318,Rob Rix,2006,2:24:23,ESH,65yrs+,Male,Motueka
+319,Robyn Hay,1975,2:24:44,NZL,55-64yrs,Female,Christchurch
+320,Ralph Bradley,1969,2:24:48,NZL,65yrs+,Male,Wakefield
+321,Karen Lindsay,1956,2:24:49,NZL,45-54yrs,Female,Nelson
+322,Lexie Burridge,1941,2:26:08,NZL,Under 20yrs,Female,Motueka
+323,Jack Donaldson,1977,2:26:33,NZL,20-34yrs,Male,Christchurch
+324,Tessa Donaldson,1976,2:26:33,NZL,20-34yrs,Female,Christchurch
+325,Katie Parker,1828,2:26:39,ENG,20-34yrs,Female,Greymouth
+326,Stephen Morrison,2051,2:26:50,NZL,35-44yrs,Male,Christchurch
+327,Craig McKinnon,1815,2:26:59,AUS,55-64yrs,Male,Melbourne
+328,Bella Hand,2019,2:27:37,NZL,35-44yrs,Female,Kirwee
+329,Brooke Allen,1802,2:28:32,NZL,Under 20yrs,Female,Westport
+330,Owen Templeton,2173,2:28:35,NZL,20-34yrs,Male,Christchurch
+331,Suzy Giles,2059,2:28:45,GBR,45-54yrs,Female,Nelson
+332,Guy Trolove,2131,2:29:21,NZL,55-64yrs,Male,Christchurch
+333,Philip Brown,1870,2:29:34,NZL,35-44yrs,Male,Christchurch
+334,Paula Steel,2065,2:29:57,NZL,55-64yrs,Female,takaka
+335,Katelyn Elley,1860,2:30:14,NZL,20-34yrs,Female,Christchurch
+336,Kimberley Lobo,2055,2:30:54,NZL,20-34yrs,Female,Nelson
+337,Colin Eady,1933,2:31:36,NZL,55-64yrs,Male,Southbridge
+338,Mike Todd,2160,2:31:42,NZL,55-64yrs,Male,Carters Beach
+339,Caitlin Ryan,1921,2:32:14,NZL,35-44yrs,Female,Nelson
+340,Mikayla O'Dea,2168,2:32:24,NZL,20-34yrs,Female,Christchurch
+341,GEORGIA BROWN,1953,2:32:28,NZL,20-34yrs,Female,Christchurch
+342,Anonymous Participant,2090,2:32:56,NZL,45-54yrs,Female,
+343,Teille Gaines,1809,2:33:02,NZL,20-34yrs,Female,Christchurch
+344,Cara Pearson,1908,2:33:07,NZL,20-34yrs,Female,Nelson
+345,Kimberly Neilson,1852,2:33:27,NZL,35-44yrs,Female,Westport
+346,Rachel Bromley,2001,2:34:10,NZL,45-54yrs,Female,Westport
+347,Jill Spooner,2225,2:34:25,NZL,55-64yrs,Female,Blenheim
+348,Brooke Perrim,1946,2:34:50,NZL,Under 20yrs,Female,KAIAPOI
+349,Hattie Pleasant,2032,2:35:02,GBR,20-34yrs,Female,Rotorua
+350,Antony Pile,1999,2:35:03,GBR,20-34yrs,Male,"Unit 11/33 Malvern street, woodhaugh, Dunedin, 9010"
+351,Rebecca Edgecombe,2218,2:36:36,NZL,55-64yrs,Female,Masterton
+352,Nadine Lionnet,2024,2:36:36,NZL,55-64yrs,Female,Christchurch
+353,Tayla Cadigan,1830,2:36:40,NZL,20-34yrs,Female,Hokitika
+354,Graeme Charters,2130,2:36:42,SCO,65yrs+,Male,Tonbridge UK
+355,Claudia Halsall-Rae,2135,2:37:01,NZL,20-34yrs,Female,Westport
+356,Alice Whitehouse,1871,2:37:24,NZL,20-34yrs,Female,Christchurch
+357,Rebecca Armstrong,1836,2:37:56,NZL,35-44yrs,Female,Greymouth
+358,Annie Kennedy,2181,2:37:56,NZL,20-34yrs,Female,Christchurch
+359,Kirsty Donaldson,1854,2:39:07,NZL,55-64yrs,Female,Christchurch
+360,Jolene Pritchard,1825,2:40:05,NZL,45-54yrs,Female,Paroa
+361,Hannah Pennycuick,1949,2:41:07,NZL,20-34yrs,Female,Lincoln
+362,Charlie Hann,1950,2:41:07,NZL,20-34yrs,Female,Christchurch
+363,Amelia Brereton,1901,2:41:14,NZL,20-34yrs,Female,Christchurch
+364,Brian Norris,1951,2:41:17,NZL,45-54yrs,Male,Wellington
+365,Ivan Davidson,1904,2:41:41,NZL,65yrs+,Male,GREYMOUTH
+366,Joanne Parsons,1990,2:41:45,NZL,65yrs+,Female,Pleasant Point
+367,Tracy Sawtell,1963,2:43:11,NZL,45-54yrs,Female,Nelson
+368,Kristen Penney,2078,2:43:42,NZL,20-34yrs,Female,Christchurch
+369,Al Murray,2079,2:43:43,NZL,55-64yrs,Male,Christchurch
+370,Tabitha ROE,2097,2:44:22,NZL,35-44yrs,Female,Nelson
+371,Bryn Evans,1919,2:45:03,NZL,65yrs+,Male,Picton
+372,Kaja Mazzotti Vetter,2045,2:47:06,NZL,45-54yrs,Female,Blenheim
+373,Thomas Jones,2012,2:47:32,NZL,20-34yrs,Male,CHRISTCHURCH
+374,WENDY BROOKS,2095,2:48:11,NZL,55-64yrs,Female,Nelson
+375,Joanne Livingstone,2000,2:53:38,NZL,45-54yrs,Female,Christchurch
+376,Rosalie Hadley,2086,2:54:01,NZL,35-44yrs,Female,Lake Coleridge
+377,Diane Keppel,1811,2:54:05,NZL,55-64yrs,Female,Christchurch
+378,Ngahere Tiopira,1851,2:54:11,NZL,20-34yrs,Male,Westport
+379,Pearl Falwasser,1865,2:55:11,NZL,20-34yrs,Female,Nelson
+380,N A Alexander,1992,2:55:11,NZL,55-64yrs,Female,Nelson
+381,Kendall Bramley,1986,2:55:58,NZL,20-34yrs,Female,PO box 180
+382,Gary Bramley,1987,2:55:58,NZL,55-64yrs,Male,PO BOX 180
+383,Isis McKenzie,2061,2:58:02,NZL,Under 20yrs,Female,Christchurch
+384,Rachel Scott,1897,2:58:29,NZL,35-44yrs,Female,Rolleston
+385,Robin Hornslien,2237,2:58:35,NOR,35-44yrs,Male,Tromso
+386,Jasmine Phipps,1954,2:58:49,NZL,45-54yrs,Female,Westport
+387,Phil Bellamy,2048,2:58:54,NZL,65yrs+,Male,Nelson
+388,Tracy Garing,1848,3:00:02,NZL,55-64yrs,Female,Westport
+389,Jess Johnson,1807,3:00:36,NZL,Under 20yrs,Female,Westport
+390,Kevin Horne,1864,3:01:03,NZL,45-54yrs,Male,Christchurch
+391,Claudia Bramley,1984,3:01:12,NZL,20-34yrs,Female,Palmerston North
+392,Leigha McGrath,2133,3:02:25,NZL,35-44yrs,Female,Christchurch
+393,Jarred McGrath,2132,3:02:25,NZL,20-34yrs,Male,Christchurch
+394,Lewis Callaghan,2201,3:03:51,NZL,20-34yrs,Male,Westport
+395,Ruth Davidson,1944,3:05:49,NZL,35-44yrs,Female,st Arnaud
+396,Isabel Ross,2200,3:09:31,NZL,35-44yrs,Female,Upper Hutt
+397,Estelle Boivin,2005,3:10:22,NZL,45-54yrs,Female,Christchurch
+398,Julie Hercock,2004,3:11:47,NZL,45-54yrs,Female,Christchurch
+399,Aimee MacDonald,2153,3:14:00,NZL,35-44yrs,Female,Nelson
+400,Becca Noble,1804,3:16:50,NZL,20-34yrs,Female,Hokitika
+401,Maree Cooper,1839,3:20:02,NZL,55-64yrs,Female,Christchurch
+402,Lynne Hall,2029,3:22:13,NZL,45-54yrs,Female,Rangiora
+403,Laura Jayne Carolyn Sissons,1833,3:26:03,NZL,35-44yrs,Female,Christchurch
+404,Asher Jones,2068,3:26:30,NZL,Under 20yrs,Female,Westport
+405,Joel Jones,2067,3:26:32,NZL,35-44yrs,Male,Westport
+406,Wayne Houghton,1822,3:26:47,NZL,65yrs+,Male,Rolleston
+407,Jane Nielsen,2144,3:29:16,AUS,45-54yrs,Female,melbourne
+408,Jenny Hercus,2073,3:35:00,NZL,55-64yrs,Female,Christchurch
+409,Jenni Dobbie,2210,3:35:00,NZL,55-64yrs,Female,Pegasus
+410,Firies O'Connor,1818,3:40:19,NZL,35-44yrs,Female,Dunedin
+411,Anna Collins,2018,3:51:49,NZL,45-54yrs,Female,Christchurch

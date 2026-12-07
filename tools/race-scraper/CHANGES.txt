@@ -1,0 +1,19 @@
+v34 (1.2.0) — RaceTime NZ support (Taupō Marathon from 2026)
+
+* racetimenz.com added to the manifest (host permission + content script).
+  v33 never ran on the site at all, which is why it did nothing.
+* New handler reads the event's own results feed,
+  /api/event-results/{eventId}, instead of the page: the page shows each
+  contest's top 3 and pages the rest; the feed has every row in one go.
+* Contest: pick it in the page's Contest dropdown BEFORE clicking "Add" —
+  that choice is captured with the job. Leave it on "All contests" to export
+  every contest in one file, with a Contest column.
+* Columns: Position, Name, Bib, Time, Category, Category Position, Gender,
+  Gender Position, Team/Club, Last Split, then each split (1km … 41.6km).
+* RaceTime gives PLACES TO NON-FINISHERS (after the finishers, ordered by the
+  furthest split reached, with the time at that split). Only rows whose
+  Last Split is "Finish" finished. Keep the column — LOGS uses it.
+
+Tested against Taupō Marathon 2026 (event 402859): Marathon Run 609 rows
+(535 finished), Half Marathon Run 2,243 (2,040), 10km Run 1,129 (1,031),
+5km Run 481 (426).

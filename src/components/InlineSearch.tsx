@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { searchNames, loadHitResults, type NameHit, type SearchResult } from '@/lib/searchIndex';
 import { racesForYear, RACE_DIRECTORY } from '@/data/raceDirectory';
+import { raceHrefFor } from '@/lib/raceLinks';
 import { useSharedNames } from '@/lib/sharedNames';
 
 // ─── Types ────────────────────────────────────────────────────────────────────

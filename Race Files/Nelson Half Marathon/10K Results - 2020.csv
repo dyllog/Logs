@@ -1,0 +1,78 @@
+Position,Name,Bib,Time,Gender,Age,City,Course
+1,Mia Cain-Townley,5003,00:19:32,Female,13,Richmond,Running | 5km Event
+2,Bella Cain-Townley,5004,00:20:57,Female,11,Richmond,Running | 5km Event
+3,Grace Wallace,5025,00:23:08,Female,16,Motueka,Running | 5km Event
+4,Roachelle Ingerson,5066,00:24:24,Female,40,Nelson,Running | 5km Event
+5,Sasha Tatlock,5105,00:24:58,Female,43,Nelson,Running | 5km Event
+6,Gaylene Lausen,5116,00:27:27,Female,48,Wakefield,Running | 5km Event
+7,Ava Lausen,5117,00:27:27,Female,11,Wakefield,Running | 5km Event
+8,Claire Quin,5026,00:27:44,Female,39,Richmond,Running | 5km Event
+9,Yuko Yamamoto,5039,00:28:09,Female,48,Nelson,Running | 5km Event
+10,Karla Mackay,5122,00:28:31,Female,41,Richmond,Running | 5km Event
+11,Annie Tonks,5100,00:29:01,Female,22,Nelson,Running | 5km Event
+12,Ashleigh Spratt,5090,00:29:04,Female,28,Annesbrook,Running | 5km Event
+13,Lucy Milligan,5082,00:29:08,Female,16,Nelson,Running | 5km Event
+14,Natalie English,5111,00:29:21,Female,48,Richmond,Running | 5km Event
+15,Jennifer Zhou,5108,00:29:25,Female,39,Christchurch,Running | 5km Event
+16,Amber Smolenski,5097,00:29:53,Female,42,Nelson,Running | 5km Event
+17,Petra Lukey,5118,00:30:36,Female,10,Nelson,Running | 5km Event
+18,Rebecca Anderson-Griffith,5128,00:30:55,Female,43,Richmond,Running | 5km Event
+19,Lylah Knight,5071,00:31:41,Female,11,Nelson,Running | 5km Event
+20,Sophia Knight,5074,00:31:42,Female,6,Nelson,Running | 5km Event
+21,Tracey Heaven,5094,00:32:10,Female,47,Motueka,Running | 5km Event
+22,Linh Tong,5013,00:32:19,Female,26,Lower Hutt,Running | 5km Event
+23,Tempest Ropiha,5103,00:32:42,Female,22,Stoke,Running | 5km Event
+24,Alesia Van Maanen,5008,00:33:58,Female,30,Nelson,Running | 5km Event
+25,Tessa Knight,5073,00:33:59,Female,8,Nelson,Running | 5km Event
+26,Grace Barnett,5011,00:34:23,Female,36,Upper Moutere,Running | 5km Event
+27,Lisa Williams,5032,00:34:46,Female,52,Nelson,Running | 5km Event
+28,Robyn Clementson,5088,00:35:00,Female,55,Nelson,Running | 5km Event
+29,Tali Nicoll,5036,00:35:09,Female,13,Nelson,Running | 5km Event
+30,Monique Nicoll,5033,00:35:10,Female,43,Nelson,Running | 5km Event
+31,Paulette Rawson,5102,00:35:43,Female,51,Nelson,Running | 5km Event
+32,Esther Hancock,5019,00:36:22,Female,58,Nelson,Running | 5km Event
+33,Sheryl Borrell,5014,00:36:51,Female,55,Motueka,Running | 5km Event
+34,Gracie Knight,5072,00:37:48,Female,9,Nelson,Running | 5km Event
+35,Natasha Knight,5070,00:37:48,Female,34,Nelson,Running | 5km Event
+36,Mary Camille Meria,5086,00:38:11,Female,30,Nelson,Running | 5km Event
+37,Hailey Muller,5010,00:38:17,Female,12,Nelson,Running | 5km Event
+38,Andrea Thomas,5007,00:39:14,Female,34,Motueka,Running | 5km Event
+39,Stella Phillips,5092,00:40:28,Female,9,Blenheim,Running | 5km Event
+40,Karen Phillips,5091,00:40:28,Female,45,Blenheim,Running | 5km Event
+41,Jane McKinstry,5038,00:40:37,Female,44,Nelson,Running | 5km Event
+42,Staci Kohe,5101,00:41:40,Female,30,Nelson,Running | 5km Event
+43,Shijia Lee,5080,00:42:21,Female,30,Nelson,Running | 5km Event
+44,Marie Langford,5133,00:43:20,Female,66,Nelson,Running | 5km Event
+45,Ines Bruins,5037,00:43:56,Female,55,Nelson,Running | 5km Event
+46,Ruth Leckey,5083,00:45:33,Female,54,Nelson,Running | 5km Event
+47,Verna Fang,5081,00:46:32,Female,31,Motueka,Running | 5km Event
+48,Faye Turnbull,5131,00:46:47,Female,63,Takaka,Running | 5km Event
+49,Cayla Creighton,5012,00:47:31,Female,28,Nelson,Running | 5km Event
+50,Jayne Hamilton,5115,00:47:39,Female,48,Motueka,Running | 5km Event
+51,Sofie de Blauw,5048,00:48:22,Female,21,Nelson,Running | 5km Event
+52,Krista de Blauw,5065,00:48:22,Female,56,Motueka,Running | 5km Event
+53,Rachael Doherty,5002,00:50:21,Female,45,Nelson,Running | 5km Event
+54,Norlyn Armas,5109,00:50:22,Female,31,Nelson,Running | 5km Event
+55,Vivian Bernadas,5110,00:50:22,Female,35,Nelson,Running | 5km Event
+56,Leah Kininmonth,5040,00:51:08,Female,54,Nelson,Running | 5km Event
+57,Sunitha Kadechur,5056,00:51:08,Female,37,Nelson,Running | 5km Event
+58,Kieley Robinson,5022,00:52:22,Female,48,Motueka,Running | 5km Event
+59,Samara Nicoll,5035,00:53:21,Female,15,Nelson,Running | 5km Event
+60,Lilly Muir,5018,00:53:58,Female,9,Greymouth,Running | 5km Event
+61,Kayla Holley,5017,00:53:58,Female,29,Greymouth,Running | 5km Event
+62,Cheyne Merson-Smith,5078,00:54:28,Female,24,Richmond,Running | 5km Event
+63,Kirsty Norris,5076,00:54:28,Female,33,Nelson,Running | 5km Event
+64,Vicky Hunt,5089,00:54:29,Female,55,Nelson,Running | 5km Event
+65,Cheryl Winter,5093,00:54:29,Female,54,Nelson,Running | 5km Event
+66,Anne-Marie Ingram,5077,00:54:30,Female,51,Richmond,Running | 5km Event
+67,Taryn Oates,5005,00:54:30,Female,39,Nelson,Running | 5km Event
+68,Emily Robertson,5041,00:56:41,Female,28,Nelson,Running | 5km Event
+69,Jo Robinson,5047,00:56:41,Female,44,Nelson,Running | 5km Event
+70,Nicola Coleman,5042,00:56:51,Female,45,Nelson,Running | 5km Event
+71,Donna Macpherson,5058,00:56:51,Female,49,Nelson,Running | 5km Event
+72,Destiny Taoho-James,5059,00:56:51,Female,19,Nelson,Running | 5km Event
+73,Emma Smith,5055,00:56:52,Female,32,Nelson,Running | 5km Event
+74,Meryl Hague,5060,00:58:16,Female,61,Nelson,Running | 5km Event
+75,Vicki Williams,5106,00:58:16,Female,55,Blenheim,Running | 5km Event
+76,Zoe Hague,5062,00:58:16,Female,28,Wainuiomata,Running | 5km Event
+77,Michael Tran,5050,01:03:15,Female,30,Nelson,Running | 5km Event
