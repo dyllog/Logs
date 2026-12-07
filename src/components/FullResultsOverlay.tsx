@@ -19,6 +19,7 @@ import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athletePr
 import type { RaceResultsId } from '@/data/raceMeta';
 import { titleCaseName } from '@/lib/nameCase';
 import '../styles/race-results.css';
+import { fmtTime } from '@/lib/formatTime';
 
 interface FullResultsOverlayProps {
   open: boolean;
@@ -336,7 +337,7 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
                       <span className="dimmed" style={{ marginLeft: 8, fontSize: 10.5 }}>{r.nat}</span>
                     </div>
                     <div className="dimmed res-sub">{r.cat}</div>
-                    <div className="num time">{r.time}</div>
+                    <div className="num time">{fmtTime(r.time)}</div>
                   </div>
                 );
               })}

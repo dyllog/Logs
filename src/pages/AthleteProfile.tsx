@@ -22,6 +22,7 @@ import {
   type NatCohorts,
   type Season,
 } from '../lib/athleteProfileModel';
+import { fmtTime } from '@/lib/formatTime';
 
 /**
  * The athlete profile — one component, five states, driven entirely by data.
@@ -158,8 +159,8 @@ function ProgressionChart({ prog }: { prog: Progression }) {
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} style={{ display: 'block', overflow: 'visible' }}>
       <line x1={L} x2={R} y1={T} y2={T} stroke="currentColor" strokeOpacity="0.1" strokeWidth="0.5" />
       <line x1={L} x2={R} y1={B} y2={B} stroke="currentColor" strokeOpacity="0.1" strokeWidth="0.5" />
-      <text x="0" y={T + 4} fontFamily="DM Mono, monospace" fontSize="9.5" fill="currentColor" fillOpacity="0.5">{fastest.time}</text>
-      <text x="0" y={B + 4} fontFamily="DM Mono, monospace" fontSize="9.5" fill="currentColor" fillOpacity="0.5">{slowest.time}</text>
+      <text x="0" y={T + 4} fontFamily="DM Mono, monospace" fontSize="9.5" fill="currentColor" fillOpacity="0.5">{fmtTime(fastest.time)}</text>
+      <text x="0" y={B + 4} fontFamily="DM Mono, monospace" fontSize="9.5" fill="currentColor" fillOpacity="0.5">{fmtTime(slowest.time)}</text>
       <path d={path} fill="none" stroke="currentColor" strokeWidth="1" />
       {pts.map((p, i) =>
         p.isPB ? (
@@ -366,7 +367,7 @@ export default function AthleteProfile() {
   facts.push(['Seasons', span]);
 
   const cardRows: [string, string | number][] = [];
-  if (showPB) model.bests.forEach(b => cardRows.push([`${DIST_KEY[b.distId] ?? b.label} best`, b.time]));
+  if (showPB) model.bests.forEach(b => cardRows.push([`${DIST_KEY[b.distId] ?? b.label} best`, fmtTime(b.time)]));
   cardRows.push(['First logged', model.yearFrom]);
   cardRows.push(['Latest', model.yearTo]);
   cardRows.push([flagged ? 'Records on file' : 'Results on file', n]);
@@ -399,7 +400,7 @@ export default function AthleteProfile() {
               {showPB && roadPB && (
                 <p className="ap-summary">
                   {DIST_WORD[roadPB.distId] ?? roadPB.label} best{' '}
-                  <span className="mark">{roadPB.time}</span>, set at the {roadPB.race} in {roadPB.year}.
+                  <span className="mark">{fmtTime(roadPB.time)}</span>, set at the {roadPB.race} in {roadPB.year}.
                 </p>
               )}
               <div className="ap-facts">
@@ -479,7 +480,7 @@ export default function AthleteProfile() {
               <div className="tile" key={b.distId}>
                 <div>
                   <div className="tk">{showPB && <i className="mk mk-pb" />}{b.label}</div>
-                  <div className="tt">{b.time}</div>
+                  <div className="tt">{fmtTime(b.time)}</div>
                   <div className="tw">{b.race} · {b.year}</div>
                 </div>
                 <div className={`diffs${b.ageGrade == null ? ' one' : ''}`}>
@@ -646,7 +647,7 @@ export default function AthleteProfile() {
                       )}
                       <td className="ds">{r.dist}</td>
                       <td className="ti">
-                        {r.time}
+                        {fmtTime(r.time)}
                         {model.pbResults.has(r) && <span className="pb-tag">PB</span>}
                       </td>
                       <td className="pos">

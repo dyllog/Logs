@@ -50,6 +50,7 @@ import { WELLINGTON_MAR_YEARS, WELLINGTON_HALF_YEARS } from '@/data/wellingtonDa
 import { AthleteNameDropdown } from '@/components/InlineSearch';
 import { useSharedNames } from '@/lib/sharedNames';
 import { getAthleteSlug, preloadAthleteIndex } from '@/data/athleteProfiles';
+import { fmtTime } from '@/lib/formatTime';
 
 // ── Helpers ──────────────────────────────────────────────
 
@@ -459,7 +460,7 @@ function AthleteCard({ side, row, careerBests, raceName, year,
       </button>
       <h2 className="ath-last">{lastName}</h2>
       <div className="ath-club">{row.cat}</div>
-      <div className="ath-id">{row.foundRace ?? raceName} {row.foundYear ?? year} · {row.time} · {ordSuffix(row.pos)}</div>
+      <div className="ath-id">{row.foundRace ?? raceName} {row.foundYear ?? year} · {fmtTime(row.time)} · {ordSuffix(row.pos)}</div>
 
       {careerBests.length > 0 && (
         <>
@@ -481,7 +482,7 @@ function AthleteCard({ side, row, careerBests, raceName, year,
       <div className="ath-section-title">Most recent finish</div>
       <div className="ath-summary">
         <div className="stat"><div className="k">Pos</div><div className="v">{row.pos}</div></div>
-        <div className="stat"><div className="k">Time</div><div className="v" style={{ fontSize: 18 }}>{row.time}</div></div>
+        <div className="stat"><div className="k">Time</div><div className="v" style={{ fontSize: 18 }}>{fmtTime(row.time)}</div></div>
         <div className="stat"><div className="k">Cat</div><div className="v" style={{ fontSize: 16 }}>{row.cat}</div></div>
         <div className="stat"><div className="k">Year</div><div className="v" style={{ fontSize: 18 }}>{row.foundYear ?? year}</div></div>
       </div>

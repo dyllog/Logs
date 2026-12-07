@@ -5,6 +5,7 @@ import {
   subEventYears, latestCourse, archiveSpan,
 } from '@/data/trailEventConfig';
 import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athleteProfiles';
+import { fmtSec, fmtTime } from '@/lib/formatTime';
 
 /**
  * Trail family race page — the Event Family → Sub-Event → Edition → Course
@@ -35,10 +36,7 @@ interface FamilyStats { familySlug: string; subEvents: Record<string, SubEventSt
 
 interface ResultRow { pos: number; name: string; bib: number; nat: string; cat: string; time: string; sec: number }
 
-function fmtSec(s: number): string {
-  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
-  return `${h}:${String(m).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-}
+
 
 /** "102 km · landslip contingency course" — the chip that must never be absent. */
 function courseChip(course: CourseInstance): string {
@@ -478,7 +476,7 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
                             {r.nat && <span className="dimmed" style={{ marginLeft: 8, fontSize: 11 }}>{r.nat}</span>}
                           </td>
                           <td className="dimmed">{r.cat}</td>
-                          <td className="num time">{r.time}</td>
+                          <td className="num time">{fmtTime(r.time)}</td>
                         </tr>
                       );
                     })}

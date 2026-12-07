@@ -135,7 +135,7 @@
 
 /* Results table */
 .surf-tag { display: inline-flex; padding: 2px 8px; border: 0.5px solid var(--rule); font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta); }
-.surf-tag.trail { border-color: var(--accent); color: var(--accent); }
+.surf-tag.trail { border-color: var(--sage); color: var(--ink); }
 .res-tbl th:first-child, .res-tbl td:first-child { padding-left: 0; }
 .res-tbl th:last-child, .res-tbl td:last-child { padding-right: 0; text-align: right; }
 .res-tbl td.ev { font-family: 'DM Serif Display', Georgia, serif; font-size: 16.5px; letter-spacing: -0.005em; color: var(--ink); }

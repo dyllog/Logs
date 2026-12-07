@@ -6,6 +6,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import { fmtTime } from '@/lib/formatTime';
 
 const recordProgression = [
   { year: 2009, time: "2:20:14", minutes: 140.23 },
@@ -34,7 +35,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
         }}
       >
         <div style={{ color: "#9b9b95", marginBottom: 2 }}>{label}</div>
-        <div>{entry?.time}</div>
+        <div>{fmtTime(entry?.time)}</div>
       </div>
     );
   }
@@ -75,7 +76,7 @@ const CourseRecordCard = () => {
               letterSpacing: "-0.01em",
             }}
           >
-            {current.time}
+            {fmtTime(current.time)}
           </div>
         </div>
 

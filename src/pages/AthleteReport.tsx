@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getAthleteBySlug, type AthleteProfile } from '../data/allAthletes';
+import { fmtTime } from '@/lib/formatTime';
 
 /**
  * There used to be a `profileFromRegistry` fallback here that synthesised a
@@ -334,8 +335,8 @@ export default function AthleteReport() {
 
                 {[
                   { label: 'Races logged',     val: String(profile.results.length)  },
-                  profile.pbs.mar  ? { label: 'Marathon PB',      val: profile.pbs.mar.time  } : null,
-                  profile.pbs.half ? { label: 'Half marathon PB', val: profile.pbs.half.time } : null,
+                  profile.pbs.mar  ? { label: 'Marathon PB',      val: fmtTime(profile.pbs.mar.time) } : null,
+                  profile.pbs.half ? { label: 'Half marathon PB', val: fmtTime(profile.pbs.half.time) } : null,
                 ].filter(Boolean).map((s, i) => (
                   <div key={i} style={{
                     padding: '14px 0', borderBottom: '0.5px solid var(--rule-soft)',

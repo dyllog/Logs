@@ -23,6 +23,7 @@ import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athletePr
 import type { RaceResultsId } from '@/data/raceMeta';
 import { titleCaseName } from '@/lib/nameCase';
 import '../styles/race-results.css';
+import { fmtTime } from '@/lib/formatTime';
 
 interface RaceResultsBlockProps {
   dist: string;
@@ -347,7 +348,7 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
                       <span className="dimmed" style={{ marginLeft: 8, fontSize: 11 }}>{r.nat}</span>
                     </td>
                     <td className="dimmed res-sub">{r.cat}</td>
-                    <td className="num time">{r.time}</td>
+                    <td className="num time">{fmtTime(r.time)}</td>
                   </tr>
                 );
               })}
