@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import '../styles/athlete-profile.css';
+import ResultsLedger from '../components/ResultsLedger';
 import { formatAgeGrade } from '../lib/athleteMetrics';
 import {
   buildProfileModel,
@@ -505,54 +506,14 @@ export default function AthleteProfile() {
             </div>
           )}
 
-          <div className="tbl-wrap">
-            <table className="tbl res-tbl">
-              <thead>
-                <tr>
-                  <th className="col-dt">Year</th>
-                  <th>Event</th>
-                  {model.multiSurface && <th>Surface</th>}
-                  <th>Distance</th>
-                  <th>Time</th>
-                  <th>Position</th>
-                  <th className="col-cat">Age band</th>
-                </tr>
-              </thead>
-              <tbody>
-                {model.chrono.map((r: CanonResult, i) => {
-                  const { ev, sub } = eventLabel(r);
-                  const loc = resultLocation(r);
-                  const pct = pctTop(r.pos, r.total);
-                  const np = nationalPlacing(r, natCohorts);
-                  const href = r.trail
-                    ? `/races/${r.raceSlug}?sub=${r.distId}&year=${r.year}`
-                    : `/races/${r.raceSlug}?year=${r.year}`;
-                  return (
-                    <tr className="row" key={i} onClick={() => navigate(href)}>
-                      <td className="dt col-dt time">{r.year}</td>
-                      <td className="ev">
-                        {ev}{sub && <span className="subev"> · {sub}</span>}
-                        {loc && <span className="sub">{loc}</span>}
-                      </td>
-                      {model.multiSurface && (
-                        <td><span className={`surf-tag${r.trail ? ' trail' : ''}`}>{r.trail ? 'trail' : 'road'}</span></td>
-                      )}
-                      <td className="ds">{r.dist}</td>
-                      <td className="ti">{r.time}</td>
-                      <td className="pos">
-                        <span className="x">{nfmt(r.pos)}</span> / {nfmt(r.total)}
-                        {r.pos > 3 && pct != null && <span className="real"> · top {pct}%</span>}
-                        {np && <span className="natp">{ordinal(np.pos)} {np.nat}</span>}
-                      </td>
-                      <td className="cat col-cat">{r.cat}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="tbl-foot"><span>{countLabel}</span></div>
+          <ResultsLedger
+            key={profile.slug}
+            results={model.chrono}
+            multiSurface={model.multiSurface}
+            flagged={flagged}
+            natCohorts={natCohorts}
+            countLabel={countLabel}
+          />
 
           {model.trail && <p className="surface-note">{TRAIL_NOTE}</p>}
         </section>

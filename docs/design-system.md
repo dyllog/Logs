@@ -193,3 +193,28 @@ helpers live in `src/lib/paceCalc.ts`, so desktop and mobile cannot disagree.
 - **Results**: tabs (Splits / Equivalents), active tab = ink label with a 2px
   terracotta underline; km/mi uses the standard square `.pill`.
 - Every control is a 44px touch target; no rounded chips.
+
+### Athlete results — season ledger (handoff 2a)
+
+The standard format for every athlete profile's Results section
+(`src/components/ResultsLedger.tsx`, styles in `src/styles/athlete-profile.css`).
+
+- **Filter bar** (`.res-filter`): *Surface* — square `.pill` All / Road / Trail with
+  `aria-pressed`, shown only when the athlete has run both; *Race* — native `.select`
+  with a `<label>`, options "All races" then "Name (count)", shown only with more than
+  one race. The bar is omitted when neither applies. While filtered, an `aria-live`
+  status shows "n of N shown" and a `.link-action` "Clear filters".
+- **Behaviour**: filters combine; a race includes all its sub-events; choosing a filter
+  that conflicts with the other resets the other. Seasons emptied by a filter are hidden;
+  order never changes.
+- **Ledger**: outer grid `120px | 1fr` (season year in DM Serif 30px, set once), inner grid
+  `1fr | 120 | 130 | 240 | 80` (event, distance, time, position, age band), 24px column gap,
+  ink rule under the header, hairline between seasons, soft rule between rows.
+  Event name in DM Serif 16.5px with "· sub-event" and location in meta; trail rows carry
+  `.surf-tag.trail`; the time is right-aligned with a `.tag.accent` PB before it (withheld
+  on shared-name profiles); position starts with a reserved 6×6 square, filled `--sage` for
+  a podium, then place in ink, "/ field" and "· national placing" in meta.
+  ARIA table roles; rows are focusable and Enter opens the race year.
+- **Foot**: "N results logged · showing n".
+- **≤ 860px**: header row hidden, year above its rows, each row stacks to
+  event | time over distance | position; age band dropped.

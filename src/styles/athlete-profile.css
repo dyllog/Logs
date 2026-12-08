@@ -84,17 +84,62 @@
 /* Results table */
 .surf-tag { display: inline-flex; padding: 2px 8px; border: 0.5px solid var(--rule); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta); }
 .surf-tag.trail { border-color: var(--accent-text); color: var(--accent-text); }
-.res-tbl th:first-child, .res-tbl td:first-child { padding-left: 0; }
-.res-tbl th:last-child, .res-tbl td:last-child { padding-right: 0; text-align: right; }
-.res-tbl td.ev { font-family: var(--font-serif); font-size: 16.5px; letter-spacing: -0.005em; color: var(--ink); }
-.res-tbl td.ev .subev { color: var(--meta); font-family: var(--font-mono); font-size: 12px; }
-.res-tbl td.ev .sub { display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--meta); letter-spacing: 0.06em; margin-top: 4px; }
-.res-tbl td.ti { font-variant-numeric: tabular-nums; font-size: 14px; }
-.res-tbl td.pos { font-variant-numeric: tabular-nums; color: var(--meta); white-space: nowrap; }
-.res-tbl td.pos .x { color: var(--ink); font-size: 14px; }
-.res-tbl td.dt, .res-tbl td.ds, .res-tbl td.cat { font-variant-numeric: tabular-nums; color: var(--meta); }
-.res-tbl td.ds .real { display: block; font-size: 10px; color: var(--meta); margin-top: 3px; }
-.res-tbl td.pos .natp { display: block; font-size: 10px; color: var(--accent-text); margin-top: 3px; letter-spacing: 0.06em; }
+/* Results — season ledger with filters (handoff 2a). Outer grid: season year |
+   rows. Inner grid: event | distance | time | position | age band. The ledger
+   needs ~880px; below 860px rows stack (see media query). */
+.res-filter { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 32px; padding: 0 0 20px; margin-bottom: 4px; }
+.res-filter-group { display: flex; flex-direction: column; gap: 8px; }
+.res-filter-k { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--meta); }
+.res-filter-pills { display: flex; gap: 6px; }
+.res-filter-sel { min-width: 240px; max-width: 100%; }
+.res-filter-status { margin-left: auto; align-self: flex-end; display: flex; align-items: center; gap: 16px; min-height: 34px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--meta); font-variant-numeric: tabular-nums; }
+
+.ledger { font-family: var(--font-mono); }
+.ledger-season { display: grid; grid-template-columns: 120px minmax(0, 1fr); border-bottom: 0.5px solid var(--rule); }
+.ledger-head { border-bottom: 1px solid var(--ink); }
+.ledger-year { font-family: var(--font-serif); font-size: 30px; line-height: 1; letter-spacing: -0.01em; color: var(--ink); padding-top: 12px; font-variant-numeric: tabular-nums; }
+.ledger-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 130px 240px 80px; column-gap: 24px; align-items: baseline; padding: 13px 0; }
+.ledger-rows .ledger-row + .ledger-row { border-top: 0.5px solid var(--rule-soft); }
+.ledger-head .ledger-year,
+.ledger-head .ledger-row > span { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--meta); padding: 0; line-height: 1.4; }
+.ledger-head .ledger-year, .ledger-head .ledger-row { padding: 12px 0; }
+.ledger-row .r { text-align: right; }
+.ledger-row.row { cursor: pointer; }
+.ledger-row.row:hover { background: var(--hover); }
+.ledger-row.row:focus-visible { outline-offset: -2px; }
+
+.lc-ev { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-name { font-family: var(--font-serif); font-size: 16.5px; letter-spacing: -0.005em; color: var(--ink); }
+.lc-name .subev { font-family: var(--font-mono); font-size: 12px; color: var(--meta); white-space: nowrap; }
+.lc-loc { margin-left: 10px; font-size: 10.5px; letter-spacing: 0.06em; color: var(--meta); }
+.lc-ds, .lc-cat { font-size: 12px; color: var(--meta); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lc-ds .surf-tag { margin-left: 8px; vertical-align: 1px; }
+.lc-cat { text-align: right; }
+.lc-ti { text-align: right; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lc-pb { margin-right: 10px; padding: 1px 6px; font-size: 9px; vertical-align: 1px; }
+.lc-pos { font-size: 12px; color: var(--meta); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-pos .x { color: var(--ink); font-size: 14px; }
+.lc-sq { display: inline-block; width: 6px; height: 6px; margin-right: 10px; vertical-align: 2px; background: transparent; }
+.lc-sq.podium { background: var(--sage); }
+
+@media (max-width: 860px) {
+  .res-filter-status { margin-left: 0; width: 100%; min-height: 0; }
+  .res-filter-status:empty { display: none; }
+  .ledger-head { display: none; }
+  .ledger-season { grid-template-columns: 1fr; }
+  .ledger-year { font-size: 26px; padding: 20px 0 4px; }
+  .ledger-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "ev ti" "ds pos"; row-gap: 6px; column-gap: 16px; }
+  .lc-ev { grid-area: ev; white-space: normal; overflow: visible; }
+  .lc-loc { display: block; margin: 3px 0 0; }
+  .lc-ti { grid-area: ti; }
+  .lc-ds { grid-area: ds; }
+  .lc-pos { grid-area: pos; text-align: right; }
+  .lc-cat { display: none; }
+}
+@media (max-width: 600px) {
+  .res-filter-group { width: 100%; }
+  .res-filter-sel { width: 100%; min-width: 0; }
+}
 .athlete-profile .tbl-foot { margin-top: 20px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 0; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--meta); }
 
 /* Chart shells */
@@ -139,7 +184,6 @@
   .ap-mods { grid-template-columns: 1fr; }
   .ap-disclosure { grid-template-columns: 1fr; }
   .ap-disclosure .slot { border-left: 0; border-top: 0.5px solid var(--accent); padding: 16px; }
-  .res-tbl .col-cat, .res-tbl .col-dt { display: none; }
   .ap-transition .tw-k { min-width: 0; }
   .athlete-profile .prog-shell { padding: 24px 20px; }
   }
