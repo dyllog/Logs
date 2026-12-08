@@ -300,7 +300,8 @@ export default function InlineSearchDropdown({ query, onClose }: InlineSearchDro
 
 interface AthleteNameDropdownProps {
   query:    string;
-  onSelect: (name: string) => void;
+  /** The display name, and the canonical profile slug when the match has one. */
+  onSelect: (name: string, slug?: string) => void;
   onClose:  () => void;
 }
 
@@ -324,14 +325,14 @@ export function AthleteNameDropdown({ query, onSelect, onClose }: AthleteNameDro
 
   if (query.length < 2) return null;
 
-  const pick = (name: string) => { onSelect(name); onClose(); };
+  const pick = (name: string, slug?: string) => { onSelect(name, slug); onClose(); };
 
   return (
     <div className="lp-search-dropdown">
       {loading && <div className="lp-search-dropdown-status">Searching…</div>}
       {!loading && athletes.map((m, i) => (
         <div key={i} className="lp-search-dropdown-group">
-          <div className="lp-search-dropdown-row lp-search-dropdown-row--name" onClick={() => pick(m.name)}>
+          <div className="lp-search-dropdown-row lp-search-dropdown-row--name" onClick={() => pick(m.name, m.slug ?? undefined)}>
             <span className="lp-search-dropdown-name">{m.name}</span>
           </div>
         </div>
