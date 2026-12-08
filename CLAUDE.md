@@ -2,6 +2,7 @@
 
 ## Brand
 
+- Design rules live in `docs/design-system.md`: tokens, type scale, components and interaction states. Read it before changing a page's look, and use its tokens (`--font-*`, `--fs-*`, `--accent-text`, `--sage-text`) over raw values.
 - Brand colours are **terracotta** and **sage**. Use the tokens in `src/index.css`, never raw hex:
   - Terracotta: `--accent` (`#b9552a`); lighter on dark via `--mark-a` (`#d27c54`).
   - Sage: `--sage` (`#7f9a7b` light, `#93ad8f` dark).
