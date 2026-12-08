@@ -889,6 +889,10 @@ html[data-theme="dark"] .tbl tr.row-hl:hover { background: rgba(185, 85, 42, 0.2
 .h2h-tbl .gap-neg { color: var(--aB); letter-spacing: 0.04em; }
 .h2h-tbl .leader-a { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--aA); }
 .h2h-tbl .leader-b { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--aB); }
+/* Compare: career side by side */
+.h2h-tbl.cmp-career tbody + tbody tr.cmp-career-group td { padding-top: 22px; }
+.h2h-tbl .cmp-career-group td { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); border-bottom: 0.5px solid var(--ink); padding-bottom: 8px; }
+.h2h-tbl tbody tr.cmp-career-group:hover td { background: none; }
 .tbl-foot { padding: 14px 0; display: grid; grid-template-columns: 1fr auto; gap: 24px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--meta); letter-spacing: 0.06em; }
 
 /* Progression */

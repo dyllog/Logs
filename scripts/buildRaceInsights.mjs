@@ -131,6 +131,19 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 let written = 0;
 const index = {};
 
+// Field distributions for Compare's race-time view: every registered road
+// event and year, as 101 quantiles of finish time (0th..100th percentile).
+// About 600 bytes per edition instead of the whole results file, so "best race
+// for your time" can place a time in every field without downloading 50 MB.
+const QUANTILES = 100;
+const quantiles = sorted => Array.from({ length: QUANTILES + 1 }, (_, i) =>
+  sorted[Math.round((i / QUANTILES) * (sorted.length - 1))]);
+const kmOf = dist => {
+  const n = parseFloat(dist);
+  return dist === '42.2 km' ? 42.195 : dist === '21.1 km' ? 21.0975 : dist === '10.5 km' ? 10.54875 : n;
+};
+const fieldEvents = [];
+
 for (const [raceSlug, events] of byRace) {
   const fieldByYear = new Map();      // year → { finishers, byDist: { dist: n } }
   const dists = {};
@@ -141,6 +154,7 @@ for (const [raceSlug, events] of byRace) {
 
     const perf = { M: [], W: [] };
     const yearRows = [];             // { year, finishers, median }
+    const fieldYears = {};           // year → { n, q } for fields.json
     for (const { file, year } of yearFiles) {
       const rows = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), 'utf8'));
       const timed = rows.filter(r => r.sec > 0);
@@ -149,6 +163,10 @@ for (const [raceSlug, events] of byRace) {
       fy.byDist[ev.dist] = (fy.byDist[ev.dist] ?? 0) + rows.length;
       fieldByYear.set(year, fy);
       yearRows.push({ year, finishers: rows.length, median: median(timed.map(r => r.sec)) });
+      if (timed.length) {
+        const secs = timed.map(r => r.sec).sort((a, b) => a - b);
+        fieldYears[year] = { n: secs.length, q: quantiles(secs) };
+      }
 
       for (const r of timed) {
         const sex = sexOf(r.cat);
@@ -199,6 +217,11 @@ for (const [raceSlug, events] of byRace) {
         masters: Object.values(masters).sort((a, b) => a.cls.localeCompare(b.cls)),
       };
     }
+
+    fieldEvents.push({
+      key: ev.key, label: ev.label, raceSlug, dist: ev.dist, distId: ev.distId,
+      km: kmOf(ev.dist), years: fieldYears,
+    });
 
     const withMedian = yearRows.filter(y => y.median > 0);
     dists[ev.dist] = {
@@ -269,5 +292,6 @@ for (const [raceSlug, events] of byRace) {
 
 // Compact summary for cross-race surfaces (the "adjacent" list on each race page).
 fs.writeFileSync(path.join(OUT_DIR, 'index.json'), JSON.stringify(index));
+fs.writeFileSync(path.join(OUT_DIR, 'fields.json'), JSON.stringify(fieldEvents));
 
 console.log(`buildRaceInsights: ${written} race pages → public/data/race-insights/`);
