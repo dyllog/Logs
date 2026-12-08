@@ -217,7 +217,7 @@ function Hole({ num, title, desc, rows, more, controls }: {
           <ol>
             {shown.map((r, i) => (
               <li key={r.key} className={!open && i >= 3 ? 'faded' : undefined}>
-                <span className="nm">{r.nm}</span><span className="vv">{r.vv}</span>
+                <span className={typeof r.nm === 'number' ? 'nm fig' : 'nm'}>{r.nm}</span><span className="vv">{r.vv}</span>
               </li>
             ))}
           </ol>

@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { fmtTime } from '@/lib/formatTime';
+import { titleCaseName } from '@/lib/nameCase';
+import '../styles/race-results.css';
 
 const records = [
   { race: 'Auckland Marathon',      href: '/races/auckland-marathon',  distance: '42.2 km', gender: 'M', holder: 'Stephen Kogo',       time: '2:08:31', year: 2023, nationality: 'KEN' },
@@ -42,7 +44,7 @@ export default function Records() {
       </section>
 
       <section style={{ padding: '32px 0 80px' }}>
-        <div className="page">
+        <div className="page res-block">
           <div className="tbl-wrap">
             <table className="tbl">
               <thead>
@@ -62,13 +64,13 @@ export default function Records() {
                       style={{ cursor: rec.href ? 'pointer' : 'default' }}
                       onClick={() => rec.href && navigate(rec.href)}>
                     <td>
-                      <span className="serif" style={{ fontSize: 15 }}>{rec.race}</span>
+                      <span className="res-text">{rec.race}</span>
                     </td>
                     <td className="dimmed hide-mobile">{rec.distance}</td>
                     <td className="dimmed">{rec.gender}</td>
-                    <td style={{ fontSize: 13 }}>{rec.holder}</td>
+                    <td><span className="res-name">{titleCaseName(rec.holder)}</span></td>
                     <td className="dimmed hide-mobile">{rec.nationality}</td>
-                    <td className="num time serif" style={{ fontSize: 15 }}>{fmtTime(rec.time)}</td>
+                    <td className="num time">{fmtTime(rec.time)}</td>
                     <td className="dimmed hide-mobile">{rec.year}</td>
                   </tr>
                 ))}

@@ -163,40 +163,7 @@
   margin-top: 12px; letter-spacing: 0.02em; line-height: 1.55;
 }
 
-/* Results control bar (design classes; not defined in the handoff CSS) */
-.race-page .res-bar {
-  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
-  padding: 14px 0; margin-bottom: 8px;
-  border-top: 0.5px solid var(--ink); border-bottom: 0.5px solid var(--rule);
-}
-.race-page .res-year { display: flex; align-items: center; gap: 6px; }
-.race-page .res-step {
-  width: 30px; height: 30px; border: 0.5px solid var(--rule); background: transparent;
-  color: var(--ink); font-size: 16px; line-height: 1; cursor: pointer; transition: border-color 100ms;
-}
-.race-page .res-step:hover:not(:disabled) { border-color: var(--ink); }
-.race-page .res-step:disabled { opacity: 0.3; cursor: default; }
-.race-page .res-select {
-  appearance: none; border: 0.5px solid var(--rule); background: transparent;
-  font-family: 'DM Mono', monospace; font-size: 13px; color: var(--ink);
-  padding: 6px 28px 6px 12px; height: 30px; cursor: pointer; letter-spacing: 0.04em;
-}
-.race-page .res-select:hover { border-color: var(--ink); }
-.race-page .res-select option { background: var(--bg); color: var(--ink); }
-.race-page .res-search { position: relative; flex: 1 1 220px; max-width: 360px; }
-.race-page .res-search .input { padding-top: 6px; padding-bottom: 6px; font-size: 13px; }
-.race-page .res-full {
-  margin-left: auto; background: none; border: 0; padding: 0 0 2px; cursor: pointer;
-  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--ink); border-bottom: 0.5px solid var(--ink);
-}
-.race-page .res-full:hover { color: var(--accent); border-color: var(--accent); }
-.race-page .res-compact td { padding-top: 10px; padding-bottom: 10px; vertical-align: middle; }
-/* Name / category / podium type: src/styles/race-results.css (results type 1d). */
-.race-page a.res-name { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
-.race-page .res-sub { color: var(--meta); margin-top: 2px; }
-.race-page .res-tcol { width: 110px; }
-.race-page .res-gcol { width: 100px; }
+/* Results control bar and compact table: src/styles/race-results.css. */
 
 /* Records two-up */
 .race-page .twoup {
@@ -312,7 +279,8 @@
   counter-increment: hl;
   display: grid; grid-template-columns: 22px minmax(0, 1fr) auto;
   gap: 8px; padding: 9px 0; border-bottom: 0.5px solid var(--rule-soft);
-  font-family: 'DM Mono', monospace; font-size: 12px; font-variant-numeric: tabular-nums;
+  /* Results type (1d), as in the results table: Plex Mono for figures. */
+  font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-variant-numeric: tabular-nums;
   align-items: baseline;
 }
 .race-page .career-hole ol li:last-child { border-bottom: 0; }
@@ -321,9 +289,15 @@
   color: var(--meta); font-size: 10px; letter-spacing: 0.06em;
 }
 .race-page .career-hole ol li .nm {
-  font-family: 'DM Serif Display', Georgia, serif; font-size: 15px; letter-spacing: -0.005em;
+  /* Plex Sans for names, as in the results table (.res-name). */
+  font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0;
   color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* A year in the name column (progression, largest fields) is a figure. */
+.race-page .career-hole ol li .nm.fig {
+  font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500;
+}
+.race-page .career-hole ol li .vv .athlete-link { font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; }
 .race-page .career-hole ol li .vv { white-space: nowrap; }
 .race-page .career-hole ol li.faded .nm,
 .race-page .career-hole ol li.faded .vv { color: var(--meta); }
@@ -396,6 +370,4 @@
   .race-page .neighbours { grid-template-columns: 1fr; gap: 24px; }
   .race-page .neighbour-list .ct { display: none; }
   .race-page .prog-shell { padding: 24px 20px; }
-  .race-page .res-full { margin-left: 0; }
-  .race-page .res-gcol { display: none; }
 }
