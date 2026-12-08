@@ -69,17 +69,17 @@ export default function AthleteIndex() {
 
   return (
     <main>
-      <section style={{ padding: '48px 0 32px', borderBottom: '0.5px solid var(--rule)' }}>
+      <section className="page-head">
         <div className="page">
           <div className="eyebrow mb-16">Archive · NZ competitive running</div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap' }}>
-            <h1 className="serif" style={{ fontSize: 48, lineHeight: 1, margin: 0, letterSpacing: '-0.025em' }}>
+          <div className="page-head-row">
+            <h1 className="page-title">
               Athletes — {ltr.toUpperCase()}
             </h1>
             {!loading && (
-              <div className="dimmed" style={{ fontSize: 13, fontStyle: 'italic', fontFamily: "'DM Serif Display', Georgia, serif" }}>
+              <p className="page-lede">
                 {rows.length.toLocaleString()} names on record
-              </div>
+              </p>
             )}
           </div>
         </div>
@@ -104,14 +104,14 @@ export default function AthleteIndex() {
       <section style={{ padding: '32px 0 80px' }}>
         <div className="page">
           {loading && (
-            <div className="dimmed" style={{ padding: '48px 0', fontSize: 13, fontStyle: 'italic', fontFamily: "'DM Serif Display', Georgia, serif" }}>
+            <p className="empty-note">
               Loading…
-            </div>
+            </p>
           )}
           {!loading && rows.length === 0 && (
-            <div className="dimmed" style={{ padding: '48px 0', fontSize: 13, fontStyle: 'italic', fontFamily: "'DM Serif Display', Georgia, serif" }}>
+            <p className="empty-note">
               No names on record for "{ltr.toUpperCase()}".
-            </div>
+            </p>
           )}
           {!loading && pageRows.length > 0 && (
             <>
@@ -185,15 +185,15 @@ export default function AthleteIndex() {
                   <button
                     disabled={page === 0}
                     onClick={() => { setPage(p => p - 1); setExpanded(null); window.scrollTo(0, 0); }}
-                    style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', cursor: page === 0 ? 'default' : 'pointer', opacity: page === 0 ? 0.35 : 1, background: 'none', border: '0.5px solid var(--rule)', padding: '7px 16px', color: 'var(--ink)' }}
+                    style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', cursor: page === 0 ? 'default' : 'pointer', opacity: page === 0 ? 0.35 : 1, background: 'none', border: '0.5px solid var(--rule)', padding: '7px 16px', color: 'var(--ink)' }}
                   >← Prev</button>
-                  <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: 'var(--meta)', letterSpacing: '0.06em' }}>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--meta)', letterSpacing: '0.06em' }}>
                     {page + 1} / {totalPages}
                   </span>
                   <button
                     disabled={page === totalPages - 1}
                     onClick={() => { setPage(p => p + 1); setExpanded(null); window.scrollTo(0, 0); }}
-                    style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', cursor: page === totalPages - 1 ? 'default' : 'pointer', opacity: page === totalPages - 1 ? 0.35 : 1, background: 'none', border: '0.5px solid var(--rule)', padding: '7px 16px', color: 'var(--ink)' }}
+                    style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', cursor: page === totalPages - 1 ? 'default' : 'pointer', opacity: page === totalPages - 1 ? 0.35 : 1, background: 'none', border: '0.5px solid var(--rule)', padding: '7px 16px', color: 'var(--ink)' }}
                   >Next →</button>
                 </div>
               )}

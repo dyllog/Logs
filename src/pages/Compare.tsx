@@ -239,13 +239,13 @@ function RaceTimeCanvas({
       </div>
 
       {sec == null && interpretation.kind === 'empty' && (
-        <div style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontStyle: 'italic', color: 'var(--meta)', fontSize: 16, lineHeight: 1.6 }}>
+        <div style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--meta)', fontSize: 16, lineHeight: 1.6 }}>
           Enter a finish time, athlete name, or bib number in the left panel to compare.
         </div>
       )}
 
       {sec == null && interpretation.kind === 'unknown' && (
-        <div style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontStyle: 'italic', color: 'var(--meta)', fontSize: 16, lineHeight: 1.6 }}>
+        <div style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--meta)', fontSize: 16, lineHeight: 1.6 }}>
           Couldn't read "{(interpretation as { kind: string; text: string }).text}" — try a time like 3:15:00, a name, or a bib.
         </div>
       )}
@@ -329,9 +329,9 @@ function RaceTimeCanvas({
             </div>
           </div>
           {best && (
-            <div style={{ marginTop: 16, fontSize: 13, fontFamily: "'DM Serif Display', Georgia, serif", fontStyle: 'italic', color: 'var(--meta)' }}>
+            <div style={{ marginTop: 16, fontSize: 13, fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--meta)' }}>
               Best placement:{' '}
-              <span style={{ color: 'var(--aA)', fontStyle: 'normal', fontFamily: "'DM Mono', monospace", fontSize: 12, letterSpacing: '0.04em' }}>
+              <span style={{ color: 'var(--aA)', fontStyle: 'normal', fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.04em' }}>
                 {best.year} · {ordSuffix(best.behind + 1)} overall
               </span>
             </div>
@@ -349,7 +349,7 @@ function RaceTimeCanvas({
           <div className="cmp-card cmp-card-dark">
             <div className="label mb-8" style={{ color: 'var(--on-dark-meta)' }}>All events · all years</div>
             <div className="serif" style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: '-0.02em', marginTop: 4 }}>{bestRace.raceName} {bestRace.year}</div>
-            <div style={{ fontSize: 13, lineHeight: 1.6, marginTop: 12, color: 'var(--on-dark-meta)', fontFamily: "'DM Serif Display', Georgia, serif", fontStyle: 'italic' }}>
+            <div style={{ fontSize: 13, lineHeight: 1.6, marginTop: 12, color: 'var(--on-dark-meta)', fontFamily: 'var(--font-serif)', fontStyle: 'italic' }}>
               {fmtSec(sec)}{Math.abs(bestRace.equivSec - sec) > 2 ? ` (${fmtSec(bestRace.equivSec)} equivalent)` : ''} would have placed highest here.
             </div>
             <div style={{ marginTop: 28, paddingTop: 24, borderTop: '0.5px solid var(--on-dark-rule)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
@@ -800,15 +800,15 @@ function DistributionSection({ aName, bName, races }: {
         <div className="dist-cell">
           <div className="dh"><span>Summary</span></div>
           <div style={{ marginTop: 8 }}>
-            <div style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 36, letterSpacing: '-0.02em', lineHeight: 1, color: 'var(--ink)' }}>
+            <div style={{ fontFamily: 'var(--font-serif)', fontSize: 36, letterSpacing: '-0.02em', lineHeight: 1, color: 'var(--ink)' }}>
               {aWins}
               <span style={{ color: 'var(--meta)', fontSize: 22, margin: '0 8px' }}>—</span>
               {bWins}
             </div>
-            <div style={{ marginTop: 8, fontFamily: "'DM Mono', monospace", fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--meta)' }}>
+            <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--meta)' }}>
               {aWins > bWins ? `${aShort} leads` : aWins < bWins ? `${bShort} leads` : 'Evenly matched'} · {races.length} races
             </div>
-            <div style={{ marginTop: 24, fontFamily: "'DM Serif Display', Georgia, serif", fontStyle: 'italic', fontSize: 13, lineHeight: 1.6, color: 'var(--meta)' }}>
+            <div style={{ marginTop: 24, fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: 13, lineHeight: 1.6, color: 'var(--meta)' }}>
               {aShort} holds a {((aWins / races.length) * 100).toFixed(0)}% win rate across {races.length} shared meeting{races.length !== 1 ? 's' : ''}.
             </div>
           </div>
@@ -1416,14 +1416,12 @@ export default function Compare() {
   return (
     <main>
       {/* Tool head */}
-      <section className="tool-head">
+      <section className="page-head">
         <div className="page">
-          <div className="th-row">
-            <div>
-              <div className="eyebrow">Compare · statistical analysis</div>
-              <h1 className="th-title">Compare</h1>
-            </div>
-            <p className="th-sub">
+          <div className="eyebrow mb-16">Compare · Statistical analysis</div>
+          <div className="page-head-row">
+            <h1 className="page-title">Compare</h1>
+            <p className="page-lede">
               Place any finish time, or any two athletes with finisher data, into the field of recorded New Zealand results — percentile, equivalent placement, historical context.
             </p>
           </div>

@@ -21,18 +21,18 @@ const cols = [
 
 const RecentResults = () => {
   return (
-    <section className="border-b" style={{ borderColor: "#c8c6be" }}>
+    <section className="border-b" style={{ borderColor: "var(--rule)" }}>
       <div className="max-w-6xl mx-auto px-6 py-16">
         {/* Section header */}
         <div className="flex items-baseline justify-between mb-2">
           <div>
             <div
               style={{
-                fontFamily: '"DM Mono", monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: "10px",
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "#6b6b65",
+                color: "var(--meta)",
                 marginBottom: "6px",
               }}
             >
@@ -40,9 +40,9 @@ const RecentResults = () => {
             </div>
             <h2
               style={{
-                fontFamily: '"DM Serif Display", Georgia, serif',
+                fontFamily: 'var(--font-serif)',
                 fontSize: "22px",
-                color: "#1a1a18",
+                color: "var(--ink)",
               }}
             >
               Rotorua Marathon 2025
@@ -51,13 +51,13 @@ const RecentResults = () => {
           <Link
             to="/results"
             style={{
-              fontFamily: '"DM Mono", monospace',
+              fontFamily: 'var(--font-mono)',
               fontSize: "11px",
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: "#6b6b65",
+              color: "var(--meta)",
               textDecoration: "none",
-              borderBottom: "0.5px solid #c8c6be",
+              borderBottom: "0.5px solid var(--rule)",
               paddingBottom: "1px",
               whiteSpace: "nowrap",
             }}
@@ -72,12 +72,12 @@ const RecentResults = () => {
             style={{
               width: "100%",
               borderCollapse: "collapse",
-              fontFamily: '"DM Mono", monospace',
+              fontFamily: 'var(--font-mono)',
               fontSize: "13px",
             }}
           >
             <thead>
-              <tr style={{ borderBottom: "0.5px solid #c8c6be" }}>
+              <tr style={{ borderBottom: "0.5px solid var(--rule)" }}>
                 {cols.map((col) => (
                   <th
                     key={col.key}
@@ -85,11 +85,11 @@ const RecentResults = () => {
                       textAlign: col.align,
                       paddingBottom: "10px",
                       paddingRight: col.key === "pos" ? "20px" : "16px",
-                      fontFamily: '"DM Mono", monospace',
+                      fontFamily: 'var(--font-mono)',
                       fontSize: "10px",
                       letterSpacing: "0.12em",
                       textTransform: "uppercase",
-                      color: "#6b6b65",
+                      color: "var(--meta)",
                       fontWeight: 400,
                       width: col.width !== "auto" ? col.width : undefined,
                     }}
@@ -105,7 +105,7 @@ const RecentResults = () => {
                   key={i}
                   style={{ cursor: "default", transition: "background-color 0.1s" }}
                   onMouseEnter={(e) =>
-                    ((e.currentTarget as HTMLElement).style.backgroundColor = "#eeecea")
+                    ((e.currentTarget as HTMLElement).style.backgroundColor = "var(--bg-alt)")
                   }
                   onMouseLeave={(e) =>
                     ((e.currentTarget as HTMLElement).style.backgroundColor = "transparent")
@@ -115,8 +115,8 @@ const RecentResults = () => {
                     style={{
                       textAlign: "right",
                       padding: "11px 20px 11px 0",
-                      borderBottom: "0.5px solid #c8c6be",
-                      color: "#6b6b65",
+                      borderBottom: "0.5px solid var(--rule)",
+                      color: "var(--meta)",
                       fontSize: "12px",
                     }}
                   >
@@ -125,8 +125,8 @@ const RecentResults = () => {
                   <td
                     style={{
                       padding: "11px 16px 11px 0",
-                      borderBottom: "0.5px solid #c8c6be",
-                      color: "#1a1a18",
+                      borderBottom: "0.5px solid var(--rule)",
+                      color: "var(--ink)",
                     }}
                   >
                     {row.name}
@@ -134,8 +134,8 @@ const RecentResults = () => {
                   <td
                     style={{
                       padding: "11px 16px 11px 0",
-                      borderBottom: "0.5px solid #c8c6be",
-                      color: "#6b6b65",
+                      borderBottom: "0.5px solid var(--rule)",
+                      color: "var(--meta)",
                       fontSize: "12px",
                     }}
                   >
@@ -144,8 +144,8 @@ const RecentResults = () => {
                   <td
                     style={{
                       padding: "11px 16px 11px 0",
-                      borderBottom: "0.5px solid #c8c6be",
-                      color: "#6b6b65",
+                      borderBottom: "0.5px solid var(--rule)",
+                      color: "var(--meta)",
                       fontSize: "12px",
                     }}
                   >
@@ -155,8 +155,8 @@ const RecentResults = () => {
                     style={{
                       textAlign: "right",
                       padding: "11px 0",
-                      borderBottom: "0.5px solid #c8c6be",
-                      color: "#1a1a18",
+                      borderBottom: "0.5px solid var(--rule)",
+                      color: "var(--ink)",
                       fontVariantNumeric: "tabular-nums",
                     }}
                   >
