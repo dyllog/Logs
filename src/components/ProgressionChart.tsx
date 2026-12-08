@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { toSec } from '@/data/logsData';
+import { fmtTime } from '@/lib/formatTime';
 
 interface Point {
   y: number;
@@ -68,7 +69,7 @@ export default function ProgressionChart({ data, height = 180, accent = false }:
             <circle cx={cx} cy={cy} r="10" fill="transparent" />
             {isCurrent && (
               <text x={cx} y={cy - 12} textAnchor="middle" fontSize="9" fontFamily="DM Mono, monospace" fill="currentColor" letterSpacing="0.06em">
-                {p.t}
+                {fmtTime(p.t)}
               </text>
             )}
           </g>
@@ -92,7 +93,7 @@ export default function ProgressionChart({ data, height = 180, accent = false }:
       {hover !== null && (() => {
         const p = points[hover];
         const cx = x(p.y), cy = y(p.s);
-        const label = `${p.y} · ${p.t} · ${p.name}`;
+        const label = `${p.y} · ${fmtTime(p.t)} · ${p.name}`;
         const w = label.length * 6.5 + 16;
         const tx = Math.max(padX, Math.min(W - padX - w, cx - w / 2));
         return (

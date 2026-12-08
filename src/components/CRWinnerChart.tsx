@@ -107,19 +107,10 @@ export default function CRWinnerChart({ stats, gender, seedCR }: CRWinnerChartPr
           );
         })()}
       </svg>
-      <div className="flex gap-24 mt-12" style={{ fontSize: 11, color: 'var(--meta)', flexWrap: 'wrap' }}>
-        <div className="flex ai-center gap-8">
-          <span style={{ width: 18, height: 1.25, background: 'currentColor', display: 'inline-block' }} />
-          Winner each year
-        </div>
-        <div className="flex ai-center gap-8">
-          <span style={{ width: 18, display: 'inline-block', height: 0, borderTop: '0.75px dashed currentColor', opacity: 0.5 }} />
-          Course record
-        </div>
-        <div className="flex ai-center gap-8">
-          <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'currentColor', display: 'inline-block' }} />
-          CR broken
-        </div>
+      <div className="chart-legend mt-12">
+        <span className="item"><span className="legend-swatch" />Winner each year</span>
+        <span className="item"><span className="legend-swatch dashed" />Course record</span>
+        <span className="item"><span className="legend-swatch dot" />CR broken</span>
       </div>
     </div>
   );

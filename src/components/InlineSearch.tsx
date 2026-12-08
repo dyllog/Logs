@@ -2,7 +2,9 @@ import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { searchNames, loadHitResults, type NameHit, type SearchResult } from '@/lib/searchIndex';
 import { racesForYear, RACE_DIRECTORY } from '@/data/raceDirectory';
+import { raceHrefFor } from '@/lib/raceLinks';
 import { useSharedNames } from '@/lib/sharedNames';
+import { fmtTime } from '@/lib/formatTime';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -267,7 +269,7 @@ export default function InlineSearchDropdown({ query, onClose }: InlineSearchDro
                       className={`lp-search-dropdown-result-row${href ? ' clickable' : ''}`}
                       onClick={href ? () => pick(href) : undefined}
                     >
-                      <span className="lp-search-dropdown-time">{res.t}</span>
+                      <span className="lp-search-dropdown-time">{fmtTime(res.t)}</span>
                       <span className="lp-search-dropdown-race">
                         {res.r} <span className="lp-search-dropdown-year">{res.y}</span>
                       </span>
@@ -298,7 +300,8 @@ export default function InlineSearchDropdown({ query, onClose }: InlineSearchDro
 
 interface AthleteNameDropdownProps {
   query:    string;
-  onSelect: (name: string) => void;
+  /** The display name, and the canonical profile slug when the match has one. */
+  onSelect: (name: string, slug?: string) => void;
   onClose:  () => void;
 }
 
@@ -322,14 +325,14 @@ export function AthleteNameDropdown({ query, onSelect, onClose }: AthleteNameDro
 
   if (query.length < 2) return null;
 
-  const pick = (name: string) => { onSelect(name); onClose(); };
+  const pick = (name: string, slug?: string) => { onSelect(name, slug); onClose(); };
 
   return (
     <div className="lp-search-dropdown">
       {loading && <div className="lp-search-dropdown-status">Searching…</div>}
       {!loading && athletes.map((m, i) => (
         <div key={i} className="lp-search-dropdown-group">
-          <div className="lp-search-dropdown-row lp-search-dropdown-row--name" onClick={() => pick(m.name)}>
+          <div className="lp-search-dropdown-row lp-search-dropdown-row--name" onClick={() => pick(m.name, m.slug ?? undefined)}>
             <span className="lp-search-dropdown-name">{m.name}</span>
           </div>
         </div>

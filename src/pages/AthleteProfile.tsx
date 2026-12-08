@@ -6,6 +6,7 @@ import { formatAgeGrade } from '../lib/athleteMetrics';
 import {
   buildProfileModel,
   eventLabel,
+  isPodium,
   nationalPlacing,
   nfmt,
   ordinal,
@@ -19,7 +20,9 @@ import {
   type Progression,
   type ProfileModel,
   type NatCohorts,
+  type Season,
 } from '../lib/athleteProfileModel';
+import { fmtTime } from '@/lib/formatTime';
 
 /**
  * The athlete profile — one component, five states, driven entirely by data.
@@ -83,6 +86,60 @@ function SectionRule({ title }: { title: string }) {
   );
 }
 
+// Words for a road distance: in a sentence ("Marathon best …") and as a short
+// index-card key ("Half best").
+const DIST_WORD: Record<string, string> = {
+  mar: 'Marathon', half: 'Half marathon', quarter: 'Quarter marathon',
+  '12k': '12 km', '10k': '10 km', '5k': '5 km',
+};
+const DIST_KEY: Record<string, string> = {
+  mar: 'Marathon', half: 'Half', quarter: 'Quarter',
+  '12k': '12 km', '10k': '10 km', '5k': '5 km',
+};
+
+/** Terracotta = personal best, sage = podium. PB is withheld on flagged profiles. */
+function MarkLegend({ pb }: { pb: boolean }) {
+  return (
+    <span className="ap-legend">
+      {pb && <span className="it"><i className="mk mk-pb" />Personal best</span>}
+      <span className="it"><i className="mk mk-pod" />Podium</span>
+    </span>
+  );
+}
+
+// ── Seasons strip ────────────────────────────────────────────────────────────
+// One column per calendar year, one bar per result. Hidden for a single season.
+
+function SeasonsStrip({ seasons, pb }: { seasons: Season[]; pb: boolean }) {
+  const max = Math.max(1, ...seasons.map(s => s.results.length));
+  const stackH = max * 4 + (max - 1) * 4;
+  return (
+    <div className="ap-seasons">
+      <div className="ss-head">
+        <span>Seasons on file · one bar per result</span>
+        <MarkLegend pb={pb} />
+      </div>
+      <div className="ss-body">
+        <div
+          className={`ss-grid${seasons.length > 25 ? ' long' : ''}`}
+          style={{ '--ss-n': seasons.length } as React.CSSProperties}
+        >
+          {seasons.map(s => (
+            <div className="ss-cell" key={s.year}>
+              <div className="ss-stack" style={{ height: stackH }}>
+                {s.results.map((m, i) => (
+                  <span key={i} className={`ss-bar${m.isPB ? ' pb' : m.podium ? ' pod' : ''}`} />
+                ))}
+              </div>
+              <span className="ss-yr">{s.year}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ── Road progression ─────────────────────────────────────────────────────────
 // Only reached when a single distance holds 3+ road results.
 
@@ -102,8 +159,8 @@ function ProgressionChart({ prog }: { prog: Progression }) {
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} style={{ display: 'block', overflow: 'visible' }}>
       <line x1={L} x2={R} y1={T} y2={T} stroke="currentColor" strokeOpacity="0.1" strokeWidth="0.5" />
       <line x1={L} x2={R} y1={B} y2={B} stroke="currentColor" strokeOpacity="0.1" strokeWidth="0.5" />
-      <text x="0" y={T + 4} fontFamily="DM Mono, monospace" fontSize="9.5" fill="currentColor" fillOpacity="0.5">{fastest.time}</text>
-      <text x="0" y={B + 4} fontFamily="DM Mono, monospace" fontSize="9.5" fill="currentColor" fillOpacity="0.5">{slowest.time}</text>
+      <text x="0" y={T + 4} fontFamily="DM Mono, monospace" fontSize="9.5" fill="currentColor" fillOpacity="0.5">{fmtTime(fastest.time)}</text>
+      <text x="0" y={B + 4} fontFamily="DM Mono, monospace" fontSize="9.5" fill="currentColor" fillOpacity="0.5">{fmtTime(slowest.time)}</text>
       <path d={path} fill="none" stroke="currentColor" strokeWidth="1" />
       {pts.map((p, i) =>
         p.isPB ? (
@@ -250,15 +307,15 @@ export default function AthleteProfile() {
   if (status === 'missing' || !profile || !model) {
     return (
       <main className="athlete-profile">
-        <section className="section">
+        <section className="page-head" style={{ borderBottom: 0 }}>
           <div className="page">
-            <div className="eyebrow mb-8">Athlete</div>
-            <h1 className="serif" style={{ fontSize: 32, margin: '0 0 12px' }}>Profile not found</h1>
-            <p className="dimmed" style={{ maxWidth: 480 }}>
+            <div className="eyebrow mb-16">Athlete</div>
+            <h1 className="page-title">Profile not found</h1>
+            <p className="page-lede-mono">
               No standalone profile exists for this athlete. Only athletes with two or more logged races
               get a profile page — everyone else remains searchable.
             </p>
-            <button className="btn mt-16" onClick={() => navigate('/athletes')}>Browse athletes →</button>
+            <button className="btn mt-32" onClick={() => navigate('/athletes')}>Browse athletes →</button>
           </div>
         </section>
       </main>
@@ -288,70 +345,125 @@ export default function AthleteProfile() {
     ? (model.conflictBands.length ? model.conflictBands.join(' · ') : null)
     : model.currentBand;
 
-  const identBits: React.ReactNode[] = [];
-  if (profile.nationality) identBits.push(profile.nationality);
-  if (genderLabel) identBits.push(genderLabel);
-  if (bandLabel) identBits.push(bandLabel);
-  // "results logged" everywhere except flagged, where the archive cannot say
-  // whose results these are — including on the road/trail split.
-  identBits.push(
-    flagged
-      ? <><span className="v">{profile.results.length}</span> records under this name{model.multiSurface && <> · <span className="v">{model.roadCount}</span> road, <span className="v">{model.trailCount}</span> trail</>}</>
-      : model.multiSurface
-        ? <><span className="v">{profile.results.length}</span> results · <span className="v">{model.roadCount}</span> road, <span className="v">{model.trailCount}</span> trail</>
-        : <><span className="v">{profile.results.length}</span> results logged</>
-  );
-  identBits.push(<span className="v">{span}</span>);
+  const n = profile.results.length;
+  const countText = flagged
+    ? `${n} record${n === 1 ? '' : 's'} under this name`
+    : `${n} result${n === 1 ? '' : 's'} on file`;
+  const eyebrowSpan = model.yearFrom === model.yearTo ? String(model.yearFrom) : `${model.yearFrom}–${model.yearTo}`;
+  const surfaceWord = model.multiSurface ? 'Road + trail' : model.trailCount > 0 ? 'Trail' : 'Road';
 
   const roadPB = model.bests[0];
+  // PB marks and best-time statements assume one runner — withheld when flagged.
+  const showPB = !flagged;
+
+  const facts: [string, React.ReactNode][] = [];
+  if (profile.nationality) facts.push(['Nationality', profile.nationality]);
+  if (genderLabel) facts.push(['Field', genderLabel]);
+  if (bandLabel) facts.push(['Division', bandLabel]);
+  facts.push([
+    flagged ? 'Records under this name' : 'Results logged',
+    model.multiSurface ? <>{n} · {model.roadCount} road, {model.trailCount} trail</> : n,
+  ]);
+  facts.push(['Seasons', span]);
+
+  const cardRows: [string, string | number][] = [];
+  if (showPB) model.bests.forEach(b => cardRows.push([`${DIST_KEY[b.distId] ?? b.label} best`, fmtTime(b.time)]));
+  cardRows.push(['First logged', model.yearFrom]);
+  cardRows.push(['Latest', model.yearTo]);
+  cardRows.push([flagged ? 'Records on file' : 'Results on file', n]);
+
+  const jump = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView();
+  };
 
   return (
     <main className="athlete-profile">
-      {/* Identity */}
-      <div className="page">
-        <section className="ap-ident">
-          <h1>{profile.name}</h1>
-          <div className="idmeta">
-            {identBits.map((b, i) => (
-              <span key={i}>{i > 0 && <span className="dot"> · </span>}{b}</span>
-            ))}
-          </div>
-
-          {flagged && (
-            <div className="chiprow">
-              <span className="shared-chip">Shared name · records may span several runners</span>
-            </div>
-          )}
-
-          <div className="actions">
-            {/* Compare works on road times only — a trail time has nothing to
-                compare against, and must never be fed into a road model. It is
-                also withheld while flagged: sending the fastest time recorded
-                under a shared name into Compare would assert it as one
-                runner's PB, which is the very thing in question. */}
-            {roadPB && !flagged && (
-              <button
-                className="btn"
-                style={{ fontSize: 10.5 }}
-                onClick={() => {
-                  const d = roadPB.distId === 'mar' ? 42 : roadPB.distId === 'half' ? 21 : roadPB.distId === '10k' ? 10 : 5;
-                  navigate(`/compare?time=${encodeURIComponent(roadPB.time)}&dist=${d}`);
-                }}
-              >
-                Open in Compare →
-              </button>
-            )}
-            {/* Career reports are PARKED, not removed — see REPORTS_ENABLED.
-                The route and the presence check above stay live, so existing
-                links still resolve; only the entry point is withheld. */}
-            {REPORTS_ENABLED && hasReport && !flagged && (
-              <button className="btn" style={{ fontSize: 10.5 }} onClick={() => navigate(`/athletes/${profile.slug}/report`)}>
-                View Report →
-              </button>
-            )}
-          </div>
-        </section>
+      {/* Breadcrumb */}
+      <div className="crumb-bar">
+        <Link to="/athletes">← Athlete index</Link>
+        <div className="mid hide-mobile">
+          <span>Athlete profile</span><span className="sep">·</span>
+          <span>{surfaceWord}</span><span className="sep">·</span>
+          <span>{countText}</span>
+        </div>
+        <span>{span}</span>
       </div>
+
+      {/* Nameplate */}
+      <section className="ap-ident">
+        <div className="page">
+          <div className="ap-ident-in">
+            <div className="ap-name">
+              <div className="eyebrow">Athlete profile · {countText} · {eyebrowSpan}</div>
+              <h1>{profile.name}</h1>
+              {showPB && roadPB && (
+                <p className="ap-summary">
+                  {DIST_WORD[roadPB.distId] ?? roadPB.label} best{' '}
+                  <span className="mark">{fmtTime(roadPB.time)}</span>, set at the {roadPB.race} in {roadPB.year}.
+                </p>
+              )}
+              <div className="ap-facts">
+                {facts.map(([k, v]) => (
+                  <div key={k}>
+                    <span className="label">{k}</span>
+                    <div className="v">{v}</div>
+                  </div>
+                ))}
+              </div>
+
+              {flagged && (
+                <div className="chiprow">
+                  <span className="shared-chip">Shared name · records may span several runners</span>
+                </div>
+              )}
+
+              {/* Compare works on road times only — a trail time has nothing to
+                  compare against, and must never be fed into a road model. It is
+                  also withheld while flagged: sending the fastest time recorded
+                  under a shared name into Compare would assert it as one
+                  runner's PB, which is the very thing in question. */}
+              {((roadPB && !flagged) || (REPORTS_ENABLED && hasReport && !flagged)) && (
+                <div className="actions">
+                  {roadPB && !flagged && (
+                    <button
+                      className="btn"
+                      style={{ fontSize: 10.5 }}
+                      onClick={() => {
+                        const d = roadPB.distId === 'mar' ? 42 : roadPB.distId === 'half' ? 21 : roadPB.distId === '10k' ? 10 : 5;
+                        navigate(`/compare?time=${encodeURIComponent(roadPB.time)}&dist=${d}`);
+                      }}
+                    >
+                      Open in Compare →
+                    </button>
+                  )}
+                  {/* Career reports are PARKED, not removed — see REPORTS_ENABLED.
+                      The route and the presence check above stay live, so existing
+                      links still resolve; only the entry point is withheld. */}
+                  {REPORTS_ENABLED && hasReport && !flagged && (
+                    <button className="btn" style={{ fontSize: 10.5 }} onClick={() => navigate(`/athletes/${profile.slug}/report`)}>
+                      View Report →
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <aside className="ap-card">
+              <div className="hd"><span>Index card</span><span>{surfaceWord}</span></div>
+              {cardRows.map(([k, v]) => (
+                <div className="row" key={k}><span className="k">{k}</span><span className="v">{v}</span></div>
+              ))}
+              <div className={`acts${activeProg ? '' : ' one'}`}>
+                <a href="#results" onClick={jump('results')}>Results ↓</a>
+                {activeProg && <a href="#progression" onClick={jump('progression')}>Progression ↓</a>}
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {model.yearFrom !== model.yearTo && <SeasonsStrip seasons={model.seasons} pb={showPB} />}
 
       {/* Road performance summary. Flagged profiles keep the tiles — every time
           shown is real — but lose the age grade, which presumes we know whose
@@ -363,19 +475,20 @@ export default function AthleteProfile() {
               <SectionRule title={bestsLabel} />
             </section>
           </div>
+          <div className="page">
           <div className={`ap-perf n${Math.min(model.bests.length, 4)}`}>
             {model.bests.map(b => (
               <div className="tile" key={b.distId}>
                 <div>
-                  <div className="tk">{b.label}</div>
-                  <div className="tt">{b.time}</div>
+                  <div className="tk">{showPB && <i className="mk mk-pb" />}{b.label}</div>
+                  <div className="tt">{fmtTime(b.time)}</div>
                   <div className="tw">{b.race} · {b.year}</div>
                 </div>
                 <div className={`diffs${b.ageGrade == null ? ' one' : ''}`}>
                   {/* A win is not a percentile story — lead with the placing. */}
                   {b.podium ? (
                     <div>
-                      <div className="dk">Placing</div>
+                      <div className="dk dk-mark"><i className="mk mk-pod" />Placing</div>
                       <div className="dv">{ordinal(b.pos)}</div>
                       <div className="dn">of {nfmt(b.total)} finishers</div>
                     </div>
@@ -401,6 +514,7 @@ export default function AthleteProfile() {
               </div>
             ))}
           </div>
+          </div>
           {anyAgeGrade && <div className="page"><AgeGradeNote /></div>}
         </>
       )}
@@ -414,6 +528,7 @@ export default function AthleteProfile() {
               <SectionRule title="Trail · results in context" />
             </section>
           </div>
+          <div className="page">
           <div className="ap-trail">
             <div className="tb-head">
               <span>Not personal bests · not age-graded · not comparable to road</span>
@@ -455,6 +570,7 @@ export default function AthleteProfile() {
               </div>
             )}
           </div>
+          </div>
         </>
       )}
 
@@ -477,7 +593,7 @@ export default function AthleteProfile() {
       {/* One chronological spine, surface-tagged. Every row is true — which is
           why the flagged state keeps the table in full. */}
       <div className="page">
-        <section className="section">
+        <section className="section ap-anchor" id="results">
           <SectionRule title="Results" />
 
           {flagged && (
@@ -534,8 +650,12 @@ export default function AthleteProfile() {
                         <td><span className={`surf-tag${r.trail ? ' trail' : ''}`}>{r.trail ? 'trail' : 'road'}</span></td>
                       )}
                       <td className="ds">{r.dist}</td>
-                      <td className="ti">{r.time}</td>
+                      <td className="ti">
+                        {fmtTime(r.time)}
+                        {model.pbResults.has(r) && <span className="pb-tag">PB</span>}
+                      </td>
                       <td className="pos">
+                        {isPodium(r) && <i className="pod-sq" aria-label="Podium" />}
                         <span className="x">{nfmt(r.pos)}</span> / {nfmt(r.total)}
                         {r.pos > 3 && pct != null && <span className="real"> · top {pct}%</span>}
                         {np && <span className="natp">{ordinal(np.pos)} {np.nat}</span>}
@@ -548,7 +668,7 @@ export default function AthleteProfile() {
             </table>
           </div>
 
-          <div className="tbl-foot"><span>{countLabel}</span></div>
+          <div className="tbl-foot"><span>{countLabel}</span><MarkLegend pb={showPB} /></div>
 
           {model.trail && <p className="surface-note">{TRAIL_NOTE}</p>}
         </section>
@@ -558,7 +678,7 @@ export default function AthleteProfile() {
           is no line to draw, so no chart appears. */}
       {activeProg && (
         <div className="page">
-          <section className="section">
+          <section className="section ap-anchor" id="progression">
             <SectionRule title={model.trail ? 'Road progression' : 'Progression'} />
             <div className="prog-shell">
               <div className="prog-head">

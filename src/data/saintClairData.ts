@@ -3,9 +3,10 @@
 
 import type { YearStat } from './logsDataExt';
 
-export const SAINTCLAIR_HALF_YEARS = [2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025, 2026] as const;
+export const SAINTCLAIR_HALF_YEARS = [2007, 2008, 2009, 2010, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const saintClairHalfStats: YearStat[] = [
+  { year: 2007, finishers:  123, avg:  7154, avgMen:     0, avgWomen:     0, winnerM:     0, winnerW:     0, top10M:     0, top10W:     0 },
   { year: 2008, finishers:  223, avg:  7365, avgMen:  6921, avgWomen:  7776, winnerM:  4935, winnerW:  5494, top10M:  5355, top10W:  6210 },
   { year: 2009, finishers:  414, avg:  7351, avgMen:  6931, avgWomen:  7727, winnerM:  4440, winnerW:  5376, top10M:  5229, top10W:  5863 },
   { year: 2010, finishers:  580, avg:  7450, avgMen:  7000, avgWomen:  7917, winnerM:  4691, winnerW:  5297, top10M:  5245, top10W:  5858 },

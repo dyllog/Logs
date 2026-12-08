@@ -1,4 +1,7 @@
 import { useNavigate } from 'react-router-dom';
+import { fmtTime } from '@/lib/formatTime';
+import { titleCaseName } from '@/lib/nameCase';
+import '../styles/race-results.css';
 
 const records = [
   { race: 'Auckland Marathon',      href: '/races/auckland-marathon',  distance: '42.2 km', gender: 'M', holder: 'Stephen Kogo',       time: '2:08:31', year: 2023, nationality: 'KEN' },
@@ -28,20 +31,20 @@ export default function Records() {
 
   return (
     <main>
-      <section style={{ padding: '48px 0 32px', borderBottom: '0.5px solid var(--rule)' }}>
+      <section className="page-head">
         <div className="page">
           <div className="eyebrow mb-16">Archive · NZ competitive running</div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap' }}>
-            <h1 className="serif" style={{ fontSize: 48, lineHeight: 1, margin: 0, letterSpacing: '-0.025em' }}>Course Records</h1>
-            <div className="dimmed" style={{ fontSize: 13, fontStyle: 'italic', fontFamily: "'DM Serif Display', Georgia, serif" }}>
+          <div className="page-head-row">
+            <h1 className="page-title">Course Records</h1>
+            <p className="page-lede">
               Current marks · all events on record
-            </div>
+            </p>
           </div>
         </div>
       </section>
 
       <section style={{ padding: '32px 0 80px' }}>
-        <div className="page">
+        <div className="page res-block">
           <div className="tbl-wrap">
             <table className="tbl">
               <thead>
@@ -61,13 +64,13 @@ export default function Records() {
                       style={{ cursor: rec.href ? 'pointer' : 'default' }}
                       onClick={() => rec.href && navigate(rec.href)}>
                     <td>
-                      <span className="serif" style={{ fontSize: 15 }}>{rec.race}</span>
+                      <span className="res-text">{rec.race}</span>
                     </td>
                     <td className="dimmed hide-mobile">{rec.distance}</td>
                     <td className="dimmed">{rec.gender}</td>
-                    <td style={{ fontSize: 13 }}>{rec.holder}</td>
+                    <td><span className="res-name">{titleCaseName(rec.holder)}</span></td>
                     <td className="dimmed hide-mobile">{rec.nationality}</td>
-                    <td className="num time serif" style={{ fontSize: 15 }}>{rec.time}</td>
+                    <td className="num time">{fmtTime(rec.time)}</td>
                     <td className="dimmed hide-mobile">{rec.year}</td>
                   </tr>
                 ))}

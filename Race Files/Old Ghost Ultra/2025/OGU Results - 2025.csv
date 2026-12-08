@@ -1,0 +1,272 @@
+Position,Name,Bib,Time,Nationality,Category,Gender,City,Gun Time
+1,David Haunschmidt,9,07:16:13,New Zealand,Open Men,Male,Wellington,07:16:13
+2,Cameron Holden,70,07:31:22,New Zealand,Open Men,Male,Queenstown,07:31:22
+3,Hywel Dinnick,24,07:33:18,New Zealand,Open Men,Male,Lake Hayes,07:33:18
+4,Silas Carey,7,07:37:26,New Zealand,Open Men,Male,Virgin Flat,07:37:26
+5,Peter Menis,67,08:04:48,New Zealand,Open Men,Male,Christchurch,08:04:48
+6,Kate Loye,108,08:11:19,New Zealand,Open Women,Female,Christchurch,08:11:19
+7,Leif Christensen,173,08:26:47,Australia,Open Men,Male,Brighton,08:26:47
+8,David Slater,159,08:28:05,New Zealand,Masters Men,Male,Christchurch,08:28:05
+9,Owen Perry,220,08:28:57,New Zealand,Open Men,Male,Wellington,08:28:57
+10,Bernard Robinson,6,08:32:14,New Zealand,Veteran Men,Male,Queenstown,08:32:14
+11,Zac Todd,216,08:35:39,New Zealand,Open Men,Male,Christchurch,08:35:39
+12,Cain Soole,234,08:36:15,New Zealand,Open Men,Male,Wellington,08:36:15
+13,Michael Richardson,249,08:41:52,New Zealand,Open Men,Male,Paraparaumu,08:41:52
+14,Jonathan Thompson,65,08:45:32,New Zealand,Open Men,Male,Nelson,08:45:32
+15,Alex Mcfarlane,62,08:46:51,New Zealand,Open Men,Male,Reefton,08:46:51
+16,Katie Smith,264,08:47:23,New Zealand,Masters Women,Female,Kumara,08:47:23
+17,Andrew Grant,20,08:49:53,New Zealand,Masters Men,Male,Geraldine,08:49:53
+18,Nikki Everton,14,08:54:05,New Zealand,Open Women,Female,Havelock North,08:54:05
+19,Trent Garnham,265,08:54:14,New Zealand,Masters Men,Male,Arahura Valley,08:54:14
+20,Gerard Morrison,97,08:54:20,New Zealand,Open Men,Male,Westerfield,08:54:20
+21,Paul Sullivan,26,08:55:18,New Zealand,Open Men,Male,Auckland,08:55:18
+22,Rasool Porhemmat,113,08:56:53,New Zealand,Open Men,Male,Christchurch,08:56:53
+23,Josh Lloyd,163,08:57:35,New Zealand,Open Men,Male,Omahu,08:57:35
+24,Yonni Kepes,2,08:59:31,New Zealand,Open Men,Male,Christchurch,08:59:31
+25,David Dawkins,71,09:02:44,New Zealand,Masters Men,Male,Blenheim,09:02:44
+26,Jade Valler,44,09:04:13,New Zealand,Open Women,Female,Oamaru,09:04:13
+27,Monique Kearns,103,09:06:54,New Zealand,Masters Women,Female,Christchurch,09:06:54
+28,Todd Woods,104,09:09:58,New Zealand,Masters Men,Male,Wellington,09:09:58
+29,Scott Wallace,170,09:10:45,New Zealand,Open Men,Male,Nelson,09:10:45
+30,Jacob Stapleton,290,09:10:55,New Zealand,Open Men,Male,Christchurch,09:10:55
+31,Mark Wiechern,251,09:19:07,New Zealand,Masters Men,Male,Westport,09:19:07
+32,Emma Roche,106,09:19:46,New Zealand,Open Women,Female,Leeston,09:19:46
+33,Cedreece Tamagushiku,43,09:21:29,New Zealand,Masters Men,Male,Christchurch,09:21:29
+34,Balazs Kazmer,284,09:24:22,New Zealand,Open Men,Male,Renwick,09:24:22
+35,Arron Perriam,219,09:24:47,New Zealand,Veteran Men,Male,Rolleston,09:24:47
+36,Richard Thomas,129,09:26:18,New Zealand,Veteran Men,Male,Christchurch,09:26:18
+37,Ben Kepes,1,09:26:21,New Zealand,Veteran Men,Male,Christchurch,09:26:21
+38,Chris Dunell,98,09:31:30,New Zealand,Open Men,Male,Nelson,09:31:30
+39,Sean Martin,120,09:34:49,New Zealand,Veteran Men,Male,Wellington,09:34:49
+40,Sarah Kearns,199,09:38:42,New Zealand,Masters Women,Female,Westport,09:38:42
+41,Steph Nevins,286,09:38:48,New Zealand,Open Women,Female,Culverden,09:38:48
+42,Joshua Wynniatt,205,09:41:45,New Zealand,Open Men,Male,Whangarei,09:41:45
+43,Brendon Crequer,51,09:46:07,New Zealand,Masters Men,Male,Nelson,09:46:07
+44,Nicholas Bagnall,115,09:47:05,New Zealand,Veteran Men,Male,Wellington,09:47:05
+45,Cassie Craig,239,09:47:24,New Zealand,Open Women,Female,Waihi Beach,09:47:24
+46,Mitchell Luke,105,09:47:35,Australia,Open Men,Male,Melbourne,09:47:35
+47,Luke Johnston,101,09:47:54,New Zealand,Open Men,Male,Nelson,09:47:54
+48,Ben Taylor,215,09:53:54,New Zealand,Masters Men,Male,Swannanoa,09:53:54
+49,Shane Thrower,161,09:54:17,New Zealand,Veteran Men,Male,Reefton,09:54:17
+50,Takaaki Hatanaka,116,09:56:54,New Zealand,Masters Men,Male,Hamilton,09:56:54
+51,Luca Peters,230,09:56:56,New Zealand,Open Men,Male,East Tākaka,09:56:56
+52,Adam Eason,229,09:57:36,New Zealand,Open Men,Male,Lake Hāwea,09:57:36
+53,Thomas Reese,136,09:58:17,New Zealand,Open Men,Male,Prebbleton,09:58:17
+54,Leigh Halkett,300,09:58:18,New Zealand,Open Women,Female,Nelson,09:58:18
+55,Ryan Hughes,81,09:59:27,New Zealand,Masters Men,Male,WESTPORT,09:59:27
+56,Kirsty Gilmour,94,10:03:10,New Zealand,Open Women,Female,Ashburton,10:03:10
+57,Sophie Mitchell,123,10:03:54,New Zealand,Open Women,Female,Ashburton Forks,10:03:54
+58,Kieran Powell,237,10:04:42,New Zealand,Open Men,Male,Te Kuiti,10:04:42
+59,Mark Samson,60,10:07:34,New Zealand,Super Veteran Men,Male,Waihi,10:07:34
+60,Phillip Fowler,146,10:07:39,Australia,Open Men,Male,Dalby,10:07:39
+61,Nicholas Latty,114,10:10:14,New Zealand,Open Men,Male,Lyttelton,10:10:14
+62,Callum Jary,52,10:10:40,New Zealand,Open Men,Male,Richmond,10:10:40
+63,Mohammed Dragh,140,10:10:40,New Zealand,Open Men,Male,Auckland,10:10:40
+64,Mikey Ball,257,10:11:24,New Zealand,Open Men,Male,Blenheim,10:11:24
+65,Kieran Burton,241,10:11:24,New Zealand,Open Men,Male,Renwick,10:11:24
+66,Sophie Beaumont,289,10:14:16,New Zealand,Open Women,Female,Wanaka,10:14:16
+67,Kate Annan,299,10:14:33,New Zealand,Open Women,Female,Nelson,10:14:33
+68,Callum Mallett,233,10:14:40,New Zealand,Open Men,Male,Wellington,10:14:40
+69,Ashlea Norris,58,10:16:28,New Zealand,Open Women,Female,Leeston,10:16:28
+70,Murray Sparks,84,10:17:20,New Zealand,Masters Men,Male,Tauranga,10:17:20
+71,Laura Matthews,243,10:19:19,New Zealand,Open Women,Female,Hokitika,10:19:19
+72,Sophie Richardson,228,10:19:19,United Kingdom,Open Women,Female,Stocksfield,10:19:19
+73,Gary Bowden,128,10:19:53,New Zealand,Masters Men,Male,Westport,10:19:53
+74,Matt Penney,10,10:24:07,New Zealand,Veteran Men,Male,Wellington,10:24:07
+75,Daniel De Rose,176,10:26:12,New Zealand,Veteran Men,Male,Christchurch,10:26:12
+76,Helen Graham,285,10:27:14,New Zealand,Open Women,Female,Geraldine,10:27:14
+77,Hilary Bristowe,197,10:29:09,New Zealand,Masters Women,Female,Greymouth,10:29:09
+78,Simon Sigley,222,10:29:30,New Zealand,Veteran Men,Male,Christchurch,10:29:30
+79,Nicholas Lane,292,10:29:35,New Zealand,Open Men,Male,Nelson,10:29:35
+80,Nigel Riley,99,10:32:02,New Zealand,Veteran Men,Male,Wellington,10:32:02
+81,Fahd Hussain,181,10:32:41,New Zealand,Open Men,Male,Auckland,10:32:41
+82,Christo Saggers,34,10:33:40,New Zealand,Masters Men,Male,Blenheim,10:33:40
+83,Nina Ryan,49,10:34:48,New Zealand,Masters Women,Female,Glen Oroua,10:34:48
+84,Erwin Schuttinga,76,10:35:25,Australia,Veteran Men,Male,Sydney,10:35:25
+85,Max Labarriere,271,10:36:46,New Zealand,Open Men,Male,Christchurch,10:36:46
+86,Remy Lasseur,270,10:36:47,New Zealand,Open Men,Male,Christchurch,10:36:47
+87,Jamie Stewart,185,10:39:13,New Zealand,Masters Men,Male,Christchurch,10:39:13
+88,Richard Whiteman,13,10:39:13,New Zealand,Veteran Men,Male,Auckland,10:39:13
+89,Kieran Philip,162,10:40:52,New Zealand,Masters Men,Male,Westport,10:40:52
+90,Lynn Irving,295,10:40:52,New Zealand,Masters Women,Female,Westport,10:40:52
+91,Morgan Newburry,139,10:40:52,New Zealand,Masters Men,Male,Westport,10:40:52
+92,Sam Harcourt,152,10:42:36,New Zealand,Open Men,Male,Christchurch,10:42:36
+93,Daniel Holland,276,10:42:51,New Zealand,Masters Men,Male,Christchurch,10:42:51
+94,Fiona Humpheson,126,10:43:59,New Zealand,Veteran Women,Female,Christchurch,10:43:59
+95,Annelou Jansen,92,10:44:25,Australia,Open Women,Female,Adelaide,10:44:25
+96,Wayne Ramage,38,10:46:43,New Zealand,Veteran Men,Male,Mosgiel,10:46:43
+97,Allira Hanczakowski,195,10:46:59,New Zealand,Open Women,Female,Wellington,10:46:59
+98,Sally Fitzgerald,189,10:49:55,New Zealand,Masters Women,Female,Christchurch,10:49:55
+99,Maka Angyalova,88,10:51:02,New Zealand,Masters Women,Female,Christchurch,10:51:02
+100,Meagan Barfoot,125,10:51:31,New Zealand,Veteran Women,Female,Auckland,10:51:31
+101,Nigel Pinkerton,29,10:52:04,New Zealand,Open Men,Male,Te Awamutu,10:52:04
+102,Tom Morrish,57,10:52:08,New Zealand,Open Men,Male,Auckland,10:52:08
+103,Chris Harrington,266,10:54:33,New Zealand,Masters Men,Male,Saint Arnaud,10:54:33
+104,Ellie Norris,236,10:54:44,Australia,Masters Women,Female,Alice Springs,10:54:44
+105,Ross McKay,248,10:55:22,New Zealand,Veteran Men,Male,Christchurch,10:55:22
+106,Corinne Fournier,291,10:56:46,New Zealand,Open Women,Female,Queenstown,10:56:46
+107,Chris Elliffe,278,10:57:22,New Zealand,Open Men,Male,Blenheim,10:57:22
+108,Shaun O'Halloran,80,10:57:43,New Zealand,Open Men,Male,Christchurch,10:57:43
+109,Shamini Mahadevan,191,10:58:31,New Zealand,Open Women,Female,Nelson,10:58:31
+110,Kirstin Foley,41,10:58:31,New Zealand,Masters Women,Female,New Plymouth,10:58:31
+111,Nathan Foley,147,10:58:32,New Zealand,Masters Men,Male,New Plymouth,10:58:32
+112,Blair Mccarthy,209,10:58:51,New Zealand,Veteran Men,Male,Christchurch,10:58:51
+113,Mark Rigby,153,10:59:38,New Zealand,Veteran Men,Male,Christchurch,10:59:38
+114,Frances Mills,178,11:08:03,New Zealand,Veteran Women,Female,Peel Forest,11:08:03
+115,Paul Humphreys,87,11:08:22,New Zealand,Veteran Men,Male,Christchurch,11:08:22
+116,Meghan Canfield,279,11:09:39,United States,Super Veteran Women,Female,Corvallis,11:09:39
+117,Gordon Pal,102,11:10:11,New Zealand,Open Men,Male,Wellington,11:10:11
+118,Paul Whitman,273,11:11:35,New Zealand,Masters Men,Male,Geraldine,11:11:35
+119,Paul Voorend,214,11:14:16,New Zealand,Masters Men,Male,Wellington,11:14:16
+120,Martin Gaskell,64,11:15:20,New Zealand,Masters Men,Male,Auckland,11:15:20
+121,Rudin-Maria Zerfas,269,11:16:40,New Zealand,Open Women,Female,Nelson,11:16:40
+122,Rupert Wockner,192,11:16:41,New Zealand,Open Men,Male,Nelson,11:16:41
+123,Bogdan State,172,11:17:01,New Zealand,Open Men,Male,Wellington,11:17:01
+124,Milan Jasarevic,283,11:20:19,New Zealand,Open Men,Male,Pokeno,11:20:19
+125,Craig Thomson,250,11:21:33,New Zealand,Masters Men,Male,Paraparaumu,11:21:33
+126,Craig Manktelow,224,11:21:38,New Zealand,Veteran Men,Male,Waihi,11:21:38
+127,Bruce Harvey,206,11:22:34,New Zealand,Super Veteran Men,Male,Nelson,11:22:34
+128,Julian Maclaren,177,11:23:11,New Zealand,Masters Men,Male,Nelson,11:23:11
+129,Kelly Chapman,255,11:23:39,New Zealand,Veteran Men,Male,Kaiapoi,11:23:39
+130,Matthew Adams,148,11:23:54,New Zealand,Open Men,Male,Westport,11:23:54
+131,Pete Howard,277,11:24:01,New Zealand,Masters Men,Male,Christchurch,11:24:01
+132,Robert Anderson,154,11:24:12,New Zealand,Masters Men,Male,Spencerville,11:24:12
+133,Conrad Langridge,40,11:24:28,New Zealand,Veteran Men,Male,Auckland,11:24:28
+134,Alexandra Kong,30,11:24:37,Australia,Open Women,Female,Sydney,11:24:37
+135,Brendon Ojala,124,11:25:11,New Zealand,Veteran Men,Male,Wellington,11:25:11
+136,Geoffrey Smith,179,11:26:03,New Zealand,Masters Men,Male,Lincoln,11:26:03
+137,Craig Adams,46,11:26:55,New Zealand,Open Men,Male,Westport,11:26:55
+138,David Moloney,247,11:27:08,Australia,Veteran Men,Male,Oaklands Junction,11:27:08
+139,Henry Dunne,48,11:28:22,New Zealand,Masters Men,Male,Bank Peninsula,11:28:22
+140,Sarah Hennis,198,11:29:12,New Zealand,Open Women,Female,Christchurch,11:29:12
+141,Emily Tyrrell,56,11:29:41,New Zealand,Open Women,Female,Ohoka,11:29:41
+142,Omri Kepes,4,11:29:41,New Zealand,Open Men,Male,Christchurch,11:29:41
+143,Russell Evans,281,11:29:52,Australia,Masters Men,Male,Lane Cove North,11:29:52
+144,Andrew Butler,61,11:30:55,New Zealand,Masters Men,Male,Tauranga,11:30:55
+145,Kieran Read,89,11:30:55,New Zealand,Open Men,Male,Christchurch,11:30:55
+146,Pearse Elton,212,11:31:28,Australia,Veteran Men,Male,Melbourne,11:31:28
+147,Dan Hale,274,11:31:40,New Zealand,Open Men,Male,Christchurch,11:31:40
+148,Ashley Boardman,242,11:32:20,New Zealand,Open Women,Female,Wairoa,11:32:20
+149,Sam Edens,22,11:33:09,New Zealand,Open Men,Male,Richmond,11:33:09
+150,Matt Watts,168,11:34:23,New Zealand,Masters Men,Male,Westport,11:34:23
+151,Billie Marshall,122,11:36:50,New Zealand,Veteran Women,Female,Wellington,11:36:50
+152,Naomi Louisa,28,11:37:26,New Zealand,Open Women,Female,Waiatarua,11:37:26
+153,Tracey Colligan,246,11:39:59,New Zealand,Open Women,Female,Westport,11:39:59
+154,Ian Dawson,166,11:41:52,Australia,Veteran Men,Male,Canberra,11:41:52
+155,Wayne Campbell,207,11:43:59,New Zealand,Super Veteran Men,Male,Christchurch,11:43:59
+156,Dorte Kirk,77,11:45:08,Australia,Super Veteran Women,Female,Taringa,11:45:08
+157,Michelle Jospe,35,11:46:04,New Zealand,Masters Women,Female,Queenstown,11:46:04
+158,Peter Childs,203,11:46:06,Australia,Masters Men,Male,Belair,11:46:06
+159,Jenna Powell,232,11:47:21,New Zealand,Open Women,Female,Waihi,11:47:21
+160,Jennifer Hancock,50,11:47:39,New Zealand,Open Women,Female,Hamilton,11:47:39
+161,Leanne Haussmann,204,11:47:39,New Zealand,Masters Women,Female,Westport,11:47:39
+162,Daniel Millar,262,11:50:11,New Zealand,Veteran Men,Male,Christchurch,11:50:11
+163,Ziad Rahman,127,11:50:51,New Zealand,Open Men,Male,Auckland,11:50:51
+164,Gaylene Saywell,134,11:51:08,New Zealand,Masters Women,Female,Geraldine,11:51:08
+165,Pete Smith,85,11:51:39,Australia,Veteran Men,Male,Tallai,11:51:39
+166,Scott Forster,135,11:54:42,New Zealand,Masters Men,Male,Christchurch,11:54:42
+167,Toby Nielsen,275,11:55:42,New Zealand,Super Veteran Men,Male,Christchurch,11:55:42
+168,Heidi Salter,202,11:56:10,Australia,Veteran Women,Female,Magill,11:56:10
+169,Kimberley Mccone,149,11:56:44,Australia,Masters Women,Female,Sydney,11:56:44
+170,Rebecca Bryant,66,11:56:44,New Zealand,Open Women,Female,Auckland,11:56:44
+171,Pete Marshall,184,12:02:33,New Zealand,Veteran Men,Male,Nelson,12:02:33
+172,Andrew Clinton,256,12:05:32,New Zealand,Open Men,Male,Nelson,12:05:32
+173,Birte Kleinloog,121,12:06:03,New Zealand,Masters Women,Female,Nelson,12:06:03
+174,Amanda Gibson,112,12:09:04,New Zealand,Masters Women,Female,Nelson,12:09:04
+175,James Dempster,182,12:09:19,New Zealand,Masters Men,Male,Waikouaiti,12:09:19
+176,Dave Jeffrey,100,12:10:50,New Zealand,Masters Men,Male,Christchurch,12:10:50
+177,Megan Hinton,39,12:11:47,New Zealand,Masters Women,Female,Rolleston,12:11:47
+178,Vanessa Pratt,83,12:11:49,New Zealand,Veteran Women,Female,Auckland,12:11:49
+179,Don Sutherland,200,12:13:39,Australia,Veteran Men,Male,Brisbane,12:13:39
+180,Melinda Rashleigh,55,12:13:41,Australia,Masters Women,Female,Dalby,12:13:41
+181,Vicki Wade-Fleming,193,12:14:24,New Zealand,Veteran Women,Female,Cambridge,12:14:24
+182,Ben Jury,145,12:15:26,New Zealand,Open Men,Male,Auckland,12:15:26
+183,Nicola Ayson,244,12:15:33,New Zealand,Veteran Women,Female,Kapiti,12:15:33
+184,John Hind,31,12:15:57,New Zealand,Veteran Men,Male,Taupo,12:15:57
+185,Grant Coles,218,12:16:01,New Zealand,Masters Men,Male,Blenheim,12:16:01
+186,Joanne Hollis,32,12:16:09,New Zealand,Masters Women,Female,Auckland,12:16:09
+187,Alisha Lewis,180,12:18:19,New Zealand,Open Women,Female,Nelson,12:18:19
+188,Christina Grove,217,12:19:19,New Zealand,Open Women,Female,Christchurch,12:19:19
+189,Paulette Birchfield,5,12:20:05,New Zealand,Veteran Women,Female,Greymouth,12:20:05
+190,Brad Austin,259,12:21:22,New Zealand,Open Men,Male,Christchurch,12:21:22
+191,Ben Ashton,79,12:23:24,Australia,Masters Men,Male,Gosford,12:23:24
+192,Jana Dobosova,69,12:23:57,New Zealand,Veteran Women,Female,Christchurch,12:23:57
+193,Antony Ranger,45,12:25:19,New Zealand,Veteran Men,Male,Auckland,12:25:19
+194,Paul Cannell,258,12:26:52,New Zealand,Open Men,Male,Granity,12:26:52
+195,Melanie Patterson,293,12:29:25,New Zealand,Veteran Women,Female,Christchurch,12:29:25
+196,Shannon Gyles,208,12:30:48,Australia,Open Women,Female,Aldinga Beach,12:30:48
+197,Kirstin Brown,21,12:31:30,New Zealand,Masters Women,Female,Lyttelton,12:31:30
+198,Jeremy Marks,15,12:31:44,New Zealand,Masters Men,Male,Christchurch,12:31:44
+199,Tim Saywell,298,12:31:56,New Zealand,Masters Men,Male,Geraldine,12:31:56
+200,Simon Mills,86,12:33:33,New Zealand,Masters Men,Male,Auckland,12:33:33
+201,Nina Hayman,82,12:35:50,New Zealand,Masters Women,Female,Auckland,12:35:50
+202,Tim Rhodes,210,12:37:31,New Zealand,Masters Men,Male,Gisborne,12:37:31
+203,Bryan Wild,223,12:39:26,New Zealand,Super Veteran Men,Male,Waihi,12:39:26
+204,Olivia Latter,211,12:40:43,Australia,Open Women,Female,Brisbane,12:40:43
+205,Gordon Ricketts,131,12:40:46,New Zealand,Super Veteran Men,Male,Westport,12:40:46
+206,Aaron Baxter,133,12:43:10,Australia,Masters Men,Male,Unley,12:43:10
+207,Adam Blackie,72,12:43:35,New Zealand,Masters Men,Male,Auckland,12:43:35
+208,Josh Blackie,23,12:43:35,New Zealand,Masters Men,Male,Auckland,12:43:35
+209,Katy Anderson,226,12:46:20,Australia,Masters Women,Female,Bondi Beach,12:46:20
+210,Bruce Dailey,227,12:46:21,Australia,Veteran Men,Male,Bondi Beach,12:46:21
+211,Stephen Fisher,151,12:48:49,New Zealand,Veteran Men,Male,Christchurch,12:48:49
+212,Dave Willis,93,12:48:49,New Zealand,Veteran Men,Male,Christchurch,12:48:49
+213,Sian Leef,75,12:49:48,New Zealand,Open Women,Female,Brightwater,12:49:48
+214,Josh Reynolds,169,12:50:57,New Zealand,Masters Men,Male,Westport,12:50:57
+215,Johno Oconnor,245,12:52:44,New Zealand,Super Veteran Men,Male,Westport,12:52:44
+216,Rachel Blackburn,235,12:53:55,New Zealand,Open Women,Female,Wellington,12:53:55
+217,Grant Smith,164,12:54:15,New Zealand,Masters Men,Male,Westport,12:54:15
+218,Richard Salmond,54,12:54:39,Australia,Veteran Men,Male,Central Coast,12:54:39
+219,David Hayman,132,12:57:42,New Zealand,Veteran Men,Male,Auckland,12:57:42
+220,William Graf,254,12:58:49,New Zealand,Veteran Men,Male,Auckland,12:58:49
+221,Peter Begley,107,13:00:24,Australia,Masters Men,Male,Gold Coast,13:00:24
+222,Steve Burdett,68,13:02:09,Australia,Masters Men,Male,Thebarton,13:02:09
+223,Lisa Chaplow,42,13:02:25,New Zealand,Masters Women,Female,Wanganui,13:02:25
+224,Lynn Peacock,280,13:05:02,New Zealand,Masters Women,Female,Maitai,13:05:02
+225,Sarah Dempster,183,13:06:34,New Zealand,Masters Women,Female,Flag Swamp,13:06:34
+226,Tatsuru Ito,261,13:09:10,New Zealand,Super Veteran Men,Male,Auckland,13:09:10
+227,Brett Anderson,111,13:10:24,New Zealand,Super Veteran Men,Male,Christchurch,13:10:24
+228,Wayne Allan,95,13:12:50,New Zealand,Veteran Men,Male,Hamilton,13:12:50
+229,Emily Wiechern,272,13:15:55,New Zealand,Masters Women,Female,Westport,13:15:55
+230,Fabiano Petroni,12,13:17:19,New Zealand,Masters Men,Male,Wellington,13:17:19
+231,Ania Morawiec,138,13:19:15,New Zealand,Masters Women,Female,Christchurch,13:19:15
+232,Jim Mcilraith,3,13:21:43,New Zealand,Veteran Men,Male,Westport,13:21:43
+233,Alan Aitchison,8,13:27:35,New Zealand,Veteran Men,Male,Christchurch,13:27:35
+234,Matthew Leach,47,13:32:52,New Zealand,Masters Men,Male,Auckland,13:32:52
+235,Michael Tagell,201,13:35:21,Australia,Super Veteran Men,Male,Glandore,13:35:21
+236,Jennifer Ritossa,196,13:38:32,Australia,Veteran Women,Female,Adelaide,13:38:32
+237,Todd Schofield,144,13:39:00,New Zealand,Super Veteran Men,Male,Auckland,13:39:00
+238,Liam Grant,260,13:39:36,New Zealand,Open Men,Male,Invercargill,13:39:36
+239,Brett Evans,74,13:40:03,New Zealand,Veteran Men,Male,Auckland,13:40:03
+240,Henry Martin,167,13:40:06,New Zealand,Masters Men,Male,Martinborough,13:40:06
+241,Sarah Spence,253,13:40:06,Netherlands,Masters Women,Female,Leiden,13:40:06
+242,Tam Duong,63,13:41:19,Australia,Masters Men,Male,Glenelg,13:41:19
+243,Ben Hyde,130,13:42:01,New Zealand,Open Men,Male,westport,13:42:01
+244,Claire Sims,36,13:42:42,Australia,Open Women,Female,Netherby,13:42:42
+245,Annemieke Lewis,174,13:44:38,New Zealand,Veteran Women,Female,Richmond,13:44:38
+246,Brodie Mclean,190,13:52:29,New Zealand,Masters Men,Male,Carters Beach,13:52:29
+247,Chris Mussell,225,13:55:28,New Zealand,Veteran Men,Male,Christchurch,13:55:28
+248,Robert Pearce,213,13:57:17,New Zealand,Masters Men,Male,pinehaven,13:57:17
+249,Veronika Sander,25,13:57:37,New Zealand,Masters Women,Female,Auckland,13:57:37
+250,Jacob Miller,263,13:59:46,New Zealand,Open Men,Male,Arthurs Point,13:59:46
+251,Sheree Lavender,142,14:06:30,New Zealand,Masters Women,Female,Nelson,14:06:30
+252,Alastair Brown,268,14:16:25,New Zealand,Veteran Men,Male,Christchurch,14:16:25
+253,Leah Watson,231,14:17:15,New Zealand,Super Veteran Women,Female,Westport,14:17:15
+254,Richard Harley,171,14:32:43,New Zealand,Masters Men,Male,Woodbury,14:32:43
+255,Leah Begley,117,14:36:26,Australia,Masters Women,Female,Currumbin Waters,14:36:26
+256,Bo Morley,160,14:36:27,Australia,Veteran Women,Female,Innisplain,14:36:27
+257,Matt Rainbow,157,14:36:29,Australia,Masters Men,Male,Adelaide,14:36:29
+258,Sarah Mather,59,14:39:14,New Zealand,Masters Women,Female,Nelson,14:39:14
+259,Greg Driver,221,14:52:22,New Zealand,Masters Men,Male,Rolleston,14:52:22
+260,Elizabeth Sharrad,53,14:55:59,Australia,Masters Women,Female,blackwood,14:55:59
+261,Jacob Lucas,297,15:00:47,New Zealand,Open Men,Male,Christchurch,15:00:47
+262,Sophie Richardson,296,15:00:48,New Zealand,Open Women,Female,Christchurch,15:00:48
+263,Troy Burns,287,15:06:31,Australia,Masters Men,Male,Carss Park,15:06:31
+264,Justin Powell,165,15:09:28,New Zealand,Veteran Men,Male,Brooklyn,15:09:28
+265,Natasha Knight,96,15:09:55,New Zealand,Open Women,Female,Nelson,15:09:55
+266,Jessie Reid,143,15:15:50,New Zealand,Open Women,Female,Runanga,15:15:50
+267,Jenna Williams,282,15:19:04,New Zealand,Open Women,Female,Arnold Valley,15:19:04
+268,Lucille Chapuis,238,15:25:13,New Zealand,Masters Women,Female,Leigh,15:25:13
+269,Joey Keen,78,15:57:38,New Zealand,Masters Women,Female,Westport,15:57:38
+270,Jo Demmler,73,16:09:46,Australia,Masters Women,Female,Belair,16:09:46
+271,Rachael Scowen,137,16:19:04,New Zealand,Veteran Women,Female,Nelson,16:19:04

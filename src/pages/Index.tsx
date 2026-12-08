@@ -5,6 +5,7 @@ import { recordsMen } from '@/data/logsData';
 import { upcoming } from '@/data/logsData';
 import { SITE_STATS } from '@/data/siteStats';
 import { RECENTLY_ADDED } from '@/data/recentlyAdded';
+import { fmtTime } from '@/lib/formatTime';
 
 const EXAMPLES = [
   { label: 'Daniel Balchin', href: '/athletes/daniel-balchin' },
@@ -168,7 +169,7 @@ export default function Index() {
           <div className="lp-hero-eyebrow">The New Zealand Running Archive</div>
           <h1 className="lp-hero-title">
             Every result. Every runner.<br />
-            <em>New Zealand Running: <span style={{ color: 'var(--accent)' }}>Archived</span></em>
+            <em>New Zealand <span className="lp-hero-run">Running:</span> <span style={{ color: 'var(--accent)' }}>Archived</span></em>
           </h1>
           <p className="lp-hero-sub">
             Results, records, athlete histories, and course progression from across New Zealand road, trail, and ultra running.
@@ -270,7 +271,7 @@ export default function Index() {
               </div>
               <h3>
                 The current Auckland Marathon men's mark.{' '}
-                <em>{recordsMen.time}.</em>
+                <em>{fmtTime(recordsMen.time)}.</em>
               </h3>
               <p className="lp-cell-lede">
                 {recordsMen.holder} set the standing Auckland Marathon course record in {recordsMen.year},
@@ -279,7 +280,7 @@ export default function Index() {
               </p>
 
               <div className="lp-record-hl">
-                <div className="lp-record-time">{recordsMen.time}</div>
+                <div className="lp-record-time">{fmtTime(recordsMen.time)}</div>
                 <div className="lp-record-meta">
                   Men · 42.2 km<br />
                   Set {recordsMen.year}<br />
@@ -291,7 +292,7 @@ export default function Index() {
                 {prog.map((p, i) => (
                   <div key={i} className={`lp-mprog-step${p.current ? ' current' : ''}`}>
                     <div className="lp-mprog-yr">{p.y}</div>
-                    <div className="lp-mprog-tt">{p.t}</div>
+                    <div className="lp-mprog-tt">{fmtTime(p.t)}</div>
                     <div className="lp-mprog-nm">{p.name}</div>
                   </div>
                 ))}
@@ -354,7 +355,7 @@ export default function Index() {
             <h2 className="lp-title">Through the archive</h2>
             <div className="lp-line" />
           </div>
-          <p style={{ textAlign: 'center', fontFamily: "'DM Mono', monospace", fontSize: 13, color: 'var(--meta)', margin: '-16px auto 36px', maxWidth: 560 }}>
+          <p style={{ textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--meta)', margin: '-16px auto 36px', maxWidth: 560 }}>
             Curated lists. Updated by hand. Each opens into the underlying results.
           </p>
 

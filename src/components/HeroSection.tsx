@@ -7,7 +7,7 @@ const HeroSection = () => {
   return (
     <section
       className="border-b"
-      style={{ borderColor: "#c8c6be" }}
+      style={{ borderColor: "var(--rule)" }}
     >
       <div className="max-w-6xl mx-auto px-6 py-20 md:py-28">
         <div className="grid md:grid-cols-2 gap-16 items-center">
@@ -15,11 +15,11 @@ const HeroSection = () => {
           <div>
             <div
               style={{
-                fontFamily: '"DM Mono", monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: "10px",
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "#6b6b65",
+                color: "var(--meta)",
                 marginBottom: "24px",
               }}
             >
@@ -28,10 +28,10 @@ const HeroSection = () => {
 
             <h1
               style={{
-                fontFamily: '"DM Serif Display", Georgia, serif',
+                fontFamily: 'var(--font-serif)',
                 fontSize: "clamp(36px, 5vw, 56px)",
                 lineHeight: 1.05,
-                color: "#1a1a18",
+                color: "var(--ink)",
                 marginBottom: "24px",
                 letterSpacing: "-0.01em",
               }}
@@ -41,10 +41,10 @@ const HeroSection = () => {
 
             <p
               style={{
-                fontFamily: '"DM Mono", monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: "14px",
                 lineHeight: 1.7,
-                color: "#6b6b65",
+                color: "var(--meta)",
                 marginBottom: "32px",
                 maxWidth: "440px",
               }}
@@ -60,11 +60,11 @@ const HeroSection = () => {
                 <button
                   key={tag}
                   style={{
-                    fontFamily: '"DM Mono", monospace',
+                    fontFamily: 'var(--font-mono)',
                     fontSize: "11px",
                     letterSpacing: "0.08em",
-                    color: "#6b6b65",
-                    border: "0.5px solid #c8c6be",
+                    color: "var(--meta)",
+                    border: "0.5px solid var(--rule)",
                     borderRadius: "4px",
                     padding: "5px 10px",
                     background: "transparent",
@@ -72,12 +72,12 @@ const HeroSection = () => {
                     transition: "border-color 0.15s, color 0.15s",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = "#1a1a18";
-                    (e.currentTarget as HTMLElement).style.color = "#1a1a18";
+                    (e.currentTarget as HTMLElement).style.borderColor = "var(--ink)";
+                    (e.currentTarget as HTMLElement).style.color = "var(--ink)";
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = "#c8c6be";
-                    (e.currentTarget as HTMLElement).style.color = "#6b6b65";
+                    (e.currentTarget as HTMLElement).style.borderColor = "var(--rule)";
+                    (e.currentTarget as HTMLElement).style.color = "var(--meta)";
                   }}
                 >
                   {tag}
@@ -89,12 +89,12 @@ const HeroSection = () => {
               <Link
                 to="/races"
                 style={{
-                  fontFamily: '"DM Mono", monospace',
+                  fontFamily: 'var(--font-mono)',
                   fontSize: "11px",
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
-                  color: "#f5f4f0",
-                  backgroundColor: "#1a1a18",
+                  color: "var(--bg)",
+                  backgroundColor: "var(--ink)",
                   padding: "10px 20px",
                   textDecoration: "none",
                   display: "inline-block",
@@ -108,13 +108,13 @@ const HeroSection = () => {
               <Link
                 to="/results"
                 style={{
-                  fontFamily: '"DM Mono", monospace',
+                  fontFamily: 'var(--font-mono)',
                   fontSize: "11px",
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
-                  color: "#6b6b65",
+                  color: "var(--meta)",
                   textDecoration: "none",
-                  borderBottom: "0.5px solid #c8c6be",
+                  borderBottom: "0.5px solid var(--rule)",
                   paddingBottom: "1px",
                 }}
               >

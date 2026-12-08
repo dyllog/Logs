@@ -60,17 +60,17 @@ export default function Athletes() {
 
   return (
     <main>
-      <section style={{ padding: '48px 0 32px', borderBottom: '0.5px solid var(--rule)' }}>
+      <section className="page-head">
         <div className="page">
           <div className="eyebrow mb-16">Archive · NZ competitive running</div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap' }}>
-            <h1 className="serif" style={{ fontSize: 48, lineHeight: 1, margin: 0, letterSpacing: '-0.025em' }}>Athletes</h1>
+          <div className="page-head-row">
+            <h1 className="page-title">Athletes</h1>
             {/* Derived from the canon by computeSiteStats, so it matches the
                 homepage and cannot drift. Not "verified" — the archive records
                 published results, it does not verify them. */}
-            <div className="dimmed" style={{ fontSize: 13, fontStyle: 'italic', fontFamily: "'DM Serif Display', Georgia, serif" }}>
+            <p className="page-lede">
               {SITE_STATS.athleteProfiles.toLocaleString()} profiles with results on record
-            </div>
+            </p>
           </div>
         </div>
       </section>
@@ -122,7 +122,7 @@ export default function Athletes() {
                         <td className="dimmed hide-mobile">{h.races}</td>
                         <td className="dimmed hide-mobile time">{h.span}</td>
                         <td style={{ textAlign: 'right' }}>
-                          <span style={{ color: 'var(--meta)', fontSize: 10.5, letterSpacing: '0.1em', textTransform: 'uppercase', fontFamily: "'DM Mono', monospace" }}>
+                          <span style={{ color: 'var(--meta)', fontSize: 10.5, letterSpacing: '0.1em', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>
                             {h.slug ? 'View →' : 'Searchable'}
                           </span>
                         </td>
@@ -146,10 +146,10 @@ export default function Athletes() {
           )}
 
           {searched && hits.length === 0 && !loading && (
-            <div className="dimmed" style={{ padding: '48px 0', fontSize: 13, fontStyle: 'italic', fontFamily: "'DM Serif Display', Georgia, serif" }}>
+            <p className="empty-note">
               No athletes found for “{search}”. Try a different spelling, or browse by
               letter above.
-            </div>
+            </p>
           )}
         </div>
       </section>

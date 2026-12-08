@@ -3,7 +3,7 @@
 
 import type { YearStat } from './logsDataExt';
 
-export const TAUPO_MAR_YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025] as const;
+export const TAUPO_MAR_YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const taupoMarStats: YearStat[] = [
   { year: 2019, finishers:  173, avg: 15624, avgMen: 15665, avgWomen: 17060, winnerM: 10606, winnerW: 11455, top10M: 11199, top10W: 13017 },
@@ -13,9 +13,10 @@ export const taupoMarStats: YearStat[] = [
   { year: 2023, finishers:  274, avg: 15705, avgMen: 15569, avgWomen: 17883, winnerM:  9364, winnerW: 11000, top10M: 10335, top10W: 11714 },
   { year: 2024, finishers:  383, avg: 15004, avgMen: 15187, avgWomen: 17562, winnerM:  9423, winnerW: 10972, top10M: 10182, top10W: 12431 },
   { year: 2025, finishers:  518, avg: 15043, avgMen: 14664, avgWomen: 17303, winnerM:  9241, winnerW: 10732, top10M:  9878, top10W: 12000 },
+  { year: 2026, finishers:  535, avg: 14677, avgMen: 14748, avgWomen: 17040, winnerM:  8832, winnerW: 11031, top10M:  9680, top10W: 11926 },
 ];
 
-export const TAUPO_HALF_YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025] as const;
+export const TAUPO_HALF_YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const taupoHalfStats: YearStat[] = [
   { year: 2019, finishers:  860, avg:  7375, avgMen:  7099, avgWomen:  8396, winnerM:  4243, winnerW:  4965, top10M:  4526, top10W:  5480 },
@@ -25,9 +26,10 @@ export const taupoHalfStats: YearStat[] = [
   { year: 2023, finishers:  925, avg:  7262, avgMen:  7056, avgWomen:  8345, winnerM:  4487, winnerW:  4875, top10M:  4682, top10W:  5557 },
   { year: 2024, finishers: 1470, avg:  7558, avgMen:  7172, avgWomen:  8349, winnerM:  4003, winnerW:  4892, top10M:  4474, top10W:  5406 },
   { year: 2025, finishers: 1817, avg:  7507, avgMen:  7177, avgWomen:  8317, winnerM:  4022, winnerW:  5274, top10M:  4334, top10W:  5507 },
+  { year: 2026, finishers: 2040, avg:  7501, avgMen:  7332, avgWomen:  8415, winnerM:  4076, winnerW:  4711, top10M:  4428, top10W:  5256 },
 ];
 
-export const TAUPO_10K_YEARS = [2020, 2021, 2022, 2023, 2024, 2025] as const;
+export const TAUPO_10K_YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const taupo10kStats: YearStat[] = [
   { year: 2020, finishers:  186, avg:  3790, avgMen:  3727, avgWomen:  4060, winnerM:  2284, winnerW:  2510, top10M:  2592, top10W:  2907 },
@@ -36,9 +38,10 @@ export const taupo10kStats: YearStat[] = [
   { year: 2023, finishers:  438, avg:  3824, avgMen:  3728, avgWomen:  4157, winnerM:  1889, winnerW:  2245, top10M:  2181, top10W:  2490 },
   { year: 2024, finishers:  935, avg:  4005, avgMen:  3829, avgWomen:  4318, winnerM:  2054, winnerW:  2378, top10M:  2298, top10W:  2635 },
   { year: 2025, finishers: 1177, avg:  4141, avgMen:  3877, avgWomen:  4461, winnerM:  2084, winnerW:  2398, top10M:  2186, top10W:  2733 },
+  { year: 2026, finishers: 1031, avg:  4023, avgMen:  3778, avgWomen:  4387, winnerM:  1990, winnerW:  2498, top10M:  2162, top10W:  2631 },
 ];
 
-export const TAUPO_5K_YEARS = [2020, 2021, 2022, 2023, 2024, 2025] as const;
+export const TAUPO_5K_YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const taupo5kStats: YearStat[] = [
   { year: 2020, finishers:   58, avg:  1861, avgMen:  1855, avgWomen:  1970, winnerM:  1027, winnerW:  1579, top10M:  1465, top10W:  1686 },
@@ -47,4 +50,5 @@ export const taupo5kStats: YearStat[] = [
   { year: 2023, finishers:  202, avg:  2086, avgMen:  2032, avgWomen:  2156, winnerM:   977, winnerW:  1309, top10M:  1198, top10W:  1446 },
   { year: 2024, finishers:  377, avg:  2059, avgMen:  2119, avgWomen:  2331, winnerM:  1028, winnerW:  1191, top10M:  1110, top10W:  1275 },
   { year: 2025, finishers:  422, avg:  1961, avgMen:  1997, avgWomen:  2123, winnerM:  1026, winnerW:  1036, top10M:  1175, top10W:  1247 },
+  { year: 2026, finishers:  426, avg:  1977, avgMen:  1969, avgWomen:  2165, winnerM:  1051, winnerW:  1099, top10M:  1159, top10W:  1272 },
 ];

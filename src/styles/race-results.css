@@ -1,0 +1,94 @@
+/* Results type (1d): IBM Plex Sans for names and categories, IBM Plex Mono for
+   figures, labels and controls. Scoped by .res-block: road and trail race page
+   results, the full-results overlay, and the Records and Results tables. The
+   edition heading stays in DM Serif Display. The leaderboard cards (race page
+   "Through this race", home page) set the same two faces in their own rules
+   (race-page.css .career-hole, index.css .lp-hole). */
+.res-block {
+  --res-sans: 'IBM Plex Sans', Helvetica, Arial, sans-serif;
+  --res-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+.res-block .eyebrow,
+.res-block .pill,
+.res-block .pill-select,
+.res-block .input,
+.res-block .tbl th,
+.res-block .label,
+.res-block .btn-ghost { font-family: var(--res-mono); }
+.res-block .input::placeholder { font-family: var(--res-mono); }
+
+.res-block .tbl td,
+.res-block .res-row { font-family: var(--res-mono); letter-spacing: 0; }
+
+.res-block .res-name {
+  font-family: var(--res-sans);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.res-block .res-sub,
+.res-block .tbl td.res-sub,
+.res-block .res-row .res-sub {
+  font-family: var(--res-sans);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.res-block .res-text {
+  font-family: var(--res-sans);
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.res-block .time { letter-spacing: 0; }
+.res-block .pos { color: var(--meta); font-weight: 400; }
+.res-block .pos.res-podium { color: var(--ink); font-weight: 500; }
+.res-block .num.time { color: var(--ink); }
+
+/* Race day under the edition heading: "Sunday 2 November 2025". */
+.res-block .res-date {
+  font-family: var(--res-mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--meta);
+  margin-top: 8px;
+}
+
+/* Results control bar and compact table — the Auckland results layout. Any
+   container with .res-block gets it: road race pages, trail race pages, the
+   full-results overlay. */
+.res-block .res-bar {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  padding: 14px 0; margin-bottom: 8px;
+  border-top: 0.5px solid var(--ink); border-bottom: 0.5px solid var(--rule);
+}
+.res-block .res-year { display: flex; align-items: center; gap: 6px; }
+.res-block .res-step {
+  width: 30px; height: 30px; border: 0.5px solid var(--rule); background: transparent;
+  color: var(--ink); font-size: 16px; line-height: 1; cursor: pointer; transition: border-color 100ms;
+}
+.res-block .res-step:hover:not(:disabled) { border-color: var(--ink); }
+.res-block .res-step:disabled { opacity: 0.3; cursor: default; }
+.res-block .res-select {
+  appearance: none; border: 0.5px solid var(--rule); background: transparent;
+  font-family: 'DM Mono', monospace; font-size: 13px; color: var(--ink);
+  padding: 6px 28px 6px 12px; height: 30px; cursor: pointer; letter-spacing: 0.04em;
+}
+.res-block .res-select:hover { border-color: var(--ink); }
+.res-block .res-select option { background: var(--bg); color: var(--ink); }
+.res-block .res-search { position: relative; flex: 1 1 220px; max-width: 360px; }
+.res-block .res-search .input { padding-top: 6px; padding-bottom: 6px; font-size: 13px; }
+.res-block .res-full {
+  margin-left: auto; background: none; border: 0; padding: 0 0 2px; cursor: pointer;
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink); border-bottom: 0.5px solid var(--ink);
+}
+.res-block .res-full:hover { color: var(--accent); border-color: var(--accent); }
+.res-block .res-compact td { padding-top: 10px; padding-bottom: 10px; vertical-align: middle; }
+.res-block a.res-name { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+.res-block .res-sub { color: var(--meta); margin-top: 2px; }
+.res-block .res-tcol { width: 110px; }
+.res-block .res-gcol { width: 100px; }
+@media (max-width: 700px) {
+  .res-block .res-full { margin-left: 0; }
+  .res-block .res-gcol { display: none; }
+}

@@ -17,12 +17,18 @@ export default function ElevationChart({ data, annotations }: ElevationChartProp
   const x = (v: number) => padX + (v / xMax) * (W - padX * 2);
   const y = (v: number) => padTop + (1 - (v - yMin) / (yMax - yMin)) * (H - padTop - padBot);
 
+  // Gridlines inside the plotted range only. A fixed 0/50/100 drew the 100 m
+  // line far above the plot on low courses (overflow is visible), where it
+  // landed on whatever sat above the chart.
+  const step = yMax <= 60 ? 20 : yMax <= 150 ? 50 : yMax <= 400 ? 100 : 200;
+  const ticks = Array.from({ length: Math.floor(yMax / step) + 1 }, (_, i) => i * step);
+
   const path = data.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(d[0]).toFixed(1)},${y(d[1]).toFixed(1)}`).join(' ');
   const area = path + ` L${x(xMax).toFixed(1)},${y(0).toFixed(1)} L${x(0).toFixed(1)},${y(0).toFixed(1)} Z`;
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} style={{ display: 'block', overflow: 'visible' }}>
-      {[0, 50, 100].map(v => (
+      {ticks.map(v => (
         <g key={v}>
           <line x1={padX} x2={W - padX} y1={y(v)} y2={y(v)} stroke="currentColor" strokeOpacity="0.08" strokeWidth="0.5" />
           <text x={padX - 8} y={y(v) + 3} textAnchor="end" fontSize="9" fontFamily="DM Mono, monospace" fill="currentColor" fillOpacity="0.5" letterSpacing="0.08em">
