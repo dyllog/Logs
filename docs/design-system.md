@@ -170,3 +170,26 @@ shapes are data markers (chart dots) and the theme switch knob. No shadows.
 | Focus | `:focus-visible` 1px solid `--focus` outline, 2px offset — on every interactive element |
 
 Touch targets are at least 32px tall on mobile; no information relies on hover.
+
+---
+
+## 4. Page patterns
+
+### Calculator — mobile (≤ 700px)
+
+`src/components/CalculatorMobile.tsx`, styles under `.cm-*` in `index.css`.
+A pure view: all values come from `pages/Calculator.tsx`, and the pure
+helpers live in `src/lib/paceCalc.ts`, so desktop and mobile cannot disagree.
+
+- **Input card**: one hairline card with a `--bg-alt` header bar (ink rule
+  beneath), a six-way square segmented control for distance, and large
+  serif figure inputs (46px time, 30px pace) on underline fields.
+- **Number-pad entry**: digits only; colons are placed from the right
+  (`33000` → `3:30:00`). Tapping a figure selects it.
+- **Semantic marks**: a 14×2px terracotta rule marks the field that drives
+  the calculation (selected state) and "Beats Auckland CR" (record); a sage
+  rule/square marks the approximate placing and the given distance
+  (supporting / comparison).
+- **Results**: tabs (Splits / Equivalents), active tab = ink label with a 2px
+  terracotta underline; km/mi uses the standard square `.pill`.
+- Every control is a 44px touch target; no rounded chips.
