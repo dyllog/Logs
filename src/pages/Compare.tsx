@@ -11,45 +11,21 @@ import {
   loadHbHalf, getCachedHbHalf,
   loadQt, getCachedQt,
   loadQtHalf, getCachedQtHalf,
-  loadWaterfrontHalf, getCachedWaterfrontHalf,
-  loadWaterfront10k, getCachedWaterfront10k,
-  loadDevHalf, getCachedDevHalf,
-  loadDev10k, getCachedDev10k,
-  loadCoastHalf, getCachedCoastHalf,
-  loadOmahaHalf, getCachedOmahaHalf,
-  loadOmaha10k, getCachedOmaha10k,
-  loadMaraetaiHalf, getCachedMaraetaiHalf,
-  loadMaraetai10k, getCachedMaraetai10k,
-  loadKerikeriHalf, getCachedKerikeriHalf,
-  loadWellingtonMar, getCachedWellingtonMar,
-  loadWellingtonHalf, getCachedWellingtonHalf,
-  loadOnehungaHalf, getCachedOnehungaHalf,
-  loadOnehunga10k, getCachedOnehunga10k,
-  loadOrewaHalf, getCachedOrewaHalf,
-  loadOrewa10k, getCachedOrewa10k,
-  loadTamakiHalf, getCachedTamakiHalf,
-  loadTamaki10k, getCachedTamaki10k,
-  loadMtmHalf, getCachedMtmHalf,
-  loadMtm10k, getCachedMtm10k,
   type ResultRow,
 } from '@/data/logsDataExt';
 import { CHC_YEARS } from '@/data/chcData';
 import { HB_YEARS } from '@/data/hbData';
 import { QT_YEARS } from '@/data/qtData';
-import { WF_YEARS } from '@/data/waterfrontData';
-import { COAST_YEARS } from '@/data/coatesvilleData';
-import { DEV_HALF_YEARS, DEV_10K_YEARS } from '@/data/devonportData';
-import { KERIKERI_YEARS } from '@/data/kerikeriData';
-import { MARAETAI_HALF_YEARS, MARAETAI_10K_YEARS } from '@/data/maraetaiData';
-import { MTM_HALF_YEARS, MTM_10K_YEARS } from '@/data/mtmData';
-import { OMAHA_HALF_YEARS, OMAHA_10K_YEARS } from '@/data/omahaData';
-import { ONEHUNGA_HALF_YEARS, ONEHUNGA_10K_YEARS } from '@/data/onehungaData';
-import { OREWA_HALF_YEARS, OREWA_10K_YEARS } from '@/data/orewaData';
-import { TAMAKI_HALF_YEARS, TAMAKI_10K_YEARS } from '@/data/tamakiData';
-import { WELLINGTON_MAR_YEARS, WELLINGTON_HALF_YEARS } from '@/data/wellingtonData';
 import { AthleteNameDropdown } from '@/components/InlineSearch';
 import { useSharedNames } from '@/lib/sharedNames';
-import { getAthleteSlug, preloadAthleteIndex } from '@/data/athleteProfiles';
+import { resolveAthleteSlug } from '@/data/athleteProfiles';
+import type { CanonProfile } from '@/lib/athleteProfileModel';
+import {
+  loadCanonProfile, loadFieldEvents, shareFaster, compareStats, careerBests,
+  progression, meetings, DIST_KM, LARGE_FIELD,
+  type CompareStats, type FieldEvent, type Meeting,
+} from '@/lib/compareModel';
+import { fmtTime, fmtSec as fmtSecBase } from '@/lib/formatTime';
 
 // ── Helpers ──────────────────────────────────────────────
 
@@ -66,13 +42,17 @@ function parseTimeInput(s: string): number | null {
 }
 
 function fmtSec(sec: number | null | undefined): string {
-  if (sec == null || !isFinite(sec)) return '—';
-  sec = Math.round(sec);
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = sec % 60;
-  if (h) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-  return `${m}:${String(s).padStart(2, '0')}`;
+  return sec == null || !isFinite(sec) ? '—' : fmtSecBase(sec);
+}
+
+/** Field share: extra decimals near the top, where front-runners differ by hundredths. */
+function fmtShare(v: number): string {
+  return `${v.toFixed(v >= 99 ? 2 : 1)}%`;
+}
+/** A gap in field-share points, signed; finer when the gap is small. */
+function fmtPts(v: number): string {
+  const a = Math.abs(v);
+  return `${v >= 0 ? '+' : '−'}${a.toFixed(a < 1 ? 2 : 1)} pts`;
 }
 
 function ordSuffix(n: number): string {
@@ -89,9 +69,6 @@ function fmtKm(km: number): string {
   return `${km} km`;
 }
 
-function nameToSlug(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
 function slugToQuery(slug: string): string {
   return slug.replace(/-/g, ' ');
 }
@@ -142,47 +119,57 @@ function getRaceConfig(venue: Venue, distId: DistId) {
 // ROAD ONLY — standing decision: trail results never enter Compare's selectable
 // pool. Trail races (trailEventConfig.ts) render as results-in-context on race
 // and athlete pages; do not add trail families here when new data lands.
-const ALL_RACES = [
-  { name: 'Auckland Marathon',            km: 42.195,  years: [...YEARS],                getYear: (y: number) => getCachedResults(y, '42.2 km') },
-  { name: 'Auckland Half Marathon',       km: 21.0975, years: [...YEARS],                getYear: (y: number) => getCachedResults(y, '21.1 km') },
-  { name: 'Christchurch Marathon',        km: 42.195,  years: [...CHC_YEARS],            getYear: getCachedChc },
-  { name: 'Christchurch Half Marathon',   km: 21.0975, years: [...CHC_YEARS],            getYear: getCachedChcHalf },
-  { name: 'Rotorua Marathon',             km: 42.195,  years: [...ROTORUA_YEARS],        getYear: getCachedRotorua },
-  { name: 'Rotorua Half Marathon',        km: 21.0975, years: [...ROTORUA_YEARS],        getYear: getCachedRotoruaHalf },
-  { name: "Hawke's Bay Marathon",         km: 42.195,  years: [...HB_YEARS],             getYear: getCachedHb },
-  { name: "Hawke's Bay Half Marathon",    km: 21.0975, years: [...HB_YEARS],             getYear: getCachedHbHalf },
-  { name: 'Queenstown Marathon',          km: 42.195,  years: [...QT_YEARS],             getYear: getCachedQt },
-  { name: 'Queenstown Half Marathon',     km: 21.0975, years: [...QT_YEARS],             getYear: getCachedQtHalf },
-  { name: 'Wellington Marathon',          km: 42.195,  years: [...WELLINGTON_MAR_YEARS], getYear: getCachedWellingtonMar },
-  { name: 'Wellington Half Marathon',     km: 21.0975, years: [...WELLINGTON_HALF_YEARS], getYear: getCachedWellingtonHalf },
-  { name: 'Waterfront Half Marathon',     km: 21.0975, years: [...WF_YEARS],             getYear: getCachedWaterfrontHalf },
-  { name: 'Waterfront 10K',              km: 10,      years: [...WF_YEARS],             getYear: getCachedWaterfront10k },
-  { name: 'Coatesville Half Marathon',    km: 21.0975, years: [...COAST_YEARS],          getYear: getCachedCoastHalf },
-  { name: 'Devonport Half Marathon',      km: 21.0975, years: [...DEV_HALF_YEARS],       getYear: getCachedDevHalf },
-  { name: 'Devonport 10K',               km: 10,      years: [...DEV_10K_YEARS],        getYear: getCachedDev10k },
-  { name: 'Kerikeri Half Marathon',       km: 21.0975, years: [...KERIKERI_YEARS],       getYear: getCachedKerikeriHalf },
-  { name: 'Maraetai Half Marathon',       km: 21.0975, years: [...MARAETAI_HALF_YEARS],  getYear: getCachedMaraetaiHalf },
-  { name: 'Maraetai 10K',                km: 10,      years: [...MARAETAI_10K_YEARS],   getYear: getCachedMaraetai10k },
-  { name: 'Mt Maunganui Half Marathon',   km: 21.0975, years: [...MTM_HALF_YEARS],       getYear: getCachedMtmHalf },
-  { name: 'Mt Maunganui 10K',            km: 10,      years: [...MTM_10K_YEARS],        getYear: getCachedMtm10k },
-  { name: 'Omaha Half Marathon',          km: 21.0975, years: [...OMAHA_HALF_YEARS],     getYear: getCachedOmahaHalf },
-  { name: 'Omaha 10K',                   km: 10,      years: [...OMAHA_10K_YEARS],      getYear: getCachedOmaha10k },
-  { name: 'Onehunga Half Marathon',       km: 21.0975, years: [...ONEHUNGA_HALF_YEARS],  getYear: getCachedOnehungaHalf },
-  { name: 'Onehunga 10K',                km: 10,      years: [...ONEHUNGA_10K_YEARS],   getYear: getCachedOnehunga10k },
-  { name: 'Orewa Half Marathon',          km: 21.0975, years: [...OREWA_HALF_YEARS],     getYear: getCachedOrewaHalf },
-  { name: 'Orewa 10K',                   km: 10,      years: [...OREWA_10K_YEARS],      getYear: getCachedOrewa10k },
-  { name: 'Tamaki Half Marathon',         km: 21.0975, years: [...TAMAKI_HALF_YEARS],    getYear: getCachedTamakiHalf },
-  { name: 'Tamaki 10K',                  km: 10,      years: [...TAMAKI_10K_YEARS],     getYear: getCachedTamaki10k },
-];
 
 // ── Shared types ─────────────────────────────────────────
 
-interface Placement { pos: number; total: number; beat: number; behind: number; pct: number; }
+interface Placement { pos: number; total: number; beat: number; behind: number; ties?: number; pct: number; }
 interface FieldStats { rows: ResultRow[]; winner: number; median: number; last: number; }
 interface YearStripItem { year: number; cancelled?: boolean; percentile?: number; beat?: number; behind?: number; finishers?: number; medianSec?: number; loading?: boolean; }
 interface BestRace { year: number; raceName: string; equivSec: number; pos: number; total: number; pct: number; }
 interface H2HRow { name: string; time: string; pos: number; cat: string; sec: number; foundRace?: string; foundYear?: number; }
-interface SharedRace { year: number; label: string; aSec: number; bSec: number; aWon: boolean; dist: string; }
+type SharedRace = Meeting;
+
+// ── Athlete selection (canonical profiles) ───────────────
+
+type SelStatus = 'idle' | 'loading' | 'ready' | 'notfound' | 'shared';
+
+/**
+ * Resolves one side's selection to its canonical profile. `value` is a profile
+ * slug (URL params, dropdown picks) or a name (popular chips, old links);
+ * a slug that matches no profile falls back to resolving it as a name.
+ */
+function useCanonSelection(value: string, shared: Set<string>) {
+  const [state, setState] = useState<{ profile: CanonProfile | null; status: SelStatus }>(
+    { profile: null, status: value ? 'loading' : 'idle' });
+  useEffect(() => {
+    if (!value) { setState({ profile: null, status: 'idle' }); return; }
+    let live = true;
+    setState({ profile: null, status: 'loading' });
+    (async () => {
+      const looksLikeSlug = /^[a-z0-9-]+$/.test(value);
+      let p = looksLikeSlug ? await loadCanonProfile(value) : null;
+      if (!p) {
+        const slug = await resolveAthleteSlug(looksLikeSlug ? slugToQuery(value) : value);
+        if (slug) p = await loadCanonProfile(slug);
+      }
+      if (!live) return;
+      if (!p) setState({ profile: null, status: 'notfound' });
+      else if (p.knownMultiPerson || shared.has(p.slug)) setState({ profile: null, status: 'shared' });
+      else setState({ profile: p, status: 'ready' });
+    })();
+    return () => { live = false; };
+  }, [value, shared]);
+  return state;
+}
+
+/** The card's headline row: the athlete's most recent road finish. */
+function rowOf(p: CanonProfile | null): H2HRow | null {
+  if (!p) return null;
+  const road = p.results.filter(r => !r.trail && r.sec > 0);
+  const r = (road.length ? road : p.results).slice().sort((x, y) => x.year - y.year).pop();
+  if (!r) return null;
+  return { name: p.name, time: r.time, pos: r.pos, cat: r.cat, sec: r.sec, foundRace: r.race, foundYear: r.year };
+}
 
 // ── Race-time canvas sub-components ──────────────────────
 
@@ -239,13 +226,13 @@ function RaceTimeCanvas({
       </div>
 
       {sec == null && interpretation.kind === 'empty' && (
-        <div style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontStyle: 'italic', color: 'var(--meta)', fontSize: 16, lineHeight: 1.6 }}>
+        <div style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--meta)', fontSize: 16, lineHeight: 1.6 }}>
           Enter a finish time, athlete name, or bib number in the left panel to compare.
         </div>
       )}
 
       {sec == null && interpretation.kind === 'unknown' && (
-        <div style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontStyle: 'italic', color: 'var(--meta)', fontSize: 16, lineHeight: 1.6 }}>
+        <div style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--meta)', fontSize: 16, lineHeight: 1.6 }}>
           Couldn't read "{(interpretation as { kind: string; text: string }).text}" — try a time like 3:15:00, a name, or a bib.
         </div>
       )}
@@ -329,9 +316,9 @@ function RaceTimeCanvas({
             </div>
           </div>
           {best && (
-            <div style={{ marginTop: 16, fontSize: 13, fontFamily: "'DM Serif Display', Georgia, serif", fontStyle: 'italic', color: 'var(--meta)' }}>
+            <div style={{ marginTop: 16, fontSize: 13, fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--meta)' }}>
               Best placement:{' '}
-              <span style={{ color: 'var(--aA)', fontStyle: 'normal', fontFamily: "'DM Mono', monospace", fontSize: 12, letterSpacing: '0.04em' }}>
+              <span style={{ color: 'var(--aA)', fontStyle: 'normal', fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.04em' }}>
                 {best.year} · {ordSuffix(best.behind + 1)} overall
               </span>
             </div>
@@ -344,12 +331,12 @@ function RaceTimeCanvas({
           <div className="cmp-sect-head">
             <div className="cmp-sect-num">No. 02</div>
             <h2>Best race for your time</h2>
-            <div className="cmp-sect-note">Highest-percentile finish across all events · Riegel-equivalent</div>
+            <div className="cmp-sect-note">Highest-percentile finish · every event at this distance, fields of 100+</div>
           </div>
           <div className="cmp-card cmp-card-dark">
-            <div className="label mb-8" style={{ color: 'var(--on-dark-meta)' }}>All events · all years</div>
+            <div className="label mb-8" style={{ color: 'var(--on-dark-meta)' }}>Same distance · all years</div>
             <div className="serif" style={{ fontSize: 36, lineHeight: 1.1, letterSpacing: '-0.02em', marginTop: 4 }}>{bestRace.raceName} {bestRace.year}</div>
-            <div style={{ fontSize: 13, lineHeight: 1.6, marginTop: 12, color: 'var(--on-dark-meta)', fontFamily: "'DM Serif Display', Georgia, serif", fontStyle: 'italic' }}>
+            <div style={{ fontSize: 13, lineHeight: 1.6, marginTop: 12, color: 'var(--on-dark-meta)', fontFamily: 'var(--font-serif)', fontStyle: 'italic' }}>
               {fmtSec(sec)}{Math.abs(bestRace.equivSec - sec) > 2 ? ` (${fmtSec(bestRace.equivSec)} equivalent)` : ''} would have placed highest here.
             </div>
             <div style={{ marginTop: 28, paddingTop: 24, borderTop: '0.5px solid var(--on-dark-rule)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
@@ -373,24 +360,26 @@ function RaceTimeCanvas({
 
 // ── Athletes canvas sub-components ───────────────────────
 
-function AthleteCard({ side, row, careerBests, raceName, year,
+function AthleteCard({ side, row, stats, careerBests, raceName, year,
   searchQuery, setSearchQuery, onSelectAthlete, onClearAthlete,
-  dropOpen, setDropOpen, searchRef, loadingFromUrl, notFound,
+  dropOpen, setDropOpen, searchRef, loadingFromUrl, notice,
 }: {
   side: 'a' | 'b';
   row: H2HRow | null;
+  stats: CompareStats | null;
   careerBests: { km: number; sec: number; leadA: boolean }[];
   raceName: string;
   year: number;
   searchQuery: string;
   setSearchQuery: (v: string) => void;
-  onSelectAthlete: (name: string) => void;
+  onSelectAthlete: (name: string, slug?: string) => void;
   onClearAthlete: () => void;
   dropOpen: boolean;
   setDropOpen: (v: boolean) => void;
   searchRef: React.RefObject<HTMLDivElement>;
   loadingFromUrl?: boolean;
-  notFound?: boolean;
+  /** Why the last selection did not resolve (not found, or a shared name). */
+  notice?: string;
 }) {
   const num = side === 'a' ? '01' : '02';
   const firstName = row ? row.name.split(' ')[0] : '';
@@ -401,7 +390,7 @@ function AthleteCard({ side, row, careerBests, raceName, year,
       return (
         <div className={`ath-card ${side}`}>
           <div className="ath-badge"><span className="no">{num}</span></div>
-          <div className="ath-url-state">{notFound ? 'Athlete not found' : 'Searching…'}</div>
+          <div className="ath-url-state">Searching…</div>
         </div>
       );
     }
@@ -409,6 +398,7 @@ function AthleteCard({ side, row, careerBests, raceName, year,
       <div className={`ath-card ${side}`}>
         <div className="ath-badge"><span className="no">{num}</span></div>
         <h2 className="ath-card-title">{side === 'a' ? 'Athlete A' : 'Athlete B'}</h2>
+        {notice && <div className="ath-url-state">{notice}</div>}
         <div ref={searchRef} style={{ position: 'relative' }}>
           <div className="ath-card-search">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ flex: '0 0 auto', color: 'var(--meta)' }}>
@@ -429,7 +419,7 @@ function AthleteCard({ side, row, careerBests, raceName, year,
           {dropOpen && (
             <AthleteNameDropdown
               query={searchQuery}
-              onSelect={name => { onSelectAthlete(name); setDropOpen(false); }}
+              onSelect={(name, slug) => { onSelectAthlete(name, slug); setDropOpen(false); }}
               onClose={() => setDropOpen(false)}
             />
           )}
@@ -458,8 +448,15 @@ function AthleteCard({ side, row, careerBests, raceName, year,
         ↩ change
       </button>
       <h2 className="ath-last">{lastName}</h2>
-      <div className="ath-club">{row.cat}</div>
-      <div className="ath-id">{row.foundRace ?? raceName} {row.foundYear ?? year} · {row.time} · {ordSuffix(row.pos)}</div>
+      <div className="ath-club">{stats?.profile ?? row.cat}</div>
+      {stats && (
+        <div className="ath-id">
+          {stats.firstYear === stats.lastYear ? stats.firstYear : `${stats.firstYear}–${stats.lastYear}`}
+          {' · '}{stats.starts} road start{stats.starts !== 1 ? 's' : ''}
+          {' · '}{stats.racesCovered} race{stats.racesCovered !== 1 ? 's' : ''}
+        </div>
+      )}
+      <div className="ath-id">{row.foundRace ?? raceName} {row.foundYear ?? year} · {fmtTime(row.time)} · {ordSuffix(row.pos)}</div>
 
       {careerBests.length > 0 && (
         <>
@@ -481,7 +478,7 @@ function AthleteCard({ side, row, careerBests, raceName, year,
       <div className="ath-section-title">Most recent finish</div>
       <div className="ath-summary">
         <div className="stat"><div className="k">Pos</div><div className="v">{row.pos}</div></div>
-        <div className="stat"><div className="k">Time</div><div className="v" style={{ fontSize: 18 }}>{row.time}</div></div>
+        <div className="stat"><div className="k">Time</div><div className="v" style={{ fontSize: 18 }}>{fmtTime(row.time)}</div></div>
         <div className="stat"><div className="k">Cat</div><div className="v" style={{ fontSize: 16 }}>{row.cat}</div></div>
         <div className="stat"><div className="k">Year</div><div className="v" style={{ fontSize: 18 }}>{row.foundYear ?? year}</div></div>
       </div>
@@ -567,6 +564,92 @@ function EdgeBar({ aName, bName, edgePct, avgGapSec, seriesRecord, narrowestGapS
   );
 }
 
+function CareerSection({ aName, bName, a, b }: {
+  aName: string; bName: string; a: CompareStats; b: CompareStats;
+}) {
+  const aShort = (aName.split(' ').pop() || aName).slice(0, 12);
+  const bShort = (bName.split(' ').pop() || bName).slice(0, 12);
+  const pct = fmtShare;
+  const yrs = (s: CompareStats) => (s.firstYear === s.lastYear ? `${s.firstYear}` : `${s.firstYear}–${s.lastYear}`);
+  const distName: Record<string, string> = { mar: 'Marathon', half: 'Half', '10k': '10 km', '5k': '5 km', quarter: 'Quarter', '12k': '12 km' };
+  const dists = (s: CompareStats) => s.distances.slice(0, 2).map(d => `${distName[d.distId] ?? d.distId} ×${d.count}`).join(' · ');
+
+  // Each row: label, two display values, and which side leads (if comparable).
+  type Row = { k: string; a: string; b: string; lead?: 'a' | 'b' | null; note?: string };
+  const lead = (x: number, y: number, higher = true): 'a' | 'b' | null =>
+    x === y ? null : (x > y) === higher ? 'a' : 'b';
+  const groups: { title: string; rows: Row[] }[] = [
+    { title: 'Results record', rows: [
+      { k: 'Road starts', a: `${a.starts}`, b: `${b.starts}`, lead: lead(a.starts, b.starts) },
+      { k: 'Wins', a: `${a.wins}`, b: `${b.wins}`, lead: lead(a.wins, b.wins) },
+      { k: 'Podiums', a: `${a.podiums}`, b: `${b.podiums}`, lead: lead(a.podiums, b.podiums) },
+      { k: 'Top 10s', a: `${a.top10}`, b: `${b.top10}`, lead: lead(a.top10, b.top10) },
+      { k: 'Best place', a: ordSuffix(a.bestPlace), b: ordSuffix(b.bestPlace), lead: lead(a.bestPlace, b.bestPlace, false) },
+      { k: 'Median place', a: ordSuffix(Math.round(a.medianPlace)), b: ordSuffix(Math.round(b.medianPlace)), lead: lead(a.medianPlace, b.medianPlace, false) },
+    ] },
+    { title: 'Place in field', rows: [
+      { k: 'Average field beaten', a: pct(a.avgShare), b: pct(b.avgShare), lead: lead(a.avgShare, b.avgShare) },
+      { k: 'Median field beaten', a: pct(a.medianShare), b: pct(b.medianShare), lead: lead(a.medianShare, b.medianShare) },
+      { k: 'Peak run', a: pct(a.peak.share), b: pct(b.peak.share), lead: lead(a.peak.share, b.peak.share),
+        note: `${aShort}: ${a.peak.race} ${a.peak.year} · ${bShort}: ${b.peak.race} ${b.peak.year}` },
+      { k: `Fields of ${LARGE_FIELD}+`,
+        a: a.largeField ? `${pct(a.largeField.avgShare)} · ${a.largeField.starts}` : '—',
+        b: b.largeField ? `${pct(b.largeField.avgShare)} · ${b.largeField.starts}` : '—',
+        lead: a.largeField && b.largeField ? lead(a.largeField.avgShare, b.largeField.avgShare) : null },
+      { k: 'Consistency (spread)', a: `±${a.spread.toFixed(a.spread < 1 ? 2 : 1)} pts`, b: `±${b.spread.toFixed(b.spread < 1 ? 2 : 1)} pts`,
+        lead: a.starts > 1 && b.starts > 1 ? lead(a.spread, b.spread, false) : null },
+    ] },
+    { title: 'Career shape', rows: [
+      { k: 'Active', a: yrs(a), b: yrs(b) },
+      { k: 'Seasons raced', a: `${a.seasons}`, b: `${b.seasons}` },
+      { k: 'Starts per season', a: a.perSeason.toFixed(1), b: b.perSeason.toFixed(1) },
+      { k: 'Peak season', a: a.peakSeason ? `${a.peakSeason.year} · ${pct(a.peakSeason.avgShare)}` : '—',
+        b: b.peakSeason ? `${b.peakSeason.year} · ${pct(b.peakSeason.avgShare)}` : '—' },
+      { k: 'Races covered', a: `${a.racesCovered}`, b: `${b.racesCovered}` },
+      { k: 'Most run', a: `${a.mostRun.race} ×${a.mostRun.count}`, b: `${b.mostRun.race} ×${b.mostRun.count}` },
+      { k: 'Main distances', a: dists(a), b: dists(b) },
+    ] },
+  ];
+
+  return (
+    <section className="cmp-sect">
+      <div className="cmp-sect-head">
+        <div className="cmp-sect-num">No. 01</div>
+        <h2>Career side by side</h2>
+        <div className="cmp-sect-note">Every road finish on file · field beaten = share of finishers behind</div>
+      </div>
+      <table className="h2h-tbl cmp-career">
+        <thead>
+          <tr>
+            <th>Measure</th>
+            <th style={{ width: 190 }}>{aShort}</th>
+            <th style={{ width: 190 }}>{bShort}</th>
+          </tr>
+        </thead>
+        {groups.map(g => (
+          <tbody key={g.title}>
+            <tr className="cmp-career-group"><td colSpan={3}>{g.title}</td></tr>
+            {g.rows.map(r => (
+              <tr key={r.k}>
+                <td>
+                  <span className="race-em">{r.k}</span>
+                  {r.note && <span className="race-lo">{r.note}</span>}
+                </td>
+                <td className={`ti ${r.lead === 'a' ? 'lead' : r.lead === 'b' ? 'trail' : ''}`}>{r.a}</td>
+                <td className={`ti ${r.lead === 'b' ? 'lead' : r.lead === 'a' ? 'trail' : ''}`}>{r.b}</td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+      <div className="tbl-foot">
+        <span>Road results only; trail finishes are left out.</span>
+        <span>▸ marks the stronger figure</span>
+      </div>
+    </section>
+  );
+}
+
 function SharedRaceLedger({ aName, bName, races }: {
   aName: string; bName: string; races: SharedRace[];
 }) {
@@ -578,7 +661,7 @@ function SharedRaceLedger({ aName, bName, races }: {
   return (
     <section className="cmp-sect">
       <div className="cmp-sect-head">
-        <div className="cmp-sect-num">No. 01</div>
+        <div className="cmp-sect-num">No. 02</div>
         <h2>Shared race ledger</h2>
         <div className="cmp-sect-note">{races.length} meeting{races.length !== 1 ? 's' : ''} on file · A — B gap convention</div>
       </div>
@@ -590,6 +673,7 @@ function SharedRaceLedger({ aName, bName, races }: {
             <th style={{ width: 110 }}>{aShort}</th>
             <th style={{ width: 110 }}>{bShort}</th>
             <th style={{ width: 70 }}>Gap</th>
+            <th style={{ width: 90 }}>Field edge</th>
             <th style={{ width: 100 }}>Leader</th>
           </tr>
         </thead>
@@ -600,10 +684,19 @@ function SharedRaceLedger({ aName, bName, races }: {
                 <span className="race-em">{r.label}</span>
                 <span className="race-lo">{r.dist}</span>
               </td>
-              <td className={`ti ${r.aWon ? 'lead' : 'trail'}`}>{fmtSec(r.aSec)}</td>
-              <td className={`ti ${r.aWon ? 'trail' : 'lead'}`}>{fmtSec(r.bSec)}</td>
+              <td className={`ti ${r.aWon ? 'lead' : 'trail'}`}>
+                {fmtSec(r.aSec)}
+                <span className="race-lo">{ordSuffix(r.a.pos)} of {r.a.total}</span>
+              </td>
+              <td className={`ti ${r.aWon ? 'trail' : 'lead'}`}>
+                {fmtSec(r.bSec)}
+                <span className="race-lo">{ordSuffix(r.b.pos)} of {r.b.total}</span>
+              </td>
               <td className={r.aWon ? 'gap-pos' : 'gap-neg'}>
                 {r.aWon ? '+' : '−'}{fmtSec(Math.abs(r.aSec - r.bSec))}
+              </td>
+              <td className={r.shareEdge >= 0 ? 'gap-pos' : 'gap-neg'} title="Difference in share of the field beaten">
+                {fmtPts(r.shareEdge)}
               </td>
               <td className={r.aWon ? 'leader-a' : 'leader-b'}>
                 {r.aWon ? aShort : bShort}
@@ -618,7 +711,7 @@ function SharedRaceLedger({ aName, bName, races }: {
           {aShort} leads {aWins} — {bWins} {bShort}
           {aWins === bWins ? ' · evenly matched' : ''}
         </span>
-        <span>▸ marks the faster finisher</span>
+        <span>▸ marks the faster finisher · field edge in points of field beaten</span>
       </div>
     </section>
   );
@@ -648,7 +741,7 @@ function ProgressionSection({ aName, bName, aData, bData }: {
   return (
     <section className="cmp-sect">
       <div className="cmp-sect-head">
-        <div className="cmp-sect-num">No. 02</div>
+        <div className="cmp-sect-num">No. 03</div>
         <h2>Progression · all courses</h2>
         <div className="cmp-sect-note">Faster sits higher · each point is a recorded finish</div>
       </div>
@@ -741,7 +834,7 @@ function DistributionSection({ aName, bName, races }: {
   return (
     <section className="cmp-sect">
       <div className="cmp-sect-head">
-        <div className="cmp-sect-num">No. 03</div>
+        <div className="cmp-sect-num">No. 04</div>
         <h2>Distribution of shared races</h2>
         <div className="cmp-sect-note">{races.length} meetings · faster finisher counted toward leading column</div>
       </div>
@@ -800,15 +893,15 @@ function DistributionSection({ aName, bName, races }: {
         <div className="dist-cell">
           <div className="dh"><span>Summary</span></div>
           <div style={{ marginTop: 8 }}>
-            <div style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 36, letterSpacing: '-0.02em', lineHeight: 1, color: 'var(--ink)' }}>
+            <div style={{ fontFamily: 'var(--font-serif)', fontSize: 36, letterSpacing: '-0.02em', lineHeight: 1, color: 'var(--ink)' }}>
               {aWins}
               <span style={{ color: 'var(--meta)', fontSize: 22, margin: '0 8px' }}>—</span>
               {bWins}
             </div>
-            <div style={{ marginTop: 8, fontFamily: "'DM Mono', monospace", fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--meta)' }}>
+            <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--meta)' }}>
               {aWins > bWins ? `${aShort} leads` : aWins < bWins ? `${bShort} leads` : 'Evenly matched'} · {races.length} races
             </div>
-            <div style={{ marginTop: 24, fontFamily: "'DM Serif Display', Georgia, serif", fontStyle: 'italic', fontSize: 13, lineHeight: 1.6, color: 'var(--meta)' }}>
+            <div style={{ marginTop: 24, fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: 13, lineHeight: 1.6, color: 'var(--meta)' }}>
               {aShort} holds a {((aWins / races.length) * 100).toFixed(0)}% win rate across {races.length} shared meeting{races.length !== 1 ? 's' : ''}.
             </div>
           </div>
@@ -826,7 +919,7 @@ function MethodologySection({ raceName }: { raceName: string }) {
   return (
     <section className="cmp-sect">
       <div className="cmp-sect-head">
-        <div className="cmp-sect-num">No. 04</div>
+        <div className="cmp-sect-num">No. 05</div>
         <h2>Methodology · assumptions in force</h2>
         <div className="cmp-sect-note">Reflects current settings</div>
       </div>
@@ -842,12 +935,14 @@ function MethodologySection({ raceName }: { raceName: string }) {
             {/* States what is actually enforced. The archive certifies and
                 verifies nothing — it records results as each event published
                 them — and the one real exclusion is the shared-name guard in
-                findAthlete, which every entry path passes through. */}
+                useCanonSelection, which every entry path passes through. */}
             <li><span className="k">Cohort</span><span className="v">Individual road finishes recorded in the archive, as published by each event. Trail results are excluded, and so are profiles that may combine several runners of the same name.</span></li>
             <li><span className="k">Equivalency</span><span className="v">Cross-distance equivalency uses the Riegel formula t₂ = t₁ · (d₂/d₁)^1.06. Applied only where same-distance data is unavailable.</span></li>
             <li><span className="k">Normalization</span><span className="v">Default mode is race time, actual — no age or gender adjustment.</span></li>
             <li><span className="k">Course parity</span><span className="v">Re-measured or re-routed courses are flagged in the race page; figures treat each edition as a distinct cohort.</span></li>
-            <li><span className="k">Identity</span><span className="v">Athlete profiles are matched by name. Where a name resolves to multiple records, the first match is used.</span></li>
+            <li><span className="k">Identity</span><span className="v">Each athlete is their canonical profile, the same record as their athlete page. A meeting is the same race, year and distance on both profiles.</span></li>
+            <li><span className="k">Field share</span><span className="v">Field beaten is the share of other finishers behind: (finishers − place) ÷ (finishers − 1). It lets a 40th of 4,000 be read beside a 4th of 120.</span></li>
+            <li><span className="k">Best race</span><span className="v">In race-time mode the best-placed edition is estimated from each edition's field quantiles, across every registered road event at the same distance with at least 100 finishers.</span></li>
             <li><span className="k">Confidence</span><span className="v">High when shared-race sample ≥ 5 meetings; otherwise reported as moderate or low.</span></li>
           </ol>
         </div>
@@ -865,7 +960,7 @@ function ExtendSection({ aName, bName, raceName, year }: {
   return (
     <section className="cmp-sect">
       <div className="cmp-sect-head">
-        <div className="cmp-sect-num">No. 05</div>
+        <div className="cmp-sect-num">No. 06</div>
         <h2>Extend this analysis</h2>
         <div className="cmp-sect-note">Each card opens a configured query</div>
       </div>
@@ -906,19 +1001,20 @@ function ExtendSection({ aName, bName, raceName, year }: {
 }
 
 function AthletesCanvas({
-  aRow, bRow, careerBests, sharedRaces, aProgression, bProgression,
+  aRow, bRow, careerBests, aStats, bStats, sharedRaces, aProgression, bProgression,
   raceName, currentYear, distLabel, h2hA, h2hB, setH2hA, setH2hB,
-  gender, setGender, loadingA, loadingB, notFoundA, notFoundB,
+  gender, setGender, loadingA, loadingB, noticeA, noticeB,
 }: {
   aRow: H2HRow | null; bRow: H2HRow | null;
   careerBests: { km: number; aSecBest: number | null; bSecBest: number | null }[];
-  sharedRaces: SharedRace[]; aProgression: { year: number; sec: number }[];
-  bProgression: { year: number; sec: number }[]; raceName: string;
+  aStats: CompareStats | null; bStats: CompareStats | null;
+  sharedRaces: SharedRace[]; aProgression: { year: number; sec: number; km: number }[];
+  bProgression: { year: number; sec: number; km: number }[]; raceName: string;
   currentYear: number; distLabel: string; h2hA: string; h2hB: string;
   setH2hA: (v: string) => void; setH2hB: (v: string) => void;
   gender: string; setGender: (v: string) => void;
   loadingA?: boolean; loadingB?: boolean;
-  notFoundA?: boolean; notFoundB?: boolean;
+  noticeA?: string; noticeB?: string;
 }) {
   const [dropA, setDropA] = useState(false);
   const [dropB, setDropB] = useState(false);
@@ -927,9 +1023,9 @@ function AthletesCanvas({
   const [copied, setCopied] = useState(false);
 
   // Local query state for the search inputs — kept separate from h2hA/h2hB
-  // (the committed selections) so that keystrokes don't trigger findAthlete.
-  const [queryA, setQueryA] = useState(h2hA);
-  const [queryB, setQueryB] = useState(h2hB);
+  // (the committed selections, as slugs) so keystrokes don't trigger a load.
+  const [queryA, setQueryA] = useState(() => slugToQuery(h2hA));
+  const [queryB, setQueryB] = useState(() => slugToQuery(h2hB));
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -987,20 +1083,20 @@ function AthletesCanvas({
     <div>
       <div className="compare-hero">
         <AthleteCard
-          side="a" row={aRow} careerBests={aPbs} raceName={raceName} year={currentYear}
+          side="a" row={aRow} stats={aStats} careerBests={aPbs} raceName={raceName} year={currentYear}
           searchQuery={queryA} setSearchQuery={setQueryA}
-          onSelectAthlete={name => { setQueryA(name); setH2hA(name); }}
+          onSelectAthlete={(name, slug) => { setQueryA(name); setH2hA(slug ?? name); }}
           onClearAthlete={() => { setQueryA(''); setH2hA(''); }}
           dropOpen={dropA} setDropOpen={setDropA} searchRef={refA}
-          loadingFromUrl={loadingA} notFound={notFoundA}
+          loadingFromUrl={loadingA} notice={noticeA}
         />
         <AthleteCard
-          side="b" row={bRow} careerBests={bPbs} raceName={raceName} year={currentYear}
+          side="b" row={bRow} stats={bStats} careerBests={bPbs} raceName={raceName} year={currentYear}
           searchQuery={queryB} setSearchQuery={setQueryB}
-          onSelectAthlete={name => { setQueryB(name); setH2hB(name); }}
+          onSelectAthlete={(name, slug) => { setQueryB(name); setH2hB(slug ?? name); }}
           onClearAthlete={() => { setQueryB(''); setH2hB(''); }}
           dropOpen={dropB} setDropOpen={setDropB} searchRef={refB}
-          loadingFromUrl={loadingB} notFound={notFoundB}
+          loadingFromUrl={loadingB} notice={noticeB}
         />
       </div>
 
@@ -1010,6 +1106,10 @@ function AthletesCanvas({
             {copied ? 'Copied!' : 'Share comparison'}
           </button>
         </div>
+      )}
+
+      {aStats && bStats && (
+        <CareerSection aName={aName} bName={bName} a={aStats} b={bStats} />
       )}
 
       {sharedRaces.length > 0 && (
@@ -1054,29 +1154,26 @@ export default function Compare() {
   const paramA = searchParams.get('a');
   const paramB = searchParams.get('b');
 
-  const [mode, setMode] = useState<Mode>('athletes');
+  // Race-time view when a time is linked (the athlete page's "compare this
+  // time" button); otherwise the athletes view.
+  const [mode] = useState<Mode>(searchParams.get('time') ? 'racetime' : 'athletes');
   const [input, setInput] = useState(initialTime);
   const [committed, setCommitted] = useState(initialTime);
   const [venue] = useState<Venue>('akl');
   const [distId] = useState<DistId>(initialDist);
   const [gender, setGender] = useState('all');
   const [ag] = useState('all');
-  const [h2hA, setH2hA] = useState(() => paramA ? slugToQuery(paramA) : '');
-  const [h2hB, setH2hB] = useState(() => paramB ? slugToQuery(paramB) : '');
+  // Selected athletes, as canonical profile slugs (also the ?a= / ?b= params).
+  const [h2hA, setH2hA] = useState(() => paramA ?? '');
+  const [h2hB, setH2hB] = useState(() => paramB ?? '');
   const [hoveredYear, setHoveredYear] = useState<number | null>(null);
   const [loadedKeys, setLoadedKeys] = useState<Set<string>>(new Set());
 
-  // Shared-name clusters are not comparable — see findAthlete below. The index
-  // shard for each queried name is preloaded so getAthleteSlug can resolve it;
-  // without that an athlete arriving straight from a URL would slip the guard.
+  // Shared-name clusters are not comparable: a profile that may combine
+  // several runners would put one person's time beside another's name.
   const sharedNames = useSharedNames();
-  const [, bumpSlugs] = useState(0);
-  useEffect(() => {
-    let cancelled = false;
-    Promise.all([h2hA, h2hB].filter(Boolean).map(n => preloadAthleteIndex(n)))
-      .then(() => { if (!cancelled) bumpSlugs(v => v + 1); });
-    return () => { cancelled = true; };
-  }, [h2hA, h2hB]);
+  const profA = useCanonSelection(h2hA, sharedNames);
+  const profB = useCanonSelection(h2hB, sharedNames);
 
   const race = useMemo(() => getRaceConfig(venue, distId), [venue, distId]);
   const currentYear = race.years[race.years.length - 1];
@@ -1087,86 +1184,20 @@ export default function Compare() {
     setLoadedKeys(prev => { const n = new Set(prev); n.add(key); return n; });
   }, []);
 
+  // Race-time view: the selected course's editions only. Every other field
+  // comes from the build's quantile summary (fields.json), not its results file.
   useEffect(() => {
-    YEARS.forEach(y => {
-      loadResults(y, '42.2 km').then(() => markLoaded(`akl-42-${y}`));
-      loadResults(y, '21.1 km').then(() => markLoaded(`akl-21-${y}`));
-    });
-    CHC_YEARS.forEach(y => {
-      loadChc(y).then(() => markLoaded(`chc-42-${y}`));
-      loadChcHalf(y).then(() => markLoaded(`chc-21-${y}`));
-    });
-    ROTORUA_YEARS.forEach(y => {
-      loadRotorua(y).then(() => markLoaded(`rot-42-${y}`));
-      loadRotoruaHalf(y).then(() => markLoaded(`rot-21-${y}`));
-    });
-    HB_YEARS.forEach(y => {
-      loadHb(y).then(() => markLoaded(`hb-42-${y}`));
-      loadHbHalf(y).then(() => markLoaded(`hb-21-${y}`));
-    });
-    QT_YEARS.forEach(y => {
-      loadQt(y).then(() => markLoaded(`qt-42-${y}`));
-      loadQtHalf(y).then(() => markLoaded(`qt-21-${y}`));
-    });
-    WF_YEARS.forEach(y => {
-      loadWaterfrontHalf(y).then(() => markLoaded(`wf-21-${y}`));
-      loadWaterfront10k(y).then(() => markLoaded(`wf-10-${y}`));
-    });
-    COAST_YEARS.forEach(y => {
-      loadCoastHalf(y).then(() => markLoaded(`coast-21-${y}`));
-    });
-    DEV_HALF_YEARS.forEach(y => {
-      loadDevHalf(y).then(() => markLoaded(`dev-21-${y}`));
-    });
-    DEV_10K_YEARS.forEach(y => {
-      loadDev10k(y).then(() => markLoaded(`dev-10-${y}`));
-    });
-    KERIKERI_YEARS.forEach(y => {
-      loadKerikeriHalf(y).then(() => markLoaded(`kerikeri-21-${y}`));
-    });
-    MARAETAI_HALF_YEARS.forEach(y => {
-      loadMaraetaiHalf(y).then(() => markLoaded(`maraetai-21-${y}`));
-    });
-    MARAETAI_10K_YEARS.forEach(y => {
-      loadMaraetai10k(y).then(() => markLoaded(`maraetai-10-${y}`));
-    });
-    MTM_HALF_YEARS.forEach(y => {
-      loadMtmHalf(y).then(() => markLoaded(`mtm-21-${y}`));
-    });
-    MTM_10K_YEARS.forEach(y => {
-      loadMtm10k(y).then(() => markLoaded(`mtm-10-${y}`));
-    });
-    OMAHA_HALF_YEARS.forEach(y => {
-      loadOmahaHalf(y).then(() => markLoaded(`omaha-21-${y}`));
-    });
-    OMAHA_10K_YEARS.forEach(y => {
-      loadOmaha10k(y).then(() => markLoaded(`omaha-10-${y}`));
-    });
-    ONEHUNGA_HALF_YEARS.forEach(y => {
-      loadOnehungaHalf(y).then(() => markLoaded(`onehunga-21-${y}`));
-    });
-    ONEHUNGA_10K_YEARS.forEach(y => {
-      loadOnehunga10k(y).then(() => markLoaded(`onehunga-10-${y}`));
-    });
-    OREWA_HALF_YEARS.forEach(y => {
-      loadOrewaHalf(y).then(() => markLoaded(`orewa-21-${y}`));
-    });
-    OREWA_10K_YEARS.forEach(y => {
-      loadOrewa10k(y).then(() => markLoaded(`orewa-10-${y}`));
-    });
-    TAMAKI_HALF_YEARS.forEach(y => {
-      loadTamakiHalf(y).then(() => markLoaded(`tamaki-21-${y}`));
-    });
-    TAMAKI_10K_YEARS.forEach(y => {
-      loadTamaki10k(y).then(() => markLoaded(`tamaki-10-${y}`));
-    });
-    WELLINGTON_MAR_YEARS.forEach(y => {
-      loadWellingtonMar(y).then(() => markLoaded(`wellington-42-${y}`));
-    });
-    WELLINGTON_HALF_YEARS.forEach(y => {
-      loadWellingtonHalf(y).then(() => markLoaded(`wellington-21-${y}`));
-    });
-  }, [markLoaded]);
+    if (mode !== 'racetime') return;
+    race.years.forEach(y => { race.loadYear(y).then(() => markLoaded(`${venue}-${distId}-${y}`)); });
+  }, [mode, race, venue, distId, markLoaded]);
+
+  const [fieldEvents, setFieldEvents] = useState<FieldEvent[]>([]);
+  useEffect(() => {
+    if (mode !== 'racetime') return;
+    let live = true;
+    loadFieldEvents().then(f => { if (live) setFieldEvents(f); });
+    return () => { live = false; };
+  }, [mode]);
 
   const currentRows = useMemo(
     () => race.getYear(currentYear),
@@ -1239,176 +1270,66 @@ export default function Compare() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sec, venue, distId, race, loadedKeys]);
 
+  // Every registered road event and year (fields.json is built from
+  // roadEvents.mjs, so a new race is included with no edit here).
   const bestRace = useMemo((): BestRace | null => {
     if (sec == null) return null;
     let best: BestRace | null = null;
-    for (const rc of ALL_RACES) {
-      const equivSec = sec * Math.pow(rc.km / currentKm, 1.06);
-      for (const y of rc.years) {
-        const rows = rc.getYear(y);
-        if (rows.length === 0) continue;
-        let behind = 0;
-        for (const r of rows) if (r.sec < equivSec) behind++;
-        const pct = (behind / rows.length) * 100;
-        const candidate: BestRace = { year: y, raceName: rc.name, equivSec, pos: behind + 1, total: rows.length, pct };
+    // Same distance only (the Riegel factor then just absorbs small course
+    // differences), and fields of 100+: converting a marathon time down to a
+    // 5k, or winning a 40-runner field, says little about the time itself.
+    for (const ev of fieldEvents) {
+      if (Math.abs(ev.km / currentKm - 1) > 0.05) continue;
+      const equivSec = sec * Math.pow(ev.km / currentKm, 1.06);
+      for (const [y, f] of Object.entries(ev.years)) {
+        if (f.n < 100) continue;
+        const pct = shareFaster(f.q, equivSec);
+        const pos = Math.round((pct / 100) * f.n) + 1;
+        const candidate: BestRace = { year: Number(y), raceName: ev.label, equivSec, pos, total: f.n, pct };
         if (!best || candidate.pct < best.pct) best = candidate;
       }
     }
     return best;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sec, currentKm, loadedKeys]);
+  }, [sec, currentKm, fieldEvents]);
 
-  // Athletes mode — search all loaded races, most recent year first per race
-  // Excluding shared-name profiles only from the dropdown would leave the door
-  // open: Compare also seeds both athletes from URL params, so a flagged name
-  // pasted into ?a= would resolve anyway and the methodology copy would be
-  // claiming an exclusion it does not enforce. The guard therefore lives at
-  // resolution, which every entry path goes through.
-  const findAthlete = useCallback((name: string): H2HRow | null => {
-    if (!name.trim()) return null;
-    const slug = getAthleteSlug(name);
-    if (slug && sharedNames.has(slug)) return null;
-    const lower = name.trim().toLowerCase();
-    for (const rc of ALL_RACES) {
-      const sortedYears = [...rc.years].sort((a, b) => b - a);
-      for (const y of sortedYears) {
-        const rows = rc.getYear(y);
-        const r = rows.find(row => {
-          if (!row.name.toLowerCase().includes(lower)) return false;
-          if (gender === 'M' && !row.cat.startsWith('M')) return false;
-          if (gender === 'W' && !row.cat.startsWith('W')) return false;
-          return true;
-        });
-        if (r) return { name: r.name, time: r.time, pos: r.pos, cat: r.cat, sec: r.sec, foundRace: rc.name, foundYear: y };
-      }
-    }
-    return null;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loadedKeys, gender, sharedNames]);
+  // Athletes view: everything derives from the two canonical profiles.
+  const aRow = useMemo(() => rowOf(profA.profile), [profA.profile]);
+  const bRow = useMemo(() => rowOf(profB.profile), [profB.profile]);
+  const aStats = useMemo(() => (profA.profile ? compareStats(profA.profile) : null), [profA.profile]);
+  const bStats = useMemo(() => (profB.profile ? compareStats(profB.profile) : null), [profB.profile]);
 
-  const aRow = useMemo(() => findAthlete(h2hA), [h2hA, findAthlete]);
-  const bRow = useMemo(() => findAthlete(h2hB), [h2hB, findAthlete]);
-
-  // Sync URL when both athletes are resolved
+  // Keep the URL shareable: canonical slugs once both are resolved.
   useEffect(() => {
     if (mode !== 'athletes') return;
-    if (aRow && bRow) {
+    if (profA.profile && profB.profile) {
       const url = new URL(window.location.href);
-      url.searchParams.set('a', nameToSlug(aRow.name));
-      url.searchParams.set('b', nameToSlug(bRow.name));
+      url.searchParams.set('a', profA.profile.slug);
+      url.searchParams.set('b', profB.profile.slug);
       history.pushState(null, '', url.toString());
     }
-  }, [aRow?.name, bRow?.name, mode]);
+  }, [profA.profile?.slug, profB.profile?.slug, mode]);
 
-  // Loading/not-found state for URL-param-initiated searches
-  // notFound fires once enough data has loaded (~30 keys) but athlete is still missing
-  const loadingA = !!paramA && !aRow && !!h2hA;
-  const loadingB = !!paramB && !bRow && !!h2hB;
-  const notFoundA = loadingA && loadedKeys.size >= 30;
-  const notFoundB = loadingB && loadedKeys.size >= 30;
+  const loadingA = profA.status === 'loading';
+  const loadingB = profB.status === 'loading';
+  const noticeOf = (s: SelStatus) => (s === 'notfound' ? 'Athlete not found — try another search'
+    : s === 'shared' ? 'Shared name — this profile may combine several runners, so it is not compared'
+    : undefined);
+  const noticeA = noticeOf(profA.status);
+  const noticeB = noticeOf(profB.status);
 
-  // Compute career bests from all loaded race data
-  const careerBests = useMemo(() => {
-    const aLower = aRow?.name.toLowerCase() ?? '';
-    const bLower = bRow?.name.toLowerCase() ?? '';
-    const aMap = new Map<number, number>();
-    const bMap = new Map<number, number>();
+  const careerBestRows = useMemo(() => {
+    const aMap = profA.profile ? careerBests(profA.profile) : new Map<string, number>();
+    const bMap = profB.profile ? careerBests(profB.profile) : new Map<string, number>();
+    const ids = [...new Set([...aMap.keys(), ...bMap.keys()])].sort((x, y) => DIST_KM[y] - DIST_KM[x]);
+    return ids.map(id => ({ km: DIST_KM[id], aSecBest: aMap.get(id) ?? null, bSecBest: bMap.get(id) ?? null }));
+  }, [profA.profile, profB.profile]);
 
-    if (aLower || bLower) {
-      for (const rc of ALL_RACES) {
-        for (const y of rc.years) {
-          const rows = rc.getYear(y);
-          if (aLower) {
-            const hit = rows.find(r => r.name.toLowerCase() === aLower);
-            if (hit) {
-              const prev = aMap.get(rc.km) ?? Infinity;
-              if (hit.sec < prev) aMap.set(rc.km, hit.sec);
-            }
-          }
-          if (bLower) {
-            const hit = rows.find(r => r.name.toLowerCase() === bLower);
-            if (hit) {
-              const prev = bMap.get(rc.km) ?? Infinity;
-              if (hit.sec < prev) bMap.set(rc.km, hit.sec);
-            }
-          }
-        }
-      }
-    }
+  const aProgression = useMemo(() => (profA.profile ? progression(profA.profile) : []), [profA.profile]);
+  const bProgression = useMemo(() => (profB.profile ? progression(profB.profile) : []), [profB.profile]);
 
-    const kms = Array.from(new Set([...aMap.keys(), ...bMap.keys()])).sort((a, b) => b - a);
-    return kms.map(km => ({
-      km,
-      aSecBest: aMap.get(km) ?? null,
-      bSecBest: bMap.get(km) ?? null,
-    }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aRow, bRow, loadedKeys]);
-
-  // Progression data — all courses and distances, best per year-km combo
-  const aProgression = useMemo(() => {
-    if (!aRow) return [];
-    const lower = aRow.name.toLowerCase();
-    const best = new Map<string, { year: number; sec: number; km: number }>();
-    for (const rc of ALL_RACES) {
-      for (const y of rc.years) {
-        const row = rc.getYear(y).find(r => r.name.toLowerCase() === lower);
-        if (row) {
-          const k = `${y}-${rc.km}`;
-          if (!best.has(k) || row.sec < best.get(k)!.sec) best.set(k, { year: y, sec: row.sec, km: rc.km });
-        }
-      }
-    }
-    return Array.from(best.values()).sort((a, b) => a.year - b.year || b.km - a.km);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aRow, loadedKeys]);
-
-  const bProgression = useMemo(() => {
-    if (!bRow) return [];
-    const lower = bRow.name.toLowerCase();
-    const best = new Map<string, { year: number; sec: number; km: number }>();
-    for (const rc of ALL_RACES) {
-      for (const y of rc.years) {
-        const row = rc.getYear(y).find(r => r.name.toLowerCase() === lower);
-        if (row) {
-          const k = `${y}-${rc.km}`;
-          if (!best.has(k) || row.sec < best.get(k)!.sec) best.set(k, { year: y, sec: row.sec, km: rc.km });
-        }
-      }
-    }
-    return Array.from(best.values()).sort((a, b) => a.year - b.year || b.km - a.km);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bRow, loadedKeys]);
-
-  // Shared races — real data from all years
-  const sharedRaces = useMemo((): SharedRace[] => {
-    if (!aRow || !bRow) return [];
-    const results: SharedRace[] = [];
-    const aLower = aRow.name.toLowerCase();
-    const bLower = bRow.name.toLowerCase();
-
-    for (const rc of ALL_RACES) {
-      for (const y of rc.years) {
-        const rows = rc.getYear(y);
-        if (rows.length === 0) continue;
-        const aEntry = rows.find(r => r.name.toLowerCase() === aLower);
-        const bEntry = rows.find(r => r.name.toLowerCase() === bLower);
-        if (aEntry && bEntry) {
-          results.push({
-            year: y,
-            label: `${rc.name} ${y}`,
-            aSec: aEntry.sec,
-            bSec: bEntry.sec,
-            aWon: aEntry.sec < bEntry.sec,
-            dist: rc.km === 42.195 ? '42.2 km' : rc.km === 21.0975 ? '21.1 km' : `${rc.km} km`,
-          });
-        }
-      }
-    }
-
-    return results.sort((a, b) => b.year - a.year);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aRow, bRow, loadedKeys]);
+  const sharedRaces = useMemo((): SharedRace[] => (
+    profA.profile && profB.profile ? meetings(profA.profile, profB.profile) : []
+  ), [profA.profile, profB.profile]);
 
   const commit = () => setCommitted(input);
   const onKey = (e: React.KeyboardEvent) => { if (e.key === 'Enter') commit(); };
@@ -1416,14 +1337,12 @@ export default function Compare() {
   return (
     <main>
       {/* Tool head */}
-      <section className="tool-head">
+      <section className="page-head">
         <div className="page">
-          <div className="th-row">
-            <div>
-              <div className="eyebrow">Compare · statistical analysis</div>
-              <h1 className="th-title">Compare</h1>
-            </div>
-            <p className="th-sub">
+          <div className="eyebrow mb-16">Compare · Statistical analysis</div>
+          <div className="page-head-row">
+            <h1 className="page-title">Compare</h1>
+            <p className="page-lede">
               Place any finish time, or any two athletes with finisher data, into the field of recorded New Zealand results — percentile, equivalent placement, historical context.
             </p>
           </div>
@@ -1435,7 +1354,8 @@ export default function Compare() {
         <div className="cmp-athletes-shell page">
           <AthletesCanvas
             aRow={aRow} bRow={bRow}
-            careerBests={careerBests}
+            careerBests={careerBestRows}
+            aStats={aStats} bStats={bStats}
             sharedRaces={sharedRaces}
             aProgression={aProgression}
             bProgression={bProgression}
@@ -1446,7 +1366,7 @@ export default function Compare() {
             setH2hA={setH2hA} setH2hB={setH2hB}
             gender={gender} setGender={setGender}
             loadingA={loadingA} loadingB={loadingB}
-            notFoundA={notFoundA} notFoundB={notFoundB}
+            noticeA={noticeA} noticeB={noticeB}
           />
         </div>
       ) : (

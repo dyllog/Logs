@@ -105,3 +105,38 @@ export function pdfLines(pdfPath) {
   });
   return out.replace(/\r\n/g, '\n').split('\n');
 }
+
+/**
+ * Restore positions the PDF's position column truncated.
+ *
+ * The column is three digits wide, so from the 1,000th finisher the text layer
+ * carries only the first three digits: 1000-1009 all print as "100", 1817 as
+ * "181". Read at face value, the 2025 half filed 818 finishers under positions
+ * 100-999 — duplicating real positions with times 35 minutes slower — while
+ * every name and time stayed correct, which is why it passed the original gate
+ * (that compared editions only up to 2024, none of which reached 1,000).
+ *
+ * The table is printed in finishing order and numbered sequentially (ties get
+ * consecutive numbers, not shared ones), so the true position is the row's
+ * sequence number. A printed value is accepted in place of it ONLY when it is
+ * a strict leading-digit prefix of that number; anything else is a different
+ * defect and stops the family rather than being renumbered over.
+ *
+ * Mutates `rows` in place; returns how many positions were restored.
+ */
+export function repairTruncatedPositions(rows, label = 'table') {
+  let repaired = 0;
+  rows.forEach((r, i) => {
+    const expected = i + 1;
+    if (r.pos === expected) return;
+    const printed = String(r.pos), full = String(expected);
+    if (full.length > printed.length && full.startsWith(printed)) {
+      r.pos = expected;
+      repaired++;
+      return;
+    }
+    throw new Error(`${label}: row ${expected} prints position ${r.pos}, which is neither its sequence `
+      + `number nor a truncation of it — refusing to renumber`);
+  });
+  return repaired;
+}

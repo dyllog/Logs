@@ -11,7 +11,10 @@ export default function AveragesChart({ stats }: AveragesChartProps) {
   const W = 680, H = 240, padX = 50, padTop = 24, padBot = 44;
 
   const years = stats.map(s => s.year);
-  const allS = stats.flatMap(s => [s.avg, s.winnerM, s.winnerW, s.top10M, s.top10W]);
+  // A zero is a value the source cannot give (a PDF with no gender column has
+  // no men's or women's winner): it is left out of the scale, the line breaks
+  // there, and the tooltip shows a dash — never plotted as a 0:00 time.
+  const allS = stats.flatMap(s => [s.avg, s.winnerM, s.winnerW, s.top10M, s.top10W]).filter(v => v > 0);
   const sMin = Math.min(...allS) - 300;
   const sMax = Math.max(...allS) + 300;
   const x = (yr: number) => {
@@ -20,8 +23,28 @@ export default function AveragesChart({ stats }: AveragesChartProps) {
   };
   const y = (v: number) => padTop + (1 - (v - sMin) / (sMax - sMin)) * (H - padTop - padBot);
 
-  const buildPath = (key: keyof YearStat) =>
-    stats.map((s, i) => `${i === 0 ? 'M' : 'L'}${x(s.year).toFixed(1)},${y(s[key] as number).toFixed(1)}`).join(' ');
+  const buildPath = (key: keyof YearStat) => {
+    let pen = false;
+    return stats.map(s => {
+      const v = s[key] as number;
+      if (!(v > 0)) { pen = false; return ''; }
+      const cmd = pen ? 'L' : 'M';
+      pen = true;
+      return `${cmd}${x(s.year).toFixed(1)},${y(v).toFixed(1)}`;
+    }).filter(Boolean).join(' ');
+  };
+  const fmt = (v: number) => (v > 0 ? formatTime(v) : '—');
+
+  // Years missing between consecutive editions held, labelled at the gap.
+  // "Not in archive", not "no edition": a missing year may be a year the race
+  // was not held or one whose results are not held.
+  const gaps = stats.slice(1).flatMap((s, i) => {
+    const prev = stats[i].year;
+    if (s.year - prev <= 1) return [];
+    const missing = Array.from({ length: s.year - prev - 1 }, (_, k) => prev + k + 1);
+    const label = missing.length > 3 ? `${missing[0]}–${missing[missing.length - 1]}` : missing.join(' · ');
+    return [{ from: prev, to: s.year, label }];
+  });
 
   const series: { key: keyof YearStat; showKey: keyof typeof show; label: string; dash: string; stroke: number; op: number }[] = [
     { key: 'avg',     showKey: 'avg',    label: 'Median finish (all)',  dash: '',    stroke: 1.25, op: 1    },
@@ -38,11 +61,11 @@ export default function AveragesChart({ stats }: AveragesChartProps) {
       <div className="flex between ai-baseline mb-16" style={{ flexWrap: 'wrap', gap: 12 }}>
         <div className="label-strong">Averages · by year</div>
         <div className="flex gap-8" style={{ flexWrap: 'wrap' }}>
-          <button className={`pill ${show.avg    ? 'active' : ''}`} onClick={() => tog('avg')}>Median finish</button>
-          <button className={`pill ${show.men    ? 'active' : ''}`} onClick={() => tog('men')}>Men winner</button>
-          <button className={`pill ${show.women  ? 'active' : ''}`} onClick={() => tog('women')}>Women winner</button>
-          <button className={`pill ${show.top10M ? 'active' : ''}`} onClick={() => tog('top10M')}>Top 10 men</button>
-          <button className={`pill ${show.top10W ? 'active' : ''}`} onClick={() => tog('top10W')}>Top 10 women</button>
+          <button className={`pill toggle${show.avg ? ' active' : ''}`} aria-pressed={show.avg} onClick={() => tog('avg')}>Median finish</button>
+          <button className={`pill toggle${show.men ? ' active' : ''}`} aria-pressed={show.men} onClick={() => tog('men')}>Men winner</button>
+          <button className={`pill toggle${show.women ? ' active' : ''}`} aria-pressed={show.women} onClick={() => tog('women')}>Women winner</button>
+          <button className={`pill toggle${show.top10M ? ' active' : ''}`} aria-pressed={show.top10M} onClick={() => tog('top10M')}>Top 10 men</button>
+          <button className={`pill toggle${show.top10W ? ' active' : ''}`} aria-pressed={show.top10W} onClick={() => tog('top10W')}>Top 10 women</button>
         </div>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} style={{ display: 'block', overflow: 'visible' }}>
@@ -63,11 +86,11 @@ export default function AveragesChart({ stats }: AveragesChartProps) {
             {yr}
           </text>
         ))}
-        {years.includes(2019) && years.includes(2022) && (
-          <text x={(x(2019) + x(2022)) / 2} y={H - padBot + 30} textAnchor="middle" fontSize="8" fontFamily="DM Mono, monospace" fill="currentColor" fillOpacity="0.4" letterSpacing="0.12em">
-            2020 · 2021 — no edition
+        {gaps.map(g => (
+          <text key={g.from} x={(x(g.from) + x(g.to)) / 2} y={H - padBot + 30} textAnchor="middle" fontSize="8" fontFamily="DM Mono, monospace" fill="currentColor" fillOpacity="0.4" letterSpacing="0.12em">
+            {g.label} — not in archive
           </text>
-        )}
+        ))}
         {series.map(s => show[s.showKey] && (
           <path key={s.key} d={buildPath(s.key)} fill="none" stroke="currentColor"
                 strokeOpacity={s.op} strokeWidth={s.stroke}
@@ -75,22 +98,22 @@ export default function AveragesChart({ stats }: AveragesChartProps) {
         ))}
         {stats.map((s, i) => (
           <g key={i}>
-            {show.avg    && <circle cx={x(s.year)} cy={y(s.avg)}    r={hover === i ? 4   : 2.5} fill="var(--bg)" stroke="currentColor" strokeWidth="1" />}
-            {show.men    && <circle cx={x(s.year)} cy={y(s.winnerM)} r={hover === i ? 3.5 : 2}   fill="var(--bg)" stroke="currentColor" strokeOpacity="0.6" strokeWidth="1" />}
-            {show.women  && <circle cx={x(s.year)} cy={y(s.winnerW)} r={hover === i ? 3.5 : 2}   fill="var(--bg)" stroke="currentColor" strokeOpacity="0.6" strokeWidth="1" />}
-            {show.top10M && <circle cx={x(s.year)} cy={y(s.top10M)}  r={hover === i ? 3   : 1.5} fill="var(--bg)" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1" />}
-            {show.top10W && <circle cx={x(s.year)} cy={y(s.top10W)}  r={hover === i ? 3   : 1.5} fill="var(--bg)" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1" />}
+            {show.avg    && s.avg > 0 && <circle cx={x(s.year)} cy={y(s.avg)}    r={hover === i ? 4   : 2.5} fill="var(--bg)" stroke="currentColor" strokeWidth="1" />}
+            {show.men    && s.winnerM > 0 && <circle cx={x(s.year)} cy={y(s.winnerM)} r={hover === i ? 3.5 : 2}   fill="var(--bg)" stroke="currentColor" strokeOpacity="0.6" strokeWidth="1" />}
+            {show.women  && s.winnerW > 0 && <circle cx={x(s.year)} cy={y(s.winnerW)} r={hover === i ? 3.5 : 2}   fill="var(--bg)" stroke="currentColor" strokeOpacity="0.6" strokeWidth="1" />}
+            {show.top10M && s.top10M > 0 && <circle cx={x(s.year)} cy={y(s.top10M)}  r={hover === i ? 3   : 1.5} fill="var(--bg)" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1" />}
+            {show.top10W && s.top10W > 0 && <circle cx={x(s.year)} cy={y(s.top10W)}  r={hover === i ? 3   : 1.5} fill="var(--bg)" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1" />}
             <rect x={x(s.year) - 18} y={padTop} width="36" height={H - padTop - padBot} fill="transparent" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} />
           </g>
         ))}
         {hover !== null && (() => {
           const s = stats[hover]; const xx = x(s.year);
           const lines: [string, string][] = [
-            ['Median',    formatTime(s.avg)],
-            ['M winner',  formatTime(s.winnerM)],
-            ['W winner',  formatTime(s.winnerW)],
-            ['Top 10 M',  formatTime(s.top10M)],
-            ['Top 10 W',  formatTime(s.top10W)],
+            ['Median',    fmt(s.avg)],
+            ['M winner',  fmt(s.winnerM)],
+            ['W winner',  fmt(s.winnerW)],
+            ['Top 10 M',  fmt(s.top10M)],
+            ['Top 10 W',  fmt(s.top10W)],
             ['Finishers', s.finishers.toLocaleString()],
           ];
           return (
@@ -110,12 +133,12 @@ export default function AveragesChart({ stats }: AveragesChartProps) {
           );
         })()}
       </svg>
-      <div className="flex gap-24 mt-16" style={{ fontSize: 11, color: 'var(--meta)', flexWrap: 'wrap' }}>
-        <div className="flex ai-center gap-8"><span style={{ width: 18, height: 1.25, background: 'currentColor', display: 'inline-block' }} />Median finish (all)</div>
-        <div className="flex ai-center gap-8"><span style={{ width: 18, height: 0.75, background: 'currentColor', opacity: 0.6, display: 'inline-block' }} />Men winner</div>
-        <div className="flex ai-center gap-8"><span style={{ width: 18, display: 'inline-block', height: 0, borderTop: '0.75px dashed currentColor', opacity: 0.6 }} />Women winner</div>
-        <div className="flex ai-center gap-8"><span style={{ width: 18, display: 'inline-block', height: 0, borderTop: '0.75px dotted currentColor', opacity: 0.45 }} />Top 10 men avg</div>
-        <div className="flex ai-center gap-8"><span style={{ width: 18, display: 'inline-block', height: 0, borderTop: '0.75px dashed currentColor', opacity: 0.45 }} />Top 10 women avg</div>
+      <div className="chart-legend mt-16">
+        <span className="item"><span className="legend-swatch" />Median finish (all)</span>
+        <span className="item"><span className="legend-swatch thin" />Men winner</span>
+        <span className="item"><span className="legend-swatch dashed" />Women winner</span>
+        <span className="item"><span className="legend-swatch dotted" />Top 10 men avg</span>
+        <span className="item"><span className="legend-swatch dashed faint" />Top 10 women avg</span>
       </div>
     </div>
   );

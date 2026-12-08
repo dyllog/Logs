@@ -29,6 +29,14 @@ import { whanganuiMarStats, whanganuiHalfStats, whanganuiQuarterStats, whanganui
 import { saintClairHalfStats, saintClair12kStats } from './saintClairData';
 import { taupoMarStats, taupoHalfStats, taupo10kStats, taupo5kStats } from './taupoData';
 import { huntlyHalfStats } from './huntlyData';
+import { hamiltonHalfStats, hamilton10kStats, hamilton5kStats } from './hamiltonData';
+import { kirikiriroaMarStats, kirikiriroaHalfStats } from './kirikiriroaData';
+import { bullerMarStats, bullerHalfStats, buller10kStats } from './bullerData';
+import { cambridgeHalfStats, cambridge10kStats, cambridge5kStats, cambridgeQuarterStats } from './cambridgeData';
+import { southIslandHalfStats } from './southIslandData';
+import { nelsonHalfStats, nelson10kStats } from './nelsonData';
+import { kaikouraHalfStats } from './kaikouraData';
+import { northShoreMarStats, northShoreHalfStats, northShoreQuarterStats, northShore10kStats, northShore5kStats } from './northShoreData';
 
 export type RaceResultsId =
   | 'auckland' | 'rotorua' | 'rotorua-half' | 'chc' | 'chc-half' | 'hb' | 'hb-half'
@@ -40,7 +48,15 @@ export type RaceResultsId =
   | 'whanganui-mar' | 'whanganui-half' | 'whanganui-quarter' | 'whanganui-5k'
   | 'saintclair-half' | 'saintclair-12k'
   | 'taupo-mar' | 'taupo-half' | 'taupo-10k' | 'taupo-5k'
-  | 'huntly-half';
+  | 'huntly-half'
+  | 'hamilton-half' | 'hamilton-10k' | 'hamilton-5k'
+  | 'kirikiriroa-mar' | 'kirikiriroa-half'
+  | 'buller-mar' | 'buller-half' | 'buller-10k'
+  | 'cambridge-half' | 'cambridge-10k' | 'cambridge-5k' | 'cambridge-quarter'
+  | 'southisland-half'
+  | 'nelson-half' | 'nelson-10k'
+  | 'northshore-mar' | 'northshore-half' | 'northshore-quarter' | 'northshore-10k' | 'northshore-5k'
+  | 'kaikoura-half';
 
 export interface RaceRecord {
   time: string;
@@ -95,6 +111,11 @@ export interface RaceMeta {
   slug: string;
   eyebrow: string;
   title: string;
+  /**
+   * One-line italic standfirst under the race page title. Optional: the page
+   * falls back to the first sentence of a 'Character' secondaryBody.
+   */
+  epithet?: string;
   /** Defaults to 'clamp(36px,5vw,64px)'. */
   titleClamp?: string;
   location: string;
@@ -493,6 +514,7 @@ export const RACE_META: RaceMeta[] = [
     slug: 'auckland-marathon',
     eyebrow: `${race.surface} · Established ${race.established} · ${race.editions} editions`,
     title: 'Auckland Marathon',
+    epithet: "New Zealand's largest field marathon — Devonport to Victoria Park, across the Harbour Bridge.",
     location: race.location,
     courseFieldLabel: 'Distances',
     courseField: race.distances.join(' · '),
@@ -1107,6 +1129,192 @@ export const RACE_META: RaceMeta[] = [
         key: 'huntly-half', raceId: 'huntly-half', matchRace: 'huntly-half',
         distLabel: '21.1 km', profileLong: 'Half marathon', stats: huntlyHalfStats,
       },
+    ],
+  },
+  {
+    // Facts from the organiser's site (hamiltonhalfmarathon.co.nz, read
+    // 2026-12-06). No elevation trace: the organiser publishes GPX files but
+    // none is held in the repo, and a hand-estimated profile would be invented.
+    // First held in 2024 (Dylan, 2026-12-06); the archive holds every edition,
+    // 2024-2026.
+    // Times are chip ("mat") time — see ROAD_FAMILIES in scripts/roadToJson.mjs.
+    slug: 'hamilton-half-marathon',
+    eyebrow: 'Road · Waikato · Hamilton',
+    title: 'Hamilton Half Marathon',
+    location: 'Hamilton, Waikato',
+    courseField: 'Hamilton Gardens · Waikato River paths',
+    nextEdition: '14 Mar 2027',
+    entryUrl: 'https://www.hamiltonhalfmarathon.co.nz/enter-here.html',
+    entryText: 'hamiltonhalfmarathon.co.nz',
+    overviewRight: 'Road and riverside path · Hamilton Gardens, Hamilton',
+    surface: 'Sealed road and smooth paved path · flat with small undulations',
+    secondaryLabel: 'Character',
+    secondaryBody: "Starts and finishes on the Rhododendron Lawn at Hamilton Gardens, on the south side of the city, and runs along the banks of the Waikato River through parks, landmarks and historic neighbourhoods. The organiser describes easy running on a flat course with some small undulations, on a mix of sealed road and smooth paved surfaces, and the half uses part of the Te Awa River Ride trail. Run by First Tier Sports Productions, who also stage the Mount Maunganui Half Marathon. Results are timed on chip (mat) time. First held in 2024.",
+    distances: [
+      {
+        key: 'hamilton-half', raceId: 'hamilton-half', matchRace: 'hamilton-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: hamiltonHalfStats,
+      },
+      {
+        key: 'hamilton-10k', raceId: 'hamilton-10k', matchRace: 'hamilton-10k',
+        distLabel: '10 km', profileLong: '10 km', stats: hamilton10kStats,
+      },
+      {
+        key: 'hamilton-5k', raceId: 'hamilton-5k', matchRace: 'hamilton-5k',
+        distLabel: '5 km', profileLong: '5 km', stats: hamilton5kStats,
+      },
+    ],
+  },
+  {
+    // Built from the results files alone. The organiser's site could not be
+    // read (kirikiriroamarathon.co.nz does not resolve from the build
+    // environment), so course, venue, date, entry link and history are left
+    // out rather than guessed — see docs/ADDING-A-RACE.md, part A2.
+    // Timing providers: Webscorer (2016), OneTime Sport (2018), Timing Sports
+    // (2019 onward). Positions follow the single gun `Time` column.
+    slug: 'kirikiriroa-marathon',
+    eyebrow: 'Road · Waikato · Hamilton',
+    title: 'Kirikiriroa Marathon',
+    location: 'Hamilton, Waikato',
+    secondaryLabel: 'Character',
+    secondaryBody: "Kirikiriroa is the Māori name for Hamilton. The archive holds the marathon from 2016, with no results found for 2017, 2021 or 2022, and a half marathon from 2026. Results were timed by Webscorer in 2016, OneTime Sport in 2018 and Timing Sports from 2019, and are ranked on gun time.",
+    distances: [
+      {
+        key: 'kirikiriroa-mar', raceId: 'kirikiriroa-mar', matchRace: 'kirikiriroa-mar',
+        distLabel: '42.2 km', profileLong: 'Marathon', stats: kirikiriroaMarStats,
+      },
+      {
+        key: 'kirikiriroa-half', raceId: 'kirikiriroa-half', matchRace: 'kirikiriroa-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: kirikiriroaHalfStats,
+      },
+    ],
+  },
+  {
+    // From the LOGS Race Register (Drive): Westport, West Coast; road; first
+    // held 1983; earlier results survive only as winning times on the race's
+    // site. The race site (bgm.nz) was not read, so course, venue, date and
+    // entry link are left out rather than guessed.
+    slug: 'buller-gorge-marathon',
+    eyebrow: 'Road · West Coast · Westport',
+    title: 'Buller Gorge Marathon',
+    location: 'Westport, West Coast',
+    secondaryLabel: 'Character',
+    secondaryBody: "Run on the West Coast near Westport since 1983. The archive holds full fields from 2023 onward; for earlier editions the race publishes winning times only. Results were published by the race itself in 2023, by OneTime Sport in 2024 and by Barefoot Sport from 2025.",
+    distances: [
+      {
+        key: 'buller-mar', raceId: 'buller-mar', matchRace: 'buller-mar',
+        distLabel: '42.2 km', profileLong: 'Marathon', stats: bullerMarStats,
+      },
+      {
+        key: 'buller-half', raceId: 'buller-half', matchRace: 'buller-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: bullerHalfStats,
+      },
+      {
+        key: 'buller-10k', raceId: 'buller-10k', matchRace: 'buller-10k',
+        distLabel: '10 km', profileLong: '10 km', stats: buller10kStats,
+      },
+    ],
+  },
+  {
+    // From the LOGS Race Register (Drive): Cambridge, Waikato; road. The
+    // register gives no year first held. Course, venue and entry link are not
+    // held, so they are left out.
+    slug: 'cambridge-half-marathon',
+    eyebrow: 'Road · Waikato · Cambridge',
+    title: 'Cambridge Half Marathon',
+    location: 'Cambridge, Waikato',
+    secondaryLabel: 'Character',
+    secondaryBody: "Run in Cambridge, Waikato. The archive holds 2011–2018 from the organiser's all-results PDFs, 2022 from OneTime Sport and 2025 from SportSplits; no results have been found for 2019–2021, 2023 or 2024. The short course was a 10 km until 2022 and a quarter marathon in 2025, kept as separate distances.",
+    distances: [
+      {
+        key: 'cambridge-half', raceId: 'cambridge-half', matchRace: 'cambridge-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: cambridgeHalfStats,
+      },
+      {
+        key: 'cambridge-10k', raceId: 'cambridge-10k', matchRace: 'cambridge-10k',
+        distLabel: '10 km', profileLong: '10 km', stats: cambridge10kStats,
+      },
+      {
+        key: 'cambridge-quarter', raceId: 'cambridge-quarter', matchRace: 'cambridge-quarter',
+        distLabel: '10.5 km', profileLong: 'Quarter marathon', stats: cambridgeQuarterStats,
+      },
+      {
+        key: 'cambridge-5k', raceId: 'cambridge-5k', matchRace: 'cambridge-5k',
+        distLabel: '5 km', profileLong: '5 km', stats: cambridge5kStats,
+      },
+    ],
+  },
+  {
+    // From the LOGS Race Register (Drive): Ashburton, Canterbury; road; first
+    // held 2017. Course, venue and entry link are not held, so they are left out.
+    slug: 'south-island-half-marathon',
+    eyebrow: 'Road · Canterbury · Ashburton',
+    title: 'South Island Half Marathon',
+    location: 'Ashburton, Canterbury',
+    secondaryLabel: 'Character',
+    secondaryBody: "Run in Ashburton, Canterbury, since 2017. The archive holds the half marathon, runners and hybrid (run/walk) entrants together: 2017–2022 from the organiser's results PDFs and 2023–2025 from the results CSVs. 2020 is not held: its results mix virtual and on-course entrants with nothing to tell them apart. Walkers and virtual entrants are excluded. 2023–2025 keep their published places; in 2018–2022 the runners and hybrids were placed separately, so their combined places are worked out from time.",
+    distances: [
+      {
+        key: 'southisland-half', raceId: 'southisland-half', matchRace: 'southisland-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: southIslandHalfStats,
+      },
+    ],
+  },
+  {
+    // From the LOGS Race Register (Drive): Nelson; road; first held 2017. The
+    // results PDFs name the event "The Nelson Half Festival of Running" at
+    // Saxton Field, timed by Sportscore for Athletics Nelson.
+    slug: 'nelson-half-marathon',
+    eyebrow: 'Road · Nelson · Saxton Field',
+    title: 'Nelson Half Marathon',
+    location: 'Saxton Field, Nelson',
+    secondaryLabel: 'Character',
+    secondaryBody: "The Nelson Half Festival of Running, held at Saxton Field since 2017. The archive holds the half marathon and 10 km runs for 2017, 2018 and 2022–2025, from the published results PDFs. The 2019 and 2020 files hold single-gender extracts only, so they are not used, and no 2021 results have been found. Walks and fun runs are not included.",
+    distances: [
+      {
+        key: 'nelson-half', raceId: 'nelson-half', matchRace: 'nelson-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: nelsonHalfStats,
+      },
+      {
+        key: 'nelson-10k', raceId: 'nelson-10k', matchRace: 'nelson-10k',
+        distLabel: '10 km', profileLong: '10 km', stats: nelson10kStats,
+      },
+    ],
+  },
+  {
+    // From the LOGS Race Register (Drive): North Shore, Auckland; road; first
+    // results held 2007. Course, venue and entry link are not held.
+    slug: 'north-shore-marathon',
+    eyebrow: 'Road · Auckland · North Shore',
+    title: 'North Shore Marathon',
+    location: 'North Shore, Auckland',
+    secondaryLabel: 'Character',
+    secondaryBody: "Run on Auckland's North Shore. The archive holds 2007 (half and 10 km), 2019 (half, quarter and 5 km) and 2022–2025 (marathon, half, quarter and 5 km), from the published results. Times are official (gun) times, with net times kept alongside. Official pacers and the walks are not included. No results have been found for 2008–2018, or for the 2019 marathon.",
+    distances: [
+      { key: 'northshore-mar', raceId: 'northshore-mar', matchRace: 'northshore-mar',
+        distLabel: '42.2 km', profileLong: 'Marathon', stats: northShoreMarStats },
+      { key: 'northshore-half', raceId: 'northshore-half', matchRace: 'northshore-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: northShoreHalfStats },
+      { key: 'northshore-quarter', raceId: 'northshore-quarter', matchRace: 'northshore-quarter',
+        distLabel: '10.5 km', profileLong: 'Quarter marathon', stats: northShoreQuarterStats },
+      { key: 'northshore-10k', raceId: 'northshore-10k', matchRace: 'northshore-10k',
+        distLabel: '10 km', profileLong: '10 km', stats: northShore10kStats },
+      { key: 'northshore-5k', raceId: 'northshore-5k', matchRace: 'northshore-5k',
+        distLabel: '5 km', profileLong: '5 km', stats: northShore5kStats },
+    ],
+  },
+  {
+    // From the LOGS Race Register (Drive): "Kaikōura Marathon (Whale Run)",
+    // Kaikōura, Canterbury; road; results held from 2019; not held 2020–2021.
+    slug: 'kaikoura-marathon',
+    eyebrow: 'Road · Canterbury · Kaikōura',
+    title: 'Kaikōura Marathon',
+    location: 'Kaikōura, Canterbury',
+    secondaryLabel: 'Character',
+    secondaryBody: "The Kaikōura Marathon, also called the Whale Run. The archive holds the half marathon for 2019 and 2022–2025; the race was not held in 2020 or 2021. Marathon results have not yet been found.",
+    distances: [
+      { key: 'kaikoura-half', raceId: 'kaikoura-half', matchRace: 'kaikoura-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: kaikouraHalfStats },
     ],
   },
 ];

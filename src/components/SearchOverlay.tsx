@@ -4,6 +4,7 @@ import { searchNames, loadHitResults, type NameHit, type SearchResult } from '@/
 import { racesForYear } from '@/data/raceDirectory';
 import { SharedNameChip, useSharedNames } from '@/lib/sharedNames';
 import { raceHrefFor } from '@/lib/raceLinks';
+import { fmtTime } from '@/lib/formatTime';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -62,7 +63,7 @@ function bestResult(results: ResultEntry[]): string {
   const best = sorted[0];
   const count = results.length;
   const suffix = count > 1 ? ` · ${count} results on record` : '';
-  return `${best.r} ${best.y} · ${best.t}${suffix}`;
+  return `${best.r} ${best.y} · ${fmtTime(best.t)}${suffix}`;
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -216,7 +217,7 @@ export default function SearchOverlay({ open, onClose, initialQuery = '' }: Sear
                 {s.kind}
               </div>
               <div>
-                <div style={{ fontFamily: '"DM Serif Display", Georgia, serif', fontSize: 16 }}>{s.name}</div>
+                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 16 }}>{s.name}</div>
                 <div className="dimmed" style={{ fontSize: 11, marginTop: 2 }}>{s.meta}</div>
               </div>
             </div>
@@ -231,7 +232,7 @@ export default function SearchOverlay({ open, onClose, initialQuery = '' }: Sear
                     {m.kind}
                   </div>
                   <div>
-                    <div style={{ fontFamily: '"DM Serif Display", Georgia, serif', fontSize: 16 }}>{m.name}</div>
+                    <div style={{ fontFamily: 'var(--font-serif)', fontSize: 16 }}>{m.name}</div>
                     <div className="dimmed" style={{ fontSize: 11, marginTop: 2 }}>{m.meta}</div>
                   </div>
                 </div>
@@ -264,7 +265,7 @@ export default function SearchOverlay({ open, onClose, initialQuery = '' }: Sear
                     {m.count > 1 ? `${m.count}×` : '1×'}
                   </div>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontFamily: '"DM Serif Display", Georgia, serif', fontSize: 16, display: 'flex', alignItems: 'baseline', gap: 8 }}>
+                    <div style={{ fontFamily: 'var(--font-serif)', fontSize: 16, display: 'flex', alignItems: 'baseline', gap: 8 }}>
                       {m.name}
                       {profileHref && (
                         <span style={{ fontSize: 9, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--meta)', border: '0.5px solid var(--meta)', padding: '1px 5px' }}>
@@ -303,7 +304,7 @@ export default function SearchOverlay({ open, onClose, initialQuery = '' }: Sear
                           onMouseEnter={e => { if (href) (e.currentTarget as HTMLElement).style.background = 'var(--hover)'; }}
                           onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = ''; }}
                         >
-                          <span style={{ fontFamily: "'DM Mono', monospace", minWidth: 60 }}>{res.t}</span>
+                          <span style={{ fontFamily: 'var(--font-mono)', minWidth: 60 }}>{fmtTime(res.t)}</span>
                           <span style={{ flex: 1 }}>{res.r} <span style={{ color: 'var(--meta)' }}>{res.y}</span></span>
                           <span style={{ color: 'var(--meta)' }}>{res.p}/{res.tot}</span>
                         </div>

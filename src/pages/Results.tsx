@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { fmtTime } from '@/lib/formatTime';
+import { titleCaseName } from '@/lib/nameCase';
+import '../styles/race-results.css';
 
 const allResults = [
   { event: 'Auckland Marathon',     slug: '/races/auckland-marathon',    dist: '42', year: 2025, distance: '42.2 km', pos: 1,  name: 'Daniel Balchin',      category: 'M Elite',  club: '—', time: '2:19:55' },
@@ -27,10 +30,10 @@ export default function Results() {
 
   return (
     <main>
-      <section style={{ padding: '48px 0 32px', borderBottom: '0.5px solid var(--rule)' }}>
+      <section className="page-head">
         <div className="page">
           <div className="eyebrow mb-16">Archive · NZ competitive running</div>
-          <h1 className="serif" style={{ fontSize: 48, lineHeight: 1, margin: 0, letterSpacing: '-0.025em' }}>Results</h1>
+          <h1 className="page-title">Results</h1>
         </div>
       </section>
 
@@ -42,7 +45,7 @@ export default function Results() {
                    value={search} onChange={e => setSearch(e.target.value)} />
           </div>
 
-          <div className="tbl-wrap">
+          <div className="tbl-wrap res-block">
             <table className="tbl">
               <thead>
                 <tr>
@@ -60,14 +63,14 @@ export default function Results() {
                 {filtered.map((row, i) => (
                   <tr key={i} className="row" style={{ cursor: 'pointer' }}
                       onClick={() => navigate(`${row.slug}?year=${row.year}&dist=${row.dist}`)}>
-                    <td><span className="serif" style={{ fontSize: 15 }}>{row.event}</span></td>
+                    <td><span className="res-text">{row.event}</span></td>
                     <td className="dimmed">{row.year}</td>
                     <td className="dimmed">{row.distance}</td>
-                    <td className={`pos ${row.pos === 1 ? 'pos-1' : ''}`}>{row.pos}</td>
-                    <td>{row.name}</td>
-                    <td className="dimmed">{row.category}</td>
-                    <td className="dimmed">{row.club}</td>
-                    <td className="num time">{row.time}</td>
+                    <td className={`pos ${row.pos <= 3 ? 'res-podium' : ''}`}>{row.pos}</td>
+                    <td><span className="res-name">{titleCaseName(row.name)}</span></td>
+                    <td><span className="res-sub">{row.category}</span></td>
+                    <td><span className="res-sub">{row.club}</span></td>
+                    <td className="num time">{fmtTime(row.time)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -75,9 +78,9 @@ export default function Results() {
           </div>
 
           {filtered.length === 0 && (
-            <div className="dimmed" style={{ fontSize: 13, paddingTop: 40, fontStyle: 'italic', fontFamily: "'DM Serif Display', Georgia, serif" }}>
+            <p className="empty-note">
               No results found for "{search}".
-            </div>
+            </p>
           )}
 
           <div className="dimmed mt-16" style={{ fontSize: 11, lineHeight: 1.6 }}>

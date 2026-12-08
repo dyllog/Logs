@@ -1,13 +1,19 @@
 import { useState, useMemo, useEffect } from 'react';
-import { useNavigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
-import CRWinnerChart from '@/components/CRWinnerChart';
+import { Link, useNavigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import ElevationChart from '@/components/ElevationChart';
 import AveragesChart from '@/components/AveragesChart';
 import RaceResultsBlock from '@/components/RaceResultsBlock';
 import TrailRaceProfile from './TrailRaceProfile';
-import { getRaceMeta } from '@/data/raceMeta';
+import { getRaceMeta, RACE_META } from '@/data/raceMeta';
+import { useRaceInsights, useRaceIndex } from '@/data/raceInsights';
+import { NZLocator } from '@/components/NZMap';
+import {
+  RuleHead, RecordsTwoUp, ThroughThisRace, Neighbours, fmtClock, hasConfirmedRecords,
+} from '@/components/RacePageSections';
 import { getTrailFamily } from '@/data/trailEventConfig';
 import NotFound from './NotFound';
+import { fmtTime } from '@/lib/formatTime';
+import '@/styles/race-page.css';
 
 // Dispatcher: trail families (Event Family → Sub-Event → Edition → Course
 // Instance model) get their own layout; everything else is the road page.
@@ -19,9 +25,20 @@ export default function RaceProfile() {
   return <RoadRaceProfile />;
 }
 
+// Road races in title order: the crumb's previous/next and the nameplate number.
+const ROAD_ORDER = RACE_META.slice().sort((a, b) => a.title.localeCompare(b.title));
+
+/** "118 m" → ["118", "m"]; "+13 m" → ["+13", "m"]. */
+const splitUnit = (v?: string): [string, string] => {
+  const m = /^\s*([+−-]?[\d.,]+)\s*(.*)$/.exec(v ?? '');
+  return m ? [m[1], m[2]] : [v ?? '—', ''];
+};
+
 function RoadRaceProfile() {
   const { raceSlug } = useParams<{ raceSlug: string }>();
   const meta = getRaceMeta(raceSlug);
+  const { data: insights, loading: insightsLoading } = useRaceInsights(meta?.slug);
+  const { data: raceIndex } = useRaceIndex();
 
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -44,6 +61,8 @@ function RoadRaceProfile() {
   const initYear = searchParams.get('year') ? parseInt(searchParams.get('year')!) : undefined;
 
   const [distIdx, setDistIdx] = useState(initIdx);
+  // A new race page starts on its own first distance, not the last one's index.
+  useEffect(() => { setDistIdx(initIdx); }, [raceSlug]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (hash === '#results') {
@@ -62,218 +81,278 @@ function RoadRaceProfile() {
   // flag — decides whether the course-profile chart and climb figures render.
   const hasCourseProfile = (active.elevation?.length ?? 0) > 0;
 
-  const seedCRM = stats.length === 0 ? 0 : Math.min(...stats.map(s => s.winnerM)) + 1;
-  const seedCRW = stats.length === 0 ? 0 : Math.min(...stats.map(s => s.winnerW)) + 1;
+  const di = insights?.dists[active.distLabel];
+  // Course records are authored, never derived (see RecordsTwoUp). Without
+  // them the page shows the fastest times on file, labelled as such.
+  const confirmed = hasConfirmedRecords(active.recordM, active.recordW);
+  const markM = fmtTime(confirmed ? active.recordM!.time : di?.men?.record.time) || undefined;
+  const markW = fmtTime(confirmed ? active.recordW!.time : di?.women?.record.time) || undefined;
+  const order = ROAD_ORDER.findIndex(m => m.slug === meta.slug);
+  const prev = order > 0 ? ROAD_ORDER[order - 1] : null;
+  const next = order >= 0 && order < ROAD_ORDER.length - 1 ? ROAD_ORDER[order + 1] : null;
 
-  const recordM = active.recordM;
-  const recordW = active.recordW;
-
-  const titleClamp = meta.titleClamp ?? 'clamp(36px,5vw,64px)';
-  const courseFieldLabel = meta.courseFieldLabel ?? 'Course';
-  const courseFieldValue = active.courseField ?? meta.courseField;
-  const overviewRight = active.overviewRight ?? meta.overviewRight;
-  // Link text defaults to the entry URL's host, so a new family supplies the
-  // URL alone rather than the URL and a hand-copied rendering of it.
   const entryText = meta.entryText
     ?? (meta.entryUrl ? meta.entryUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '') : '');
   const secondaryBody = active.secondaryBody ?? meta.secondaryBody;
+  const isCharacter = (meta.secondaryLabel ?? 'Character') === 'Character';
+  const epithet = meta.epithet
+    ?? (isCharacter ? (secondaryBody.match(/^.*?[.!?](?=\s|$)/) ?? [secondaryBody])[0] : '');
+  const span = insights ? `${insights.firstYear}–${insights.lastYear}` : '';
+  const distWord = active.profileLong.toLowerCase();
+  const surfaceWord = meta.eyebrow.split('·')[0].trim();
+
+  const [distNum, distUnit] = splitUnit(active.distLabel);
+  const latest = stats.length ? stats[stats.length - 1] : null;
 
   return (
-    <main>
-      {/* Race header */}
-      <section style={{ padding: '48px 0 32px', borderBottom: '0.5px solid var(--rule)' }}>
+    <main className="race-page">
+      {/* Crumb / index breadcrumb */}
+      <nav className="crumb-rule" aria-label="Race navigation">
+        <Link className="back" to="/races">Race index</Link>
+        <div className="pager hide-mobile">
+          <span>Race profile</span>
+          <span className="sep">·</span>
+          <span>{meta.eyebrow}</span>
+          {insights && <><span className="sep">·</span><span>{insights.editions} editions on file</span></>}
+        </div>
+        <div className="pager">
+          {prev && <Link to={`/races/${prev.slug}`}>← {prev.title}</Link>}
+          {prev && next && <span className="sep">·</span>}
+          {next && <Link to={`/races/${next.slug}`}>{next.title} →</Link>}
+        </div>
+      </nav>
+
+      {/* NAMEPLATE */}
+      <section className="nameplate">
         <div className="page">
-          <div className="eyebrow mb-24">{meta.eyebrow}</div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: 48, alignItems: 'end' }} className="race-head-grid">
-            <div>
-              <h1 className="serif" style={{ fontSize: titleClamp, lineHeight: 0.98, margin: 0, letterSpacing: '-0.025em' }}>
-                {meta.title}
-              </h1>
-              <div className="flex gap-8 mt-20" style={{ flexWrap: 'wrap' }}>
+          <div className="nameplate-grid">
+            <div className="portrait">
+              <div className="id">Race · No. {String(order + 1).padStart(2, '0')}</div>
+              <NZLocator slug={meta.slug} />
+            </div>
+
+            <div className="name-block">
+              <div className="eyebrow" style={{ marginBottom: 20 }}>
+                Race profile{insights ? ` · ${insights.editions} editions on file · ${span}` : ''}
+              </div>
+              <h1 style={meta.titleClamp ? { fontSize: meta.titleClamp } : undefined}>{meta.title}</h1>
+              {epithet && (
+                <p className="epithet">
+                  {epithet}
+                  {markM && <> {confirmed ? `${active.distLabel} course record` : `Fastest ${active.distLabel} on file`}: <span className="epithet-mark">{markM}</span>.</>}
+                </p>
+              )}
+
+              <div className="flex gap-8" style={{ marginTop: 24, flexWrap: 'wrap' }} role="group" aria-label="Distance">
                 {meta.distances.map((d, i) => (
                   <button key={d.key}
                           className={`pill ${distIdx === i ? 'active' : ''}`}
+                          aria-pressed={distIdx === i}
                           onClick={() => setDistIdx(i)}>
                     {d.distLabel}
                   </button>
                 ))}
                 {meta.decorativePills?.map(label => (
-                  <span key={label} className="pill">{label}</span>
+                  <span key={label} className="tag">{label}</span>
                 ))}
               </div>
+
+              <div className="name-meta">
+                <div><span className="label">Location</span><div className="v">{meta.location}</div></div>
+                {surfaceWord && <div><span className="label">Surface</span><div className="v">{surfaceWord}</div></div>}
+                {insights && <div><span className="label">Editions on file</span><div className="v">{insights.editions}</div></div>}
+                {meta.nextEdition && <div><span className="label">Next edition</span><div className="v">{meta.nextEdition}</div></div>}
+                {insights && <div><span className="label">Archive depth</span><div className="v">{span}</div></div>}
+              </div>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, fontSize: 12 }}>
-              <div><div className="label mb-8">Location</div><div>{meta.location}</div></div>
-              {courseFieldValue && (
-                <div><div className="label mb-8">{courseFieldLabel}</div><div>{courseFieldValue}</div></div>
-              )}
-              {meta.nextEdition && (
-                <div><div className="label mb-8">Next edition</div><div>{meta.nextEdition}</div></div>
-              )}
+
+            {/* Index card — figures for the selected distance */}
+            <aside className="id-card" aria-label="Index card">
+              <div className="head">
+                <span>Index card</span>
+                <span>{active.distLabel}</span>
+              </div>
+              <div className="row"><span className="k">Distances</span><span className="v">{meta.distances.map(d => d.distLabel.replace(' km', '')).join(' · ')} km</span></div>
+              <div className="row"><span className="k">{confirmed ? "Men's CR" : "Men's best on file"}</span><span className="v">{markM ?? '—'}</span></div>
+              <div className="row"><span className="k">{confirmed ? "Women's CR" : "Women's best on file"}</span><span className="v">{markW ?? '—'}</span></div>
+              <div className="row"><span className="k">Fastest field</span><span className="v">{di?.fastestField ? `${di.fastestField.year} · ${fmtClock(di.fastestField.median)} median` : '—'}</span></div>
+              <div className="row"><span className="k">Largest field</span><span className="v">{di ? `${di.largestField.finishers.toLocaleString()} · ${di.largestField.year}` : '—'}</span></div>
+              <div className="row"><span className="k">Finishes on file</span><span className="v">{di ? di.finishers.toLocaleString() : '—'}</span></div>
               {meta.entryUrl && (
-                <div>
-                  <div className="label mb-8">Entry</div>
-                  <div><a href={meta.entryUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink)', textDecoration: 'underline', textUnderlineOffset: 4 }}>{entryText} ↗</a></div>
+                <div className="row"><span className="k">Entry</span>
+                  <a className="v" href={meta.entryUrl} target="_blank" rel="noopener noreferrer">{entryText} ↗</a>
                 </div>
               )}
-            </div>
+              <div className="actions">
+                <a href="#results">Results ↓</a>
+                <a href="#records">Records ↓</a>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
 
-      {/* 1. Results */}
-      <section id="results" className="section">
+      {/* COURSE STRIP */}
+      <div className="pb-strip">
+        <div className="pb-cell">
+          <div className="pb-label"><span className="k">Distance · {active.profileLong}</span></div>
+          <div className="pb-time">{distNum}<span className="pb-unit">{distUnit}</span></div>
+          <div className="pb-meta">{active.overviewRight ?? meta.overviewRight ?? meta.courseField ?? ''}</div>
+        </div>
+        {hasCourseProfile ? (
+          <>
+            {([
+              ['Climb', active.climb, '↑ cumulative'],
+              ['Descent', active.descent, '↓ cumulative'],
+              ['Net', active.net, active.netSub ?? 'finish vs start'],
+            ] as const).map(([k, v, sub], i) => {
+              const [n, u] = splitUnit(v);
+              return (
+                <div className="pb-cell" key={k}>
+                  <div className="pb-label">
+                    <span className="k">{k}</span>
+                    {i === 2 && <span className="tag" title="Hand-estimated from known route characteristics, not surveyed">Indicative</span>}
+                  </div>
+                  <div className="pb-time">{n}<span className="pb-unit">{u}</span></div>
+                  <div className="pb-meta">{sub}</div>
+                </div>
+              );
+            })}
+          </>
+        ) : (
+          <>
+            <div className="pb-cell">
+              <div className="pb-label"><span className="k">Editions on file</span></div>
+              <div className="pb-time">{di ? di.years.length : '—'}</div>
+              <div className="pb-meta">{di ? `${di.years[0]}–${di.years[di.years.length - 1]}` : ''}</div>
+            </div>
+            <div className="pb-cell">
+              <div className="pb-label"><span className="k">Finishes on file</span></div>
+              <div className="pb-time">{di ? di.finishers.toLocaleString() : '—'}</div>
+              <div className="pb-meta">{active.distLabel}, every edition held</div>
+            </div>
+            <div className="pb-cell">
+              <div className="pb-label"><span className="k">Median finish</span></div>
+              <div className="pb-time">{latest ? fmtClock(latest.avg) : '—'}</div>
+              <div className="pb-meta">{latest ? `${latest.year} edition · all finishers` : ''}</div>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* RESULTS */}
+      <section id="results" className="race-sect">
         <div className="page">
-          <RaceResultsBlock
-            key={active.raceId}
-            dist={active.distLabel}
-            raceId={active.raceId}
-            // The years this distance actually has, straight from its own
-            // stats. Without it the block falls through a ternary chain whose
-            // last branch is Auckland's year list.
-            years={active.stats.map(s => s.year)}
-            stats={active.stats}
-            initialYear={initYear}
-            onOpenAthlete={() => navigate('/athletes')}
+          <RuleHead title="Results · by edition" />
+          {hasData ? (
+            <RaceResultsBlock
+              key={active.key}
+              dist={active.distLabel}
+              raceId={active.raceId}
+              // The years this distance actually has, straight from its own
+              // stats. Without it the block falls through a ternary chain whose
+              // last branch is Auckland's year list.
+              years={active.stats.map(s => s.year)}
+              stats={active.stats}
+              initialYear={initYear}
+              title={`${meta.title} · ${active.distLabel}`}
+              raceSlug={meta.slug}
+              onOpenAthlete={() => navigate('/athletes')}
+            />
+          ) : (
+            <div className="race-empty">{active.distLabel} results not yet archived.</div>
+          )}
+        </div>
+      </section>
+
+      {/* COURSE RECORDS */}
+      <section id="records" className="race-sect">
+        <div className="page">
+          <RuleHead
+            title={`${confirmed ? 'Course records' : 'Best on file'} · ${active.distLabel}`}
+            lead={confirmed
+              ? (insights ? `Confirmed course records. Results on file cover ${span}.` : undefined)
+              : (di ? `${active.distLabel} course records are not yet confirmed: the archive may not hold every edition on the current course. These are the fastest times on file, ${span}.` : undefined)}
           />
+          {(confirmed || di)
+            ? <RecordsTwoUp insights={insights} dist={active.distLabel} recordM={active.recordM} recordW={active.recordW} />
+            : <div className="race-empty">
+                {insightsLoading ? 'Loading records…' : `${active.distLabel} records not yet archived.`}
+              </div>}
         </div>
       </section>
 
-      {/* 2. Race overview */}
-      <section className="section">
+      {/* COURSE */}
+      <section className="race-sect">
         <div className="page">
-          <div className="section-header">
-            <div>
-              <div className="eyebrow mb-8">Race overview · {active.distLabel}</div>
-              <h2 className="serif" style={{ fontSize: 32, margin: 0, letterSpacing: '-0.01em' }}>
-                {hasCourseProfile ? `${active.profileLong} course profile` : `${active.profileLong} overview`}
-              </h2>
-            </div>
-            <div className="dimmed" style={{ fontSize: 12, maxWidth: 280, textAlign: 'right' }}>
-              {overviewRight}
-            </div>
-          </div>
-          {/* The elevation traces are hand-estimated, not surveyed (see the caveat
-              below), so a race without one shows no chart and no climb figures
-              rather than an invented profile. Surface and character still render. */}
-          <div
-            style={{ display: 'grid', gridTemplateColumns: hasCourseProfile ? '1.6fr 1fr' : '1fr', gap: 48, alignItems: 'start' }}
-            className="overview-grid"
-          >
-            {hasCourseProfile && (
-              <div>
-                <ElevationChart key={active.key} data={active.elevation!} annotations={active.annotations ?? []} />
-                <div className="dimmed mt-16" style={{ fontSize: 11, lineHeight: 1.5, fontStyle: 'italic' }}>
-                  Course profile shown is indicative, based on known route characteristics — not sourced from GPS/survey data.
+          <RuleHead title={hasCourseProfile ? `Course profile · ${active.distLabel}` : 'The course'} />
+          {hasCourseProfile && (
+            <div className="prog-shell">
+              <div className="prog-head">
+                <div>
+                  <div className="eyebrow">{active.distLabel} · elevation</div>
+                  <h2>{active.profileLong} course profile</h2>
+                </div>
+                <div className="dimmed" style={{ fontSize: 12, maxWidth: 320, textAlign: 'right' }}>
+                  {active.overviewRight ?? meta.overviewRight}
                 </div>
               </div>
+              <div className="race-chart"><ElevationChart key={active.key} data={active.elevation!} annotations={active.annotations ?? []} /></div>
+              <div className="prog-footer">
+                <span>{meta.surface}</span>
+                <span>Indicative profile — from known route characteristics, not GPS or survey data</span>
+              </div>
+            </div>
+          )}
+          <div className="race-notes">
+            {!hasCourseProfile && meta.surface && (
+              <div><span className="label">Surface</span><p>{meta.surface}</p></div>
             )}
             <div>
-              {hasCourseProfile && (
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 0, borderTop: '0.5px solid var(--rule)', borderBottom: '0.5px solid var(--rule)' }}>
-                {[
-                  { label: 'Climb',   val: active.climb,   sub: '↑ cumulative' },
-                  { label: 'Descent', val: active.descent, sub: '↓ cumulative' },
-                  { label: 'Net',     val: active.net,     sub: active.netSub },
-                ].map((item, i) => (
-                  <div key={i} style={{ padding: '20px 16px', borderRight: i < 2 ? '0.5px solid var(--rule-soft)' : 'none' }}>
-                    <div className="label">{item.label}</div>
-                    <div className="serif mt-8" style={{ fontSize: 28, letterSpacing: '-0.01em' }}>{item.val}</div>
-                    <div className="dimmed mt-8" style={{ fontSize: 10.5 }}>{item.sub}</div>
-                  </div>
-                ))}
-              </div>
-              )}
-              <div className="mt-24" style={{ fontSize: 12, lineHeight: 1.6 }}>
-                {meta.surface && <><div className="label mb-8">Surface</div><div>{meta.surface}</div></>}
-                <div className="label mt-16 mb-8">{meta.secondaryLabel ?? 'Character'}</div>
-                <div>{secondaryBody}</div>
-              </div>
-              {active.note && (
-                <div className="mt-24" style={{ borderLeft: '2px solid var(--ink)', paddingLeft: 16, fontSize: 12.5, lineHeight: 1.55, fontFamily: '"DM Serif Display", Georgia, serif', fontStyle: 'italic', color: 'var(--ink-soft)' }}>
-                  {active.note}
-                </div>
-              )}
+              <span className="label">{meta.secondaryLabel ?? 'Character'}</span>
+              <p>{secondaryBody}</p>
             </div>
           </div>
+          {active.note && <blockquote className="race-note">{active.note}</blockquote>}
         </div>
       </section>
 
-      {/* 3. Averages */}
-      {hasData && (
-        <section className="section">
+      {/* AVERAGES */}
+      {hasData && stats.length > 1 && (
+        <section className="race-sect">
           <div className="page">
-            <div className="section-header">
-              <div>
-                <div className="eyebrow mb-8">Averages · {active.distLabel}</div>
-                <h2 className="serif" style={{ fontSize: 32, margin: 0, letterSpacing: '-0.01em' }}>
-                  Median finish · winning times · by year
-                </h2>
-              </div>
-              {meta.averagesNote && (
-                <div className="dimmed" style={{ fontSize: 12, maxWidth: 280, textAlign: 'right' }}>
-                  {meta.averagesNote}
+            <RuleHead title="Median finish · winning times · by year" />
+            <div className="prog-shell">
+              <div className="prog-head">
+                <div>
+                  <div className="eyebrow">{active.distLabel} · averages</div>
+                  <h2>{stats.length} editions, on one chart.</h2>
                 </div>
-              )}
+                <div className="dimmed" style={{ fontSize: 12, maxWidth: 280, textAlign: 'right' }}>
+                  {meta.averagesNote ?? `Computed from every ${distWord} finish on file.`}
+                </div>
+              </div>
+              <AveragesChart key={active.key} stats={stats} />
             </div>
-            <AveragesChart key={active.key} stats={stats} />
           </div>
         </section>
       )}
 
-      {/* 4. Course records */}
-      <section className="section">
-        <div className="page">
-          <div className="section-header">
-            <div>
-              <div className="eyebrow mb-8">Course records · {active.distLabel}</div>
-              <h2 className="serif" style={{ fontSize: 32, margin: 0, letterSpacing: '-0.01em' }}>
-                {active.distLabel} · current marks
-              </h2>
-            </div>
+      {/* THROUGH THIS RACE */}
+      {insights && di && (
+        <section className="race-sect">
+          <div className="page">
+            <RuleHead title="Through this race"
+                      lead="Connections into the archive, computed from every result on file. Each list opens in place; names open athlete pages." />
+            <ThroughThisRace insights={insights} dist={active.distLabel} title={meta.title} />
           </div>
+        </section>
+      )}
 
-          {!hasData ? (
-            <div style={{ padding: '64px 0', borderTop: '0.5px solid var(--rule)', borderBottom: '0.5px solid var(--rule)' }}>
-              <div className="dimmed" style={{ fontSize: 13, textAlign: 'center' }}>
-                {active.distLabel} records not yet archived.
-              </div>
-            </div>
-          ) : recordM && recordW && (
-            <div className="card-dark">
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0, marginTop: 8 }}>
-                {([['Men · Open', recordM], ['Women · Open', recordW]] as [string, typeof recordM][]).map(([label, rec], col) => (
-                  <div key={label} style={{ paddingRight: col === 0 ? 40 : 0, paddingLeft: col === 1 ? 40 : 0, borderRight: col === 0 ? '0.5px solid var(--on-dark-rule)' : 'none' }}>
-                    <div className="label mb-16" style={{ color: 'var(--on-dark-meta)' }}>{label}</div>
-                    <div className="serif" style={{ fontSize: 56, lineHeight: 0.95, letterSpacing: '-0.02em' }}>{rec.time}</div>
-                    <div className="mt-20">
-                      <div className="serif" style={{ fontSize: 22, lineHeight: 1.15 }}>{rec.holder}</div>
-                      <div className="label mt-8" style={{ color: 'var(--on-dark-meta)' }}>
-                        {rec.club} · {rec.nationality} · set {rec.year}
-                      </div>
-                    </div>
-                    {rec.previous && rec.previous !== '—' && (
-                      <div className="mt-20" style={{ fontSize: 11, color: 'var(--on-dark-meta)', letterSpacing: '0.04em' }}>
-                        Previous: <span style={{ color: 'var(--on-dark)' }}>{rec.previous}</span>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-              {stats.length > 0 && (
-                <div style={{ color: 'var(--on-dark)', marginTop: 40, paddingTop: 32, borderTop: '0.5px solid var(--on-dark-rule)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
-                  <div>
-                    <div className="label mb-16" style={{ color: 'var(--on-dark-meta)' }}>Men · winner vs CR</div>
-                    <CRWinnerChart stats={stats} gender="men" seedCR={seedCRM} />
-                  </div>
-                  <div>
-                    <div className="label mb-16" style={{ color: 'var(--on-dark-meta)' }}>Women · winner vs CR</div>
-                    <CRWinnerChart stats={stats} gender="women" seedCR={seedCRW} />
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
+      {/* ADJACENT */}
+      <section className="race-sect race-sect-last">
+        <div className="page">
+          <Neighbours current={meta} all={RACE_META} index={raceIndex} dist={meta.distances[0].distLabel} />
         </div>
       </section>
     </main>

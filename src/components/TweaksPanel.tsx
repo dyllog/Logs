@@ -17,8 +17,16 @@ export default function TweaksPanel() {
   }, [dark]);
 
   return (
-    <div className="tweaks" title={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
-      <div className={`sw ${dark ? 'on' : ''}`} onClick={() => setDark(d => !d)} />
-    </div>
+    <button
+      type="button"
+      className="tweaks"
+      role="switch"
+      aria-checked={dark}
+      aria-label="Dark mode"
+      title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+      onClick={() => setDark(d => !d)}
+    >
+      <span className={`sw ${dark ? 'on' : ''}`} />
+    </button>
   );
 }

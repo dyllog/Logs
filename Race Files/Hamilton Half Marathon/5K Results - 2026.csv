@@ -1,0 +1,259 @@
+Position,Name,Bib,Time,Category,Category Position,Gender,Gender Position,Pace
+1,MINHO HEO,798,16:03,Male 30-39 Years,1,Male,1,3:12 min/km
+2,Jaejin Jung,800,16:52,Male 16-19 Years,1,Male,2,3:22 min/km
+3,CHANHO PARK,799,17:46,Male 20-29 Years,1,Male,3,3:33 min/km
+4,Sam Milham,1348,18:37,Male 10-15 Years,1,Male,4,3:43 min/km
+5,Cooper Thomas,1392,19:46,Male 10-15 Years,2,Male,5,3:57 min/km
+6,Russ Carroll,762,20:27,Male 40-49 Years,1,Male,6,4:05 min/km
+7,John Caie,1285,21:47,Male 50-59 Years,1,Male,7,4:21 min/km
+8,Tim Parsons,1395,21:52,Male 40-49 Years,2,Male,8,4:22 min/km
+9,Dan Mason,758,21:55,Male 30-39 Years,2,Male,9,4:22 min/km
+10,mark riddington,790,22:24,Male 40-49 Years,3,Male,10,4:28 min/km
+11,Kale Duncan,742,22:51,Male 20-29 Years,2,Male,11,4:34 min/km
+12,Corey Te Moananui,778,23:06,Male 50-59 Years,2,Male,12,4:37 min/km
+13,Joe Connor,795,23:15,Male 20-29 Years,3,Male,13,4:39 min/km
+14,Beau Edgecumbe,1224,23:17,Male 20-29 Years,4,Male,14,4:39 min/km
+15,Sam Parsons,1396,23:24,Male 10-15 Years,3,Male,15,4:40 min/km
+16,Jason McLeish,383,24:10,Male 30-39 Years,3,Male,16,4:49 min/km
+17,Leo Lee,1324,24:27,Male 10-15 Years,4,Male,17,4:53 min/km
+18,Jack Baldock,1367,24:33,Male 10-15 Years,5,Male,18,4:54 min/km
+19,Thomaa Turner,1317,24:35,Male 20-29 Years,5,Male,19,4:54 min/km
+20,suzy riddington,784,24:37,Female 30-39 Years,1,Female,1,4:55 min/km
+21,Chloe Manning,759,24:44,Female 30-39 Years,2,Female,2,4:56 min/km
+22,mat riddington,785,24:55,Male 10-15 Years,6,Male,20,4:58 min/km
+23,Stef Nieuwenhuizen,1390,24:56,,1,Male,21,4:59 min/km
+24,Kaiden Greaney,1232,24:57,Male 10-15 Years,7,Male,22,4:59 min/km
+25,Harry Bellamy,1302,25:09,Male Under 10 Years,1,Male,23,5:01 min/km
+26,Mike Bellamy,1300,25:09,Male 40-49 Years,4,Male,24,5:01 min/km
+27,Stella Forrester,1332,25:36,Female 20-29 Years,1,Female,3,5:07 min/km
+28,Hollie Clark,1333,25:37,Female 16-19 Years,1,Female,4,5:07 min/km
+29,Sarah Lunn,1189,26:31,Female 40-49 Years,1,Female,5,5:18 min/km
+30,Mannor Fleming,1175,26:32,Female 20-29 Years,2,Female,6,5:18 min/km
+31,Daniel Kotze,1283,27:08,Male 40-49 Years,5,Male,25,5:25 min/km
+32,Georgia White,743,27:13,Female 20-29 Years,3,Female,7,5:26 min/km
+33,joo Kim,59,27:22,Female 30-39 Years,3,Female,8,5:28 min/km
+34,Tilly Dawson,1311,27:24,Female 16-19 Years,2,Female,9,5:28 min/km
+35,Jamie Hodge,385,27:30,Female 20-29 Years,4,Female,10,5:30 min/km
+36,jonty riddington,787,27:36,Male 10-15 Years,8,Male,26,5:31 min/km
+37,michaela ward,1319,27:42,Female 20-29 Years,5,Female,11,5:32 min/km
+38,Tyler Coote,1338,27:54,Male 20-29 Years,6,Male,27,5:34 min/km
+39,ben riddington,786,28:17,Male 10-15 Years,9,Male,28,5:39 min/km
+40,Sean Burrows,388,28:25,Male 50-59 Years,3,Male,29,5:40 min/km
+41,Sylvia Balbo,1184,28:51,Female 10-15 Years,1,Female,12,5:46 min/km
+42,Paul Balbo,1183,28:52,Male 50-59 Years,4,Male,30,5:46 min/km
+43,Jaskaran Singh,1306,29:23,Male 20-29 Years,7,Male,31,5:52 min/km
+44,Anthony Jose Chittilapilly,791,29:28,Male 50-59 Years,5,Male,32,5:53 min/km
+45,Sarah McDermid,1234,29:31,Female 30-39 Years,4,Female,13,5:54 min/km
+46,Jasmine Pascoe,372,29:32,Female 30-39 Years,5,Female,14,5:54 min/km
+47,Jason Howarth,1388,29:54,Male 40-49 Years,6,Male,33,5:58 min/km
+48,Abigail Austin,771,29:58,Female 20-29 Years,6,Female,15,5:59 min/km
+49,Dameon Lane,1199,30:48,Male Under 10 Years,2,Male,34,6:09 min/km
+50,Kairo Crawford,1197,30:52,Male Under 10 Years,3,Male,35,6:10 min/km
+51,Sophanna Pech,1325,31:20,Male 30-39 Years,4,Male,36,6:15 min/km
+52,Voleak Phorn,1320,31:20,Female 30-39 Years,6,Female,16,6:16 min/km
+53,Jacob Rowan,1329,31:40,Male 20-29 Years,8,Male,37,6:19 min/km
+54,Adam Baldock,1368,31:40,Male 40-49 Years,7,Male,38,6:20 min/km
+55,Erin Mackay,1182,31:43,Female 20-29 Years,7,Female,17,6:20 min/km
+56,Melanie Rowan,1328,31:51,Female 40-49 Years,2,Female,18,6:22 min/km
+57,Rod Gill,1166,31:52,Male 70+ Years,1,Male,39,6:22 min/km
+58,Seojin Moon,776,31:55,Male Under 10 Years,4,Male,40,6:22 min/km
+59,Yuri Choi,764,32:09,Female 30-39 Years,7,Female,19,6:25 min/km
+60,Baylee Hartley,1160,32:14,Female Under 10 Years,1,Female,20,6:26 min/km
+61,Darryl Mills,1297,32:24,Male 50-59 Years,6,Male,41,6:28 min/km
+62,Kelsey Mills,1298,32:25,Male 20-29 Years,9,Male,42,6:28 min/km
+63,Lakeisha Lane,1198,32:25,Female 20-29 Years,8,Female,21,6:28 min/km
+64,Katherine Crooks,1331,32:27,Female 40-49 Years,3,Female,22,6:29 min/km
+65,Rebecca Toon,357,32:29,Female 40-49 Years,4,Female,23,6:29 min/km
+66,Tania Hartley,1159,32:30,Female 30-39 Years,8,Female,24,6:30 min/km
+67,Lynaire McDonald,772,32:32,Female 50-59 Years,1,Female,25,6:30 min/km
+68,Zowie Houghton,352,32:45,Female 10-15 Years,2,Female,26,6:32 min/km
+69,Jess Davey,1141,33:10,Female 30-39 Years,9,Female,27,6:37 min/km
+70,jody riddington,788,33:10,Female Under 10 Years,2,Female,28,6:38 min/km
+71,Eunsu Lee,777,33:12,Female 30-39 Years,10,Female,29,6:38 min/km
+72,jiah kwak,1147,33:29,Female 10-15 Years,3,Female,30,6:41 min/km
+73,Chaewon Moon,775,33:29,Female 10-15 Years,4,Female,31,6:41 min/km
+74,Sinead O'Neill,380,33:33,Female 30-39 Years,11,Female,32,6:42 min/km
+75,Chez Te Riini,1364,33:35,Female 40-49 Years,5,Female,33,6:42 min/km
+76,Kane Leigh,1383,33:39,Male 16-19 Years,2,Male,43,6:43 min/km
+77,Edward Poharama,793,33:41,Male 30-39 Years,5,Male,44,6:44 min/km
+78,Rimmar John Singgo,1139,33:43,Male 20-29 Years,10,Male,45,6:44 min/km
+79,Rod Guise,1334,33:43,Male 50-59 Years,7,Male,46,6:44 min/km
+80,Erin Jones,760,33:58,Female 40-49 Years,6,Female,34,6:47 min/km
+81,Leigh Hallberg,373,34:21,Female 30-39 Years,12,Female,35,6:52 min/km
+82,Katherine Orton,1155,34:21,Female 20-29 Years,9,Female,36,6:52 min/km
+83,Stevie-Lee Voice,1196,34:38,Female 20-29 Years,10,Female,37,6:55 min/km
+84,lucy riddington,789,34:56,Female Under 10 Years,3,Female,38,6:59 min/km
+85,Seval Adhikari,1340,34:58,Female 40-49 Years,7,Female,39,6:59 min/km
+86,Harry Corboy,1290,35:13,Male Under 10 Years,5,Male,47,7:02 min/km
+87,Scott Corboy,1291,35:13,Male 30-39 Years,6,Male,48,7:02 min/km
+88,Dihen Dasanayaka,1282,35:22,Male 10-15 Years,10,Male,49,7:04 min/km
+89,Mano Dasanayaka,1281,35:23,Male 40-49 Years,8,Male,50,7:04 min/km
+90,Ian Hunter,781,35:33,Male 60-69 Years,1,Male,51,7:06 min/km
+91,Gary Fieldes,1305,35:38,Male 70+ Years,2,Male,52,7:07 min/km
+92,Bridget Campbell,371,35:42,Female 16-19 Years,3,Female,40,7:08 min/km
+93,Kyle Harding,741,35:44,Male 20-29 Years,11,Male,53,7:08 min/km
+94,Brooklyn Arbery,740,35:45,Female Under 10 Years,4,Female,41,7:08 min/km
+95,Marcus Potroz,1335,35:47,Male 50-59 Years,8,Male,54,7:09 min/km
+96,Sharne Arbery,739,35:48,Female 20-29 Years,11,Female,42,7:09 min/km
+97,Claudia Henderson,1140,35:51,Female 30-39 Years,13,Female,43,7:10 min/km
+98,Whakapono Taukamo,1301,36:23,Male 20-29 Years,12,Male,55,7:16 min/km
+99,Dylan McDonald,773,36:25,Male 20-29 Years,13,Male,56,7:16 min/km
+100,Benny Banares,1177,36:26,Female 30-39 Years,14,Female,44,7:17 min/km
+101,Bradley Gemmell,340,37:02,Male 20-29 Years,14,Male,57,7:24 min/km
+102,Maggie Druett,1337,37:21,Female 20-29 Years,12,Female,45,7:28 min/km
+103,Jessie Phillips,1191,37:21,Female 20-29 Years,13,Female,46,7:28 min/km
+104,vinesh patel,396,37:52,Male 20-29 Years,15,Male,58,7:34 min/km
+105,Glenys Henry,1284,37:59,Female 70+ Years,1,Female,47,7:35 min/km
+106,Rochelle Du Toit,1146,38:01,Female 30-39 Years,15,Female,48,7:36 min/km
+107,Rolanda Snyman,1145,38:01,Female 30-39 Years,16,Female,49,7:36 min/km
+108,Anne Spence,1289,38:10,Female 50-59 Years,2,Female,50,7:37 min/km
+109,Heylia Newton,1157,38:14,Female 10-15 Years,5,Female,51,7:38 min/km
+110,juyoun han,1148,38:18,Female 40-49 Years,8,Female,52,7:39 min/km
+111,Hera Brooking,1293,38:24,Female 10-15 Years,6,Female,53,7:40 min/km
+112,Maximilien Dolbeau,1151,38:29,Male 10-15 Years,11,Male,59,7:41 min/km
+113,Brett O'Neill,381,38:39,Male 60-69 Years,2,Male,60,7:43 min/km
+114,Victoria Moetu,1327,38:52,Female 30-39 Years,17,Female,54,7:46 min/km
+115,Eva Koch,1312,39:16,Female 30-39 Years,18,Female,55,7:51 min/km
+116,Gary Papanui,1158,39:23,Male 40-49 Years,9,Male,61,7:52 min/km
+117,Danny Keo,747,39:26,Male 30-39 Years,7,Male,62,7:53 min/km
+118,Heather Macaskill,358,39:40,Female 30-39 Years,19,Female,56,7:56 min/km
+119,Ryan Macaskill,359,39:40,Male Under 10 Years,6,Male,63,7:56 min/km
+120,Auhi Koopu,1299,39:45,Female 30-39 Years,20,Female,57,7:56 min/km
+121,Ajin Rajan,1354,39:50,Male 30-39 Years,8,Male,64,7:57 min/km
+122,Precious Agduma,1171,39:59,Female 10-15 Years,7,Female,58,7:59 min/km
+123,Neri Agduma,1170,40:00,Male 50-59 Years,9,Male,65,7:59 min/km
+124,SUNGHAE SEO,1142,40:08,Female 40-49 Years,9,Female,59,8:01 min/km
+125,Lucy Hodgson,770,40:10,Female 40-49 Years,10,Female,60,8:01 min/km
+126,Uenuku Emery,1167,40:18,Male 10-15 Years,12,Male,66,8:03 min/km
+127,Evelyn Lee,355,40:20,Female 50-59 Years,3,Female,61,8:03 min/km
+128,Sam Hita,1225,40:25,Female 30-39 Years,21,Female,62,8:04 min/km
+129,Hezi Hita,1230,40:25,Male 16-19 Years,3,Male,67,8:05 min/km
+130,Ross Dennison,348,40:30,Male 60-69 Years,3,Male,68,8:06 min/km
+131,Cindy Liu,1211,40:31,Female 40-49 Years,11,Female,63,8:06 min/km
+132,Eric Liu,244,40:46,Male 20-29 Years,16,Male,69,8:09 min/km
+133,Sheryl Macdonald,351,40:57,Female 60-69 Years,1,Female,64,8:11 min/km
+134,YUSIN SEO,1144,41:08,Male Under 10 Years,7,Male,70,8:13 min/km
+135,Jin Ahn,1316,41:24,Male Under 10 Years,8,Male,71,8:16 min/km
+136,Chihyuk Ahn,1314,41:25,Male 40-49 Years,10,Male,72,8:16 min/km
+137,Mariela Boada,1309,41:26,Female 40-49 Years,12,Female,65,8:17 min/km
+138,Daniela Jacome,1310,41:26,Female 10-15 Years,8,Female,66,8:17 min/km
+139,Mira Adhikari,1341,41:28,Female 10-15 Years,9,Female,67,8:17 min/km
+140,Freja Hawke,1152,41:36,Female Under 10 Years,5,Female,68,8:19 min/km
+141,Sonja Hawke,1154,41:37,Female Under 10 Years,6,Female,69,8:19 min/km
+142,Matt Hawke,1150,41:39,Male 40-49 Years,11,Male,73,8:19 min/km
+143,Chloe Ann Loyaona,1173,41:41,Female 10-15 Years,10,Female,70,8:20 min/km
+144,Himanshu Adhikari,1339,41:55,Male 40-49 Years,12,Male,74,8:22 min/km
+145,Aarav Adhikari,1342,41:55,Male Under 10 Years,9,Male,75,8:22 min/km
+146,Jodi Downey,347,42:20,Female 50-59 Years,4,Female,71,8:27 min/km
+147,Trina Boado,1351,42:34,Female 30-39 Years,22,Female,72,8:30 min/km
+148,Jasmine Meyer,1350,42:34,Female Under 10 Years,7,Female,73,8:30 min/km
+149,Chesie Meyer,1349,42:36,Male 30-39 Years,9,Male,76,8:31 min/km
+150,Cecilia Earle,1156,42:38,Female 30-39 Years,23,Female,74,8:31 min/km
+151,Pyeonghwa Eom,1357,42:57,Female 30-39 Years,24,Female,75,8:35 min/km
+152,Chilli Murdie,1346,43:03,Female 10-15 Years,11,Female,76,8:36 min/km
+153,Karen Murdie,1345,43:12,Female 60-69 Years,2,Female,77,8:38 min/km
+154,Emily Pratt,745,43:16,Female 10-15 Years,12,Female,78,8:39 min/km
+155,Lucie Benard,1149,43:20,Female 30-39 Years,25,Female,79,8:39 min/km
+156,Nathanael Dolbeau,1153,43:21,Male Under 10 Years,10,Male,77,8:40 min/km
+157,Rachel Almeida,395,43:23,Female 20-29 Years,14,Female,80,8:40 min/km
+158,Jinny Ahn,1315,43:25,Female Under 10 Years,8,Female,81,8:41 min/km
+159,Alaska Scott,1228,44:11,Female Under 10 Years,9,Female,82,8:50 min/km
+160,Maddi Scott,1227,44:11,Female 20-29 Years,15,Female,83,8:50 min/km
+161,Shannell Matthews,748,44:29,Female 30-39 Years,26,Female,84,8:53 min/km
+162,Aria Pratt,746,44:31,Female 10-15 Years,13,Female,85,8:54 min/km
+163,Sarah Pratt,744,44:32,Female 30-39 Years,27,Female,86,8:54 min/km
+164,Fredi Larke,783,44:43,Male 16-19 Years,4,Male,78,8:56 min/km
+165,Roy Larke,782,44:46,Male 60-69 Years,4,Male,79,8:57 min/km
+166,Paige Carter,399,45:24,Female 20-29 Years,16,Female,87,9:04 min/km
+167,Derrick Kim,766,45:37,Male 30-39 Years,10,Male,80,9:07 min/km
+168,Lena Kim,769,45:37,Female Under 10 Years,10,Female,88,9:07 min/km
+169,Luna Kim,768,45:38,Female Under 10 Years,11,Female,89,9:07 min/km
+170,Ahna Choi,767,45:38,Female 30-39 Years,28,Female,90,9:07 min/km
+171,SANGHYUK SEO,1143,45:43,Male 40-49 Years,13,Male,81,9:08 min/km
+172,Amaanat Sachdeva Arora,1185,45:44,Female 30-39 Years,29,Female,91,9:08 min/km
+173,Delwyn Heron,339,46:05,Female 60-69 Years,3,Female,92,9:13 min/km
+174,Elise Espinoza,98,46:44,Female 40-49 Years,13,Female,93,9:20 min/km
+175,Roxy Tomar,1318,46:50,Female 20-29 Years,17,Female,94,9:21 min/km
+176,Leilani Blundell,1192,46:50,Female 30-39 Years,30,Female,95,9:22 min/km
+177,Peeti Brooking,1292,46:55,Female 20-29 Years,18,Female,96,9:22 min/km
+178,Lorraine Brooking,1295,46:55,Female 50-59 Years,5,Female,97,9:22 min/km
+179,Antony Brown,397,47:08,Male 50-59 Years,10,Male,82,9:25 min/km
+180,Lynne Dunne,398,47:09,Female 60-69 Years,4,Female,98,9:25 min/km
+181,Dorothy Spiller,1313,47:12,Female 70+ Years,2,Female,99,9:26 min/km
+182,Sophie Douglas,1344,47:25,Female 20-29 Years,19,Female,100,9:29 min/km
+183,dayna allen,1193,47:46,Female 30-39 Years,31,Female,101,9:33 min/km
+184,Melanie Simchowitz,369,48:10,Female 60-69 Years,5,Female,102,9:38 min/km
+185,Steve Soalding,1288,48:29,Male 70+ Years,3,Male,83,9:41 min/km
+186,Kylie Jessen,375,48:44,Female 30-39 Years,32,Female,103,9:44 min/km
+187,Emma Burrows,386,49:09,Female 20-29 Years,20,Female,104,9:49 min/km
+188,Sonia LIANG,1277,49:24,Female Under 10 Years,12,Female,105,9:52 min/km
+189,Patrick Liang,1200,49:25,Male 30-39 Years,11,Male,84,9:52 min/km
+190,Peter Kanters,393,49:25,Male 50-59 Years,11,Male,85,9:53 min/km
+191,Joanna Sivyer,362,49:32,Female 60-69 Years,6,Female,106,9:54 min/km
+192,Gemma Campbell,761,49:37,Female 30-39 Years,33,Female,107,9:55 min/km
+193,Matt Melvin,1187,49:45,Male 50-59 Years,12,Male,86,9:57 min/km
+194,Ann Notario,368,49:51,Female 40-49 Years,14,Female,108,9:58 min/km
+195,Chevone Lourens,382,50:20,Female 30-39 Years,34,Female,109,10:04 min/km
+196,Karen Morton,394,50:20,Female 50-59 Years,6,Female,110,10:04 min/km
+197,Hilary Hirst,343,50:35,Female 30-39 Years,35,Female,111,10:06 min/km
+198,Glenn Hirst,344,50:37,Male 50-59 Years,13,Male,87,10:07 min/km
+199,YUNG CHU TSE,1343,50:38,Female 10-15 Years,14,Female,112,10:07 min/km
+200,Rongze Xie,1194,50:39,Female 16-19 Years,4,Female,113,10:07 min/km
+201,Jane Cole,1164,50:41,Female 60-69 Years,7,Female,114,10:08 min/km
+202,Robyn Fromont,1165,50:41,Female 60-69 Years,8,Female,115,10:08 min/km
+203,Robin Wilkinson,363,51:02,Male 70+ Years,4,Male,88,10:12 min/km
+204,Akansha Singh,1168,51:03,Female 30-39 Years,36,Female,116,10:12 min/km
+205,Glessha Singgo,1180,51:05,Female 20-29 Years,21,Female,117,10:12 min/km
+206,Lolita Loyaona,1172,51:09,Female 40-49 Years,15,Female,118,10:13 min/km
+207,Jean Agduma,1169,51:17,Female 40-49 Years,16,Female,119,10:15 min/km
+208,Atlas Williams,1179,51:21,Male Under 10 Years,11,Male,89,10:16 min/km
+209,Julian Williams,1178,51:22,Male 40-49 Years,14,Male,90,10:16 min/km
+210,Lala Kristina Pacamalan,1174,51:23,Female 40-49 Years,17,Female,120,10:16 min/km
+211,David Jenkins,365,51:29,,2,Male,91,10:17 min/km
+212,Nelson Kanters,392,51:38,Male 10-15 Years,13,Male,92,10:19 min/km
+213,Bev Watts,379,51:54,Female 40-49 Years,18,Female,121,10:22 min/km
+214,Marjonel Montejo,1181,52:02,Female 40-49 Years,19,Female,122,10:24 min/km
+215,Te Moana Moetu,1326,52:16,Female 20-29 Years,22,Female,123,10:27 min/km
+216,Nikki Melvin,1186,52:23,Female 40-49 Years,20,Female,124,10:28 min/km
+217,Nicolas Ford,387,52:36,Male 20-29 Years,17,Male,93,10:31 min/km
+218,Kataraina Ratu,376,53:47,Female 30-39 Years,37,Female,125,10:45 min/km
+219,Rodney Simchowitz,370,53:49,Male 60-69 Years,5,Male,94,10:45 min/km
+220,Stephen Rorison,889,53:49,Male 50-59 Years,14,Male,95,10:45 min/km
+221,Sammy Walford,1330,54:22,Female 30-39 Years,38,Female,126,10:52 min/km
+222,Amanda Hustler,356,54:43,Female 50-59 Years,7,Female,127,10:56 min/km
+223,Yvonne Prince,797,55:11,Female 70+ Years,3,Female,128,11:02 min/km
+224,Henrik LIANG,1276,55:18,Male 10-15 Years,14,Male,96,11:03 min/km
+225,Claudia Xian,1278,55:20,Female 40-49 Years,21,Female,129,11:03 min/km
+226,Nicole Priest,1353,55:35,Female 30-39 Years,39,Female,130,11:07 min/km
+227,ABBY Humphries,1352,55:35,Female 20-29 Years,23,Female,131,11:07 min/km
+228,Zara McBride,1163,55:36,Female 20-29 Years,24,Female,132,11:07 min/km
+229,Ashley McBride,1162,55:37,Male 20-29 Years,18,Male,97,11:07 min/km
+230,Kernie Ratu,384,55:45,Male 60-69 Years,6,Male,98,11:08 min/km
+231,Stephanie Rorison,389,55:46,Female 40-49 Years,22,Female,133,11:09 min/km
+232,Suzanne Wheeler,1280,55:51,Female 30-39 Years,40,Female,134,11:10 min/km
+233,Robert Wheeler,1279,55:51,Male 70+ Years,5,Male,99,11:10 min/km
+234,Venessa Govender,400,55:52,Female 40-49 Years,23,Female,135,11:10 min/km
+235,Vannessa Ryder,1307,57:25,Female 30-39 Years,41,Female,136,11:29 min/km
+236,Celeste Jones,1195,57:25,Female 40-49 Years,24,Female,137,11:29 min/km
+237,Joel Ryder,1188,57:26,Male 40-49 Years,15,Male,100,11:29 min/km
+238,Matthew Milne,1308,57:27,Male 30-39 Years,12,Male,101,11:29 min/km
+239,Eunchan KO,378,58:12,Male Under 10 Years,12,Male,102,11:38 min/km
+240,Nadine McLaren,1355,58:13,Female 40-49 Years,25,Female,138,11:38 min/km
+241,Chloe McLaren,1356,58:13,Female 10-15 Years,15,Female,139,11:38 min/km
+242,Bhupesh Dass,1176,58:14,Male 40-49 Years,16,Male,103,11:38 min/km
+243,Wahnita Kanters,391,58:14,Female 40-49 Years,26,Female,140,11:38 min/km
+244,Chris Ngai,765,58:41,Male 30-39 Years,13,Male,104,11:44 min/km
+245,Isaac Parima,1161,58:41,Male 20-29 Years,19,Male,105,11:44 min/km
+246,Shayla Ball,749,58:56,Female 30-39 Years,42,Female,141,11:47 min/km
+247,Yoonseo Lee,1321,59:08,Female Under 10 Years,13,Female,142,11:49 min/km
+248,Johanna Makavalu,750,59:22,Female 30-39 Years,43,Female,143,11:52 min/km
+249,Luka Lemon,1304,1:02:08,Male Under 10 Years,13,Male,106,12:25 min/km
+250,Eden Thompson,1303,1:02:09,Female 20-29 Years,25,Female,144,12:25 min/km
+251,Gaurav Narayan,1287,1:02:30,Male 20-29 Years,20,Male,107,12:30 min/km
+252,Chirag Chadha,1296,1:02:33,Male 30-39 Years,14,Male,108,12:30 min/km
+253,Rupali Sharma,1286,1:02:52,Female 20-29 Years,26,Female,145,12:34 min/km
+254,Nicole Bignell,349,1:04:35,Female 30-39 Years,44,Female,146,12:55 min/km
+255,Trish Clouston,350,1:04:58,Female 60-69 Years,9,Female,147,12:59 min/km
+256,Marie Jenkins,366,1:05:27,,1,Female,148,13:05 min/km
+257,Karyn Wilkinson,364,1:05:27,Female 70+ Years,4,Female,149,13:05 min/km
+258,Eunjung GU,377,1:20:24,Female 40-49 Years,27,Female,150,16:04 min/km
