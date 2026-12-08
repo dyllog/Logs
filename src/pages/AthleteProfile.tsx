@@ -380,7 +380,7 @@ export default function AthleteProfile() {
   return (
     <main className="athlete-profile">
       {/* Breadcrumb */}
-      <div className="ap-crumb">
+      <div className="crumb-bar">
         <Link to="/athletes">← Athlete index</Link>
         <div className="mid hide-mobile">
           <span>Athlete profile</span><span className="sep">·</span>

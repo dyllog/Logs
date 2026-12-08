@@ -9,13 +9,6 @@
 .athlete-profile .section-rule-bar .line { height: 1px; background: var(--ink); }
 .athlete-profile .section-rule-bar .title { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
 
-/* Breadcrumb bar — full-bleed, matches the race page */
-.ap-crumb { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 12px 40px; border-bottom: 0.5px solid var(--rule); font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--meta); }
-.ap-crumb a { color: inherit; text-decoration: none; transition: color 100ms; }
-.ap-crumb a:hover { color: var(--ink); }
-.ap-crumb .mid { display: flex; gap: 18px; flex-wrap: wrap; }
-.ap-crumb .sep { color: var(--rule); }
-
 /* Nameplate */
 .ap-ident { padding: 56px 0 48px; border-bottom: 0.5px solid var(--ink); }
 .ap-ident-in { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
@@ -191,10 +184,9 @@
   .ap-trail .tb-cum > div, .ap-trail .tcell { border-right: 0; border-bottom: 0.5px solid var(--rule-soft); }
   .ap-trail .tb-head, .ap-trail .tb-foot { padding-left: 20px; padding-right: 20px; }
   .ap-ident { padding: 32px 0 28px; }
-  .ap-crumb, .ap-seasons .ss-head { padding-left: 20px; padding-right: 20px; }
+  .ap-seasons .ss-head { padding-left: 20px; padding-right: 20px; }
   .ap-seasons .ss-body { overflow-x: auto; }
   .ap-seasons .ss-grid { grid-template-columns: repeat(var(--ss-n), minmax(44px, 1fr)); }
-  .ap-crumb .mid.hide-mobile { display: none; }
   .ap-perf, .ap-perf.n1, .ap-perf.n2, .ap-perf.n3, .ap-perf.n4 { grid-template-columns: 1fr; }
   .ap-perf.n1 .tile { grid-template-columns: 1fr; gap: 18px; }
   .ap-perf.n1 .tt { font-size: 52px; }

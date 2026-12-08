@@ -1,5 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
-import { yearStats } from '@/data/logsDataExt';
+import { Link } from 'react-router-dom';
+import { fmtSec } from '@/lib/formatTime';
+import '../styles/calculator.css';
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -17,13 +19,10 @@ function parseTimeStr(str: string): number | null {
   return null;
 }
 
+// h:mm:ss, or m:ss under an hour — the archive's one time format.
 function formatHMS(sec: number | null): string {
   if (sec == null || !isFinite(sec)) return '—';
-  sec = Math.max(0, Math.round(sec));
-  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-  return h > 0
-    ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
-    : `${m}:${String(s).padStart(2, '0')}`;
+  return fmtSec(Math.max(0, sec));
 }
 function formatMS(sec: number | null): string {
   if (sec == null || !isFinite(sec)) return '—';
@@ -83,6 +82,7 @@ export default function Calculator() {
   const [advanced, setAdvanced] = useState(false);
   const [lastEdited, setLastEdited] = useState<'time' | 'pace'>('time');
   const [segMode, setSegMode] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [segments, setSegments] = useState<Segment[]>([
     { id: 1, km: '10', mode: 'pace', value: '4:15' },
     { id: 2, km: '11', mode: 'pace', value: '4:10' },
@@ -202,73 +202,80 @@ export default function Calculator() {
     setSegments([{ id: 1, km: '10', mode: 'pace', value: '4:15' }, { id: 2, km: '11', mode: 'pace', value: '4:10' }]);
   };
 
+  const distShort = (dist as { short?: string }).short || dist.label;
+  const strategy = segMode && segmentPlan.totalKm > 0;
+  const legCount = segmentPlan.rows.filter(r => r.valid).length;
+
+  const copy = () => {
+    const txt = strategy
+      ? `Strategy · ${segmentPlan.totalKm.toFixed(1)} km · ${formatHMS(segmentPlan.totalTime)}`
+      : `${dist.label} · ${formatHMS(solved.time)} · ${formatMS(paceKm)}/km`;
+    try { navigator.clipboard?.writeText(txt); } catch { /* clipboard unavailable */ }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1400);
+  };
+
+  const Driving = () => <span className="driving"><i className="mk mk-pb" />Driving</span>;
+
   return (
-    <main>
-      <section style={{ padding: '48px 0 32px', borderBottom: '0.5px solid var(--rule)' }}>
+    <main className="calculator">
+      {/* Breadcrumb */}
+      <div className="crumb-bar">
+        <span>Tools</span>
+        <div className="mid hide-mobile">
+          <span>Pace calculator</span><span className="sep">·</span><span>Pace + projection</span>
+        </div>
+        <Link to="/compare">Compare →</Link>
+      </div>
+
+      {/* Nameplate */}
+      <section className="calc-plate">
         <div className="page">
-          <div className="eyebrow mb-8">— Tools · pace + projection</div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 32, flexWrap: 'wrap' }}>
-            <h1 className="serif" style={{ fontSize: 48, lineHeight: 1, margin: 0, letterSpacing: '-0.025em' }}>
-              Pace Calculator
-            </h1>
-            <div className="dimmed" style={{ fontSize: 13, maxWidth: 460, lineHeight: 1.6, fontFamily: "'DM Serif Display', Georgia, serif", fontStyle: 'italic' }}>
-              Enter any two of distance, time, or pace. Equivalencies use Riegel's formula (t₂ = t₁ × (d₂/d₁)¹·⁰⁶).
-            </div>
-          </div>
+          <div className="eyebrow">Tools · pace + projection</div>
+          <h1>Pace Calculator</h1>
+          <p className="calc-summary">
+            Enter any two of distance, time, or pace. Equivalencies use Riegel's formula (t₂ = t₁ × (d₂/d₁)¹·⁰⁶).
+          </p>
         </div>
       </section>
 
-      <section style={{ padding: '32px 0 80px' }}>
+      <section className="calc-body">
         <div className="page">
-          <div className="cmp-shell">
+          <div className="calc-shell">
 
-            {/* LEFT — sticky dark inputs rail */}
-            <aside className="cmp-rail">
-              <div className="cmp-rail-inner">
-                <div className="label mb-16" style={{ color: 'var(--on-dark-meta)' }}>— Inputs</div>
+            {/* Inputs — an index card */}
+            <aside className="calc-rail">
+              <div className="hd"><span>Inputs</span><span>{distShort}</span></div>
 
-                {/* Distance */}
-                <div className="cmp-field">
-                  <div className="cmp-field-label">Distance</div>
-                  <div className="cmp-pill-row">
-                    {PRESET_DISTANCES.map(d => (
-                      <button key={d.id} className={`cmp-pill ${distId === d.id ? 'active' : ''}`}
-                              onClick={() => setDistId(d.id)}>{(d as any).short || d.label}</button>
-                    ))}
-                    <button className={`cmp-pill ${distId === 'custom' ? 'active' : ''}`}
-                            onClick={() => setDistId('custom')}>Custom</button>
-                  </div>
-                  {distId === 'custom' && (
-                    <div className="fade-up" style={{ marginTop: 10, display: 'flex', gap: 8, alignItems: 'center' }}>
-                      <input className="cmp-input" style={{ width: 100 }} inputMode="decimal" placeholder="e.g. 25"
-                             value={customKm} onChange={e => setCustomKm(e.target.value.replace(/[^0-9.]/g, ''))} />
-                      <span style={{ fontSize: 11, color: 'var(--on-dark-meta)', letterSpacing: '0.06em' }}>km</span>
-                    </div>
-                  )}
+              <div className="blk">
+                <div className="k">Distance</div>
+                <div className="pills">
+                  {PRESET_DISTANCES.map(d => (
+                    <button key={d.id} className={`pill ${distId === d.id ? 'active' : ''}`}
+                            onClick={() => setDistId(d.id)}>{(d as { short?: string }).short || d.label}</button>
+                  ))}
+                  <button className={`pill ${distId === 'custom' ? 'active' : ''}`}
+                          onClick={() => setDistId('custom')}>Custom</button>
                 </div>
-
-                {/* Goal time */}
-                <div className="cmp-field" style={{ opacity: segMode ? 0.4 : 1, pointerEvents: segMode ? 'none' : 'auto' }}>
-                  <div className="cmp-field-label" style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    Goal time
-                    <span style={{ opacity: lastEdited === 'time' ? 1 : 0.35 }}>
-                      {lastEdited === 'time' ? '◉ driving' : '○'}
-                    </span>
+                {distId === 'custom' && (
+                  <div className="calc-custom">
+                    <input className="calc-in km" inputMode="decimal" placeholder="e.g. 25" aria-label="Custom distance in km"
+                           value={customKm} onChange={e => setCustomKm(e.target.value.replace(/[^0-9.]/g, ''))} />
+                    <span>km</span>
                   </div>
-                  <input className="cmp-input" placeholder="h:mm:ss" value={goalTime}
+                )}
+              </div>
+
+              <div className={`fields${segMode ? ' off' : ''}`}>
+                <div className="blk">
+                  <div className="k k-row"><span>Goal time</span>{lastEdited === 'time' && <Driving />}</div>
+                  <input className="calc-in big" placeholder="h:mm:ss" aria-label="Goal time" value={goalTime}
                          onChange={e => { setGoalTime(e.target.value); setLastEdited('time'); }} />
-                  <div style={{ fontSize: 10, color: 'var(--on-dark-meta)', marginTop: 6 }}>e.g. 3:30:00 · 1:42:30 · 22:00</div>
+                  <div className="hint">e.g. 3:30:00 · 1:42:30 · 22:00</div>
                 </div>
-
-                {/* Pace */}
-                <div className="cmp-field" style={{ opacity: segMode ? 0.4 : 1, pointerEvents: segMode ? 'none' : 'auto' }}>
-                  <div className="cmp-field-label" style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span>Pace · /{unit === 'km' ? 'km' : 'mi'}</span>
-                    <span style={{ opacity: lastEdited === 'pace' ? 1 : 0.35 }}>
-                      {lastEdited === 'pace' ? '◉ driving' : '○'}
-                    </span>
-                  </div>
-                  <input className="cmp-input" placeholder="mm:ss"
+                <div className="blk">
+                  <div className="k k-row"><span>Pace · /{unit}</span>{lastEdited === 'pace' && <Driving />}</div>
+                  <input className="calc-in big" placeholder="mm:ss" aria-label="Pace"
                          value={unit === 'km' ? (lastEdited === 'pace' ? pace : formatMS(paceKm)) : formatMS(paceMi)}
                          onChange={e => {
                            const v = e.target.value;
@@ -278,222 +285,190 @@ export default function Calculator() {
                              if (sec != null) { setPace(formatMS(sec / 1.609344)); setLastEdited('pace'); }
                            }
                          }} />
-                  <div style={{ marginTop: 8 }}>
-                    <div className="cmp-pill-row">
-                      <button className={`cmp-pill ${unit === 'km' ? 'active' : ''}`} onClick={() => setUnit('km')}>km</button>
-                      <button className={`cmp-pill ${unit === 'mi' ? 'active' : ''}`} onClick={() => setUnit('mi')}>mi</button>
-                    </div>
+                  <div className="pills tight">
+                    {(['km', 'mi'] as const).map(u => (
+                      <button key={u} className={`pill sm ${unit === u ? 'active' : ''}`} onClick={() => setUnit(u)}>{u}</button>
+                    ))}
                   </div>
                 </div>
+              </div>
 
-                <div className="cmp-divider" />
-
-                {/* Advanced — Race Strategy */}
-                <div className="cmp-field">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: advanced ? 14 : 0 }}>
-                    <button style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, color: 'var(--on-dark-meta)', fontFamily: "'DM Mono', monospace", fontSize: '9.5px', textTransform: 'uppercase', letterSpacing: '0.18em', display: 'flex', alignItems: 'center', gap: 6 }}
-                            onClick={() => setAdvanced(a => !a)}>
-                      {advanced ? '▾' : '▸'} Race strategy
-                    </button>
-                    {advanced && (
-                      <button className={`cmp-pill ${segMode ? 'active' : ''}`} onClick={() => setSegMode(s => !s)}>
-                        {segMode ? '● ON' : '○ OFF'}
-                      </button>
-                    )}
-                  </div>
-                  {advanced && segMode && (
-                    <div className="fade-up">
-                      <div className="seg-list">
-                        {segmentPlan.rows.map((s, i) => (
-                          <div key={s.id} className="seg-row">
-                            <div className="seg-idx serif">{String(i + 1).padStart(2, '0')}</div>
-                            <div className="seg-fields">
-                              <div>
-                                <div className="cmp-sublabel">km</div>
-                                <input className="cmp-input" inputMode="decimal" placeholder="km" value={s.km}
-                                       onChange={e => updateSegment(s.id, { km: e.target.value.replace(/[^0-9.]/g, '') })} />
-                              </div>
-                              <div>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
-                                  <div className="cmp-sublabel" style={{ marginBottom: 0 }}>{s.mode === 'pace' ? '/km' : 'time'}</div>
-                                  <button className="seg-mode-toggle" style={{ color: 'var(--on-dark-meta)' }}
-                                          onClick={() => updateSegment(s.id, { mode: s.mode === 'pace' ? 'time' : 'pace', value: '' })}>
-                                    ⇄
-                                  </button>
-                                </div>
-                                <input className="cmp-input" placeholder={s.mode === 'pace' ? 'mm:ss' : 'h:mm:ss'} value={s.value}
-                                       onChange={e => updateSegment(s.id, { value: e.target.value })} />
-                              </div>
-                            </div>
-                            <div className="seg-meta">
-                              <div style={{ fontSize: 10, color: 'var(--on-dark-meta)' }}>
-                                {s.valid ? `${formatHMS(s.segTime)}` : '—'}
-                              </div>
-                              <button className="seg-remove" disabled={segments.length <= 1}
-                                      onClick={() => removeSegment(s.id)} title="Remove">×</button>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                      <button style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--on-dark-meta)', fontFamily: "'DM Mono', monospace", fontSize: 11, marginTop: 8, padding: 0, letterSpacing: '0.06em' }}
-                              onClick={addSegment}>+ Add segment</button>
-                    </div>
+              {/* Race strategy */}
+              <div className="blk last">
+                <div className="calc-strat-hd">
+                  <button className="calc-link" onClick={() => setAdvanced(a => !a)}>
+                    <span>{advanced ? '▾' : '▸'}</span>Race strategy
+                  </button>
+                  {advanced && (
+                    <button className="calc-toggle" onClick={() => setSegMode(m => !m)}>{segMode ? '● On' : '○ Off'}</button>
                   )}
                 </div>
+                {advanced && segMode && (
+                  <div className="calc-segs">
+                    {segmentPlan.rows.map((s, i) => (
+                      <div key={s.id} className="calc-seg">
+                        <div className="idx">{String(i + 1).padStart(2, '0')}</div>
+                        <div>
+                          <div className="sk">km</div>
+                          <input className="calc-in" inputMode="decimal" placeholder="km" value={s.km}
+                                 onChange={e => updateSegment(s.id, { km: e.target.value.replace(/[^0-9.]/g, '') })} />
+                        </div>
+                        <div>
+                          <div className="sk-row">
+                            <span className="sk">{s.mode === 'pace' ? '/km' : 'time'}</span>
+                            <button className="swap" title="Switch between pace and time"
+                                    onClick={() => updateSegment(s.id, { mode: s.mode === 'pace' ? 'time' : 'pace', value: '' })}>⇄</button>
+                          </div>
+                          <input className="calc-in" placeholder={s.mode === 'pace' ? 'mm:ss' : 'h:mm:ss'} value={s.value}
+                                 onChange={e => updateSegment(s.id, { value: e.target.value })} />
+                        </div>
+                        <div className="meta">
+                          <span>{s.valid ? formatHMS(s.segTime) : '—'}</span>
+                          <button className="rm" disabled={segments.length <= 1} title="Remove"
+                                  onClick={() => removeSegment(s.id)}>×</button>
+                        </div>
+                      </div>
+                    ))}
+                    <button className="calc-link add" onClick={addSegment}>+ Add segment</button>
+                  </div>
+                )}
+              </div>
 
-                <div className="cmp-divider" />
-
-                <div style={{ display: 'flex', gap: 10 }}>
-                  <button className="btn" onClick={reset} style={{ flex: 1 }}>Reset</button>
-                  <button className="btn-ghost" onClick={() => {
-                    const txt = segMode && segmentPlan.totalKm > 0
-                      ? `Strategy · ${segmentPlan.totalKm.toFixed(1)} km · ${formatHMS(segmentPlan.totalTime)}`
-                      : `${dist.label} · ${formatHMS(solved.time)} · ${formatMS(paceKm)}/km`;
-                    navigator.clipboard?.writeText(txt);
-                  }}>Copy</button>
-                </div>
+              <div className="acts">
+                <button onClick={reset}>Reset</button>
+                <button onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
               </div>
             </aside>
 
-            {/* RIGHT — stacked result cards */}
-            <div className="cmp-results">
-
-              {/* Projection / Strategy card */}
-              {segMode && segmentPlan.totalKm > 0 ? (
-                <div className="cmp-card cmp-card-dark">
-                  <div className="eyebrow mb-16">Strategy · {segmentPlan.rows.filter(r => r.valid).length} legs</div>
-                  <div className="serif" style={{ fontSize: 72, lineHeight: 0.95, letterSpacing: '-0.025em' }}>
-                    {formatHMS(segmentPlan.totalTime)}
+            <div className="calc-main">
+              {/* Projection, or the strategy total when legs are set */}
+              {strategy ? (
+                <div className="calc-proj">
+                  <div className="head">
+                    <div className="pk"><i className="mk mk-pb" /><span>Strategy · {legCount} legs</span></div>
+                    <div className="big">{formatHMS(segmentPlan.totalTime)}</div>
+                    <div className="pn">Total time across all legs</div>
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginTop: 28, paddingTop: 20, borderTop: '0.5px solid var(--on-dark-rule)' }}>
-                    <div>
-                      <div className="label">Total distance</div>
-                      <div className="serif mt-8" style={{ fontSize: 28, letterSpacing: '-0.01em' }}>
-                        {segmentPlan.totalKm.toFixed(2)}<span style={{ fontSize: 13, marginLeft: 6 }}>km</span>
-                      </div>
+                  <div className="stats">
+                    <div className="stat">
+                      <div className="pk"><span>Total distance</span></div>
+                      <div className="sv">{segmentPlan.totalKm.toFixed(2)}<small>km</small></div>
                     </div>
-                    <div>
-                      <div className="label">Avg pace</div>
-                      <div className="serif mt-8" style={{ fontSize: 28, letterSpacing: '-0.01em' }}>
-                        {formatMS(segAvgPace)}<span style={{ fontSize: 13, marginLeft: 6 }}>/km</span>
-                      </div>
+                    <div className="stat">
+                      <div className="pk"><span>Avg pace</span></div>
+                      <div className="sv">{formatMS(segAvgPace)}<small>/km</small></div>
                     </div>
                   </div>
                 </div>
               ) : (
-                <div className="cmp-card cmp-card-dark">
-                  <div className="eyebrow mb-16">Projection · {(dist as any).short || dist.label} · Even-effort</div>
-                  <div className="calc-proj-grid" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: 24, alignItems: 'baseline' }}>
-                    <div>
-                      <div className="label">Finish time</div>
-                      <div className="serif mt-8" style={{ fontSize: 64, lineHeight: 0.95, letterSpacing: '-0.02em' }}>{formatHMS(solved.time)}</div>
-                    </div>
-                    <div>
-                      <div className="label">Pace · /km</div>
-                      <div className="serif mt-8" style={{ fontSize: 32, lineHeight: 1, letterSpacing: '-0.01em' }}>{formatMS(paceKm)}</div>
-                    </div>
-                    <div>
-                      <div className="label">Pace · /mi</div>
-                      <div className="serif mt-8" style={{ fontSize: 32, lineHeight: 1, letterSpacing: '-0.01em' }}>{formatMS(paceMi)}</div>
-                    </div>
+                <div className="calc-proj">
+                  <div className="head">
+                    <div className="pk"><i className="mk mk-pb" /><span>Finish time</span></div>
+                    <div className="big">{formatHMS(solved.time)}</div>
+                    <div className="pn">Projection · {distShort} · even-effort</div>
                   </div>
-                  {place != null && (
-                    <div style={{ marginTop: 20, fontSize: 12, lineHeight: 1.55 }}>
-                      On the <span style={{ color: 'var(--on-dark)' }}>2025 Auckland Marathon</span> field this finish would have placed approximately
-                      <span className="serif" style={{ fontSize: 18, color: 'var(--on-dark)', margin: '0 6px' }}>{place.toLocaleString()}</span>
-                      of {AKL_FIELD.toLocaleString()}.
+                  <div className="stats">
+                    <div className="stat">
+                      <div className="pk"><span>Pace · /km</span></div>
+                      <div className="sv">{formatMS(paceKm)}<small>/km</small></div>
+                      <div className="pn">per kilometre</div>
                     </div>
-                  )}
-                </div>
-              )}
-
-              {/* Segment breakdown */}
-              {segMode && (
-                <div className="cmp-card">
-                  <div className="eyebrow mb-16">Leg breakdown · cumulative time at end of leg</div>
-                  <table className="tbl">
-                    <thead><tr><th>Leg</th><th>Distance</th><th className="num">Pace</th><th className="num">Leg time</th><th className="num">Cumulative</th></tr></thead>
-                    <tbody>
-                      {segmentPlan.rows.map((s, i) => (
-                        <tr key={s.id}>
-                          <td><span className="serif" style={{ fontSize: 16 }}>{String(i + 1).padStart(2, '0')}</span></td>
-                          <td>{s.kmNum != null ? `${s.kmNum} km` : '—'}</td>
-                          <td className="num time">{s.valid ? `${formatMS(s.segPace)}/km` : '—'}</td>
-                          <td className="num time">{s.valid ? formatHMS(s.segTime) : '—'}</td>
-                          <td className="num time">{s.valid ? `${formatHMS(s.cumTime)} · ${s.cumKm!.toFixed(1)} km` : '—'}</td>
-                        </tr>
-                      ))}
-                      <tr style={{ borderTop: '1px solid var(--ink)' }}>
-                        <td><span className="label-strong">Total</span></td>
-                        <td><span className="serif" style={{ fontSize: 16 }}>{segmentPlan.totalKm.toFixed(2)} km</span></td>
-                        <td className="num time">{formatMS(segAvgPace)}/km <span className="dimmed">avg</span></td>
-                        <td className="num time">{formatHMS(segmentPlan.totalTime)}</td>
-                        <td className="num time">—</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              )}
-
-              {/* Splits */}
-              {!segMode && (
-                <div className="cmp-card">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 20 }}>
-                    <div className="eyebrow">Even-effort splits</div>
-                    <div className="dimmed" style={{ fontSize: 11 }}>cumulative · {unit}</div>
-                  </div>
-                  <div className="tbl-wrap">
-                  <table className="tbl">
-                    <thead><tr><th>Mark</th><th className="num">Cumulative</th><th className="num">Pace</th></tr></thead>
-                    <tbody>
-                      {splits.map((s, i) => (
-                        <tr key={i}>
-                          <td>{s.at}</td>
-                          <td className="num time">{formatHMS(s.time)}</td>
-                          <td className="num time dimmed">{formatMS(unit === 'km' ? paceKm : paceMi)}/{unit}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                    <div className="stat">
+                      <div className="pk"><span>Pace · /mi</span></div>
+                      <div className="sv">{formatMS(paceMi)}<small>/mi</small></div>
+                      <div className="pn">per mile</div>
+                    </div>
+                    {place != null && (
+                      <div className="stat">
+                        <div className="pk"><i className="mk mk-pod" /><span>Approx. placing</span></div>
+                        <div className="sv">{place.toLocaleString()}<small>of {AKL_FIELD.toLocaleString()}</small></div>
+                        <div className="pn">On the 2025 Auckland Marathon field</div>
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
 
-              {/* Equivalencies */}
-              {!segMode && (
-                <div className="cmp-card">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 20 }}>
-                    <div className="eyebrow">Race-distance equivalents</div>
-                    <div className="dimmed" style={{ fontSize: 11 }}>Riegel · same fitness, different distance</div>
-                  </div>
-                  <div className="tbl-wrap">
-                  <table className="tbl">
-                    <thead><tr><th>Distance</th><th className="num">Equivalent time</th><th className="num equiv-pace-col">Pace / km</th><th></th></tr></thead>
-                    <tbody>
-                      {equiv.map(e => (
-                        <tr key={e.id} className="row" style={{ background: e.current ? 'var(--bg-alt)' : 'transparent' }}>
-                          <td>
-                            <span className="serif" style={{ fontSize: 16 }}>{e.label}</span>
-                            {e.current && <span className="label" style={{ marginLeft: 8 }}>· given</span>}
-                          </td>
-                          <td className="num time">{formatHMS(e.time)}</td>
-                          <td className="num time dimmed equiv-pace-col">{formatMS(e.time / e.km)}</td>
-                          <td style={{ textAlign: 'right' }}>
-                            {e.broken && (
-                              <span style={{ color: 'var(--accent)', border: '0.5px solid var(--accent)', padding: '2px 8px', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', borderRadius: 999, fontFamily: "'DM Mono', monospace" }}>
-                                ● Beats Auckland CR
-                              </span>
-                            )}
-                          </td>
+              {segMode ? (
+                <>
+                  <div className="calc-rule"><div className="line" /><div className="title">Leg breakdown</div><div className="line" /></div>
+                  <div className="calc-rule-sub">Cumulative time at end of leg</div>
+                  <div className="calc-scroll">
+                    <table className="calc-tbl">
+                      <thead><tr>
+                        <th>Leg</th><th>Distance</th><th className="r">Pace</th><th className="r">Leg time</th><th className="r">Cumulative</th>
+                      </tr></thead>
+                      <tbody>
+                        {segmentPlan.rows.map((s, i) => (
+                          <tr key={s.id}>
+                            <td className="ser">{String(i + 1).padStart(2, '0')}</td>
+                            <td>{s.kmNum != null ? `${s.kmNum} km` : '—'}</td>
+                            <td className="r">{s.valid ? `${formatMS(s.segPace)}/km` : '—'}</td>
+                            <td className="r">{s.valid ? formatHMS(s.segTime) : '—'}</td>
+                            <td className="r">{s.valid ? `${formatHMS(s.cumTime)} · ${s.cumKm!.toFixed(1)} km` : '—'}</td>
+                          </tr>
+                        ))}
+                        <tr className="tot">
+                          <td className="tk">Total</td>
+                          <td className="ser">{segmentPlan.totalKm.toFixed(2)} km</td>
+                          <td className="r">{formatMS(segAvgPace)}/km <span className="dim">avg</span></td>
+                          <td className="r">{formatHMS(segmentPlan.totalTime)}</td>
+                          <td className="r">—</td>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </tbody>
+                    </table>
                   </div>
-                  <div className="dimmed mt-16" style={{ fontSize: 11, lineHeight: 1.6 }}>
-                    Equivalencies assume comparable terrain, weather, and training. Treat as a target window, not a forecast.
+                </>
+              ) : (
+                <>
+                  <div className="calc-rule"><div className="line" /><div className="title">Splits · Equivalents</div><div className="line" /></div>
+                  <div className="calc-pair">
+                    <div>
+                      <div className="calc-th">
+                        <div className="eyebrow">Even-effort splits</div>
+                        <div className="note">cumulative · {unit}</div>
+                      </div>
+                      <table className="calc-tbl top">
+                        <thead><tr><th>Mark</th><th className="r">Cumulative</th><th className="r">Pace</th></tr></thead>
+                        <tbody>
+                          {splits.map((s, i) => (
+                            <tr key={i}>
+                              <td>{s.at}</td>
+                              <td className="r">{formatHMS(s.time)}</td>
+                              <td className="r dim">{formatMS(unit === 'km' ? paceKm : paceMi)}/{unit}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <div>
+                      <div className="calc-th">
+                        <div className="eyebrow">Race-distance equivalents</div>
+                        <div className="note">Riegel · same fitness, different distance</div>
+                      </div>
+                      <table className="calc-tbl top">
+                        <thead><tr><th>Distance</th><th className="r">Equivalent time</th><th className="r">Pace / km</th></tr></thead>
+                        <tbody>
+                          {equiv.map(e => (
+                            <tr key={e.id} className="hov">
+                              <td>
+                                {e.current && <i className="given-sq" />}
+                                <span className="ser">{e.label}</span>
+                                {e.current && <span className="given">· given</span>}
+                                {e.broken && <span className="cr">Beats Auckland CR</span>}
+                              </td>
+                              <td className="r">{formatHMS(e.time)}</td>
+                              <td className="r dim">{formatMS(e.time / e.km)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                      <div className="calc-foot">
+                        Equivalencies assume comparable terrain, weather, and training. Treat as a target window, not a forecast.
+                      </div>
+                    </div>
                   </div>
-                </div>
+                </>
               )}
             </div>
           </div>
