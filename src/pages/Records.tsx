@@ -28,14 +28,14 @@ export default function Records() {
 
   return (
     <main>
-      <section style={{ padding: '48px 0 32px', borderBottom: '0.5px solid var(--rule)' }}>
+      <section className="page-head">
         <div className="page">
           <div className="eyebrow mb-16">Archive · NZ competitive running</div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap' }}>
-            <h1 className="serif" style={{ fontSize: 48, lineHeight: 1, margin: 0, letterSpacing: '-0.025em' }}>Course Records</h1>
-            <div className="dimmed" style={{ fontSize: 13, fontStyle: 'italic', fontFamily: "'DM Serif Display', Georgia, serif" }}>
+          <div className="page-head-row">
+            <h1 className="page-title">Course Records</h1>
+            <p className="page-lede">
               Current marks · all events on record
-            </div>
+            </p>
           </div>
         </div>
       </section>

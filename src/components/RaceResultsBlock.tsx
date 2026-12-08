@@ -249,7 +249,7 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
       <div className="mb-24">
         <div className="eyebrow mb-8">Results</div>
         <div className="flex ai-baseline gap-16" style={{ flexWrap: 'wrap' }}>
-          <h2 className="serif" style={{ fontSize: 28, margin: 0, letterSpacing: '-0.01em', lineHeight: 1.1 }}>
+          <h2 className="section-title">
             {hasData
               ? <>{year} edition <span style={{ color: 'var(--meta)', fontStyle: 'italic' }}>— {stat.finishers.toLocaleString()} finishers</span></>
               : <>{dist} results</>

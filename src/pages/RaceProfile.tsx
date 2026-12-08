@@ -81,12 +81,12 @@ function RoadRaceProfile() {
   return (
     <main>
       {/* Race header */}
-      <section style={{ padding: '48px 0 32px', borderBottom: '0.5px solid var(--rule)' }}>
+      <section className="page-head">
         <div className="page">
           <div className="eyebrow mb-24">{meta.eyebrow}</div>
           <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: 48, alignItems: 'end' }} className="race-head-grid">
             <div>
-              <h1 className="serif" style={{ fontSize: titleClamp, lineHeight: 0.98, margin: 0, letterSpacing: '-0.025em' }}>
+              <h1 className="page-title" style={meta.titleClamp ? { fontSize: titleClamp } : undefined}>
                 {meta.title}
               </h1>
               <div className="flex gap-8 mt-20" style={{ flexWrap: 'wrap' }}>
@@ -98,7 +98,7 @@ function RoadRaceProfile() {
                   </button>
                 ))}
                 {meta.decorativePills?.map(label => (
-                  <span key={label} className="pill">{label}</span>
+                  <span key={label} className="tag">{label}</span>
                 ))}
               </div>
             </div>
@@ -113,7 +113,7 @@ function RoadRaceProfile() {
               {meta.entryUrl && (
                 <div>
                   <div className="label mb-8">Entry</div>
-                  <div><a href={meta.entryUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink)', textDecoration: 'underline', textUnderlineOffset: 4 }}>{entryText} ↗</a></div>
+                  <div><a href={meta.entryUrl} target="_blank" rel="noopener noreferrer" className="link">{entryText} ↗</a></div>
                 </div>
               )}
             </div>
@@ -142,14 +142,14 @@ function RoadRaceProfile() {
       {/* 2. Race overview */}
       <section className="section">
         <div className="page">
-          <div className="section-header">
+          <div className="section-head">
             <div>
               <div className="eyebrow mb-8">Race overview · {active.distLabel}</div>
-              <h2 className="serif" style={{ fontSize: 32, margin: 0, letterSpacing: '-0.01em' }}>
+              <h2 className="section-title">
                 {hasCourseProfile ? `${active.profileLong} course profile` : `${active.profileLong} overview`}
               </h2>
             </div>
-            <div className="dimmed" style={{ fontSize: 12, maxWidth: 280, textAlign: 'right' }}>
+            <div className="section-note">
               {overviewRight}
             </div>
           </div>
@@ -190,7 +190,7 @@ function RoadRaceProfile() {
                 <div>{secondaryBody}</div>
               </div>
               {active.note && (
-                <div className="mt-24" style={{ borderLeft: '2px solid var(--ink)', paddingLeft: 16, fontSize: 12.5, lineHeight: 1.55, fontFamily: '"DM Serif Display", Georgia, serif', fontStyle: 'italic', color: 'var(--ink-soft)' }}>
+                <div className="mt-24" style={{ borderLeft: '2px solid var(--ink)', paddingLeft: 16, fontSize: 12.5, lineHeight: 1.55, fontFamily: 'var(--font-serif)', fontStyle: 'italic', color: 'var(--ink-soft)' }}>
                   {active.note}
                 </div>
               )}
@@ -203,15 +203,15 @@ function RoadRaceProfile() {
       {hasData && (
         <section className="section">
           <div className="page">
-            <div className="section-header">
+            <div className="section-head">
               <div>
                 <div className="eyebrow mb-8">Averages · {active.distLabel}</div>
-                <h2 className="serif" style={{ fontSize: 32, margin: 0, letterSpacing: '-0.01em' }}>
+                <h2 className="section-title">
                   Median finish · winning times · by year
                 </h2>
               </div>
               {meta.averagesNote && (
-                <div className="dimmed" style={{ fontSize: 12, maxWidth: 280, textAlign: 'right' }}>
+                <div className="section-note">
                   {meta.averagesNote}
                 </div>
               )}
@@ -224,10 +224,10 @@ function RoadRaceProfile() {
       {/* 4. Course records */}
       <section className="section">
         <div className="page">
-          <div className="section-header">
+          <div className="section-head">
             <div>
               <div className="eyebrow mb-8">Course records · {active.distLabel}</div>
-              <h2 className="serif" style={{ fontSize: 32, margin: 0, letterSpacing: '-0.01em' }}>
+              <h2 className="section-title">
                 {active.distLabel} · current marks
               </h2>
             </div>
@@ -240,12 +240,12 @@ function RoadRaceProfile() {
               </div>
             </div>
           ) : recordM && recordW && (
-            <div className="card-dark">
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0, marginTop: 8 }}>
+            <div className="card-dark record-card">
+              <div className="record-pair" style={{ marginTop: 8 }}>
                 {([['Men · Open', recordM], ['Women · Open', recordW]] as [string, typeof recordM][]).map(([label, rec], col) => (
-                  <div key={label} style={{ paddingRight: col === 0 ? 40 : 0, paddingLeft: col === 1 ? 40 : 0, borderRight: col === 0 ? '0.5px solid var(--on-dark-rule)' : 'none' }}>
+                  <div key={label} className="record-cell">
                     <div className="label mb-16" style={{ color: 'var(--on-dark-meta)' }}>{label}</div>
-                    <div className="serif" style={{ fontSize: 56, lineHeight: 0.95, letterSpacing: '-0.02em' }}>{rec.time}</div>
+                    <div className="fig-xl">{rec.time}</div>
                     <div className="mt-20">
                       <div className="serif" style={{ fontSize: 22, lineHeight: 1.15 }}>{rec.holder}</div>
                       <div className="label mt-8" style={{ color: 'var(--on-dark-meta)' }}>
@@ -261,7 +261,7 @@ function RoadRaceProfile() {
                 ))}
               </div>
               {stats.length > 0 && (
-                <div style={{ color: 'var(--on-dark)', marginTop: 40, paddingTop: 32, borderTop: '0.5px solid var(--on-dark-rule)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
+                <div className="record-charts">
                   <div>
                     <div className="label mb-16" style={{ color: 'var(--on-dark-meta)' }}>Men · winner vs CR</div>
                     <CRWinnerChart stats={stats} gender="men" seedCR={seedCRM} />

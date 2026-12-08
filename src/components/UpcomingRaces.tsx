@@ -52,22 +52,22 @@ const races = [
 ];
 
 const surfaceColor: Record<string, string> = {
-  Road: "#6b6b65",
-  Trail: "#6b6b65",
-  Ultra: "#6b6b65",
+  Road: "var(--meta)",
+  Trail: "var(--meta)",
+  Ultra: "var(--meta)",
 };
 
 const UpcomingRaces = () => {
   return (
-    <section className="border-b" style={{ borderColor: "#c8c6be" }}>
+    <section className="border-b" style={{ borderColor: "var(--rule)" }}>
       <div className="max-w-6xl mx-auto px-6 py-16">
         {/* Section header */}
         <div className="flex items-baseline justify-between mb-10">
           <h2
             style={{
-              fontFamily: '"DM Serif Display", Georgia, serif',
+              fontFamily: 'var(--font-serif)',
               fontSize: "22px",
-              color: "#1a1a18",
+              color: "var(--ink)",
             }}
           >
             Upcoming races
@@ -75,13 +75,13 @@ const UpcomingRaces = () => {
           <Link
             to="/races"
             style={{
-              fontFamily: '"DM Mono", monospace',
+              fontFamily: 'var(--font-mono)',
               fontSize: "11px",
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: "#6b6b65",
+              color: "var(--meta)",
               textDecoration: "none",
-              borderBottom: "0.5px solid #c8c6be",
+              borderBottom: "0.5px solid var(--rule)",
               paddingBottom: "1px",
             }}
           >
@@ -96,15 +96,15 @@ const UpcomingRaces = () => {
               key={i}
               className="group"
               style={{
-                borderTop: "0.5px solid #c8c6be",
-                borderRight: (i + 1) % 3 === 0 || i === races.length - 1 ? "none" : "0.5px solid #c8c6be",
+                borderTop: "0.5px solid var(--rule)",
+                borderRight: (i + 1) % 3 === 0 || i === races.length - 1 ? "none" : "0.5px solid var(--rule)",
                 padding: "20px 0 20px 0",
                 paddingRight: "24px",
                 cursor: "pointer",
                 transition: "background-color 0.12s",
               }}
               onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLElement).style.backgroundColor = "#eeecea")
+                ((e.currentTarget as HTMLElement).style.backgroundColor = "var(--bg-alt)")
               }
               onMouseLeave={(e) =>
                 ((e.currentTarget as HTMLElement).style.backgroundColor = "transparent")
@@ -113,9 +113,9 @@ const UpcomingRaces = () => {
               <div style={{ padding: "0 20px" }}>
                 <div
                   style={{
-                    fontFamily: '"DM Mono", monospace',
+                    fontFamily: 'var(--font-mono)',
                     fontSize: "11px",
-                    color: "#6b6b65",
+                    color: "var(--meta)",
                     marginBottom: "8px",
                   }}
                 >
@@ -123,9 +123,9 @@ const UpcomingRaces = () => {
                 </div>
                 <div
                   style={{
-                    fontFamily: '"DM Serif Display", Georgia, serif',
+                    fontFamily: 'var(--font-serif)',
                     fontSize: "18px",
-                    color: "#1a1a18",
+                    color: "var(--ink)",
                     marginBottom: "4px",
                     lineHeight: 1.2,
                   }}
@@ -134,9 +134,9 @@ const UpcomingRaces = () => {
                 </div>
                 <div
                   style={{
-                    fontFamily: '"DM Mono", monospace',
+                    fontFamily: 'var(--font-mono)',
                     fontSize: "12px",
-                    color: "#6b6b65",
+                    color: "var(--meta)",
                     marginBottom: "12px",
                   }}
                 >
@@ -147,11 +147,11 @@ const UpcomingRaces = () => {
                     <span
                       key={d}
                       style={{
-                        fontFamily: '"DM Mono", monospace',
+                        fontFamily: 'var(--font-mono)',
                         fontSize: "10px",
                         letterSpacing: "0.06em",
-                        color: "#6b6b65",
-                        border: "0.5px solid #c8c6be",
+                        color: "var(--meta)",
+                        border: "0.5px solid var(--rule)",
                         borderRadius: "4px",
                         padding: "2px 7px",
                       }}
@@ -166,7 +166,7 @@ const UpcomingRaces = () => {
         </div>
 
         {/* Bottom border */}
-        <div style={{ borderTop: "0.5px solid #c8c6be", marginTop: "0" }} />
+        <div style={{ borderTop: "0.5px solid var(--rule)", marginTop: "0" }} />
       </div>
     </section>
   );

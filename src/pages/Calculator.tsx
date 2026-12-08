@@ -204,16 +204,16 @@ export default function Calculator() {
 
   return (
     <main>
-      <section style={{ padding: '48px 0 32px', borderBottom: '0.5px solid var(--rule)' }}>
+      <section className="page-head">
         <div className="page">
-          <div className="eyebrow mb-8">— Tools · pace + projection</div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 32, flexWrap: 'wrap' }}>
-            <h1 className="serif" style={{ fontSize: 48, lineHeight: 1, margin: 0, letterSpacing: '-0.025em' }}>
+          <div className="eyebrow mb-16">Tools · Pace + projection</div>
+          <div className="page-head-row">
+            <h1 className="page-title">
               Pace Calculator
             </h1>
-            <div className="dimmed" style={{ fontSize: 13, maxWidth: 460, lineHeight: 1.6, fontFamily: "'DM Serif Display', Georgia, serif", fontStyle: 'italic' }}>
+            <p className="page-lede">
               Enter any two of distance, time, or pace. Equivalencies use Riegel's formula (t₂ = t₁ × (d₂/d₁)¹·⁰⁶).
-            </div>
+            </p>
           </div>
         </div>
       </section>
@@ -225,7 +225,7 @@ export default function Calculator() {
             {/* LEFT — sticky dark inputs rail */}
             <aside className="cmp-rail">
               <div className="cmp-rail-inner">
-                <div className="label mb-16" style={{ color: 'var(--on-dark-meta)' }}>— Inputs</div>
+                <div className="eyebrow mb-16">Inputs</div>
 
                 {/* Distance */}
                 <div className="cmp-field">
@@ -291,7 +291,7 @@ export default function Calculator() {
                 {/* Advanced — Race Strategy */}
                 <div className="cmp-field">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: advanced ? 14 : 0 }}>
-                    <button style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, color: 'var(--on-dark-meta)', fontFamily: "'DM Mono', monospace", fontSize: '9.5px', textTransform: 'uppercase', letterSpacing: '0.18em', display: 'flex', alignItems: 'center', gap: 6 }}
+                    <button style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, color: 'var(--on-dark-meta)', fontFamily: 'var(--font-mono)', fontSize: '9.5px', textTransform: 'uppercase', letterSpacing: '0.18em', display: 'flex', alignItems: 'center', gap: 6 }}
                             onClick={() => setAdvanced(a => !a)}>
                       {advanced ? '▾' : '▸'} Race strategy
                     </button>
@@ -335,7 +335,7 @@ export default function Calculator() {
                           </div>
                         ))}
                       </div>
-                      <button style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--on-dark-meta)', fontFamily: "'DM Mono', monospace", fontSize: 11, marginTop: 8, padding: 0, letterSpacing: '0.06em' }}
+                      <button style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--on-dark-meta)', fontFamily: 'var(--font-mono)', fontSize: 11, marginTop: 8, padding: 0, letterSpacing: '0.06em' }}
                               onClick={addSegment}>+ Add segment</button>
                     </div>
                   )}
@@ -480,7 +480,7 @@ export default function Calculator() {
                           <td className="num time dimmed equiv-pace-col">{formatMS(e.time / e.km)}</td>
                           <td style={{ textAlign: 'right' }}>
                             {e.broken && (
-                              <span style={{ color: 'var(--accent)', border: '0.5px solid var(--accent)', padding: '2px 8px', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', borderRadius: 999, fontFamily: "'DM Mono', monospace" }}>
+                              <span className="tag accent">
                                 ● Beats Auckland CR
                               </span>
                             )}
