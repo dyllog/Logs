@@ -6,6 +6,8 @@ import {
 } from '@/data/trailEventConfig';
 import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athleteProfiles';
 import { fmtSec, fmtTime } from '@/lib/formatTime';
+import { titleCaseName } from '@/lib/nameCase';
+import '../styles/race-results.css';
 
 /**
  * Trail family race page — the Event Family → Sub-Event → Edition → Course
@@ -229,14 +231,32 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
   const perPage = 10;
+  const [sex, setSex] = useState<'all' | 'M' | 'W'>('all');
   useEffect(() => { setPage(1); setQ(''); }, [subId, year]);
 
+  // The field the table ranks within: everyone, or one sex. Places and gaps
+  // are counted inside it, as on the road results (RaceResultsBlock).
+  const field = useMemo(
+    () => (sex === 'all' ? rows : rows.filter(r => r.cat.startsWith(sex))),
+    [rows, sex],
+  );
+  const placeOf = useMemo(() => new Map(field.map((r, i) => [r, i + 1])), [field]);
+  const leadSec = field.length ? field[0].sec : 0;
+  const gap = (sec: number) => {
+    const d = Math.round(sec - leadSec);
+    if (d <= 0) return '—';
+    const h = Math.floor(d / 3600), m = Math.floor((d % 3600) / 60), s2 = d % 60;
+    return '+' + (h ? `${h}:${String(m).padStart(2, '0')}` : m) + ':' + String(s2).padStart(2, '0');
+  };
+  const sexLabel = sex === 'all' ? 'finishers' : sex === 'M' ? 'men' : 'women';
+
   const ql = normalise(q.trim());
+  const bibSearch = /^\d+$/.test(ql);
   const filtered = useMemo(() => {
-    if (!ql) return rows;
-    if (/^\d+$/.test(ql)) return rows.filter(r => String(r.bib).includes(ql) || String(r.pos) === ql);
-    return rows.filter(r => normalise(r.name).includes(ql) || r.nat.toLowerCase().includes(ql));
-  }, [rows, ql]);
+    if (!ql) return field;
+    if (bibSearch) return field.filter(r => String(r.bib).includes(ql) || String(r.pos) === ql);
+    return field.filter(r => normalise(r.name).includes(ql) || r.nat.toLowerCase().includes(ql));
+  }, [field, ql, bibSearch]);
   const pages = Math.max(1, Math.ceil(filtered.length / perPage));
   const pageRows = filtered.slice((page - 1) * perPage, page * perPage);
 
@@ -368,13 +388,13 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
 
       {/* Results — year strip + course annotation + table */}
       <section id="results" className="section">
-        <div className="page">
+        <div className="page res-block">
           <div className="mb-24">
             <div className="eyebrow mb-8">Results · {family.shortName} {subEvent.displayName}</div>
             <div className="flex ai-baseline gap-16" style={{ flexWrap: 'wrap' }}>
               <h2 className="serif" style={{ fontSize: 28, margin: 0, letterSpacing: '-0.01em', lineHeight: 1.1 }}>
                 {course
-                  ? <>{year} edition <span style={{ color: 'var(--meta)', fontStyle: 'italic' }}>— {(yearStat?.finishers ?? rows.length).toLocaleString()} finishers</span></>
+                  ? <>{year} edition <span style={{ color: 'var(--meta)', fontStyle: 'italic' }}>— {(sex === 'all' && loading ? yearStat?.finishers ?? 0 : field.length).toLocaleString()} {sexLabel}</span></>
                   : <>{subEvent.displayName} — no edition selected</>}
               </h2>
               {course && (
@@ -432,57 +452,71 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
             </div>
           ) : (
             <>
-              <div className="flex gap-16 mb-16 ai-end" style={{ flexWrap: 'wrap' }}>
-                <div style={{ flex: '1 1 360px', maxWidth: 520 }}>
-                  <div className="label mb-8">Search · name, bib, nationality</div>
-                  <input className="input" placeholder="e.g. Muir · 1003 · NZL"
+              {/* One control bar: field · search (the Auckland results layout). */}
+              <div className="res-bar">
+                <div className="flex gap-8" role="group" aria-label="Field">
+                  {([['all', 'All'], ['M', 'Men'], ['W', 'Women']] as const).map(([k, l]) => (
+                    <button key={k} className={`pill ${sex === k ? 'active' : ''}`} aria-pressed={sex === k}
+                            onClick={() => { setSex(k); setPage(1); }}>{l}</button>
+                  ))}
+                </div>
+                <div className="res-search">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"
+                       style={{ position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }}>
+                    <circle cx="5" cy="5" r="3.5" /><line x1="7.6" y1="7.6" x2="10.5" y2="10.5" />
+                  </svg>
+                  <input className="input" style={{ paddingLeft: 20 }} placeholder="Name, bib or nationality" aria-label="Search results"
                          value={q} onChange={e => { setQ(e.target.value); setPage(1); }} />
-                  {ql && !loading && (
-                    <div className="label mt-8">
-                      {filtered.length.toLocaleString()} match{filtered.length === 1 ? '' : 'es'} in {year}
-                    </div>
-                  )}
                 </div>
               </div>
+              {ql && !loading && (
+                <div className="label mb-16">
+                  {filtered.length.toLocaleString()} match{filtered.length === 1 ? '' : 'es'} in {year}
+                </div>
+              )}
 
-              <div className="tbl-wrap">
-                <table className="tbl">
-                  <thead>
-                    <tr>
-                      <th style={{ width: 50 }}>Pos</th>
-                      <th style={{ width: 70 }}>Bib</th>
-                      <th>Name</th>
-                      <th>Category</th>
-                      <th className="num">Time</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {loading ? (
-                      <tr><td colSpan={5} className="dimmed" style={{ padding: 40, textAlign: 'center' }}>Loading {year} results…</td></tr>
-                    ) : pageRows.length === 0 ? (
-                      <tr><td colSpan={5} className="dimmed" style={{ padding: 40, textAlign: 'center' }}>
-                        {ql ? `No results match "${q}" in ${year}.` : `No results for ${year}.`}
-                      </td></tr>
-                    ) : pageRows.map(r => {
-                      const slug = getAthleteSlug(r.name);
-                      return (
-                        <tr key={r.pos} className="row">
-                          <td className={`pos ${r.pos === 1 ? 'pos-1' : ''}`}>{r.pos}</td>
-                          <td className="dimmed time">{r.bib || '—'}</td>
-                          <td>
+              <table className="tbl res-compact">
+                <thead>
+                  <tr>
+                    <th style={{ width: 56 }}>Pos</th>
+                    <th>Athlete</th>
+                    <th className="num res-tcol">Time</th>
+                    <th className="num res-gcol">Gap</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {loading ? (
+                    <tr><td colSpan={4} className="dimmed" style={{ padding: 40, textAlign: 'center' }}>Loading {year} results…</td></tr>
+                  ) : pageRows.length === 0 ? (
+                    <tr><td colSpan={4} className="dimmed" style={{ padding: 40, textAlign: 'center' }}>
+                      {ql ? `No results match "${q}" in ${year}.` : `No ${sexLabel} recorded in ${year}.`}
+                    </td></tr>
+                  ) : pageRows.map(r => {
+                    const slug = getAthleteSlug(r.name);
+                    const place = placeOf.get(r) ?? r.pos;
+                    return (
+                      <tr key={r.pos} className="row">
+                        <td className={`pos ${place <= 3 ? 'res-podium' : ''}`}>{place}</td>
+                        <td>
+                          <div>
                             {slug
-                              ? <Link to={`/athletes/${slug}`} className="serif" style={{ fontSize: 16, color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--rule)' }}>{r.name}</Link>
-                              : <span className="serif" style={{ fontSize: 16 }}>{r.name}</span>}
-                            {r.nat && <span className="dimmed" style={{ marginLeft: 8, fontSize: 11 }}>{r.nat}</span>}
-                          </td>
-                          <td className="dimmed">{r.cat}</td>
-                          <td className="num time">{fmtTime(r.time)}</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                              ? <Link to={`/athletes/${slug}`} className="res-name">{titleCaseName(r.name)}</Link>
+                              : <span className="res-name">{titleCaseName(r.name)}</span>}
+                            {r.nat && r.nat !== '—' && <span className="dimmed" style={{ marginLeft: 8, fontSize: 11 }}>{r.nat}</span>}
+                          </div>
+                          <div className="res-sub">
+                            {r.cat}
+                            {sex !== 'all' && ` · ${r.pos.toLocaleString()} overall`}
+                            {bibSearch && r.bib ? ` · Bib ${r.bib}` : ''}
+                          </div>
+                        </td>
+                        <td className="num time res-tcol">{fmtTime(r.time)}</td>
+                        <td className="num time dimmed res-gcol">{gap(r.sec)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
 
               {!loading && (
                 <div className="flex between ai-center mt-24" style={{ flexWrap: 'wrap', gap: 12 }}>

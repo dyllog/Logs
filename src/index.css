@@ -1593,7 +1593,8 @@ html[data-theme="dark"] .tbl tr.row-hl:hover { background: rgba(185, 85, 42, 0.2
   gap: 8px;
   padding: 9px 0;
   border-bottom: 0.5px solid var(--rule-soft);
-  font-family: 'DM Mono', monospace;
+  /* Results type (1d), as in the race results: Plex Mono for figures. */
+  font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   align-items: baseline;
@@ -1606,11 +1607,13 @@ html[data-theme="dark"] .tbl tr.row-hl:hover { background: rgba(185, 85, 42, 0.2
   letter-spacing: 0.06em;
 }
 .lp-hole ol li .lp-nm {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 15px;
-  letter-spacing: -0.005em;
+  /* Plex Sans for names, as in the race results (.res-name). */
+  font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
-.lp-hole ol li .lp-vv { letter-spacing: 0.02em; }
+.lp-hole ol li .lp-vv { letter-spacing: 0; }
 .lp-hole ol li.faded .lp-nm,
 .lp-hole ol li.faded .lp-vv { color: var(--meta); }
 .lp-more {
