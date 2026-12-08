@@ -355,7 +355,7 @@ export default function Index() {
             <h2 className="lp-title">Through the archive</h2>
             <div className="lp-line" />
           </div>
-          <p style={{ textAlign: 'center', fontFamily: "'DM Mono', monospace", fontSize: 13, color: 'var(--meta)', margin: '-16px auto 36px', maxWidth: 560 }}>
+          <p style={{ textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--meta)', margin: '-16px auto 36px', maxWidth: 560 }}>
             Curated lists. Updated by hand. Each opens into the underlying results.
           </p>
 

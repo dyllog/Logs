@@ -59,16 +59,10 @@ export default function Races() {
       <div className="page races-hero">
         {/* Left: heading */}
         <div>
-          <div className="eyebrow" style={{ marginBottom: 18 }}>The Archive</div>
-          <h1
-            className="serif"
-            style={{ fontSize: 'clamp(48px, 5.5vw, 76px)', lineHeight: 0.92, letterSpacing: '-0.025em', margin: '0 0 28px' }}
-          >
-            Race Archive
-          </h1>
-          <p style={{ fontSize: 14, color: 'var(--meta)', lineHeight: 1.75, margin: 0, maxWidth: 420 }}>
+          <div className="eyebrow mb-16">The archive · Events</div>
+          <h1 className="page-title">Race Archive</h1>
+          <p className="page-lede-mono" style={{ maxWidth: 440 }}>
             The races we track. Results, records and histories
-            <br />
             from across New Zealand road, trail, and ultra running.
           </p>
         </div>
@@ -81,22 +75,18 @@ export default function Races() {
 
           <div className="races-hero-stats">
             <div>
-              <div className="serif" style={{ fontSize: 48, color: 'var(--accent)', lineHeight: 1, margin: 0 }}>
-                {RACES.length}
-              </div>
-              <div className="label" style={{ marginTop: 5 }}>events on file</div>
+              <div className="stat-k">Events on file</div>
+              <div className="stat-v fig-l">{RACES.length}</div>
             </div>
 
             <div style={{ marginTop: 28 }}>
-              <div className="serif" style={{ fontSize: 34, color: 'var(--accent)', lineHeight: 1, margin: 0 }}>
-                {SITE_STATS.finisherRecords.toLocaleString()}
-              </div>
-              <div className="label" style={{ marginTop: 5 }}>results indexed</div>
+              <div className="stat-k">Results indexed</div>
+              <div className="stat-v">{SITE_STATS.finisherRecords.toLocaleString()}</div>
             </div>
 
             <div style={{ marginTop: 24 }}>
-              <div className="label">Updated</div>
-              <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 12, color: 'var(--ink)', letterSpacing: '0.04em', marginTop: 4 }}>
+              <div className="stat-k">Updated</div>
+              <div style={{ fontSize: 12, color: 'var(--ink)', letterSpacing: '0.04em', marginTop: 6 }}>
                 {SITE_STATS.updated}
               </div>
             </div>
@@ -185,12 +175,6 @@ export default function Races() {
                   <option value="alpha">Alphabetical (A–Z)</option>
                   <option value="editions">Most editions</option>
                 </select>
-                <svg
-                  width="8" height="5" viewBox="0 0 8 5"
-                  style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: 'var(--meta)' }}
-                >
-                  <path d="M0 0l4 5 4-5z" fill="currentColor" />
-                </svg>
               </div>
             </div>
           </div>
@@ -227,7 +211,7 @@ export default function Races() {
                       fontSize: 11,
                       color: 'var(--meta)',
                       marginTop: 3,
-                      fontFamily: "'DM Mono', monospace",
+                      fontFamily: 'var(--font-mono)',
                       letterSpacing: '0.01em',
                     }}>
                       {race.tagline}
@@ -239,7 +223,7 @@ export default function Races() {
                   <td>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                       {race.distances.map(d => (
-                        <span key={d} className="pill" style={{ fontSize: 10 }}>
+                        <span key={d} className="tag">
                           {d.toUpperCase()}
                         </span>
                       ))}
@@ -256,7 +240,7 @@ export default function Races() {
                     <span className="dimmed" style={{ fontSize: 10, marginLeft: 4 }}>ed.</span>
                   </td>
                   <td style={{ textAlign: 'right', paddingRight: 8 }}>
-                    <span style={{ color: 'var(--accent)', fontSize: 14, lineHeight: 1 }}>→</span>
+                    <span className="row-arrow">→</span>
                   </td>
                 </tr>
               ))}
@@ -264,7 +248,7 @@ export default function Races() {
                 <tr>
                   <td
                     colSpan={7}
-                    style={{ textAlign: 'center', padding: '56px 12px', color: 'var(--meta)', fontStyle: 'italic', fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 15 }}
+                    className="empty-note" style={{ textAlign: 'center', padding: '56px 12px' }}
                   >
                     {place ? `No ${place} races match that search.` : 'No races match that search.'}
                   </td>
@@ -281,7 +265,7 @@ export default function Races() {
           fontSize: 11,
           color: 'var(--meta)',
           letterSpacing: '0.06em',
-          fontFamily: "'DM Mono', monospace",
+          fontFamily: 'var(--font-mono)',
         }}>
           Showing {displayed.length > 0 ? `1–${displayed.length}` : '0'} of {RACES.length} races
         </div>

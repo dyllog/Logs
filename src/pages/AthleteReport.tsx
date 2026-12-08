@@ -58,7 +58,6 @@ function ReportSection({ label, children }: { label: string; children: React.Rea
         display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16,
         borderBottom: '0.5px solid var(--rule-soft)', paddingBottom: 12,
       }}>
-        <span style={{ color: 'var(--meta)', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', fontFamily: "'DM Mono', monospace" }}>—</span>
         <span className="eyebrow">{label}</span>
       </div>
       {children}
@@ -84,7 +83,7 @@ function RaceTable({ races, label }: { races: string[]; label: string }) {
           padding: '8px 0',
           borderBottom: '0.5px solid var(--rule-soft)',
           fontSize: 13, color: 'var(--ink)',
-          fontFamily: "'DM Serif Display', Georgia, serif",
+          fontFamily: 'var(--font-serif)',
         }}>
           {r}
         </div>
@@ -101,8 +100,8 @@ function MetricPill({ label, value }: { label: string; value: string }) {
       border: '0.5px solid var(--rule-soft)',
       marginRight: 8, marginBottom: 8,
     }}>
-      <span style={{ fontSize: 9, textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--meta)', fontFamily: "'DM Mono', monospace" }}>{label}</span>
-      <span style={{ fontSize: 15, color: 'var(--ink)', fontFamily: "'DM Mono', monospace" }}>{value}</span>
+      <span style={{ fontSize: 9, textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--meta)', fontFamily: 'var(--font-mono)' }}>{label}</span>
+      <span style={{ fontSize: 15, color: 'var(--ink)', fontFamily: 'var(--font-mono)' }}>{value}</span>
     </div>
   );
 }
@@ -155,56 +154,34 @@ export default function AthleteReport() {
 
   return (
     <main>
-      {/* ── Header (matches athlete profile) ── */}
-      <section style={{
-        background: 'var(--surface-dark)', color: 'var(--on-dark)',
-        padding: '48px 0 40px', borderBottom: '0.5px solid var(--on-dark-rule)',
-      }}>
+      {/* ── Header — standard page header ── */}
+      <section className="page-head">
         <div className="page">
-          <div className="eyebrow mb-24" style={{ color: 'var(--on-dark-meta)' }}>
-            <Link to="/athletes" style={{ color: 'inherit', textDecoration: 'none' }}>Athletes</Link>
-            {' · '}
-            <Link to={`/athletes/${slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>{profile.name}</Link>
-            {' · '}
-            <span style={{ color: 'var(--on-dark)' }}>Report</span>
+          <div className="eyebrow mb-16">
+            <Link to="/athletes" className="crumb">Athletes</Link>
+            <span aria-hidden="true">·</span>
+            <Link to={`/athletes/${slug}`} className="crumb">{profile.name}</Link>
+            <span aria-hidden="true">·</span>
+            <span style={{ color: 'var(--ink)' }}>Report</span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 20, flexWrap: 'wrap' }}>
-            <div style={{
-              width: 52, height: 52, borderRadius: '50%',
-              background: 'rgba(255,255,255,0.1)', border: '0.5px solid rgba(255,255,255,0.15)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-              fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 18, letterSpacing: '-0.01em',
-              color: 'var(--on-dark)',
-            }}>
-              {profile.initials}
-            </div>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 20, flexWrap: 'wrap' }}>
+            <div className="monogram">{profile.initials}</div>
             <div>
-              <div className="eyebrow mb-8" style={{ color: 'var(--on-dark-meta)', fontSize: 10 }}>
-                Career Report · {profile.nationality}
-              </div>
-              <h1 className="serif" style={{
-                fontSize: 'clamp(28px,4vw,48px)', lineHeight: 0.96,
-                margin: 0, letterSpacing: '-0.025em', color: 'var(--on-dark)',
-              }}>
-                {profile.name}
-              </h1>
-              {generatedDate && (
-                <div style={{ marginTop: 10, fontSize: 11, color: 'var(--on-dark-meta)', fontFamily: "'DM Mono', monospace" }}>
-                  Generated {generatedDate}
-                </div>
-              )}
+              <div className="stat-k mb-8">Career report · {profile.nationality}</div>
+              <h1 className="page-title">{profile.name}</h1>
             </div>
           </div>
+          {generatedDate && (
+            <div className="mt-16 dimmed" style={{ fontSize: 11 }}>Generated {generatedDate}</div>
+          )}
 
-          <div style={{ marginTop: 28, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <button className="btn" style={{ color: 'var(--on-dark)', borderColor: 'var(--on-dark)', fontSize: 10.5 }}
-                    onClick={() => navigate(`/athletes/${slug}`)}>
+          <div className="mt-24" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <button className="btn" onClick={() => navigate(`/athletes/${slug}`)}>
               ← Athlete profile
             </button>
             {profile.pbs.mar && (
-              <button className="btn" style={{ color: 'var(--on-dark)', borderColor: 'var(--on-dark)', fontSize: 10.5 }}
-                      onClick={() => navigate(`/compare?time=${profile.pbs.mar!.time}&dist=42`)}>
+              <button className="btn" onClick={() => navigate(`/compare?time=${profile.pbs.mar!.time}&dist=42`)}>
                 Open in Compare →
               </button>
             )}
@@ -236,13 +213,13 @@ export default function AthleteReport() {
               </p>
               <pre style={{
                 background: 'var(--surface-dark)', color: 'var(--on-dark)',
-                padding: '16px 20px', fontSize: 12.5, fontFamily: "'DM Mono', monospace",
+                padding: '16px 20px', fontSize: 12.5, fontFamily: 'var(--font-mono)',
                 lineHeight: 1.6, overflowX: 'auto',
               }}>
                 {`ANTHROPIC_API_KEY=sk-... npx tsx scripts/generateReport.ts ${slug}`}
               </pre>
               <p style={{ fontSize: 12, color: 'var(--meta)', marginTop: 16 }}>
-                Output is saved to <code style={{ fontFamily: "'DM Mono', monospace" }}>public/data/reports/{slug}.json</code> and served statically.
+                Output is saved to <code style={{ fontFamily: 'var(--font-mono)' }}>public/data/reports/{slug}.json</code> and served statically.
               </p>
             </div>
           )}
@@ -350,16 +327,9 @@ export default function AthleteReport() {
                 {data.metrics_summary.boston_status && (
                   <div style={{ marginTop: 20 }}>
                     <div className="label mb-8">Boston qualifier</div>
-                    <div style={{
-                      display: 'inline-block', padding: '3px 10px',
-                      fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase',
-                      fontFamily: "'DM Mono', monospace", borderRadius: 999,
-                      border: '0.5px solid',
-                      color: data.metrics_summary.boston_status === 'qualified' ? 'var(--accent-good)' : 'var(--meta)',
-                      borderColor: data.metrics_summary.boston_status === 'qualified' ? 'var(--accent-good)' : 'var(--rule-soft)',
-                    }}>
+                    <span className={`tag${data.metrics_summary.boston_status === 'qualified' ? ' sage' : ''}`}>
                       {data.metrics_summary.boston_status}
-                    </div>
+                    </span>
                   </div>
                 )}
 

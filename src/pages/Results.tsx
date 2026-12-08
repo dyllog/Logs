@@ -30,10 +30,10 @@ export default function Results() {
 
   return (
     <main>
-      <section style={{ padding: '48px 0 32px', borderBottom: '0.5px solid var(--rule)' }}>
+      <section className="page-head">
         <div className="page">
           <div className="eyebrow mb-16">Archive · NZ competitive running</div>
-          <h1 className="serif" style={{ fontSize: 48, lineHeight: 1, margin: 0, letterSpacing: '-0.025em' }}>Results</h1>
+          <h1 className="page-title">Results</h1>
         </div>
       </section>
 
@@ -78,9 +78,9 @@ export default function Results() {
           </div>
 
           {filtered.length === 0 && (
-            <div className="dimmed" style={{ fontSize: 13, paddingTop: 40, fontStyle: 'italic', fontFamily: "'DM Serif Display', Georgia, serif" }}>
+            <p className="empty-note">
               No results found for "{search}".
-            </div>
+            </p>
           )}
 
           <div className="dimmed mt-16" style={{ fontSize: 11, lineHeight: 1.6 }}>
