@@ -150,14 +150,12 @@ function TrailProgression({ stats, courses }: { stats: YearStat[]; courses: Map<
           );
         })()}
       </svg>
-      <div className="flex gap-24 mt-16" style={{ fontSize: 11, color: 'var(--meta)', flexWrap: 'wrap' }}>
-        <div className="flex ai-center gap-8"><span style={{ width: 18, height: 1.25, background: 'currentColor', display: 'inline-block' }} />Median finish</div>
-        <div className="flex ai-center gap-8"><span style={{ width: 18, height: 0.75, background: 'currentColor', opacity: 0.6, display: 'inline-block' }} />Men winner</div>
-        <div className="flex ai-center gap-8"><span style={{ width: 18, display: 'inline-block', height: 0, borderTop: '0.75px dashed currentColor', opacity: 0.6 }} />Women winner</div>
+      <div className="chart-legend mt-16">
+        <span className="item"><span className="legend-swatch" />Median finish</span>
+        <span className="item"><span className="legend-swatch thin" />Men winner</span>
+        <span className="item"><span className="legend-swatch dashed" />Women winner</span>
         {transitions.length > 0 && (
-          <div className="flex ai-center gap-8" style={{ color: 'var(--accent)' }}>
-            <span style={{ width: 18, display: 'inline-block', height: 0, borderTop: '0.75px dashed currentColor' }} />Course change
-          </div>
+          <span className="item" style={{ color: 'var(--accent-text)' }}><span className="legend-swatch dashed accent" />Course change</span>
         )}
       </div>
     </div>
@@ -344,7 +342,7 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
   return (
     <main>
       {/* Header */}
-      <section style={{ padding: '48px 0 32px', borderBottom: '0.5px solid var(--rule)' }}>
+      <section className="page-head">
         <div className="page">
           <div className="eyebrow mb-24">
             {family.surface} · Archive {span.from}–{span.to} · {family.subEvents.length} {family.subEvents.length === 1 ? 'sub-event' : 'sub-events'}
@@ -377,7 +375,7 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
                 <div className="label mb-8">Entry</div>
                 <div>
                   {family.entryUrl
-                    ? <a href={family.entryUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink)', textDecoration: 'underline', textUnderlineOffset: 4 }}>{family.entryText} ↗</a>
+                    ? <a href={family.entryUrl} target="_blank" rel="noopener noreferrer" className="link">{family.entryText} ↗</a>
                     : '—'}
                 </div>
               </div>
@@ -392,13 +390,13 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
           <div className="mb-24">
             <div className="eyebrow mb-8">Results · {family.shortName} {subEvent.displayName}</div>
             <div className="flex ai-baseline gap-16" style={{ flexWrap: 'wrap' }}>
-              <h2 className="serif" style={{ fontSize: 28, margin: 0, letterSpacing: '-0.01em', lineHeight: 1.1 }}>
+              <h2 className="section-title">
                 {course
                   ? <>{year} edition <span style={{ color: 'var(--meta)', fontStyle: 'italic' }}>— {(sex === 'all' && loading ? yearStat?.finishers ?? 0 : field.length).toLocaleString()} {sexLabel}</span></>
                   : <>{subEvent.displayName} — no edition selected</>}
               </h2>
               {course && (
-                <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, letterSpacing: '0.06em', padding: '4px 10px', border: `0.5px solid ${course.contingency ? 'var(--accent)' : 'var(--rule)'}`, color: course.contingency ? 'var(--accent)' : 'var(--ink)', borderRadius: 999 }}>
+                <span className={`tag${course.contingency ? ' accent' : ''}`} style={{ textTransform: 'none', letterSpacing: '0.06em', fontSize: 11, color: course.contingency ? undefined : 'var(--ink)' }}>
                   {courseChip(course)}
                 </span>
               )}
@@ -543,14 +541,14 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
       {/* Course history — makes distance drift legible at a glance */}
       <section className="section">
         <div className="page">
-          <div className="section-header">
+          <div className="section-head">
             <div>
               <div className="eyebrow mb-8">Course history · {subEvent.displayName}</div>
-              <h2 className="serif" style={{ fontSize: 32, margin: 0, letterSpacing: '-0.01em' }}>
+              <h2 className="section-title">
                 Every edition, with the distance actually run
               </h2>
             </div>
-            <div className="dimmed" style={{ fontSize: 12, maxWidth: 300, textAlign: 'right' }}>
+            <div className="section-note">
               Distances are as measured that year. Where they differ, the courses differ —
               they are not normalised to a nominal label.
             </div>
@@ -596,14 +594,14 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
       {subStats && subStats.years.length > 1 && (
         <section className="section">
           <div className="page">
-            <div className="section-header">
+            <div className="section-head">
               <div>
                 <div className="eyebrow mb-8">Progression · {subEvent.displayName}</div>
-                <h2 className="serif" style={{ fontSize: 32, margin: 0, letterSpacing: '-0.01em' }}>
+                <h2 className="section-title">
                   Median finish · winning times · by year
                 </h2>
               </div>
-              <div className="dimmed" style={{ fontSize: 12, maxWidth: 300, textAlign: 'right' }}>
+              <div className="section-note">
                 Spans course changes — each transition is marked. Times either side of a
                 marker were run on different courses and are not directly comparable.
               </div>
@@ -617,14 +615,14 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
       {subStats && subStats.eras.length > 0 && (
         <section className="section">
           <div className="page">
-            <div className="section-header">
+            <div className="section-head">
               <div>
                 <div className="eyebrow mb-8">Records · {subEvent.displayName}</div>
-                <h2 className="serif" style={{ fontSize: 32, margin: 0, letterSpacing: '-0.01em' }}>
+                <h2 className="section-title">
                   {allContingency ? 'No course records' : subStats.eras.length > 1 ? 'Fastest on each course' : 'Course records'}
                 </h2>
               </div>
-              <div className="dimmed" style={{ fontSize: 12, maxWidth: 300, textAlign: 'right' }}>
+              <div className="section-note">
                 {allContingency
                   ? 'Every edition of this sub-event ran a contingency course, so no course record is claimed — only the fastest times on the day.'
                   : subStats.eras.length > 1
@@ -633,7 +631,7 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
               </div>
             </div>
 
-            <div className="card-dark">
+            <div className="card-dark record-card">
               {subStats.eras.map((era, i) => {
                 // A contingency-only era has no record to report — show the
                 // day's fastest, labelled as exactly that.
@@ -648,11 +646,11 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
                       ? ' · not a course record'
                       : era.excluded.length > 0 && ` · excludes ${era.excluded.join(', ')} contingency`}
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0 }}>
+                  <div className="record-pair">
                     {pairs.map(([label, rec], col) => (
-                      <div key={label} style={{ paddingRight: col === 0 ? 40 : 0, paddingLeft: col === 1 ? 40 : 0, borderRight: col === 0 ? '0.5px solid var(--on-dark-rule)' : 'none' }}>
+                      <div key={label} className="record-cell">
                         <div className="label mb-16" style={{ color: 'var(--on-dark-meta)' }}>{label}</div>
-                        <div className="serif" style={{ fontSize: 44, lineHeight: 0.95, letterSpacing: '-0.02em' }}>{rec ? fmtSec(rec.sec) : '—'}</div>
+                        <div className="fig-l">{rec ? fmtSec(rec.sec) : '—'}</div>
                         {rec && (
                           <div className="mt-20">
                             <div className="serif" style={{ fontSize: 20, lineHeight: 1.15 }}>{rec.name}</div>
@@ -673,7 +671,7 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
                   <div className="label mb-8" style={{ color: 'var(--on-dark-meta)' }}>
                     Fastest across all {subEvent.displayName} courses — cross-course, not a course record
                   </div>
-                  <div style={{ fontSize: 12.5, fontFamily: "'DM Mono', monospace", lineHeight: 1.7 }}>
+                  <div style={{ fontSize: 12.5, fontFamily: 'var(--font-mono)', lineHeight: 1.7 }}>
                     {subStats.allTime.recordM && <div>M · {fmtSec(subStats.allTime.recordM.sec)} — {subStats.allTime.recordM.name} ({subStats.allTime.recordM.year})</div>}
                     {subStats.allTime.recordW && <div>W · {fmtSec(subStats.allTime.recordW.sec)} — {subStats.allTime.recordW.name} ({subStats.allTime.recordW.year})</div>}
                   </div>
@@ -685,7 +683,7 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
                   <div className="label mb-8" style={{ color: 'var(--on-dark-meta)' }}>
                     Fastest across all {subEvent.comparabilityBand} courses ({bandBest.peers.map(p => p.displayName).join(' · ')}) — cross-course, not a course record
                   </div>
-                  <div style={{ fontSize: 12.5, fontFamily: "'DM Mono', monospace", lineHeight: 1.7 }}>
+                  <div style={{ fontSize: 12.5, fontFamily: 'var(--font-mono)', lineHeight: 1.7 }}>
                     {bandBest.recordM && <div>M · {fmtSec(bandBest.recordM.sec)} — {bandBest.recordM.name} ({bandBest.recordM.sub} {bandBest.recordM.year})</div>}
                     {bandBest.recordW && <div>W · {fmtSec(bandBest.recordW.sec)} — {bandBest.recordW.name} ({bandBest.recordW.sub} {bandBest.recordW.year})</div>}
                   </div>

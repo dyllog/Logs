@@ -153,7 +153,7 @@ function RoadRaceProfile() {
                   </button>
                 ))}
                 {meta.decorativePills?.map(label => (
-                  <span key={label} className="pill">{label}</span>
+                  <span key={label} className="tag">{label}</span>
                 ))}
               </div>
 

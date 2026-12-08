@@ -26,15 +26,15 @@ const CustomTooltip = ({ active, payload, label }: any) => {
     return (
       <div
         style={{
-          backgroundColor: "#2a2a28",
-          border: "0.5px solid #3a3a38",
+          backgroundColor: "var(--surface-dark)",
+          border: "0.5px solid var(--on-dark-rule)",
           padding: "8px 12px",
-          fontFamily: '"DM Mono", monospace',
+          fontFamily: 'var(--font-mono)',
           fontSize: "11px",
-          color: "#f5f4f0",
+          color: "var(--on-dark)",
         }}
       >
-        <div style={{ color: "#9b9b95", marginBottom: 2 }}>{label}</div>
+        <div style={{ color: "var(--on-dark-meta)", marginBottom: 2 }}>{label}</div>
         <div>{fmtTime(entry?.time)}</div>
       </div>
     );
@@ -47,7 +47,7 @@ const CourseRecordCard = () => {
     <div
       className="w-full h-full flex flex-col justify-between p-8"
       style={{
-        backgroundColor: "#1a1a18",
+        backgroundColor: "var(--ink)",
         minHeight: "360px",
       }}
     >
@@ -55,11 +55,11 @@ const CourseRecordCard = () => {
       <div>
         <div
           style={{
-            fontFamily: '"DM Mono", monospace',
+            fontFamily: 'var(--font-mono)',
             fontSize: "10px",
             letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: "#6b6b65",
+            color: "var(--meta)",
             marginBottom: "20px",
           }}
         >
@@ -69,9 +69,9 @@ const CourseRecordCard = () => {
         <div className="flex flex-col gap-1 mb-2">
           <div
             style={{
-              fontFamily: '"DM Serif Display", Georgia, serif',
+              fontFamily: 'var(--font-serif)',
               fontSize: "42px",
-              color: "#f5f4f0",
+              color: "var(--on-dark)",
               lineHeight: 1,
               letterSpacing: "-0.01em",
             }}
@@ -84,11 +84,11 @@ const CourseRecordCard = () => {
           <div>
             <div
               style={{
-                fontFamily: '"DM Mono", monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: "10px",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
-                color: "#6b6b65",
+                color: "var(--meta)",
                 marginBottom: "2px",
               }}
             >
@@ -96,9 +96,9 @@ const CourseRecordCard = () => {
             </div>
             <div
               style={{
-                fontFamily: '"DM Mono", monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: "13px",
-                color: "#f5f4f0",
+                color: "var(--on-dark)",
               }}
             >
               Stephen Kogo
@@ -107,11 +107,11 @@ const CourseRecordCard = () => {
           <div>
             <div
               style={{
-                fontFamily: '"DM Mono", monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: "10px",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
-                color: "#6b6b65",
+                color: "var(--meta)",
                 marginBottom: "2px",
               }}
             >
@@ -119,9 +119,9 @@ const CourseRecordCard = () => {
             </div>
             <div
               style={{
-                fontFamily: '"DM Mono", monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: "13px",
-                color: "#f5f4f0",
+                color: "var(--on-dark)",
               }}
             >
               {current.year}
@@ -130,11 +130,11 @@ const CourseRecordCard = () => {
           <div>
             <div
               style={{
-                fontFamily: '"DM Mono", monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: "10px",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
-                color: "#6b6b65",
+                color: "var(--meta)",
                 marginBottom: "2px",
               }}
             >
@@ -142,9 +142,9 @@ const CourseRecordCard = () => {
             </div>
             <div
               style={{
-                fontFamily: '"DM Mono", monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: "13px",
-                color: "#f5f4f0",
+                color: "var(--on-dark)",
               }}
             >
               42.2 km
@@ -157,11 +157,11 @@ const CourseRecordCard = () => {
       <div>
         <div
           style={{
-            fontFamily: '"DM Mono", monospace',
+            fontFamily: 'var(--font-mono)',
             fontSize: "10px",
             letterSpacing: "0.12em",
             textTransform: "uppercase",
-            color: "#6b6b65",
+            color: "var(--meta)",
             marginBottom: "12px",
           }}
         >
@@ -174,16 +174,16 @@ const CourseRecordCard = () => {
           >
             <defs>
               <linearGradient id="recordGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#f5f4f0" stopOpacity={0.15} />
-                <stop offset="95%" stopColor="#f5f4f0" stopOpacity={0} />
+                <stop offset="5%" stopColor="var(--bg)" stopOpacity={0.15} />
+                <stop offset="95%" stopColor="var(--bg)" stopOpacity={0} />
               </linearGradient>
             </defs>
             <XAxis
               dataKey="year"
               tick={{
-                fontFamily: '"DM Mono", monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: 10,
-                fill: "#6b6b65",
+                fill: "var(--meta)",
               }}
               axisLine={false}
               tickLine={false}
@@ -196,11 +196,11 @@ const CourseRecordCard = () => {
             <Area
               type="monotone"
               dataKey="minutes"
-              stroke="#f5f4f0"
+              stroke="var(--bg)"
               strokeWidth={1}
               fill="url(#recordGrad)"
-              dot={{ r: 2, fill: "#f5f4f0", strokeWidth: 0 }}
-              activeDot={{ r: 3, fill: "#f5f4f0", strokeWidth: 0 }}
+              dot={{ r: 2, fill: "var(--bg)", strokeWidth: 0 }}
+              activeDot={{ r: 3, fill: "var(--bg)", strokeWidth: 0 }}
             />
           </AreaChart>
         </ResponsiveContainer>

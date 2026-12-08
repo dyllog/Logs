@@ -307,15 +307,15 @@ export default function AthleteProfile() {
   if (status === 'missing' || !profile || !model) {
     return (
       <main className="athlete-profile">
-        <section className="section">
+        <section className="page-head" style={{ borderBottom: 0 }}>
           <div className="page">
-            <div className="eyebrow mb-8">Athlete</div>
-            <h1 className="serif" style={{ fontSize: 32, margin: '0 0 12px' }}>Profile not found</h1>
-            <p className="dimmed" style={{ maxWidth: 480 }}>
+            <div className="eyebrow mb-16">Athlete</div>
+            <h1 className="page-title">Profile not found</h1>
+            <p className="page-lede-mono">
               No standalone profile exists for this athlete. Only athletes with two or more logged races
               get a profile page — everyone else remains searchable.
             </p>
-            <button className="btn mt-16" onClick={() => navigate('/athletes')}>Browse athletes →</button>
+            <button className="btn mt-32" onClick={() => navigate('/athletes')}>Browse athletes →</button>
           </div>
         </section>
       </main>
@@ -475,6 +475,7 @@ export default function AthleteProfile() {
               <SectionRule title={bestsLabel} />
             </section>
           </div>
+          <div className="page">
           <div className={`ap-perf n${Math.min(model.bests.length, 4)}`}>
             {model.bests.map(b => (
               <div className="tile" key={b.distId}>
@@ -513,6 +514,7 @@ export default function AthleteProfile() {
               </div>
             ))}
           </div>
+          </div>
           {anyAgeGrade && <div className="page"><AgeGradeNote /></div>}
         </>
       )}
@@ -526,6 +528,7 @@ export default function AthleteProfile() {
               <SectionRule title="Trail · results in context" />
             </section>
           </div>
+          <div className="page">
           <div className="ap-trail">
             <div className="tb-head">
               <span>Not personal bests · not age-graded · not comparable to road</span>
@@ -566,6 +569,7 @@ export default function AthleteProfile() {
                 <span className="v">{model.trail.loyalty}</span>
               </div>
             )}
+          </div>
           </div>
         </>
       )}

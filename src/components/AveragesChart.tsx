@@ -61,11 +61,11 @@ export default function AveragesChart({ stats }: AveragesChartProps) {
       <div className="flex between ai-baseline mb-16" style={{ flexWrap: 'wrap', gap: 12 }}>
         <div className="label-strong">Averages · by year</div>
         <div className="flex gap-8" style={{ flexWrap: 'wrap' }}>
-          <button className={`pill ${show.avg    ? 'active' : ''}`} onClick={() => tog('avg')}>Median finish</button>
-          <button className={`pill ${show.men    ? 'active' : ''}`} onClick={() => tog('men')}>Men winner</button>
-          <button className={`pill ${show.women  ? 'active' : ''}`} onClick={() => tog('women')}>Women winner</button>
-          <button className={`pill ${show.top10M ? 'active' : ''}`} onClick={() => tog('top10M')}>Top 10 men</button>
-          <button className={`pill ${show.top10W ? 'active' : ''}`} onClick={() => tog('top10W')}>Top 10 women</button>
+          <button className={`pill toggle${show.avg ? ' active' : ''}`} aria-pressed={show.avg} onClick={() => tog('avg')}>Median finish</button>
+          <button className={`pill toggle${show.men ? ' active' : ''}`} aria-pressed={show.men} onClick={() => tog('men')}>Men winner</button>
+          <button className={`pill toggle${show.women ? ' active' : ''}`} aria-pressed={show.women} onClick={() => tog('women')}>Women winner</button>
+          <button className={`pill toggle${show.top10M ? ' active' : ''}`} aria-pressed={show.top10M} onClick={() => tog('top10M')}>Top 10 men</button>
+          <button className={`pill toggle${show.top10W ? ' active' : ''}`} aria-pressed={show.top10W} onClick={() => tog('top10W')}>Top 10 women</button>
         </div>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} style={{ display: 'block', overflow: 'visible' }}>
@@ -133,12 +133,12 @@ export default function AveragesChart({ stats }: AveragesChartProps) {
           );
         })()}
       </svg>
-      <div className="flex gap-24 mt-16" style={{ fontSize: 11, color: 'var(--meta)', flexWrap: 'wrap' }}>
-        <div className="flex ai-center gap-8"><span style={{ width: 18, height: 1.25, background: 'currentColor', display: 'inline-block' }} />Median finish (all)</div>
-        <div className="flex ai-center gap-8"><span style={{ width: 18, height: 0.75, background: 'currentColor', opacity: 0.6, display: 'inline-block' }} />Men winner</div>
-        <div className="flex ai-center gap-8"><span style={{ width: 18, display: 'inline-block', height: 0, borderTop: '0.75px dashed currentColor', opacity: 0.6 }} />Women winner</div>
-        <div className="flex ai-center gap-8"><span style={{ width: 18, display: 'inline-block', height: 0, borderTop: '0.75px dotted currentColor', opacity: 0.45 }} />Top 10 men avg</div>
-        <div className="flex ai-center gap-8"><span style={{ width: 18, display: 'inline-block', height: 0, borderTop: '0.75px dashed currentColor', opacity: 0.45 }} />Top 10 women avg</div>
+      <div className="chart-legend mt-16">
+        <span className="item"><span className="legend-swatch" />Median finish (all)</span>
+        <span className="item"><span className="legend-swatch thin" />Men winner</span>
+        <span className="item"><span className="legend-swatch dashed" />Women winner</span>
+        <span className="item"><span className="legend-swatch dotted" />Top 10 men avg</span>
+        <span className="item"><span className="legend-swatch dashed faint" />Top 10 women avg</span>
       </div>
     </div>
   );
