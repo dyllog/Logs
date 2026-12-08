@@ -48,6 +48,38 @@
 
 .meth-credit { font-size: 11.5px !important; color: var(--meta) !important; border-top: 0.5px solid var(--rule-soft); padding-top: 20px; max-width: 68ch; }
 
+/* Colour key — the mark's four bars, one per meaning */
+.ckey { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 48px; align-items: start; margin: 30px 0 24px; }
+.ckey-mark { display: flex; flex-direction: column; gap: 9px; padding-top: 6px; }
+.ckey-mark i { display: block; height: 7px; background: var(--ink); }
+.ckey-mark i:nth-child(1) { width: 160px; background: var(--mark-a); }
+.ckey-mark i:nth-child(2) { width: 120px; background: var(--mark-b); }
+.ckey-mark i:nth-child(3) { width: 136px; }
+.ckey-mark i:nth-child(4) { width: 80px; background: var(--meta); }
+.ckey-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 0.5px solid var(--ink); }
+.ckey-list li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 16px; padding: 22px 24px 22px 0; border-bottom: 0.5px solid var(--rule-soft); }
+.ckey-list li:nth-child(even) { padding-left: 24px; padding-right: 0; border-left: 0.5px solid var(--rule-soft); }
+.ckey-sw { display: block; width: 30px; height: 30px; background: var(--ink); }
+.ckey-sw.t { background: var(--accent); }
+.ckey-sw.s { background: var(--sage); }
+.ckey-sw.m { background: var(--meta); }
+.methodology .ckey-list h3 { font-size: 22px; margin: 0; }
+.methodology .ckey-list p { font-size: 12.5px; line-height: 1.65; margin: 8px 0 14px; max-width: 42ch; }
+.ckey .ex { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-family: 'IBM Plex Mono', var(--font-mono); font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ckey .ex-time.t { color: var(--accent-text); }
+.ckey .ex-pb { padding: 1px 6px; border: 0.5px solid var(--accent); color: var(--accent-text); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; }
+.ckey .ex-sq { width: 7px; height: 7px; background: var(--sage); }
+.ckey .ex-trail { margin-left: 6px; padding: 2px 8px; border: 0.5px solid var(--sage); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+.ckey .ex-name { font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; font-weight: 500; font-size: 14px; }
+.ckey .ex-meta { color: var(--meta); font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; }
+@media (max-width: 860px) {
+  .ckey { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 600px) {
+  .ckey-list { grid-template-columns: minmax(0, 1fr); }
+  .ckey-list li, .ckey-list li:nth-child(even) { padding: 18px 0; border-left: 0; }
+}
+
 @media (max-width: 860px) {
   .meth-head { padding: 36px 0 28px; }
   .meth-head .lede { font-size: 13px; }

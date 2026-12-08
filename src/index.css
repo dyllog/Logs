@@ -494,7 +494,7 @@ a { color: inherit; }
 .wordmark-mark i:nth-child(1) { width: 20px; background: var(--mark-a); }
 .wordmark-mark i:nth-child(2) { width: 15px; background: var(--mark-b); }
 .wordmark-mark i:nth-child(3) { width: 17px; }
-.wordmark-mark i:nth-child(4) { width: 10px; }
+.wordmark-mark i:nth-child(4) { width: 10px; background: var(--meta); }
 .wordmark-title {
   font-family: var(--font-mark);
   font-weight: 600;
@@ -1595,6 +1595,9 @@ a.btn, a.btn-ghost { display: inline-block; text-decoration: none; }
   color: var(--ink);
 }
 .lp-hero-title em { font-style: italic; color: var(--meta); font-size: 0.74em; }
+/* Exploration: "Running" in the hero in sage (sage-text keeps ≥ 4.5:1 on paper). */
+.lp-hero-title .lp-hero-run { color: var(--sage-text); }
+
 .lp-hero-sub {
   max-width: 620px;
   margin: 28px auto 0;

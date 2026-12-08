@@ -52,6 +52,7 @@ export default function Methodology() {
 
         <nav className="meth-toc" aria-label="On this page">
           {[
+            ['colours', 'Reading the colours'],
             ['age-grading', 'Age grading'],
             ['trail', 'Trail and ultra'],
             ['identity', 'Categories and identity'],
@@ -62,6 +63,51 @@ export default function Methodology() {
             <a key={id} href={`#${id}`}>{label}</a>
           ))}
         </nav>
+
+        <Section id="colours" title="Reading the colours">
+          <p>
+            The four bars of the LOGS mark are the whole palette. Colour is kept for meaning and
+            never used for decoration, so once you know the key, every results table, profile and
+            chart shows what matters at a glance.
+          </p>
+          <div className="ckey">
+            <div className="ckey-mark" aria-hidden="true"><i /><i /><i /><i /></div>
+            <ul className="ckey-list">
+              <li>
+                <span className="ckey-sw t" />
+                <div>
+                  <h3>Terracotta</h3>
+                  <p>Personal bests, course records and the page you are on. The marks worth noticing.</p>
+                  <div className="ex"><span className="ex-time t">2:19:55</span><span className="ex-pb">PB</span></div>
+                </div>
+              </li>
+              <li>
+                <span className="ckey-sw s" />
+                <div>
+                  <h3>Sage</h3>
+                  <p>Podium places, trail courses, and the first athlete in a comparison.</p>
+                  <div className="ex"><span className="ex-sq" />2nd of 2,775<span className="ex-trail">Trail</span></div>
+                </div>
+              </li>
+              <li>
+                <span className="ckey-sw i" />
+                <div>
+                  <h3>Ink</h3>
+                  <p>The record itself: every name, time and place, as each event published it.</p>
+                  <div className="ex"><span className="ex-name">Michael Voss</span><span className="ex-time">2:21:01</span></div>
+                </div>
+              </li>
+              <li>
+                <span className="ckey-sw m" />
+                <div>
+                  <h3>Grey</h3>
+                  <p>The context around a result: dates, categories, field sizes and the rules between them.</p>
+                  <div className="ex ex-meta">Sunday 2 November 2025 · M Elite</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </Section>
 
         <Section id="age-grading" title="Age grading">
           <p>
