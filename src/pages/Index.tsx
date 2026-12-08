@@ -169,7 +169,7 @@ export default function Index() {
           <div className="lp-hero-eyebrow">The New Zealand Running Archive</div>
           <h1 className="lp-hero-title">
             Every result. Every runner.<br />
-            <em>New Zealand Running: <span style={{ color: 'var(--accent)' }}>Archived</span></em>
+            <em>New Zealand <span className="lp-hero-run">Running:</span> <span style={{ color: 'var(--accent)' }}>Archived</span></em>
           </h1>
           <p className="lp-hero-sub">
             Results, records, athlete histories, and course progression from across New Zealand road, trail, and ultra running.
