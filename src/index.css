@@ -930,7 +930,8 @@ a.btn, a.btn-ghost { display: inline-block; text-decoration: none; }
 }
 .cmp-rail-inner .eyebrow { color: var(--on-dark-meta); }
 .cmp-rail-inner .eyebrow::before { background: var(--on-dark-meta); }
-.cmp-sect-head + .methodology-grid { border-top: 0; }
+.cmp-sect-head + .methodology-grid, .cmp-sect-head + .h2h-tbl, .cmp-sect-head + .dist-grid { border-top: 0; }
+.cmp-sect-head { border-bottom-width: var(--rule-strong); }
 .cmp-select option {
   background: var(--surface-dark);
   color: var(--on-dark);

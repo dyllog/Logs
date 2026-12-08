@@ -92,7 +92,7 @@ function RoadRaceProfile() {
               <div className="flex gap-8 mt-20" style={{ flexWrap: 'wrap' }}>
                 {meta.distances.map((d, i) => (
                   <button key={d.key}
-                          className={`pill ${distIdx === i ? 'active' : ''}`}
+                          className={`pill ${distIdx === i ? 'active' : ''}`} aria-pressed={distIdx === i}
                           onClick={() => setDistIdx(i)}>
                     {d.distLabel}
                   </button>
