@@ -1,7 +1,7 @@
 # Proposal: correcting and verifying single results
 
-Step 3 of `docs/archive-audit-2026-12.md` §7. **Status: draft for Dylan's
-approval. Nothing below is built yet.**
+Step 3 of `docs/archive-audit-2026-12.md` §7. **Status: approved 9 Dec 2026
+(see "Decisions" below); built in step 4.**
 
 ## The problem
 
@@ -69,7 +69,7 @@ always wins over a rule.
 | Rule (shared with the audit, `scripts/lib/archive.mjs`) | Status |
 |---|---|
 | Name contains an email address | name withheld |
-| Name is a placeholder (N.N. ####, Unknown …, Competitor ####, (#####)) | unnamed finisher |
+| Name is a placeholder (N.N. ####, Unknown …, Competitor ####, (#####)) | name withheld (decision 4) |
 | Faster than the world best for the distance | unverified |
 | Age grade above 100% | unverified |
 | Category blank in the source but a gender was stored | gender unknown |
@@ -100,8 +100,7 @@ alongside.
 |---|---|---|---|---|---|
 | **unverified** (automatic) or **disputed** | Shown, with an "unverified" mark explained on the Methodology page | Counted | Withheld: the next verified result stands | Not a PB: the next best result is | Shown in history, unmarked as PB |
 | **verified** | Shown normally | Counted | Eligible | Eligible | Normal |
-| **name withheld** | "Name withheld" | Counted | Shown as "Name withheld" if it is one | — | No profile, not searchable |
-| **unnamed finisher** | "Unnamed finisher" | Counted | Shown as "Unnamed finisher" | — | No profile, not searchable |
+| **name withheld** | "Name withheld · bib 754" | Counted | Shown as "Name withheld" if it is one | — | No profile, not searchable |
 | **gender unknown** | Category "—" | Overall only, no gender place | Not in men's or women's lists | Not graded (no sex to grade against) | Not merged into a gendered athlete on name alone |
 | **setName / setTime / setCategory** | Corrected value, published one on hover | Counted (by published position) | Uses corrected value | Uses corrected value | Uses corrected name |
 
@@ -113,6 +112,12 @@ re-rank the field.
 - **Queenstown 2017/2018/2023 (wrong time column).** The `Run` times were never
   stored, so no overlay can supply them; the fix is re-converting from source
   (step 6). The audit already flags those files.
+- **Email addresses in the published files themselves.** Withholding takes
+  the email out of everything the build generates (profiles, search, records)
+  and off every page, but the raw `public/data/results-*.json` and the source
+  CSVs under `Race Files/` still hold it, and both are public in the GitHub
+  repository and its history. Removing it there means editing published data
+  and rewriting history: a separate decision (see the work tally).
 - **Identity** (merging and splitting athletes) stays in
   `athleteIdentityOverrides.json`. The two files answer different questions:
   "is this result right?" vs "who ran it?".
@@ -130,7 +135,14 @@ re-rank the field.
 - `npm run audit` reports how many results each status covers, so the numbers
   are visible in every build.
 
-## Decisions needed
+## Decisions (agreed 9 Dec 2026)
+
+All six recommendations were accepted, with one change to 4: a withheld name
+is shown as "Name withheld" and the person is referred to by bib number only
+("Name withheld · bib 1025"). The same applies to placeholder names, so there
+is one wording, not two.
+
+### As proposed
 
 1. **Overlay vs rewrite.** Approve the overlay above (published files never
    change), rather than writing corrected copies of the results files.
@@ -145,11 +157,28 @@ re-rank the field.
 4. **Wording.** "Name withheld" (emails) and "Unnamed finisher" (placeholders).
    *Alternatives: initials only; bib number.*
 5. **Recovering names from emails.** Several emails contain an obvious name
-   ("KATRINA KATRINAPRICE17@…" → Katrina Price). Show a recovered name only
+   (a first name followed by an address built from the full name). Show a recovered name only
    with a `setName` entry and a source (e.g. the runner or organiser
    confirming), never by inference. *Recommended: yes, source required.*
 6. **Who may verify.** Only you, and every `verified`, `disputed` or `set*`
    entry cites a source. *Recommended.*
+
+## As built (step 4, 9 Dec 2026)
+
+Built as planned, with these differences:
+
+- **One wording for withheld names** (decision 4): "Name withheld · bib N",
+  for emails and placeholders alike.
+- **Ties.** An exact published tie (same position and time) is common: 1,876
+  pairs in 102 files. Rule statuses are keyed per row ("p369:6580#1"); a hand
+  correction must match exactly one row, or the build fails.
+- **Gender.** The 110 "gender inferred" findings were mostly false (the source
+  had a Gender column). The real cases, 52 rows whose source gender is "---" or
+  "X", are `setCategory` corrections to unknown, each citing its CSV line.
+- **App loaders** were not collapsed: each now calls one `fetchResults()`,
+  which applies the layer, so it is applied in one place either way.
+- **Tests:** `npm test` (node:test) covers ties, withheld names, corrections
+  and hidden rows.
 
 ## Build plan once approved (step 4)
 

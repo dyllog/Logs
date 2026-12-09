@@ -300,6 +300,36 @@ export default function Methodology() {
               </span>
             </li>
             <li>
+              <span className="k">Unverified results</span>
+              <span>
+                A time faster than the world best for the distance, or one that age-grades above
+                100%, is marked <strong>unverified</strong> until it has been checked against the
+                organiser or another source. It stays in the results table and still counts for
+                placings and field size, because it is what was published; it is not counted as a
+                course record, a masters mark, a top performance or a personal best. The next
+                verified result stands in its place.
+              </span>
+            </li>
+            <li>
+              <span className="k">Withheld names</span>
+              <span>
+                Where a source published an email address in the name field, or a timer's
+                placeholder for a finisher it had no name for, the name is withheld and the result
+                is shown by bib number. It is still a result and still counted; it has no athlete
+                profile and is not searchable.
+              </span>
+            </li>
+            <li>
+              <span className="k">Corrections</span>
+              <span>
+                The stored results are never edited. A correction (a name split by the
+                conversion, a gender the source did not record) is kept separately with its reason
+                and its source, and the page shows the published value when you hover over the
+                corrected one. A gender the source did not record is shown as unknown, never
+                assumed.
+              </span>
+            </li>
+            <li>
               <span className="k">Field percentile</span>
               <span>
                 Computed as finishing position over the number of finishers in that event and year.

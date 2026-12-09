@@ -25,7 +25,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { normalizeName, nameKey } from './normalizeAthleteName.mjs';
-import { fileMeta, recordId } from './lib/archive.mjs';
+import { fileMeta, recordId, readResults } from './lib/archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, '..');
@@ -146,7 +146,9 @@ for (const file of files) {
   const meta = fileMeta(file);
   if (!meta) { console.warn(`⚠️  Unmapped file key, skipping ${file}`); skippedFiles++; continue; }
   let rows;
-  try { rows = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), 'utf8')); }
+  // Read through the status layer (src/lib/resultStatus.mjs): corrected
+  // values, withheld names and unverified statuses, exactly as the site shows them.
+  try { rows = readResults(file); }
   catch { console.warn(`⚠️  Bad JSON, skipping ${file}`); skippedFiles++; continue; }
   if (!Array.isArray(rows)) continue;
   const total = rows.length;
@@ -182,6 +184,10 @@ for (const file of files) {
   }
 
   for (const r of rows) {
+    // A withheld name (an email address or a timer's placeholder) is a real
+    // result, counted in the field above, but it identifies nobody: it gets no
+    // profile and is never merged into one (decision 1, 9 Dec 2026).
+    if (r.withheld) continue;
     const raw = (r.name ?? '').trim();
     if (!raw) continue;
     const key = nameKey(raw);
@@ -216,6 +222,11 @@ for (const file of files) {
         ? { natRaw: String(r.nat).trim() }
         : {}),
       ...(natRank.has(r) ? { natPos: natRank.get(r).pos } : {}),
+      // Doubtful until verified: shown in the athlete's history, never a PB or
+      // a best (decision 2). The reason travels for the audit and the page.
+      ...(r.unverified ? { unverified: r.unverified } : {}),
+      // A corrected time keeps the recordId of the published one.
+      ...(r.published?.sec !== undefined ? { pubSec: r.published.sec } : {}),
       // Trail rows are results-in-context: excluded from PBs, rendered with
       // family + sub-event + real distance on profiles (road-only Compare).
       ...(meta.trail ? { trail: true, seasonMonth: meta.seasonMonth ?? 6 } : {}),
@@ -460,12 +471,12 @@ function toProfile(c) {
   // PBs (standing decision: no trail PBs anywhere, Compare stays road-only).
   const pbs = {};
   for (const r of results) {
-    if (!r.sec || r.trail) continue;
+    if (!r.sec || r.trail || r.unverified) continue;
     if (!pbs[r.distId] || r.sec < pbs[r.distId].sec) {
       pbs[r.distId] = { time: r.time, sec: r.sec, race: r.race, year: r.year };
     }
   }
-  for (const r of results) r.isPB = !r.trail && !!(pbs[r.distId] && r.sec === pbs[r.distId].sec && r.time === pbs[r.distId].time);
+  for (const r of results) r.isPB = !r.trail && !r.unverified && !!(pbs[r.distId] && r.sec === pbs[r.distId].sec && r.time === pbs[r.distId].time);
   // Headline PB: prefer marathon, then half, then whatever exists
   const headlineDist = pbs.mar ? 'mar' : pbs.half ? 'half' : Object.keys(pbs)[0];
   const headline = headlineDist ? pbs[headlineDist] : null;
