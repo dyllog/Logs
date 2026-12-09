@@ -71,7 +71,13 @@ step of its own into the audit report.
       source CSVs under `Race Files/`, and the GitHub repository is public, with
       history. Removing them means editing published data and rewriting git
       history. Needs Dylan's decision.
-- [ ] **Unknown gender still merges on name alone** (decision 3). The canon
+- [ ] **Unknown gender still merges on name alone** (decision 3). Step 5
+      measured it: 2,892 results from whole files without gender (Kerikeri 2003,
+      Wellington half 1996/2002, South Island 2017–22, Saint Clair, WUU2K) sit in
+      2,573 gendered profiles. Stopping it splits each of those histories in two;
+      the row keeps its "—" category either way, so it never counts in men's or
+      women's records. Needs Dylan's decision. The canon now refuses any such
+      merge that would create two finishes in one edition (none today). The canon
       re-attaches a `?`-gender cluster to the only gendered cluster of the same
       name. With the 52 corrections this moved, for example, Anna Stevenson's and
       Elizabeth Meanata's "X" results (Run21 2025) into their women's profiles,
@@ -97,6 +103,16 @@ step of its own into the audit report.
 - [ ] `src/data/logsDataExt.ts` still has 30 hand-copied per-race loaders. They
       now all go through one `fetchResults`, so the layer is applied once;
       collapsing them into `loadRoadResults` is optional clean-up.
+
+## From step 5 (canon hard constraints)
+
+- [ ] **629 shared-name profiles** (two finishes in one edition) cannot be split
+      without choosing where each other result goes. Splitting on birth-year
+      windows is sound only when every result has a real band: it would settle 71
+      of the 629, but the same rule would split 2,700 unflagged profiles where one
+      category is probably mis-entered. Handle in the identity review (step 8),
+      using the flagger's suggested groups (`athlete-split-review-queue.json`)
+      as a starting point and recording each decision as a manual split.
 
 ## Carried over from the audit (outside the step plan)
 

@@ -26,6 +26,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { normalizeName, nameKey } from './normalizeAthleteName.mjs';
 import { fileMeta, recordId, readResults } from './lib/archive.mjs';
+import { isEmailName, isPlaceholderName } from '../src/lib/resultStatus.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, '..');
@@ -140,7 +141,26 @@ const natCoverageByFile = new Map();
 
 // clusterKey (nameKey|gender) → cluster { key, display, gender, results[], nameKeys:Set }
 const clusters = new Map();
-let rowCount = 0, skippedFiles = 0;
+let rowCount = 0, skippedFiles = 0, refusedPlaceholderRows = 0;
+
+// ─── Hard constraint: one finish per edition per athlete ─────────────────────
+// One person cannot finish one race edition (race, year, distance; for trail,
+// sub-event) twice. The exact-name blocks above can still hold two such rows,
+// because two people can share a name: those are disclosed by
+// flagInconsistentClusters.mjs and left for review, since nothing in the data
+// says which of the two any OTHER result belongs to. But every merge this
+// script CHOOSES to make on top of the blocks (unknown-gender re-attachment,
+// registry aliases, manual merges) is refused when it would put two finishes
+// of one edition into one athlete, and reported. (Audit C5, step 5.)
+const editionOf = (r) => `${r.raceSlug}:${r.year}:${r.distId}`;
+function editionClash(into, from) {
+  const have = new Set(into.results.map(editionOf));
+  return [...new Set(from.results.map(editionOf).filter(k => have.has(k)))];
+}
+const refusedMerges = [];   // { kind, into, from, editions }
+function refuse(kind, into, from, editions) {
+  refusedMerges.push({ kind, into: `${into.display} (${into.gender})`, from: `${from.display} (${from.gender})`, editions });
+}
 
 for (const file of files) {
   const meta = fileMeta(file);
@@ -190,6 +210,9 @@ for (const file of files) {
     if (r.withheld) continue;
     const raw = (r.name ?? '').trim();
     if (!raw) continue;
+    // Defence in depth: even if the status layer were missing, a timer's
+    // placeholder ("N.N. 664") or an email address never seeds an athlete.
+    if (isEmailName(raw) || isPlaceholderName(raw)) { refusedPlaceholderRows++; continue; }
     const key = nameKey(raw);
     if (!key) continue;
     rowCount++;
@@ -249,6 +272,8 @@ for (const file of files) {
     if (unknown.length && realGenders.size === 1) {
       const target = real[0];
       for (const u of unknown) {
+        const clash = editionClash(target, u);
+        if (clash.length) { refuse('unknown-gender re-attach', target, u, clash); continue; }
         target.results.push(...u.results);
         clusters.delete(`${u.key}|?`);
       }
@@ -292,6 +317,8 @@ for (const e of registry) {
       if (!from) continue;
       const into = clusters.get(`${primKey}|${g}`) ?? clusters.get(`${primKey}|M`) ?? clusters.get(`${primKey}|W`);
       if (!into) continue;
+      const clash = editionClash(into, from);
+      if (clash.length) { refuse(`registry alias "${alias}"`, into, from, clash); continue; }
       into.results.push(...from.results);
       into.nameKeys.add(aKey);
       aliasMergedRecords += from.results.length;
@@ -322,6 +349,8 @@ for (const m of overrides.merge ?? []) {
   for (const other of m.absorb ?? []) {
     const from = clusters.get(`${nameKey(other)}|${g}`);
     if (!from) continue;
+    const clash = editionClash(into, from);
+    if (clash.length) { refuse(`manual merge "${other}" → "${m.keep}"`, into, from, clash); continue; }
     into.results.push(...from.results);
     into.nameKeys.add(nameKey(other));
     overrideMergedRecords += from.results.length;
@@ -701,10 +730,14 @@ const report = {
     overrideEntriesInFile: overridesInFile,
     splitGroupsApplied,
     splitRecordsMoved,
+    refusedPlaceholderRows,
     fuzzyAutoMerge: false,
     note: 'autoMerged reflects deterministic registry-alias + manual-override merges only; fuzzy candidates are review-queue-only and never auto-merged.',
   },
   nationality: natReport,
+  // Merges refused because they would put two finishes of one edition into
+  // one athlete (hard constraint, audit C5). Each stays a separate profile.
+  refusedMerges,
 };
 fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2));
 
@@ -714,6 +747,10 @@ console.log(`   Unique name keys       : ${report.uniqueNameKeys.toLocaleString(
 console.log(`   Canonical athletes     : ${report.canonicalAthletes.toLocaleString()}`);
 console.log(`   Auto-merged records    : ${report.autoMerged.toLocaleString()}  (registry aliases + overrides; NO fuzzy auto-merge)`);
 console.log(`   Flagged for review     : ${report.flaggedForReview.toLocaleString()}  (fuzzy candidate pairs, human-decided)`);
+console.log(`   Merges refused         : ${refusedMerges.length}  (would put two finishes of one edition in one athlete; see athlete-canon-report.json)`);
+for (const m of refusedMerges.filter(m => !m.kind.startsWith('unknown-gender'))) {
+  console.warn(`   ⚠️  refused ${m.kind}: ${m.from} into ${m.into} — both ran ${m.editions.slice(0, 3).join(', ')}`);
+}
 console.log(`   Overrides applied      : ${report.overridesApplied.toLocaleString()}  (of ${overridesInFile} entries in overrides file)`);
 console.log(`   Avg results / athlete  : ${report.avgResultsPerAthlete}`);
 console.log(`   Single-result athletes : ${report.singleResultAthletes.toLocaleString()}  (${((singleResultAthletes / profiles.length) * 100).toFixed(1)}% — main over-split symptom)`);
