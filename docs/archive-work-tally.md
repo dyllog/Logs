@@ -118,9 +118,11 @@ step of its own into the audit report.
 
 ## From step 6 (converters)
 
-- [ ] **Youth band clamp (decision for Dylan).** Converters and
-      `normalizeCat` raise any band's lower bound to 18: Auckland `M0034` and
-      `M1634` (about 23,000 rows) and Maraetai `M0019` (about 400) are stored
+- [ ] **Youth band clamp (decision for Dylan).** Some converters (Auckland,
+      Maraetai, Wellington) and `normalizeCat` raise a band's lower bound to
+      18, while others store youth bands as published ("M 0–19", about 2,000
+      rows). Wellington no longer clamps a band that ends below 18 (6c).
+      Today: Auckland `M0034` and `M1634` (about 23,000 rows) and Maraetai `M0019` (about 400) are stored
       as "18–34" / "18–19", and `normalizeCat` maps "16–19" to "18–19". The
       published band is lost, though no wrong age follows for adults. Keeping
       the published band would rewrite bands on tens of thousands of rows and
@@ -134,6 +136,14 @@ step of its own into the audit report.
 - [ ] Converters now honour `OUT_DIR` (run21, Omaha, Maraetai) so a
       re-conversion can be diffed on scratch; give the rest the same switch
       as they are touched.
+
+- [ ] **Queenstown 2017 and 2018** still invert on `Time` (38–45%); they have
+      no `Run` column but do carry "Net Pos" / "Gun Pos" columns. The
+      converter now reports them on every run. Needs Dylan's answer.
+- [ ] `gunTime`/`gunSec` (Queenstown 2023) are stored but not shown; show the
+      published gun time on hover, like `netTime`, if wanted.
+- [ ] Converters with a broken input path found so far: `csvToJson`,
+      `wellingtonToJson` (fixed). Check the rest when each is next run.
 
 ## Carried over from the audit (outside the step plan)
 
