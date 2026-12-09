@@ -8,7 +8,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Sources moved under "Race Files/" when the archive was reorganised; this path
 // had not followed, so the converter could not run at all.
 const csvDir  = path.join(__dirname, '../Race Files/Auckland Marathon');
-const outDir  = path.join(__dirname, '../public/data');
+// OUT_DIR lets a re-conversion be written to a scratch folder and diffed.
+const outDir  = process.env.OUT_DIR ?? path.join(__dirname, '../public/data');
 
 function toSec(t) {
   if (!t) return 0;
@@ -48,7 +49,8 @@ function parseCSV(text) {
   const lines = parseCsvGrid(text);
   if (lines.length < 2) return [];
 
-  const header = lines[0].toLowerCase();
+  // parseCsvGrid returns each line as cells; the header test wants one string.
+  const header = lines[0].join(',').toLowerCase();
   const hasNetTime    = header.includes('net time');
   const hasNationality = header.includes('nationality');
 
@@ -122,9 +124,8 @@ function parseCSV(text) {
     const netRaw = iNetTime >= 0 ? (cols[iNetTime]?.trim() ?? '') : '';
     const netSec = netRaw.includes(':') ? toSec(netRaw) : 0;
 
-    // A handful of rows carry a quoted field containing a comma, which this
-    // naive split shifts. Team is only read when the row's column count matches
-    // the header's — a shifted row yields no club rather than a wrong one.
+    // Quoted fields with commas are parsed properly now (parseCsvGrid); the
+    // column-count guard stays so a malformed row yields no club, not a wrong one.
     const club = iTeam >= 0 && cols.length === headerCols.length
       ? (cols[iTeam]?.trim() ?? '')
       : '';
@@ -205,4 +206,5 @@ console.log(halfStats.map(fmtRow).join('\n'));
 
 // Rebuild search index and stats after data update
 import { execSync } from 'child_process';
-execSync('node scripts/build-search-index.mjs', { stdio: 'inherit' });
+// Not when converting to a scratch folder: the index would be rebuilt in-tree.
+if (!process.env.OUT_DIR) execSync('node scripts/build-search-index.mjs', { stdio: 'inherit' });
