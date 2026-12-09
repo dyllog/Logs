@@ -54,7 +54,7 @@ const TRAIL_OUT = path.join(OUT_DIR, 'trail');
 function parseCsv(text) {
   const rows = [];
   let field = '', row = [], inQuotes = false;
-  const src = text.replace(/^﻿/, '');
+  const src = text.replace(/^\uFEFF/, '');
   for (let i = 0; i < src.length; i++) {
     const c = src[i];
     if (inQuotes) {
@@ -292,6 +292,7 @@ function convertCourse(family, edition, ci) {
   const median  = bySec[Math.floor(bySec.length / 2)]?.sec ?? 0;
 
   const flags = [
+    nonFinishers ? `${nonFinishers} non-finishers excluded (no place or no time)` : '',
     relayExcluded ? `${relayExcluded} relay/team rows excluded` : '',
     walkersExcluded ? `${walkersExcluded} walkers excluded` : '',
     noGender ? `${noGender} with no gender (kept, category —)` : '',

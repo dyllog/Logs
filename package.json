@@ -11,6 +11,7 @@
     "check:encoding": "node scripts/checkEncoding.mjs",
     "changelog": "node scripts/generateChangelog.mjs",
     "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "preview": "vite preview"
   },
   "dependencies": {

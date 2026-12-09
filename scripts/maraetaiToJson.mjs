@@ -77,11 +77,6 @@ function fmt(s) {
   return `${h}:${String(m).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
 }
 
-function fmtMin(s) {
-  const m = Math.floor(s / 60), ss = s % 60;
-  return `${m}:${String(ss).padStart(2, '0')}`;
-}
-
 function processYear(year, csvName, outName) {
   const file = path.join(csvDir, csvName);
   if (!fs.existsSync(file)) {

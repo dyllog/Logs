@@ -61,16 +61,6 @@ function normName(s) {
   return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
-/** H:MM:SS or HH:MM:SS or MM:SS → seconds. null if unparseable. */
-function toSec(t) {
-  const s = String(t || '').trim();
-  let m = s.match(/^(\d+):(\d{2}):(\d{2})$/);
-  if (m) return (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]);
-  m = s.match(/^(\d+):(\d{2})$/);
-  if (m) return (+m[1]) * 60 + (+m[2]);
-  return null;
-}
-
 // ─── Run ─────────────────────────────────────────────────────────────────────
 const registry = parseRegistry();
 const canon = JSON.parse(fs.readFileSync(CANON_PATH, 'utf8'));

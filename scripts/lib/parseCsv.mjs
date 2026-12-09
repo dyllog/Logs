@@ -31,7 +31,7 @@
 export function parseCsvGrid(text) {
   const rows = [];
   let field = '', row = [], inQuotes = false;
-  const src = String(text ?? '').replace(/^﻿/, '');
+  const src = String(text ?? '').replace(/^\uFEFF/, '');
   for (let i = 0; i < src.length; i++) {
     const c = src[i];
     if (inQuotes) {

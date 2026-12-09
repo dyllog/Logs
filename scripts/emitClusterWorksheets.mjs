@@ -60,7 +60,6 @@ const FILE_META = roadWorksheetMeta();
 // Trail keys ({familySlug}-{subEventId}) come from the trail config, so the
 // join can't drift from what the converter emitted.
 const TRAIL_META = trailFileMeta();
-const TRAIL_KEYS = new Set(Object.keys(TRAIL_META));
 
 function fileMeta(filename) {
   const base = path.basename(filename);

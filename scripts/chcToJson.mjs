@@ -54,7 +54,7 @@ function normalizeCat(raw) {
   };
 
   // VM40-49, VW40-49, VM70+, VM70-99
-  let m = c.match(/^(V?[MWF])(\d+)[–\-](\d+)$/);
+  let m = c.match(/^(V?[MWF])(\d+)[–-](\d+)$/);
   if (m) {
     const g = genderMap(m[1]);
     return `${g} ${m[2]}–${m[3]}`;
@@ -92,7 +92,6 @@ function parseCSV(text) {
   const iTime = col('time');
   const iNet  = col('net time');
   const iCat  = col('category');
-  const iGend = col('gender');
 
   const rows = [];
   for (let i = 1; i < lines.length; i++) {
@@ -149,7 +148,7 @@ function computeStats(rows, year) {
 function processFile(csvPath, year, isHalf) {
   // Strip a UTF-8 BOM: Excel and several timing platforms emit one, and left
   // in place it becomes part of the first header cell, so header lookups miss.
-  const text = fs.readFileSync(csvPath, 'utf8').replace(/^﻿/, '');
+  const text = fs.readFileSync(csvPath, 'utf8').replace(/^\uFEFF/, '');
   const rows = parseCSV(text);
   const outFile = isHalf
     ? `results-chc-half-${year}.json`

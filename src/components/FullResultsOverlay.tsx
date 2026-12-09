@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo, useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { loadResults, loadRotorua, loadRotoruaHalf, loadChc, loadChcHalf, loadHb, loadHbHalf, loadQt, loadQtHalf, loadWaterfrontHalf, loadWaterfront10k, loadDevHalf, loadDev10k, loadCoastHalf, loadOmahaHalf, loadOmaha10k, loadMaraetaiHalf, loadMaraetai10k, loadKerikeriHalf, loadWellingtonMar, loadWellingtonHalf, loadOnehungaHalf, loadOnehunga10k, loadOrewaHalf, loadOrewa10k, loadTamakiHalf, loadTamaki10k, loadMtmHalf, loadMtm10k, loadMtm5k, YEARS, ROTORUA_YEARS, yearStats, halfStats, rotoruaStats, rotoruaHalfStats, type ResultRow } from '@/data/logsDataExt';
 import { chcStats, chcHalfStats, CHC_YEARS } from '@/data/chcData';
@@ -210,11 +210,11 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
     return () => { cancelled = true; };
   }, [slice]);
 
-  const colHeader = (k: SortKey, label: string, align?: string) => {
+  const colHeader = (k: SortKey, label: string, align?: CSSProperties['textAlign']) => {
     const active = sortK === k;
     return (
       <div onClick={() => { if (active) setSortDir(d => d === 'asc' ? 'desc' : 'asc'); else { setSortK(k); setSortDir('asc'); } }}
-           style={{ cursor: 'pointer', textAlign: (align as any) || 'left', userSelect: 'none' }} className="label">
+           style={{ cursor: 'pointer', textAlign: align || 'left', userSelect: 'none' }} className="label">
         {label}{active ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ''}
       </div>
     );
