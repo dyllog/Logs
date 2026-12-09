@@ -140,6 +140,10 @@ step of its own into the audit report.
 - [ ] **Queenstown 2017 and 2018** still invert on `Time` (38–45%); they have
       no `Run` column but do carry "Net Pos" / "Gun Pos" columns. The
       converter now reports them on every run. Needs Dylan's answer.
+- [ ] **Trail files whose positions do not follow time** (no second time
+      column to settle it): Tarawera 2015 100K (19.5%), 60K (20.7%), 85K
+      (8.1%); WUU2K 21K 2021 (17%), 62K 2019 (8.2%), 2022 43K/21K, 2026 45K/21K,
+      42K 2017. Check each source (mixed courses? net-ranked?) before any change.
 - [ ] `gunTime`/`gunSec` (Queenstown 2023) are stored but not shown; show the
       published gun time on hover, like `netTime`, if wanted.
 - [ ] Converters with a broken input path found so far: `csvToJson`,

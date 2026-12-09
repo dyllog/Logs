@@ -47,7 +47,8 @@ const PDF_READERS = { oldGhost: readOldGhostPdf, wuu2k: readWuu2kPdf };
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, '..');
 const RACE_DIR  = path.join(ROOT, 'Race Files');
-const OUT_DIR   = path.join(ROOT, 'public', 'data');
+// OUT_DIR lets a re-conversion be written to a scratch folder and diffed.
+const OUT_DIR   = process.env.OUT_DIR ?? path.join(ROOT, 'public', 'data');
 const TRAIL_OUT = path.join(OUT_DIR, 'trail');
 
 // ── CSV parsing (quotes, embedded commas, embedded newlines) ─────────────────
@@ -150,6 +151,7 @@ function convertCourse(family, edition, ci) {
   const iName = col('name'), iFirst = col('firstname'), iLast = col('lastname');
   const iNat = col('nationality');            // -1 when absent (pre-2016 / 2017–20 files)
   const iGender = col('gender'), iDate = col('date');
+  const iRun = col('run');                    // chip time, where published (Ring of Fire 2019)
   // `ignoreCategory`: the file's Category column is not an age category (the
   // combined Kepler export puts the race name there) — everyone is Open.
   const iCat = ci.ignoreCategory ? -1 : col('category');
@@ -242,6 +244,7 @@ function convertCourse(family, edition, ci) {
       club: '—',
       time,
       sec,
+      ...(iRun >= 0 ? { _run: clean(cells[iRun]).replace(/(:\d\d)\.\d+$/, '$1') } : {}),
     });
   }
 
@@ -262,6 +265,47 @@ function convertCourse(family, edition, ci) {
       prevSec = r.sec;
     }
   }
+
+  // Inversion check (report only). After the rollover repair, positions should
+  // follow time. Over 1% of pairs going backwards means the file is ranked on
+  // something else (net time, a different course, mixed events) and needs a
+  // look at the source; nothing is changed here, since no rule settles it.
+  let inversions = 0;
+  {
+    const byPos = [...rows].sort((a, b) => a.pos - b.pos);
+    for (let i = 1; i < byPos.length; i++) if (byPos[i].sec < byPos[i - 1].sec) inversions++;
+  }
+  let invRate = rows.length ? inversions / rows.length : 0;
+
+  // Leaderboard rule, as in qtHbToJson: where positions follow `Run` and not
+  // `Time`, store `Run` and keep the published `Time` alongside. A row with no
+  // usable `Run` keeps `Time`. Applies to Ring of Fire 2019 (72K: 20 inversions
+  // on Time, 0 on Run; 50K: 6 and 0). There `Run` is the slower of the two on
+  // every row, so it is the gun time and `Time` is kept as netTime/netSec;
+  // where `Run` is the faster (Queenstown 2023) `Time` is kept as gunTime/gunSec.
+  let rankedOnRun = false;
+  if (invRate > 0.01 && iRun >= 0) {
+    const runSec = r => { const v = r._run && r._run.includes(':') ? toSec(r._run) : 0; return v >= 60 ? v : null; };
+    const byPos = [...rows].sort((a, b) => a.pos - b.pos);
+    let runInv = 0;
+    for (let i = 1; i < byPos.length; i++) if ((runSec(byPos[i]) ?? byPos[i].sec) < (runSec(byPos[i - 1]) ?? byPos[i - 1].sec)) runInv++;
+    if (runInv <= rows.length * 0.01) {
+      const withRun = rows.filter(r => runSec(r) !== null);
+      const timeIsNet = withRun.filter(r => r.sec <= runSec(r)).length > withRun.length / 2;
+      for (const r of rows) {
+        const v = runSec(r);
+        if (v === null) continue;
+        const kept = timeIsNet ? { netTime: r.time, netSec: r.sec } : { gunTime: r.time, gunSec: r.sec };
+        r.time = r._run; r.sec = v;
+        delete r._run;
+        Object.assign(r, kept);
+      }
+      rankedOnRun = true;
+      inversions = runInv;
+      invRate = runInv / rows.length;
+    }
+  }
+  for (const r of rows) delete r._run;
 
   // Same dedupe rule as the road converters.
   const seen = new Set();
@@ -297,6 +341,8 @@ function convertCourse(family, edition, ci) {
     walkersExcluded ? `${walkersExcluded} walkers excluded` : '',
     noGender ? `${noGender} with no gender (kept, category —)` : '',
     rolloverFixed ? `⚠️ 24h day-rollover repaired on ${rolloverFixed} times` : '',
+    rankedOnRun ? `⚠️ ranked on Run (positions follow it, not Time); Time kept as gunTime` : '',
+    invRate > 0.01 ? `⚠️ positions do not follow time: ${inversions} inversions (${(invRate * 100).toFixed(1)}%), left as published` : '',
     unknownCats.size ? `⚠️ unknown cats: ${[...unknownCats].map(([c, n]) => `"${c}"×${n}`).join(', ')}` : '',
   ].filter(Boolean).join(' · ');
 
