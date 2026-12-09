@@ -25,8 +25,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { normalizeName, nameKey } from './normalizeAthleteName.mjs';
-import { roadFileMeta } from '../src/data/roadEvents.mjs';
-import { trailFileMeta } from '../src/data/trailEvents.mjs';
+import { fileMeta, recordId } from './lib/archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, '..');
@@ -40,37 +39,8 @@ const REGISTRY_PATH  = path.join(SRC_DATA, 'athleteRegistry.ts');
 const REVIEW_PATH    = path.join(ROOT, 'athlete-review-queue.csv');
 const REPORT_PATH    = path.join(ROOT, 'athlete-canon-report.json');
 
-// ─── File-key → race metadata ────────────────────────────────────────────────
-// key = filename minus "results-" prefix and "-YYYY.json" suffix.
-// Road events come from the shared registration module — see src/data/roadEvents.mjs.
-// Adding a family means editing that file and nothing here.
-const FILE_META = roadFileMeta();
-
-// Trail file keys ({familySlug}-{subEventId}) come from the trail config so the
-// canon can't drift from what the converter emitted. subEventId occupies the
-// distId slot — era-stable, so recordIds survive rebrands (TUM 102 → T102).
-// The dist string is the REAL measured distance for that year, per the config.
-const TRAIL_FILE_META = trailFileMeta();
-
-function fileMeta(filename) {
-  const base = path.basename(filename);
-  const key  = base.replace(/^results-/, '').replace(/-?\d{4}\.json$/, '');
-  const yM   = base.match(/(\d{4})\.json$/);
-  const year = yM ? parseInt(yM[1], 10) : 0;
-  const meta = FILE_META[key];
-  if (meta) return { ...meta, year, key };
-  const tm = TRAIL_FILE_META[key];
-  if (tm) {
-    const km = tm.distByYear[year];
-    return {
-      label: tm.label, raceSlug: tm.raceSlug, distId: tm.distId,
-      dist: km ? `${km} km` : 'trail',
-      trail: true, seasonMonth: tm.seasonMonth,
-      year, key,
-    };
-  }
-  return null;
-}
+// File-key → race metadata (road and trail) comes from scripts/lib/archive.mjs,
+// which derives it from src/data/roadEvents.mjs and src/data/trailEvents.mjs.
 
 function genderOf(cat) {
   const m = (cat ?? '').match(/^([MW])/);
@@ -83,13 +53,8 @@ function bandLower(cat) {
   return m ? parseInt(m[1], 10) : null;
 }
 
-// Stable per-result identity: one finisher occupies exactly one (race, year,
-// distance, position) slot, so this is globally unique and — unlike an array
-// index — survives re-runs regardless of clustering order. Used by manual splits
-// and by scripts/flagInconsistentClusters.mjs (must stay in sync).
-function recordId(r) {
-  return `${r.raceSlug}:${r.year}:${r.distId}:p${r.pos}:${r.sec}`;
-}
+// recordId (stable per-result identity) is shared from scripts/lib/archive.mjs
+// with the cluster flagger, the worksheets and the audit.
 
 function slugify(name) {
   return name

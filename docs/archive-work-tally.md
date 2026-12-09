@@ -1,0 +1,74 @@
+# Archive quality — running tally of follow-up work
+
+Work found while carrying out the steps in `docs/archive-audit-2026-12.md` §7
+that falls outside those steps, to be done once they are complete. Each item
+says where it was found. Tick items off here; move anything that becomes a
+step of its own into the audit report.
+
+## From step 1 (tooling baseline)
+
+- [ ] **Five React hook-dependency warnings** (`npm run lint`): `Calculator.tsx`
+      132 and 180, `Compare.tsx` 1310, `TrailRaceProfile.tsx` 227. Each needs a
+      look, because changing the dependency list can change behaviour.
+- [ ] Five stale `eslint-disable` comments (`athleteProfiles.ts`,
+      `searchIndex.ts`, `Calculator.tsx`, `Compare.tsx`). Remove them.
+- [ ] **`chcToJson.mjs --batch` is broken**: it reads `Christchurch Marathon/`
+      at the repo root, but the sources moved to `Race Files/`.
+- [ ] **Christchurch output can't be reproduced**: re-running the converter adds
+      `netTime`/`netSec` to all 36 files, which the committed files lack. Decide
+      whether to regenerate (adds data, changes no position or time).
+- [ ] **Hawke's Bay and Queenstown "16–19" bands are stored as "18–19"** (24
+      files differ on re-conversion), apparently from the in-place
+      `normalizeCats.mjs` pass. Store the band as published. This changes some
+      identity flags, so regenerate and review together.
+- [ ] Retire `normalizeCats.mjs`'s in-place rewrite of `public/data`; keep its
+      `normalizeCat` function for the converters.
+- [ ] README.md is Next.js boilerplate; replace it with the real project README.
+
+## From step 2 (archive audit)
+
+- [ ] **Verify the 5 unverified results** (`npm run audit -- --check result.age-grade-over-100`).
+      Each needs a decision from Dylan; record verified ones in
+      `src/data/auditExceptions.json`, and leave the rest unverified (withheld
+      from records once step 4 lands):
+      · Heather Brand, Cambridge 10 km 2022, 33:24, W 70–74 (130%): course record + W70+ mark
+      · Richard Brand, Cambridge 10 km 2022, 33:27, M 75+ (120%): M70+ mark
+      · Sally Gibbs, Wellington half 2024, 1:22:38, W 60–69 (106%): W60–69 mark
+      · Bernie Portenski, Christchurch half 2010, 1:24:56, W 60–69 (103%): W60–69 mark
+      · Sarala Meenken, Kerikeri half 2008, 1:46:07, W 75+ (102%): W70+ mark
+      Gibbs and Portenski are plausible world-class masters times: the band is
+      graded at its midpoint (65), so a 60-year-old would grade under 100%.
+- [ ] **Mt Maunganui walkers**: 12 of the 13 age grades under 15% are
+      Mt Maunganui finishers (11 in the 5 km at over 1:36, one 10 km at 4:17:59).
+      Confirm whether those fields include walkers and, if so, exclude them like
+      every other walk.
+- [ ] **Old Ghost "Vet / Super Vet / Veteran" categories** make up 1,185 of the
+      1,206 `row.category-shape` findings. Needs Dylan's answer on the ages
+      (TODO §2), then a shape or a mapping.
+- [ ] `row.bad-age-band` flags youth bands written with a leading zero
+      ("M 01–11") because the sanity rule rejects a lower bound under 5. Check
+      whether these are real youth bands and adjust the rule if so (it is shared
+      with the identity flagger, so re-check Tier 1 counts after).
+- [ ] `row.gender-inferred` can only see families whose converter kept `catRaw`.
+      `csvToJson.mjs` also turned any gender other than exactly "Female" into M,
+      with no trace; only re-conversion (step 6) can find those rows.
+- [ ] Four files with two different times at one position (South Island 2017,
+      Whanganui half 2025, WUU2K 21k 2021 and marathon 2017): check against the
+      sources.
+- [ ] `verifyAgeGrading.mjs` check 5's "mid-pack over 100%" warning is now
+      covered row-by-row by the audit; reduce check 5 to the distribution report.
+- [ ] `spotCheckAthleteCanon.mjs` and `emitClusterWorksheets.mjs` still carry
+      their own file-key → metadata functions; move them onto `scripts/lib/archive.mjs`.
+- [ ] `Race Files/_sources/DATA-SOURCES.md` (line 167) cites the retired
+      `verifyMultiEventSplit.mjs`; reword to the audit's `edition.*` checks.
+
+## Carried over from the audit (outside the step plan)
+
+- [ ] Legacy `scripts/buildSearchIndex.cjs` and `public/data/search-index.json`:
+      unused, delete both.
+- [ ] `convert-omaha.cjs` sits at the repo root; move it under `scripts/` or
+      fold it into `roadToJson.mjs`.
+- [ ] Waterfront has no converter: the 4 broken rows have to be corrected
+      through the corrections layer (step 4) or by re-sourcing.
+- [ ] 18 remote branch heads (TODO §7).
+- [ ] Main JS bundle is 622 kB (vite warning); code-split.

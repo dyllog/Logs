@@ -72,6 +72,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { roadSlugDist } from '../src/data/roadEvents.mjs';
 import { trailFileMeta } from '../src/data/trailEvents.mjs';
+import { recordId, isBadBand, ageRange } from './lib/archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT     = path.resolve(__dirname, '..');
@@ -84,11 +85,6 @@ const JSON_OUT = path.join(ROOT, 'athlete-split-review-queue.json');
 // many Tier 1 clusters get scaffolds/worksheets. The true count is reported.
 const REVIEW_CAP = 50;
 
-// Must stay in sync with recordId() in buildAthleteCanon.mjs.
-function recordId(r) {
-  return `${r.raceSlug}:${r.year}:${r.distId}:p${r.pos}:${r.sec}`;
-}
-
 // Identifies a single race edition: one race, one year, one distance — and for
 // trail families, one SUB-EVENT (distId holds the subEventId). Two finishing
 // positions sharing this key cannot be the same person. Deliberately NOT
@@ -100,31 +96,7 @@ function editionKey(r) {
 
 // ─── Age bands ───────────────────────────────────────────────────────────────
 
-/** True when a category parses to a numeric band that fails sanity: zero-width
- *  ("29-29"), inverted ("18-17"), or implausible bounds. Such bands are source
- *  noise — preserved in the data, excluded from inference. Kept separate from
- *  ageRange so parsing stays side-effect free (it is called several times per
- *  record, so counting inside it would tally attempts, not records). */
-function isBadBand(cat) {
-  const s = String(cat || '');
-  let m = s.match(/(\d{2,3})\s*[–—-]\s*(\d{2,3})/);
-  if (m) { const lo = +m[1], hi = +m[2]; return lo >= hi || lo < 5 || hi > 110; }
-  m = s.match(/(\d{2,3})\s*\+/);
-  if (m) { const lo = +m[1]; return lo < 5 || lo > 110; }
-  return false;
-}
-
-/** Parse an age category into an inclusive [lo, hi] range, or null when the
- *  band is open-ended/unknown OR fails the sanity check. Pure. */
-function ageRange(cat) {
-  const s = String(cat || '');
-  if (isBadBand(s)) return null;
-  let m = s.match(/(\d{2,3})\s*[–—-]\s*(\d{2,3})/);
-  if (m) return { lo: +m[1], hi: +m[2], open: false, width: +m[2] - +m[1] };
-  m = s.match(/(\d{2,3})\s*\+/);
-  if (m) return { lo: +m[1], hi: 200, open: true, width: Infinity };
-  return null; // Open / unbounded / no age info — absent, not invalid
-}
+// recordId, isBadBand and ageRange come from scripts/lib/archive.mjs.
 
 /** Whole years separating two ranges: 0 if they overlap or merely touch,
  *  positive if there is a real gap. Age is taken on race day, so a runner can
