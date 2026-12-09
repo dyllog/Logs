@@ -87,11 +87,11 @@ step of its own into the audit report.
       2023–26, times 1:20 to 3:00). Looks like a sweeper or a timer's stand-in
       rather than one runner; now an unknown-gender profile of 13 results.
       Identity review (step 8).
-- [ ] **Two converters wrote a gender the source did not give:**
-      `scripts/lib/categoryCodes.cjs:60` (`if (!g) g = 'M'`, run21ToJson) and
-      whatever produced Devonport's "W" for "---". Fix in step 6, and have
-      converters store the source gender (`genderRaw`) so the audit can bring
-      back a correct `row.gender-inferred`.
+- [ ] **Converters wrote a gender the source did not give.** Fixed in 6a for
+      `categoryCodes.cjs` (Run21, Omaha) and `maraetaiToJson.mjs`; 29 of the
+      52 gender corrections retired. Still open: `csvToJson.mjs` (Devonport,
+      Waterfront: 23 corrections), in 6b. Converters still do not store the
+      source gender (`genderRaw`), so `row.gender-inferred` stays retired.
 - [ ] Waterfront's 4 corrected rows still have bib 0 (the source has 9993, 5052,
       2487, 3514); the layer has no `setBib`. Add it if bibs matter, else leave.
 - [ ] The 24 mojibake names (`--check name.mojibake`) and 48 digit names can now
@@ -113,6 +113,17 @@ step of its own into the audit report.
       category is probably mis-entered. Handle in the identity review (step 8),
       using the flagger's suggested groups (`athlete-split-review-queue.json`)
       as a starting point and recording each decision as a manual split.
+
+## From step 6 (converters)
+
+- [ ] **Maraetai youth bands.** `maraetaiToJson.mjs` raises a band's lower
+      bound to 18, so the sources' F0019/M0019 codes (about 400 rows) are
+      stored as "18–19" where the source says 0–19. Left as is in 6a: changing
+      it rewrites bands on published rows and moves them in age grading.
+      Decide together with the `csvToJson` clamp (6b).
+- [ ] Converters now honour `OUT_DIR` (run21, Omaha, Maraetai) so a
+      re-conversion can be diffed on scratch; give the rest the same switch
+      as they are touched.
 
 ## Carried over from the audit (outside the step plan)
 

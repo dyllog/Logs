@@ -39,7 +39,15 @@ function decodePackedCat(raw) {
  * @param {string} genderRaw the raw gender column value ("Male"/"Female"/"M"/"F"/…)
  * @param {(raw:string)=>void} [onUnknown] called with the raw code when it can't
  *        be decoded — importers should surface this rather than let data rot.
- * @returns {string} "{M|W} {band}" — never a fabricated band for unknown input.
+ * @returns {string} "{M|W} {band}", or the band alone ("40–44", "Open", "—")
+ *        when the source does not record a gender — never a fabricated band
+ *        for unknown input, and never a fabricated gender.
+ *
+ * GENDER: from the gender column, else from a category code's own M/F/W
+ * prefix. Anything else ("---", "X", blank, a code with no gender letter) is
+ * NOT recorded, and stays so: the archive stores unknown as unknown (decision
+ * 3, 9 Dec 2026; this used to default to male, which put 45 runners whose
+ * source gender was "---" or "X" into the men's results).
  */
 function mapRaceCategory(catRaw, genderRaw, onUnknown) {
   const rawTrim = (catRaw == null ? '' : String(catRaw)).trim();
@@ -48,40 +56,39 @@ function mapRaceCategory(catRaw, genderRaw, onUnknown) {
   const packed = decodePackedCat(rawTrim);
   if (packed) return packed;
 
-  // Resolve gender: explicit column first, then code prefix, else Male.
+  // Resolve gender: explicit column first, then the code's own prefix.
   const gr = (genderRaw == null ? '' : String(genderRaw)).trim().toUpperCase();
   let g = null;
   if (gr === 'F' || gr === 'FEMALE' || gr === 'W') g = 'W';
   else if (gr === 'M' || gr === 'MALE') g = 'M';
-  if (!g && rawTrim) {
-    const pfx = rawTrim[0].toUpperCase();
-    g = (pfx === 'F' || pfx === 'W') ? 'W' : 'M';
+  if (!g && /^[MFW](?![A-Z])|^[MFW](?=OPEN|SEN|VET|MAS|JUN|SUB|\d)/i.test(rawTrim)) {
+    g = /^[FW]/i.test(rawTrim) ? 'W' : 'M';
   }
-  if (!g) g = 'M';
+  const withG = (band) => (g ? `${g} ${band}` : band);
 
-  if (!rawTrim) return `${g} Open`; // honest absence, not a fabricated band
+  if (!rawTrim) return g ? `${g} Open` : '—'; // honest absence, not a fabricated band
 
   // Strip a leading gender/other letter from the code portion.
-  const code = rawTrim.toUpperCase().replace(/^[MFWX]/, '');
+  const code = rawTrim.toUpperCase().replace(/^[MFWX](?=OPEN|SEN|VET|MAS|JUN|SUB|\d|\s|$)/, '');
 
-  if (/^(OPEN|SEN|SENIOR|VET|MAS|MASTER|MASTERS|VETERAN)$/.test(code)) return `${g} Open`;
-  if (/^(JUN|JUNIOR|SUBJUN|SUB-JUN)$/.test(code)) return `${g} 18${EN}19`;
+  if (/^(OPEN|SEN|SENIOR|VET|MAS|MASTER|MASTERS|VETERAN)$/.test(code)) return withG('Open');
+  if (/^(JUN|JUNIOR|SUBJUN|SUB-JUN)$/.test(code)) return withG(`18${EN}19`);
 
   // Explicit range: "10-39", "30–39", "20 - 24"
   let m = code.match(/^(\d{1,2})\s*[-–—]\s*(\d{1,2})$/);
-  if (m) return `${g} ${parseInt(m[1], 10)}${EN}${parseInt(m[2], 10)}`;
+  if (m) return withG(`${parseInt(m[1], 10)}${EN}${parseInt(m[2], 10)}`);
 
   // Open-ended: "40+", "70 +"
   m = code.match(/^(\d{1,2})\s*\+$/);
-  if (m) return `${g} ${parseInt(m[1], 10)}+`;
+  if (m) return withG(`${parseInt(m[1], 10)}+`);
 
   // Bare low bound "35" → conventional 5/10-year band (legacy behaviour retained)
   m = code.match(/^(\d{2})$/);
-  if (m) { const lo = parseInt(m[1], 10); return `${g} ${lo}${EN}${lo + 9}`; }
+  if (m) { const lo = parseInt(m[1], 10); return withG(`${lo}${EN}${lo + 9}`); }
 
   // Unknown — DO NOT guess a band. Report it and fall back to Open.
   if (typeof onUnknown === 'function') onUnknown(rawTrim);
-  return `${g} Open`;
+  return withG('Open');
 }
 
 module.exports = { decodePackedCat, mapRaceCategory, EN };

@@ -7,8 +7,10 @@ import { parseCsvGrid } from './lib/parseCsv.mjs';
 const { mapRaceCategory } = catCodes;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BASE = path.join('C:\\Users\\Dylan Logan\\logs-simple\\Race Files\\Run21');
-const outDir = path.join(__dirname, '../public/data');
+const BASE = path.join(__dirname, '..', 'Race Files', 'Run21');
+// OUT_DIR lets a re-conversion be written to a scratch folder and diffed
+// against the committed files before anything in public/data changes.
+const outDir = process.env.OUT_DIR ?? path.join(__dirname, '../public/data');
 
 // Report any category codes the shared decoder can't parse, rather than letting
 // an unknown code silently become a fabricated band.

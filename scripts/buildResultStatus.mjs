@@ -83,6 +83,13 @@ for (const c of corrections) {
   if (!file) { err(c, `no results file for ${rid.edition}`); continue; }
   const hits = rowsOf(file).filter(r => r.pos === rid.pos && r.sec === rid.sec);
   if (hits.length !== 1) { err(c, `${hits.length ? `${hits.length} results match (an exact tie)` : 'matches no result'} in ${file}`); continue; }
+  // A correction that would change nothing is stale (the source was
+  // re-converted, or the entry was never needed): remove it, so the file only
+  // ever lists real differences from what was published.
+  const field = { setName: 'name', setCategory: 'cat', setTime: 'time' }[c.action];
+  if (field && String(hits[0][field] ?? '').trim() === String(c.value).trim()) {
+    err(c, `already "${c.value}" as published in ${file}: remove this correction`); continue;
+  }
   const key = statusKey(rid.pos, rid.sec);
   if (!manual.has(file)) manual.set(file, new Map());
   const m = manual.get(file);
