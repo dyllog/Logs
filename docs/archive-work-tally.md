@@ -89,9 +89,11 @@ step of its own into the audit report.
       Identity review (step 8).
 - [ ] **Converters wrote a gender the source did not give.** Fixed in 6a for
       `categoryCodes.cjs` (Run21, Omaha) and `maraetaiToJson.mjs`; 29 of the
-      52 gender corrections retired. Still open: `csvToJson.mjs` (Devonport,
-      Waterfront: 23 corrections), in 6b. Converters still do not store the
-      source gender (`genderRaw`), so `row.gender-inferred` stays retired.
+      52 gender corrections retired. The other 23 (Devonport, Waterfront)
+      stay in the layer: those races have no converter. `csvToJson.mjs` never
+      hit its default (every Auckland row has a gender). Converters still do
+      not store the source gender (`genderRaw`), so `row.gender-inferred`
+      stays retired.
 - [ ] Waterfront's 4 corrected rows still have bib 0 (the source has 9993, 5052,
       2487, 3514); the layer has no `setBib`. Add it if bibs matter, else leave.
 - [ ] The 24 mojibake names (`--check name.mojibake`) and 48 digit names can now
@@ -116,11 +118,19 @@ step of its own into the audit report.
 
 ## From step 6 (converters)
 
-- [ ] **Maraetai youth bands.** `maraetaiToJson.mjs` raises a band's lower
-      bound to 18, so the sources' F0019/M0019 codes (about 400 rows) are
-      stored as "18–19" where the source says 0–19. Left as is in 6a: changing
-      it rewrites bands on published rows and moves them in age grading.
-      Decide together with the `csvToJson` clamp (6b).
+- [ ] **Youth band clamp (decision for Dylan).** Converters and
+      `normalizeCat` raise any band's lower bound to 18: Auckland `M0034` and
+      `M1634` (about 23,000 rows) and Maraetai `M0019` (about 400) are stored
+      as "18–34" / "18–19", and `normalizeCat` maps "16–19" to "18–19". The
+      published band is lost, though no wrong age follows for adults. Keeping
+      the published band would rewrite bands on tens of thousands of rows and
+      change which shape the audit and age grading accept. Leave, or store as
+      published?
+- [ ] **12 recovered Auckland names carry the source's literal quotes**
+      (`"Cliff, Wingchuen" Ng`, `'Hill,' Jarred`, `George "Cleland, V"`).
+      As published; tidy with sourced `setName` in step 7 if wanted. George
+      "Cleland, V" (2015 marathon, 3:33:41) and George Cleland IV (3:34:30)
+      are two finishers in one race.
 - [ ] Converters now honour `OUT_DIR` (run21, Omaha, Maraetai) so a
       re-conversion can be diffed on scratch; give the rest the same switch
       as they are touched.
