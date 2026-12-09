@@ -66,7 +66,7 @@ function scanFile(abs) {
   const hasBom = buf.length >= 3 && buf[0] === 0xEF && buf[1] === 0xBB && buf[2] === 0xBF;
   const validUtf8 = isValidUtf8(buf);
   // Read the way the converters do, so what we scan is what they would import.
-  const text = buf.toString('utf8').replace(/^﻿/, '');
+  const text = buf.toString('utf8').replace(/^\uFEFF/, '');
 
   const hits = [];
   const seen = new Set();

@@ -58,6 +58,8 @@ The legacy converters (`csvToJson.mjs`, `chcToJson.mjs`, `qtHbToJson.mjs`, `roto
 | `npm run lint` | **Broken.** `eslint.config.mjs` extends `next/core-web-vitals`, left over from a Next.js template (README.md is the same boilerplate). ESLint crashes before linting anything. |
 | CI / tests / hooks | **None.** No `.github/`, no test runner, no git hooks. Only `auditRaceRegistry` and `verifyAgeGrading` can stop a deploy. |
 
+**Update, 9 Dec — step 1 done.** `npm run typecheck` is added and passes; the 11 `SearchOverlay.tsx` errors are fixed with a type predicate. `eslint.config.mjs` is replaced with a Vite/React/TypeScript config that also lints the Node scripts, and `npm run lint` now finishes with 0 errors and 24 warnings: 14 fast-refresh notes, 5 hook-dependency warnings left for individual review, 5 stale disable comments. The script fixes don't change behaviour. Literal BOM and non-breaking-space characters in converter regexes became `\uFEFF` and `\u00A0` escapes, dead variables were removed, and two counters that were computed but never printed are now reported (`trailToJson` non-finishers, `roadToJson` total warnings). Verified by running every affected converter on the old and new code (outputs byte-identical apart from timestamps) and by `npm run build`, which reproduces every committed generated file.
+
 ---
 
 ## 3. Correction, exception and override mechanisms that exist
@@ -113,7 +115,7 @@ Severity: **P0** = launch blocker (accuracy, privacy or trust visible on the sit
 | I6 | Field-size outliers still unexplained: Omaha 10k 2015 (71 vs median 436), Tamaki half 2021 (40 vs 168). | `verifyMultiEventSplit.mjs` |
 | I7 | **Three identity models**: canon (nameKey + gender), search (title-cased display name, no gender split) and `NAME_DISAMBIGUATION` (search-only). Search counts and links can disagree with profiles. | `build-search-index.mjs`, `nameDisambiguation.mjs` |
 | I8 | Hand-entered course records (30 in `raceMeta.ts`) aren't compared with the data at build time; only the UI notices a faster time. | `src/data/raceMeta.ts`, `RacePageSections.tsx:112` |
-| I9 | Older families can't be reproduced from source: Waterfront has no converter left, `convert-omaha.cjs` sits at the repo root, and `normalizeCats.mjs` edits outputs in place. Re-running conversion isn't a safe way to correct these families. | `scripts/`, repo root |
+| I9 | **Committed data can't be reproduced from source for some families.** Waterfront has no converter left; `convert-omaha.cjs` sits at the repo root; `chcToJson.mjs --batch` fails (it looks for `Christchurch Marathon/` at the repo root, not under `Race Files/`). Re-running the converters (9 Dec) changes 60 committed files: all 36 Christchurch files gain `netTime`/`netSec`, which the committed files lack; 12 Hawke's Bay and 12 Queenstown files differ in category, where the source publishes "16–19" and the committed file says "18–19" (98 rows in QT half 2019 alone), apparently from the in-place `normalizeCats.mjs` pass. So the stored band is not the published one, and re-converting would also shift the identity flags (e.g. `parley-johnston`). | `scripts/chcToJson.mjs`, `scripts/qtHbToJson.mjs`, `scripts/normalizeCats.mjs`, repo root |
 | I10 | Data questions already listed in TODO §2 (Kepler alternate course, Nelson's Conor Tarrant as female, Race Tekapo 2024 Run vs Time, Buller course length …) need answers from Dylan, not code. | TODO.md |
 
 ### 4c. TODO.md, checked against the code and data

@@ -167,7 +167,7 @@ export default function Calculator() {
     if (unit === 'km') {
       const step = dist.km > 30 ? 5 : dist.km > 10 ? 5 : 1;
       for (let k = step; k <= dist.km - 0.01; k += step) out.push({ at: `${k} km`, time: paceKm * k });
-      out.push({ at: (dist as any).short || dist.label, time: solved.time! });
+      out.push({ at: (dist as { short?: string }).short || dist.label, time: solved.time! });
     } else {
       const totalMi = dist.km / 1.609344;
       for (let m = 1; m <= Math.floor(totalMi); m++) {

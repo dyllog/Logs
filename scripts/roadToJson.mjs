@@ -577,7 +577,7 @@ export const ROAD_FAMILIES = {
 function parseCsv(text) {
   const rows = [];
   let field = '', row = [], inQuotes = false;
-  const src = text.replace(/^﻿/, '');
+  const src = text.replace(/^\uFEFF/, '');
   for (let i = 0; i < src.length; i++) {
     const c = src[i];
     if (inQuotes) {
@@ -603,7 +603,7 @@ function parseCsv(text) {
   return rows;
 }
 
-const clean = (s) => String(s ?? '').replace(/[ \s]+/g, ' ').trim();
+const clean = (s) => String(s ?? '').replace(/[\u00A0\s]+/g, ' ').trim();
 
 /**
  * Title-case a name. Word starts are found by PUNCTUATION, not \b\w, because
@@ -1360,4 +1360,5 @@ for (const t of targets) warned += convertFamily(t).warnings;
   }, null, 2));
   console.log(`\n  → public/data/incomplete-records.json — ${records.length} known-incomplete record(s)`);
 }
+if (targets.length > 1) console.log(`\n  ${warned} warning(s) across ${targets.length} families`);
 

@@ -267,7 +267,7 @@ function parseWorkbook(file) {
   const standards = {};
   const discrepancies = [];
   let checked = 0;
-  for (const [n, cells] of stdRows) {
+  for (const [, cells] of stdRows) {
     const age = cells.get('A');
     if (typeof age !== 'number' || !Number.isInteger(age)) continue;
 

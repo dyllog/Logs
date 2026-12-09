@@ -93,6 +93,10 @@ interface StaticMatch {
 
 type Match = FinisherMatch | StaticMatch;
 
+// A type predicate rather than a `kind` comparison: with strictNullChecks off
+// (tsconfig), comparing the discriminant does not narrow the union.
+const isFinisher = (m: Match): m is FinisherMatch => m.kind === 'finisher';
+
 export default function SearchOverlay({ open, onClose, initialQuery = '' }: SearchOverlayProps) {
   const [q, setQ]               = useState('');
   const [matches, setMatches]   = useState<Match[]>([]);
@@ -225,7 +229,7 @@ export default function SearchOverlay({ open, onClose, initialQuery = '' }: Sear
 
           {/* Finisher results */}
           {!showSuggestions && matches.map((m, i) => {
-            if (m.kind === 'athlete' || m.kind === 'race') {
+            if (!isFinisher(m)) {
               return (
                 <div key={i} className="search-result-item" onClick={() => pick(m.href)}>
                   <div style={{ fontSize: 10.5, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--meta)', minWidth: 52 }}>

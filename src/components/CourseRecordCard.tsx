@@ -20,7 +20,14 @@ const recordProgression = [
 
 const current = recordProgression[recordProgression.length - 1];
 
-const CustomTooltip = ({ active, payload, label }: any) => {
+/** The props Recharts passes to a custom tooltip, as far as this one reads them. */
+interface TooltipProps {
+  active?: boolean;
+  payload?: unknown[];
+  label?: number;
+}
+
+const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
   if (active && payload && payload.length) {
     const entry = recordProgression.find((r) => r.year === label);
     return (

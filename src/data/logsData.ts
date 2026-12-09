@@ -166,7 +166,10 @@ export interface Result {
   sec: number;
 }
 
-export const results2025: Result[] = [
+/** pos, name, category, club, time, nationality — as published. */
+type RawResult = [number, string, string, string, string, string];
+
+export const results2025: Result[] = ([
   [1,  'Daniel Balchin',       'M Elite',   '—', '2:19:55', 'NZL'],
   [2,  'Michael Voss',         'M Elite',   '—', '2:21:01', 'NZL'],
   [3,  'Cam Graves',           'M Elite',   '—', '2:21:04', 'NZL'],
@@ -192,7 +195,7 @@ export const results2025: Result[] = [
   [23, 'Callan May',           'M 30–34',   '—', '2:42:42', 'NZL'],
   [24, 'Clarke Foulds',        'M 25–29',   '—', '2:43:05', 'NZL'],
   [25, 'Tom Zhao',             'M 40–44',   '—', '2:43:32', 'CHN'],
-].map((r: any[]) => ({
+] as RawResult[]).map((r) => ({
   pos: r[0], name: r[1], cat: r[2], club: r[3], time: r[4], nat: r[5], sec: toSec(r[4]),
 }));
 

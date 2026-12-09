@@ -92,7 +92,7 @@ for (const year of years) {
   const file = path.join(csvDir, `Rotorua Marathon - Marathon Results - ${year}.csv`);
   // Strip a UTF-8 BOM: Excel and several timing platforms emit one, and left
   // in place it becomes part of the first header cell, so header lookups miss.
-  const text = fs.readFileSync(file, 'utf8').replace(/^﻿/, '');
+  const text = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
   const rows = parseCsv(text);
   const header = rows[0].map(h => h.trim().toLowerCase());
 
@@ -106,7 +106,6 @@ for (const year of years) {
   const genderIdx = hasGenderCol ? header.indexOf('gender') : -1;
 
   const results = [];
-  let bibCounter = 0;
 
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
@@ -178,7 +177,7 @@ for (const year of years) {
   const file = path.join(csvDir, `Rotorua Marathon - Half Results - ${year}.csv`);
   // Strip a UTF-8 BOM: Excel and several timing platforms emit one, and left
   // in place it becomes part of the first header cell, so header lookups miss.
-  const text = fs.readFileSync(file, 'utf8').replace(/^﻿/, '');
+  const text = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
   const rows = parseCsv(text);
   const header = rows[0].map(h => h.trim().toLowerCase());
 
