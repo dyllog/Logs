@@ -133,6 +133,8 @@
 .res-tbl td.ev .sub { display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--meta); letter-spacing: 0.06em; margin-top: 4px; }
 .res-tbl td.ti { font-variant-numeric: tabular-nums; font-size: 14px; white-space: nowrap; }
 .res-tbl .pb-tag { display: inline-flex; margin-left: 10px; padding: 1px 6px; border: 0.5px solid var(--accent); color: var(--accent); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; vertical-align: 1px; }
+/* Unverified (src/lib/resultStatus.mjs): the PB tag's shape in neutral hairline, not a brand colour. */
+.res-tbl .unv-tag { display: inline-flex; margin-left: 10px; padding: 1px 6px; border: 0.5px solid var(--rule); color: var(--meta); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; vertical-align: 1px; cursor: help; }
 .res-tbl .pod-sq { display: inline-block; width: 6px; height: 6px; background: var(--sage); margin-right: 8px; vertical-align: 1px; }
 .res-tbl td.pos { font-variant-numeric: tabular-nums; color: var(--meta); white-space: nowrap; }
 .res-tbl td.pos .x { color: var(--ink); font-size: 14px; }

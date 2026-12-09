@@ -90,6 +90,8 @@ Done in this order; each step has a check.
     prints the archive audit: check that the new race added no findings (or run
     `npm run audit -- --strict`, which fails on any count above the baseline).
     Explain any genuine oddity in `src/data/auditExceptions.json` rather than
-    raising the baseline. Then `node scripts/verifySlugContinuity.mjs` and
+    raising the baseline. A wrong or doubtful single result is corrected or
+    verified in `src/data/resultCorrections.json`, with its source; never by
+    editing the results JSON (see `docs/proposal-result-corrections.md`). Then `node scripts/verifySlugContinuity.mjs` and
     `npx vite build`. Open the page and check every distance and year loads.
 11. **Tick it off** in `TODO.md`.

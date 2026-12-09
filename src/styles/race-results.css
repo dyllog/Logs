@@ -92,3 +92,10 @@
   .res-block .res-full { margin-left: 0; }
   .res-block .res-gcol { display: none; }
 }
+
+/* ── Status layer (src/lib/resultStatus.mjs) ──
+   A withheld name ("Name withheld · bib 754") reads as a note, not a person.
+   An unverified result carries a neutral tag: no brand colour, because it is
+   neither a PB nor a podium, only a result that needs checking. */
+.res-block .res-withheld { color: var(--meta); }
+.res-block .res-unverified { margin-left: 8px; padding: 0 5px; vertical-align: 1px; color: var(--meta); cursor: help; }

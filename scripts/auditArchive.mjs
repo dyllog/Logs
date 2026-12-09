@@ -13,16 +13,23 @@
  * result, a filename, an edition "raceSlug:distId:year", or an athlete slug).
  *
  *   EXCEPTIONS  src/data/auditExceptions.json explains a finding that has been
- *               looked at and accepted, with a reason and a source. A doubtful
- *               result with an exception is VERIFIED. An exception that no
- *               longer matches anything is reported, so the file cannot rot.
+ *               looked at and accepted, with a reason and a source. An
+ *               exception that no longer matches anything is reported, so the
+ *               file cannot rot. (Decisions about one RESULT, such as verifying
+ *               a doubtful time, go in src/data/resultCorrections.json.)
+ *
+ *   STATUS      Rows are checked as the site shows them: with the status layer
+ *               of src/lib/resultStatus.mjs applied (corrections from
+ *               src/data/resultCorrections.json, built into resultStatus.json
+ *               by buildResultStatus.mjs). A finding the layer already deals
+ *               with is HANDLED, not open: an email or placeholder name that is
+ *               withheld, or a doubtful result verified by a correction.
  *
  *   UNVERIFIED  Findings from checks marked `doubtful` (a time faster than the
  *               world best, an age grade over 100%) are results that need
- *               verifying before they can stand as a record or a PB. They are
- *               listed in the output, and the records and PBs they currently
- *               reach are reported. (Withholding them on the site is a later
- *               step: see docs/archive-audit-2026-12.md §7.)
+ *               verifying. Until then the site shows them but keeps them out of
+ *               records and PBs; `record.unverified` and `pb.unverified` check
+ *               that it does. They are listed in the output.
  *
  *   BASELINE    scripts/auditBaseline.json holds the count per check. With
  *               --strict the run fails when any count rises above it, so known
@@ -46,8 +53,9 @@ import path from 'path';
 import {
   ROOT, DATA_DIR, resultFiles, fileMeta, recordId, toSec,
   isKnownCatShape, genderOf, isBadBand, mojibakeIn,
+  hms, ageGrade, WMA_DISTS, doubtfulChecks, readPublished, resultStatus,
 } from './lib/archive.mjs';
-import { ageFromBand } from '../src/lib/ageBand.mjs';
+import { isEmailName, isPlaceholderName, rowKeys, applyEntry } from '../src/lib/resultStatus.mjs';
 import { ROAD_EVENTS } from '../src/data/roadEvents.mjs';
 
 const ARGS = process.argv.slice(2);
@@ -60,7 +68,6 @@ const BASELINE_PATH = path.join(ROOT, 'scripts', 'auditBaseline.json');
 const OUT_PATH = path.join(ROOT, 'archive-audit.json');
 const ATHLETES_DIR = path.join(DATA_DIR, 'athletes');
 const INSIGHTS_DIR = path.join(DATA_DIR, 'race-insights');
-const WMA = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'wmaRoad2025.json'), 'utf8'));
 
 // ─── The checks ──────────────────────────────────────────────────────────────
 // severity: error = wrong or private data on the site; fix or explain before
@@ -74,7 +81,11 @@ const CHECKS = {
   'row.no-position':        { severity: 'error', title: 'Result without a finishing position' },
   'row.category-shape':     { severity: 'warn',  title: 'Category in a format the pipeline cannot parse' },
   'row.bad-age-band':       { severity: 'warn',  title: 'Age band that fails sanity (inverted, zero-width, implausible)' },
-  'row.gender-inferred':    { severity: 'error', title: 'Gender assigned although the source category was blank' },
+  // (row.gender-inferred, retired 9 Dec 2026: it read a blank source CATEGORY
+  // as a missing gender, and 90 of its 110 hits had a published Gender column.
+  // The real cases, a source gender of "---" or "X" stored as male, are
+  // corrected in src/data/resultCorrections.json. It returns once converters
+  // keep the source gender: see docs/archive-work-tally.md.)
   'row.gender-unknown':     { severity: 'info',  title: 'Gender not recorded (stored as unknown)' },
   'row.nationality-malformed': { severity: 'warn', title: 'Nationality that is not a three-letter code' },
   // Names
@@ -112,30 +123,22 @@ const CHECKS = {
 };
 
 const findings = [];
-function flag(check, target, detail, file = '') {
+function flag(check, target, detail, file = '', handled = '') {
   if (!CHECKS[check]) throw new Error(`unknown check ${check}`);
-  findings.push({ check, target, detail, ...(file ? { file } : {}) });
+  findings.push({ check, target, detail, ...(file ? { file } : {}), ...(handled ? { handled } : {}) });
 }
 
 // ─── Name patterns ───────────────────────────────────────────────────────────
-const EMAIL = /@/;
-const PLACEHOLDER = [
-  /^n\.?\s?n\.?(\s*\d+)?$/i,          // N.N. 664 — nomen nescio, the timer's "no name"
-  /\bunknown\b/i,                      // Unknown Unknown, Unknown Partic. 1179, Runner Unknown
-  /^competitor\s*\d*$/i,
-  /^\(#\d+\)$/,                        // (#25783)
-  /^[\d\s]+$/,                         // 620 620
-  /^n\/a(\s+n\/a)?$/i,
-];
+// Email and placeholder rules are shared with the status layer
+// (src/lib/resultStatus.mjs), which withholds those names on the site.
 const ANNOTATION = /[()]|\bpacer\b/i;
-const isPlaceholder = (n) => PLACEHOLDER.some(re => re.test(n.trim()));
 
 /** The single most serious name finding for a row, or null. */
 function nameCheck(name) {
   const n = String(name ?? '').trim();
   if (!n) return null;
-  if (EMAIL.test(n)) return ['name.email', n];
-  if (isPlaceholder(n)) return ['name.placeholder', n];
+  if (isEmailName(n)) return ['name.email', n];
+  if (isPlaceholderName(n)) return ['name.placeholder', n];
   const moj = mojibakeIn(n);
   if (moj) return ['name.mojibake', `${n} — ${moj}`];
   if (ANNOTATION.test(n)) return ['name.annotation', n];
@@ -144,20 +147,8 @@ function nameCheck(name) {
   return null;
 }
 
-// ─── Age grading (same tables and band rules as verifyAgeGrading.mjs) ───────
-const WMA_DISTS = new Set(['5k', '10k', 'half', 'mar']);
-const wmaSex = (g) => (g === 'M' ? 'M' : g === 'W' ? 'F' : null);
-function ageGrade(sec, g, cat, distId) {
-  const sex = wmaSex(g);
-  const age = ageFromBand(cat);
-  if (!sex || age == null || !(sec > 0)) return null;
-  const std = WMA.standards[sex]?.[String(age)]?.[distId];
-  return std ? (std / sec) * 100 : null;
-}
-const hms = (s) => {
-  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = Math.round(s % 60);
-  return h ? `${h}:${String(m).padStart(2, '0')}:${String(ss).padStart(2, '0')}` : `${m}:${String(ss).padStart(2, '0')}`;
-};
+// Age grading and the doubtful-result rules live in scripts/lib/archive.mjs,
+// shared with buildResultStatus.mjs.
 
 // Winning-time envelope per distId, in seconds. Wide on purpose: a check for
 // the absurd (a 17-minute marathon), not a judgement on how fast a race is.
@@ -176,15 +167,23 @@ let filesRead = 0, rowsRead = 0;
 for (const file of resultFiles()) {
   const meta = fileMeta(file);
   if (!meta) continue;                   // unregistered: auditRaceRegistry.mjs fails the build on these
-  const rows = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), 'utf8'));
-  if (!Array.isArray(rows) || !rows.length) continue;
+  const published = readPublished(file);
+  if (!Array.isArray(published) || !published.length) continue;
+  // Checked as the site shows them: each published row with its status entry
+  // (keys from rowKeys, so exact ties keep their own status), minus rows a
+  // correction removed as "not a result".
+  const statuses = resultStatus()[file] ?? {};
+  const keys = rowKeys(published);
+  const layered = published.map((p, i) => ({ pub: p, st: statuses[keys[i]] ?? {}, r: applyEntry(p, statuses[keys[i]]) }))
+    .filter(x => x.r);
+  const rows = layered.map(x => x.r);
   filesRead++; rowsRead += rows.length;
   rowsByKeyYear.set(`${meta.key}|${meta.year}`, rows);
   const ridOf = (r) => recordId({ raceSlug: meta.raceSlug, year: meta.year, distId: meta.distId, pos: r.pos, sec: r.sec });
   const gradable = !meta.trail && WMA_DISTS.has(meta.distId);
 
-  for (const r of rows) {
-    const rid = ridOf(r);
+  for (const { pub, st, r } of layered) {
+    const rid = ridOf(pub);
     const g = genderOf(r.cat);
 
     if (!(r.sec > 0)) flag('row.no-time', rid, `${r.name}: time "${r.time}", category "${r.cat}"`, file);
@@ -196,33 +195,29 @@ for (const file of resultFiles()) {
     if (!isKnownCatShape(r.cat)) flag('row.category-shape', rid, `"${r.cat}"`, file);
     else if (isBadBand(r.cat)) flag('row.bad-age-band', rid, `"${r.cat}"`, file);
     if (!g) flag('row.gender-unknown', rid, `"${r.cat}"`, file);
-    else if ('catRaw' in r && String(r.catRaw ?? '').trim() === '') {
-      flag('row.gender-inferred', rid, `${r.name}: stored "${r.cat}" from a blank source category`, file);
-    }
     const nat = String(r.nat ?? '').trim();
     if (nat && nat !== '—' && nat !== '-' && !/^[A-Z]{3}$/.test(nat)) flag('row.nationality-malformed', rid, `"${nat}"`, file);
 
-    const nc = nameCheck(r.name);
-    if (nc) flag(nc[0], rid, nc[1], file);
+    // A withheld name is judged on what was published (the site shows the
+    // bib instead, so the finding is handled); any other name as shown.
+    if (r.withheld) {
+      const nc = nameCheck(pub.name);
+      if (nc) flag(nc[0], rid, `${nc[0] === 'name.email' ? '(email address)' : nc[1]} → "${r.name}"`, file, 'name withheld');
+    } else {
+      const nc = nameCheck(r.name);
+      if (nc) flag(nc[0], rid, nc[1], file);
+    }
 
     if (gradable && r.sec > 0) {
-      // Unknown gender is held to the men's (faster) world best, so it is never flagged unfairly.
-      const wb = WMA.openStandardsSec[wmaSex(g) ?? 'M'][meta.distId];
-      let doubtful = null;
-      if (r.sec < wb) {
-        doubtful = 'result.faster-than-world-best';
-        flag(doubtful, rid, `${r.name} ${hms(r.sec)} (${r.cat}) vs world best ${hms(wb)}`, file);
-      }
-      const grade = ageGrade(r.sec, g, r.cat, meta.distId);
-      if (grade != null && grade > 100) {
-        doubtful = doubtful ?? 'result.age-grade-over-100';
-        flag('result.age-grade-over-100', rid, `${r.name} ${hms(r.sec)} ${r.cat} grades ${grade.toFixed(1)}% (pos ${r.pos}/${rows.length})`, file);
-      } else if (grade != null && grade < 15) {
-        flag('result.age-grade-very-low', rid, `${r.name} ${hms(r.sec)} ${r.cat} grades ${grade.toFixed(1)}%`, file);
-      }
-      if (doubtful) {
+      const doubts = doubtfulChecks(r, meta, rows.length);
+      for (const d of doubts) flag(d.check, rid, d.detail, file, st.verified ? 'verified' : '');
+      if (doubts.length && !st.verified) {
         doubtfulKeys.set(`${meta.label}|${meta.year}|${r.sec}`, rid);
         doubtfulByInsight.set(`${meta.key}|${meta.year}|${r.sec}|${r.cat}`, rid);
+      }
+      const grade = ageGrade(r.sec, r.cat, meta.distId);
+      if (grade != null && grade < 15) {
+        flag('result.age-grade-very-low', rid, `${r.name} ${hms(r.sec)} ${r.cat} grades ${grade.toFixed(1)}%`, file);
       }
     }
   }
@@ -300,7 +295,7 @@ if (haveShards) {
     for (const p of Object.values(shard)) {
       profilesRead++;
       const names = String(p.name ?? '');
-      if (EMAIL.test(names) || isPlaceholder(names)) {
+      if (isEmailName(names) || isPlaceholderName(names)) {
         flag('identity.placeholder-profile', p.slug, `"${p.name}" — ${p.racesLogged} results under one profile`);
       }
       const byEdition = new Map();
@@ -397,9 +392,10 @@ for (const f of findings) {
 for (const e of exByKey.values()) if (!used.has(e)) flag('exceptions.stale', `${e.check} ${e.target}`, 'matches no current finding: remove it, or fix its target');
 
 // ─── 7. Tally, baseline, output ──────────────────────────────────────────────
-const open = findings.filter(f => !f.excepted);
+const open = findings.filter(f => !f.excepted && !f.handled);
 const counts = Object.fromEntries(Object.keys(CHECKS).map(c => [c, open.filter(f => f.check === c).length]));
 const excepted = Object.fromEntries(Object.keys(CHECKS).map(c => [c, findings.filter(f => f.check === c && f.excepted).length]));
+const handled = Object.fromEntries(Object.keys(CHECKS).map(c => [c, findings.filter(f => f.check === c && f.handled && !f.excepted).length]));
 const baseline = fs.existsSync(BASELINE_PATH) ? JSON.parse(fs.readFileSync(BASELINE_PATH, 'utf8')).counts ?? {} : null;
 const unverified = open.filter(f => CHECKS[f.check].doubtful);
 
@@ -408,7 +404,7 @@ const order = Object.keys(CHECKS).sort((a, b) => SEV_ORDER[CHECKS[a].severity] -
 
 if (ONLY) {
   for (const f of findings.filter(f => f.check === ONLY)) {
-    console.log(`${f.excepted ? '(excepted) ' : ''}${f.target}  ${f.detail}${f.file ? `  [${f.file}]` : ''}`);
+    console.log(`${f.excepted ? '(excepted) ' : f.handled ? `(${f.handled}) ` : ''}${f.target}  ${f.detail}${f.file ? `  [${f.file}]` : ''}`);
   }
   process.exit(0);
 }
@@ -416,26 +412,28 @@ if (ONLY) {
 console.log('');
 console.log('── Archive audit ──────────────────────────────────────────────');
 console.log(`   ${filesRead} results files · ${rowsRead.toLocaleString()} rows · ${haveShards ? `${profilesRead.toLocaleString()} profiles` : 'no profile shards (run buildAthleteCanon.mjs first; identity and PB checks skipped)'}`);
-console.log(`   ${'check'.padEnd(32)} ${'sev'.padEnd(5)} ${'open'.padStart(7)} ${'base'.padStart(7)} ${'expl'.padStart(5)}  example`);
+console.log(`   ${'check'.padEnd(32)} ${'sev'.padEnd(5)} ${'open'.padStart(7)} ${'base'.padStart(7)} ${'expl'.padStart(5)} ${'hndl'.padStart(5)}  example`);
 const regressions = [];
 for (const c of order) {
-  const n = counts[c], x = excepted[c];
-  if (!n && !x && !(baseline?.[c])) continue;
+  const n = counts[c], x = excepted[c], h = handled[c];
+  if (!n && !x && !h && !(baseline?.[c])) continue;
   const base = baseline ? (baseline[c] ?? 0) : null;
   if (base != null && n > base) regressions.push(`${c}: ${n} > ${base}`);
   const ex = open.find(f => f.check === c);
   const arrow = base == null ? '' : n > base ? ' ▲' : n < base ? ' ▼' : '';
-  console.log(`   ${c.padEnd(32)} ${CHECKS[c].severity.padEnd(5)} ${String(n).padStart(7)} ${String(base ?? '—').padStart(7)} ${String(x || '').padStart(5)}  ${ex ? `${ex.detail}`.slice(0, 70) : ''}${arrow}`);
+  console.log(`   ${c.padEnd(32)} ${CHECKS[c].severity.padEnd(5)} ${String(n).padStart(7)} ${String(base ?? '—').padStart(7)} ${String(x || '').padStart(5)} ${String(h || '').padStart(5)}  ${ex ? `${ex.detail}`.slice(0, 70) : ''}${arrow}`);
 }
 const bySev = (s) => order.filter(c => CHECKS[c].severity === s).reduce((n, c) => n + counts[c], 0);
-console.log(`   ─ ${bySev('error').toLocaleString()} error · ${bySev('warn').toLocaleString()} warn · ${bySev('info').toLocaleString()} info · ${findings.filter(f => f.excepted).length} explained in src/data/auditExceptions.json`);
+console.log(`   ─ ${bySev('error').toLocaleString()} error · ${bySev('warn').toLocaleString()} warn · ${bySev('info').toLocaleString()} info · ${findings.filter(f => f.excepted).length} explained in src/data/auditExceptions.json · ${findings.filter(f => f.handled && !f.excepted).length} handled by the status layer`);
+const sc = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'resultStatus.json'), 'utf8')).counts; } catch { return null; } })();
+if (sc) console.log(`   Status layer: ${sc.withheldEmail + sc.withheldPlaceholder + sc.withheldByRequest} names withheld · ${sc.unverified + sc.disputed} unverified · ${sc.verified} verified · ${sc.corrected} corrected · ${sc.notAResult} not a result`);
 console.log(`   Unverified results (need verifying before they can be a record or PB): ${unverified.length}`);
 console.log(`   → archive-audit.json   (list one check: node scripts/auditArchive.mjs --check <id>)`);
 
 fs.writeFileSync(OUT_PATH, JSON.stringify({
   generatedAt: new Date().toISOString(),
   scope: { filesRead, rowsRead, profilesRead },
-  checks: Object.fromEntries(order.map(c => [c, { ...CHECKS[c], open: counts[c], excepted: excepted[c], baseline: baseline?.[c] ?? null }])),
+  checks: Object.fromEntries(order.map(c => [c, { ...CHECKS[c], open: counts[c], excepted: excepted[c], handled: handled[c], baseline: baseline?.[c] ?? null }])),
   unverified: unverified.map(f => ({ check: f.check, recordId: f.target, detail: f.detail, file: f.file })),
   findings,
 }, null, 1));

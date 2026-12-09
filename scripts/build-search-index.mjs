@@ -42,6 +42,7 @@ import { fileURLToPath } from 'url';
 import { roadRaceLabels } from '../src/data/roadEvents.mjs';
 import { trailFileMeta } from '../src/data/trailEvents.mjs';
 import { NAME_DISAMBIGUATION } from '../src/data/nameDisambiguation.mjs';
+import { readResults } from './lib/archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, '..');
@@ -103,13 +104,15 @@ const index = new Map();
 
 for (const file of resultFiles) {
   const { label, year } = fileToMeta(file);
-  const raw  = fs.readFileSync(path.join(DATA_DIR, file), 'utf8');
+  // Through the status layer, so corrected names are searchable under the
+  // correction and withheld names (emails, placeholders) are not searchable.
   let records;
-  try { records = JSON.parse(raw); } catch { console.warn(`⚠️  Skipping ${file}`); continue; }
+  try { records = readResults(file, DATA_DIR); } catch { console.warn(`⚠️  Skipping ${file}`); continue; }
   if (!Array.isArray(records)) continue;
 
   const total = records.length;
   for (const r of records) {
+    if (r.withheld) continue;
     const rawName = (r.name ?? '').trim();
     if (!rawName) continue;
 

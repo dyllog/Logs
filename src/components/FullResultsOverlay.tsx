@@ -1,5 +1,4 @@
 import { useState, useMemo, useEffect, useRef, type CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
 import { loadResults, loadRotorua, loadRotoruaHalf, loadChc, loadChcHalf, loadHb, loadHbHalf, loadQt, loadQtHalf, loadWaterfrontHalf, loadWaterfront10k, loadDevHalf, loadDev10k, loadCoastHalf, loadOmahaHalf, loadOmaha10k, loadMaraetaiHalf, loadMaraetai10k, loadKerikeriHalf, loadWellingtonMar, loadWellingtonHalf, loadOnehungaHalf, loadOnehunga10k, loadOrewaHalf, loadOrewa10k, loadTamakiHalf, loadTamaki10k, loadMtmHalf, loadMtm10k, loadMtm5k, YEARS, ROTORUA_YEARS, yearStats, halfStats, rotoruaStats, rotoruaHalfStats, type ResultRow } from '@/data/logsDataExt';
 import { chcStats, chcHalfStats, CHC_YEARS } from '@/data/chcData';
 import { hbStats, hbHalfStats, HB_YEARS } from '@/data/hbData';
@@ -19,7 +18,8 @@ import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athletePr
 import { loadRoadResults } from '@/data/logsDataExt';
 import { ROAD_EVENTS } from '@/data/roadEvents.mjs';
 import type { RaceResultsId } from '@/data/raceMeta';
-import { titleCaseName } from '@/lib/nameCase';
+import { ResultName } from '@/components/ResultName';
+import { asPublished } from '@/lib/asPublished';
 import '../styles/race-results.css';
 import { fmtTime } from '@/lib/formatTime';
 
@@ -330,7 +330,7 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
             <>
               <div style={{ height: topPad }} />
               {slice.map((r, i) => {
-                const slug = getAthleteSlug(r.name);
+                const slug = r.withheld ? null : getAthleteSlug(r.name);
                 return (
                   <div key={startIdx + i} className="res-row"
                        style={{ display: 'grid', gridTemplateColumns: grid, padding: '0 28px', alignItems: 'center', height: rowH, borderBottom: '0.5px solid var(--rule-soft)', fontSize: 13, fontVariantNumeric: 'tabular-nums' }}
@@ -339,14 +339,12 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
                     <div className={`pos ${r.pos <= 3 ? 'res-podium' : ''}`}>{r.pos}</div>
                     <div className="dimmed">{r.bib || '—'}</div>
                     <div>
-                      {slug
-                        ? <Link to={`/athletes/${slug}`} onClick={onClose} className="res-name" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--rule)' }}>{titleCaseName(r.name)}</Link>
-                        : <span className="res-name">{titleCaseName(r.name)}</span>
-                      }
+                      <ResultName r={r} slug={slug} onClick={onClose}
+                        linkStyle={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--rule)' }} />
                       <span className="dimmed" style={{ marginLeft: 8, fontSize: 10.5 }}>{r.nat}</span>
                     </div>
-                    <div className="dimmed res-sub">{r.cat}</div>
-                    <div className="num time">{fmtTime(r.time)}</div>
+                    <div className="dimmed res-sub" title={asPublished(r, 'cat')}>{r.cat}</div>
+                    <div className="num time" title={asPublished(r, 'time')}>{fmtTime(r.time)}</div>
                   </div>
                 );
               })}

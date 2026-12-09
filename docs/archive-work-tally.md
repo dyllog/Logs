@@ -28,9 +28,9 @@ step of its own into the audit report.
 ## From step 2 (archive audit)
 
 - [ ] **Verify the 5 unverified results** (`npm run audit -- --check result.age-grade-over-100`).
-      Each needs a decision from Dylan; record verified ones in
-      `src/data/auditExceptions.json`, and leave the rest unverified (withheld
-      from records once step 4 lands):
+      Each needs a decision from Dylan. Since step 4 they are shown with an
+      "Unverified" mark and kept out of records and PBs. Record each verdict in
+      `src/data/resultCorrections.json` as `verified` or `disputed`, with a source:
       · Heather Brand, Cambridge 10 km 2022, 33:24, W 70–74 (130%): course record + W70+ mark
       · Richard Brand, Cambridge 10 km 2022, 33:27, M 75+ (120%): M70+ mark
       · Sally Gibbs, Wellington half 2024, 1:22:38, W 60–69 (106%): W60–69 mark
@@ -49,9 +49,10 @@ step of its own into the audit report.
       ("M 01–11") because the sanity rule rejects a lower bound under 5. Check
       whether these are real youth bands and adjust the rule if so (it is shared
       with the identity flagger, so re-check Tier 1 counts after).
-- [ ] `row.gender-inferred` can only see families whose converter kept `catRaw`.
-      `csvToJson.mjs` also turned any gender other than exactly "Female" into M,
-      with no trace; only re-conversion (step 6) can find those rows.
+- [x] ~~`row.gender-inferred` can only see families whose converter kept `catRaw`.~~
+      Superseded in step 4: the check was wrong (see below) and is retired.
+      `csvToJson.mjs` (Auckland) still turns any gender other than exactly
+      "Female" into M with no trace; only re-conversion (step 6) can find those rows.
 - [ ] Four files with two different times at one position (South Island 2017,
       Whanganui half 2025, WUU2K 21k 2021 and marathon 2017): check against the
       sources.
@@ -62,13 +63,49 @@ step of its own into the audit report.
 - [ ] `Race Files/_sources/DATA-SOURCES.md` (line 167) cites the retired
       `verifyMultiEventSplit.mjs`; reword to the audit's `edition.*` checks.
 
+## From step 4 (corrections layer)
+
+- [ ] **Emails are still public in the raw files.** The layer keeps the 11
+      email addresses out of every page and every generated file, but they
+      remain in `public/data/results-*.json` (served as static files) and in the
+      source CSVs under `Race Files/`, and the GitHub repository is public, with
+      history. Removing them means editing published data and rewriting git
+      history. Needs Dylan's decision.
+- [ ] **Unknown gender still merges on name alone** (decision 3). The canon
+      re-attaches a `?`-gender cluster to the only gendered cluster of the same
+      name. With the 52 corrections this moved, for example, Anna Stevenson's and
+      Elizabeth Meanata's "X" results (Run21 2025) into their women's profiles,
+      and Liam Kelly's and Hollie Brotherhood's "---" results into theirs.
+      Probably right, but by name alone; change in step 5 and review the moves.
+- [ ] **"Danielle Hooper" with gender "---" in 11 races** (Auckland Half series
+      2023–26, times 1:20 to 3:00). Looks like a sweeper or a timer's stand-in
+      rather than one runner; now an unknown-gender profile of 13 results.
+      Identity review (step 8).
+- [ ] **Two converters wrote a gender the source did not give:**
+      `scripts/lib/categoryCodes.cjs:60` (`if (!g) g = 'M'`, run21ToJson) and
+      whatever produced Devonport's "W" for "---". Fix in step 6, and have
+      converters store the source gender (`genderRaw`) so the audit can bring
+      back a correct `row.gender-inferred`.
+- [ ] Waterfront's 4 corrected rows still have bib 0 (the source has 9993, 5052,
+      2487, 3514); the layer has no `setBib`. Add it if bibs matter, else leave.
+- [ ] The 24 mojibake names (`--check name.mojibake`) and 48 digit names can now
+      be corrected with `setName` and a source, one by one.
+- [ ] Trail family stats (`public/data/trail/*-stats.json`, written by
+      `trailToJson.mjs`) are built from raw rows, not through the layer. No
+      trail result has a status today; route them through `readResults` before
+      the first trail correction.
+- [ ] `src/data/logsDataExt.ts` still has 30 hand-copied per-race loaders. They
+      now all go through one `fetchResults`, so the layer is applied once;
+      collapsing them into `loadRoadResults` is optional clean-up.
+
 ## Carried over from the audit (outside the step plan)
 
 - [ ] Legacy `scripts/buildSearchIndex.cjs` and `public/data/search-index.json`:
       unused, delete both.
 - [ ] `convert-omaha.cjs` sits at the repo root; move it under `scripts/` or
       fold it into `roadToJson.mjs`.
-- [ ] Waterfront has no converter: the 4 broken rows have to be corrected
-      through the corrections layer (step 4) or by re-sourcing.
+- [x] Waterfront has no converter: the 4 broken rows have to be corrected
+      through the corrections layer (step 4) or by re-sourcing. *Done in step 4:
+      name, time and category from the source CSV.*
 - [ ] 18 remote branch heads (TODO §7).
 - [ ] Main JS bundle is 622 kB (vite warning); code-split.

@@ -1,12 +1,14 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   type TrailEventFamily, type CourseInstance, type SubEventYear,
   subEventYears, latestCourse, archiveSpan,
 } from '@/data/trailEventConfig';
+import { withStatus, type ResultStatusFields } from '@/data/logsDataExt';
+import { ResultName } from '@/components/ResultName';
+import { asPublished } from '@/lib/asPublished';
 import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athleteProfiles';
 import { fmtSec, fmtTime } from '@/lib/formatTime';
-import { titleCaseName } from '@/lib/nameCase';
 import '../styles/race-results.css';
 
 /**
@@ -36,7 +38,7 @@ interface Era {
 interface SubEventStats { years: YearStat[]; eras: Era[]; allTime: { recordM: Winner | null; recordW: Winner | null; crossCourse: boolean } }
 interface FamilyStats { familySlug: string; subEvents: Record<string, SubEventStats> }
 
-interface ResultRow { pos: number; name: string; bib: number; nat: string; cat: string; time: string; sec: number }
+interface ResultRow extends ResultStatusFields { pos: number; name: string; bib: number; nat: string; cat: string; time: string; sec: number }
 
 
 
@@ -221,6 +223,7 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
     setLoading(true); setRows([]);
     fetch(`/data/${course.resultsFile}`)
       .then(r => (r.ok ? r.json() : []))
+      .then((d: ResultRow[]) => withStatus(course.resultsFile, d))
       .then((d: ResultRow[]) => { if (!cancelled) { setRows(d); setLoading(false); } })
       .catch(() => { if (!cancelled) { setRows([]); setLoading(false); } });
     return () => { cancelled = true; };
@@ -490,25 +493,23 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
                       {ql ? `No results match "${q}" in ${year}.` : `No ${sexLabel} recorded in ${year}.`}
                     </td></tr>
                   ) : pageRows.map(r => {
-                    const slug = getAthleteSlug(r.name);
+                    const slug = r.withheld ? null : getAthleteSlug(r.name);
                     const place = placeOf.get(r) ?? r.pos;
                     return (
                       <tr key={r.pos} className="row">
                         <td className={`pos ${place <= 3 ? 'res-podium' : ''}`}>{place}</td>
                         <td>
                           <div>
-                            {slug
-                              ? <Link to={`/athletes/${slug}`} className="res-name">{titleCaseName(r.name)}</Link>
-                              : <span className="res-name">{titleCaseName(r.name)}</span>}
+                            <ResultName r={r} slug={slug} />
                             {r.nat && r.nat !== '—' && <span className="dimmed" style={{ marginLeft: 8, fontSize: 11 }}>{r.nat}</span>}
                           </div>
                           <div className="res-sub">
-                            {r.cat}
+                            <span title={asPublished(r, 'cat')}>{r.cat}</span>
                             {sex !== 'all' && ` · ${r.pos.toLocaleString()} overall`}
                             {bibSearch && r.bib ? ` · Bib ${r.bib}` : ''}
                           </div>
                         </td>
-                        <td className="num time res-tcol">{fmtTime(r.time)}</td>
+                        <td className="num time res-tcol" title={asPublished(r, 'time')}>{fmtTime(r.time)}</td>
                         <td className="num time dimmed res-gcol">{gap(r.sec)}</td>
                       </tr>
                     );

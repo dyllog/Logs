@@ -182,6 +182,7 @@ export function compareStats(p: CanonProfile): CompareStats | null {
 export function careerBests(p: CanonProfile): Map<string, number> {
   const m = new Map<string, number>();
   for (const r of roadResults(p)) {
+    if (r.unverified) continue;            // never a best until verified (decision 2)
     if (!m.has(r.distId) || r.sec < m.get(r.distId)!) m.set(r.distId, r.sec);
   }
   return m;
@@ -191,6 +192,7 @@ export function careerBests(p: CanonProfile): Map<string, number> {
 export function progression(p: CanonProfile): { year: number; sec: number; km: number }[] {
   const best = new Map<string, { year: number; sec: number; km: number }>();
   for (const r of roadResults(p)) {
+    if (r.unverified) continue;
     const k = `${r.year}-${r.distId}`;
     if (!best.has(k) || r.sec < best.get(k)!.sec) best.set(k, { year: r.year, sec: r.sec, km: DIST_KM[r.distId] });
   }

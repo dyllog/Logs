@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { loadResults, loadRotorua, loadRotoruaHalf, loadChc, loadChcHalf, loadHb, loadHbHalf, loadQt, loadQtHalf, loadWaterfrontHalf, loadWaterfront10k, loadDevHalf, loadDev10k, loadCoastHalf, loadOmahaHalf, loadOmaha10k, loadMaraetaiHalf, loadMaraetai10k, loadKerikeriHalf, loadWellingtonMar, loadWellingtonHalf, loadOnehungaHalf, loadOnehunga10k, loadOrewaHalf, loadOrewa10k, loadTamakiHalf, loadTamaki10k, loadMtmHalf, loadMtm10k, loadMtm5k, yearStats, halfStats, rotoruaStats, rotoruaHalfStats, YEARS, ROTORUA_YEARS, type ResultRow } from '@/data/logsDataExt';
 import { loadRoadResults } from '@/data/logsDataExt';
 import { ROAD_EVENTS } from '@/data/roadEvents.mjs';
@@ -21,7 +21,8 @@ import { mtmHalfStats, mtm10kStats, mtm5kStats, MTM_HALF_YEARS, MTM_10K_YEARS, M
 import FullResultsOverlay from './FullResultsOverlay';
 import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athleteProfiles';
 import type { RaceResultsId } from '@/data/raceMeta';
-import { titleCaseName } from '@/lib/nameCase';
+import { ResultName } from '@/components/ResultName';
+import { asPublished } from '@/lib/asPublished';
 import { fmtTime } from '@/lib/formatTime';
 import { raceDayLong } from '@/data/raceDates';
 import '../styles/race-results.css';
@@ -350,7 +351,7 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
               {ql ? `No results match "${q}" in ${year}.` : `No ${sexLabel} recorded in ${year}.`}
             </td></tr>
           ) : pageRows.map(r => {
-            const slug = getAthleteSlug(r.name);
+            const slug = r.withheld ? null : getAthleteSlug(r.name);
             const place = placeOf.get(r) ?? r.pos;
             const isHighlighted = r.pos === urlPos && !ql && sex === 'all';
             return (
@@ -358,18 +359,16 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
                 <td className={`pos ${place <= 3 ? 'res-podium' : ''}`}>{place}</td>
                 <td>
                   <div>
-                    {slug
-                      ? <Link to={`/athletes/${slug}`} className="res-name">{titleCaseName(r.name)}</Link>
-                      : <span className="res-name">{titleCaseName(r.name)}</span>}
+                    <ResultName r={r} slug={slug} />
                     {r.nat && r.nat !== '—' && <span className="dimmed" style={{ marginLeft: 8, fontSize: 11 }}>{r.nat}</span>}
                   </div>
                   <div className="res-sub">
-                    {r.cat}
+                    <span title={asPublished(r, 'cat')}>{r.cat}</span>
                     {sex !== 'all' && ` · ${r.pos.toLocaleString()} overall`}
                     {(bibSearch || isHighlighted) && r.bib ? ` · Bib ${r.bib}` : ''}
                   </div>
                 </td>
-                <td className="num time res-tcol">{fmtTime(r.time)}</td>
+                <td className="num time res-tcol" title={asPublished(r, 'time')}>{fmtTime(r.time)}</td>
                 <td className="num time dimmed res-gcol">{gap(r.sec)}</td>
               </tr>
             );
