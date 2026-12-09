@@ -281,7 +281,7 @@ const ALL_ATHLETES: AthleteProfile[] = [
       { dateNum: 2021 + 10/12, year: 2021, race: 'Auckland Marathon',    short: 'AUC', dist: '42.2 km', distId: 'mar', time: '2:20:00', sec: 8400, pos: 1,  total:  870, cat: 'M 18–34', isPB: true  },
       { dateNum: 2022 + 10/12, year: 2022, race: 'Auckland Marathon',    short: 'AUC', dist: '42.2 km', distId: 'mar', time: '2:21:52', sec: 8512, pos: 1,  total: 1299, cat: 'M 18–34', isPB: false },
       { dateNum: 2022 + 11/12, year: 2022, race: 'Queenstown Marathon',  short: 'QT',  dist: '42.2 km', distId: 'mar', time: '2:26:30', sec: 8790, pos: 1,  total: 1740, cat: 'M 30–39', isPB: false },
-      { dateNum: 2023 + 11/12, year: 2023, race: 'Queenstown Marathon',  short: 'QT',  dist: '42.2 km', distId: 'mar', time: '2:31:13', sec: 9073, pos: 1,  total: 1841, cat: 'M 30–39', isPB: false },
+      { dateNum: 2023 + 11/12, year: 2023, race: 'Queenstown Marathon',  short: 'QT',  dist: '42.2 km', distId: 'mar', time: '2:31:10', sec: 9070, pos: 1,  total: 1841, cat: 'M 30–39', isPB: false },
     ],
   },
   {
@@ -326,7 +326,7 @@ const ALL_ATHLETES: AthleteProfile[] = [
       { dateNum: 2019 + 3/12,  year: 2019, race: 'Waterfront Half Marathon', short: 'WF Half', dist: '21.1 km', distId: 'half', time: '1:09:47', sec: 4187, pos: 4, total: 2015, cat: 'M 30–39', isPB: true  },
       { dateNum: 2019 + 4/12,  year: 2019, race: 'Rotorua Marathon',         short: 'ROT', dist: '42.2 km', distId: 'mar',  time: '2:25:38', sec: 8738,  pos: 1,  total:  720, cat: 'M 18–34', isPB: false },
       { dateNum: 2021 + 10/12, year: 2021, race: 'Auckland Marathon',        short: 'AUC', dist: '42.2 km', distId: 'mar',  time: '2:31:07', sec: 9067,  pos: 3,  total:  870, cat: 'M 18–34', isPB: false },
-      { dateNum: 2023 + 11/12, year: 2023, race: 'Queenstown Marathon',      short: 'QT',  dist: '42.2 km', distId: 'mar',  time: '2:40:38', sec: 9638,  pos: 4,  total: 1841, cat: 'M 30–39', isPB: false },
+      { dateNum: 2023 + 11/12, year: 2023, race: 'Queenstown Marathon',      short: 'QT',  dist: '42.2 km', distId: 'mar',  time: '2:40:35', sec: 9635,  pos: 4,  total: 1841, cat: 'M 30–39', isPB: false },
       { dateNum: 2024 + 11/12, year: 2024, race: 'Queenstown Marathon',      short: 'QT',  dist: '42.2 km', distId: 'mar',  time: '2:34:05', sec: 9245,  pos: 1,  total: 2522, cat: 'M 35–39', isPB: false },
     ],
   },

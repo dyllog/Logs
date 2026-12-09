@@ -12,7 +12,7 @@ export const qtStats: YearStat[] = [
   { year: 2019, finishers: 2262, avg: 16596, avgMen: 16069, avgWomen: 18047, winnerM:  8937, winnerW: 10491, top10M:  9664, top10W: 11606 },
   { year: 2020, finishers: 1374, avg: 16465, avgMen: 15904, avgWomen: 17945, winnerM:  9580, winnerW: 10512, top10M: 10005, top10W: 11744 },
   { year: 2022, finishers: 1740, avg: 16357, avgMen: 16006, avgWomen: 17825, winnerM:  8790, winnerW: 10389, top10M:  9717, top10W: 11613 },
-  { year: 2023, finishers: 1841, avg: 16657, avgMen: 16357, avgWomen: 18323, winnerM:  9073, winnerW: 10190, top10M:  9792, top10W: 10933 },
+  { year: 2023, finishers: 1841, avg: 16062, avgMen: 15813, avgWomen: 17624, winnerM:  9070, winnerW: 10183, top10M:  9786, top10W: 10925 },
   { year: 2024, finishers: 2522, avg: 15812, avgMen: 15482, avgWomen: 17394, winnerM:  9245, winnerW: 10373, top10M:  9749, top10W: 11516 },
   { year: 2025, finishers: 2929, avg: 15604, avgMen: 15376, avgWomen: 17051, winnerM:  8702, winnerW: 10111, top10M:  9353, top10W: 10793 },
 ];
@@ -25,7 +25,7 @@ export const qtHalfStats: YearStat[] = [
   { year: 2019, finishers: 5075, avg: 8308, avgMen: 7801, avgWomen: 9234, winnerM: 4097, winnerW: 5178, top10M: 4589, top10W: 5367 },
   { year: 2020, finishers: 4418, avg: 8099, avgMen: 7683, avgWomen: 9171, winnerM: 4209, winnerW: 5289, top10M: 4517, top10W: 5481 },
   { year: 2022, finishers: 4142, avg: 8260, avgMen: 7787, avgWomen: 9234, winnerM: 4085, winnerW: 4971, top10M: 4427, top10W: 5399 },
-  { year: 2023, finishers: 4298, avg: 9071, avgMen: 8557, avgWomen: 10042, winnerM: 4272, winnerW: 4607, top10M: 4649, top10W: 5194 },
+  { year: 2023, finishers: 4298, avg: 8008, avgMen: 7768, avgWomen: 8993, winnerM: 4270, winnerW: 4569, top10M: 4644, top10W: 5165 },
   { year: 2024, finishers: 4828, avg: 8003, avgMen: 7653, avgWomen: 8977, winnerM: 3989, winnerW: 4971, top10M: 4244, top10W: 5165 },
   { year: 2025, finishers: 5640, avg: 8031, avgMen: 7683, avgWomen: 8890, winnerM: 4214, winnerW: 4634, top10M: 4596, top10W: 4986 },
 ];

@@ -280,13 +280,13 @@ export default function Methodology() {
             <li>
               <span className="k">Times as published</span>
               <span>
-                The archive stores the official published time, which is <strong>gun time</strong>{' '}
-                where a source publishes both. This is a consistency requirement, not a preference:
-                finishing positions are determined by gun time, so displaying net times against
-                gun-derived positions would let a results table contradict itself — showing a runner
-                as faster than the person recorded ahead of them. Where a source publishes a net
-                time as well, it is kept, but it is not what the position was scored on and so is
-                not what is shown.
+                The archive stores the time the published finishing positions were scored on. For
+                most races that is <strong>gun time</strong>; where the organiser ranked on net
+                time (Saint Clair, Hamilton, Queenstown 2023), it is net time. This is a consistency
+                requirement, not a preference: showing one time against positions scored on the
+                other would let a results table contradict itself — showing a runner as faster than
+                the person recorded ahead of them. Where a source publishes the other time as well,
+                it is kept, but it is not what is shown.
               </span>
             </li>
             <li>

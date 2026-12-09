@@ -16,6 +16,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { normalizeCat } from './normalizeCats.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -81,6 +82,7 @@ function parseCSV(text) {
   const iNat  = colIdx('nationality');
   const iCat  = colIdx('category');
   const iGend = colIdx('gender');
+  const iRun  = colIdx('run');
 
   const rows = [];
   for (let i = 1; i < lines.length; i++) {
@@ -90,7 +92,9 @@ function parseCSV(text) {
     const posRaw = get(iPos);
     if (!isValidPosition(posRaw)) continue;
 
-    const time = get(iTime);
+    // Hundredths ("02:25:25.51", Hawke's Bay 2024) are dropped from the stored
+    // string as they are from sec: whole seconds, as the committed files hold.
+    const time = get(iTime).split('.')[0];
     if (!time || !time.includes(':')) continue;
 
     // Skip obvious DNF times (00:00:00)
@@ -106,13 +110,58 @@ function parseCSV(text) {
       bib:  parseInt(get(iBib), 10) || 0,
       name: get(iName).replace(/\s+/g, ' '),
       nat:  iNat >= 0 ? (get(iNat) || '—') : '—',
-      cat:  normalizeCategory(catRaw, gender),
+      // normalizeCat is the archive's band standard. The committed files were
+      // run through it in place after conversion, so the converter applies it
+      // too; without it a re-conversion no longer matches what is published.
+      cat:  normalizeCat(normalizeCategory(catRaw, gender)),
       club: '—',
       time,
       sec,
+      ...(iRun >= 0 ? { _run: get(iRun).split('.')[0] } : {}),
     });
   }
-  return rows;
+  return rankingTime(rows);
+}
+
+/** Times that go down as position goes up, in published order. */
+function inversions(rows, secOf) {
+  const byPos = [...rows].sort((a, b) => a.pos - b.pos);
+  let n = 0;
+  for (let i = 1; i < byPos.length; i++) if (secOf(byPos[i]) < secOf(byPos[i - 1])) n++;
+  return n;
+}
+
+/** More than this share of inverted pairs means positions do not follow a column. */
+const INVERSION_LIMIT = 0.01;
+
+/**
+ * Store the time the published positions follow (the leaderboard rule, as in
+ * roadToJson). Normally that is `Time`. Queenstown 2023 ranks on `Run`
+ * (1,949 and 779 inversions on `Time`), so there `Run` becomes the stored time
+ * and the published `Time` is kept as gunTime/gunSec. A row whose `Run` is
+ * "00:00:00" (8 marathon, 12 half in 2023) has no chip time; the organiser
+ * placed it by `Time`, which it keeps. Ranked that way, 2023 has 0 inversions.
+ * A file whose positions follow neither is left as published and reported:
+ * Queenstown 2017 and 2018 (no `Run` column) wait on a decision.
+ */
+function rankingTime(rows) {
+  const n = rows.length;
+  const timeInv = inversions(rows, r => r.sec);
+  const out = rows.map(({ _run, ...r }) => r);
+  if (timeInv <= n * INVERSION_LIMIT) return out;
+
+  const runSec = r => (r._run && toSec(r._run) >= 60 ? toSec(r._run) : null);
+  const hasRun = rows.some(r => runSec(r) !== null);
+  const runInv = hasRun ? inversions(rows, r => runSec(r) ?? r.sec) : null;
+  if (hasRun && runInv <= n * INVERSION_LIMIT) {
+    console.warn(`  ranked on Run: Time has ${timeInv} inversions, Run ${runInv} (${n} rows)`);
+    return rows.map(({ _run, ...r }) => runSec({ _run }) === null ? r : ({
+      ...r, time: _run, sec: runSec({ _run }), gunTime: r.time, gunSec: r.sec,
+    }));
+  }
+  console.warn(`  WARNING positions do not follow Time (${timeInv} inversions in ${n} rows)` +
+    (hasRun ? ` or Run (${runInv})` : '') + '; left as published');
+  return out;
 }
 
 function computeStats(rows, year) {
@@ -145,7 +194,8 @@ function processFile(csvPath, prefix, year, isHalf) {
   const text = fs.readFileSync(csvPath, 'utf8').replace(/^\uFEFF/, '');
   const rows = parseCSV(text);
   const outFile = isHalf ? `results-${prefix}-half-${year}.json` : `results-${prefix}-${year}.json`;
-  const outDir = path.join(root, 'public', 'data');
+  // OUT_DIR lets a re-conversion be written to a scratch folder and diffed.
+  const outDir = process.env.OUT_DIR ?? path.join(root, 'public', 'data');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, outFile), JSON.stringify(rows));
 
@@ -204,4 +254,5 @@ if (fileArg && yearArg) {
 
 // Rebuild search index and stats after data update
 import { execSync } from 'child_process';
-execSync('node scripts/build-search-index.mjs', { stdio: 'inherit' });
+// Not when converting to a scratch folder: the index would be rebuilt in-tree.
+if (!process.env.OUT_DIR) execSync('node scripts/build-search-index.mjs', { stdio: 'inherit' });

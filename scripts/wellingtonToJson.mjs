@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath } from 'url';
+
 import { parseCsvGrid } from './lib/parseCsv.mjs';
 
 function normalizeCat(cat) {
@@ -23,8 +24,9 @@ function normalizeCat(cat) {
 }
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const csvDir = 'C:\\Users\\Dylan Logan\\logs-simple\\Race Files\\Wellington Marathon';
-const outDir = path.join(__dirname, '../public/data');
+const csvDir = path.join(__dirname, '../Race Files/Wellington Marathon');
+// OUT_DIR lets a re-conversion be written to a scratch folder and diffed.
+const outDir = process.env.OUT_DIR ?? path.join(__dirname, '../public/data');
 
 function toSec(t) {
   if (!t) return 0;
@@ -66,7 +68,9 @@ function parseCatAndGender(catRaw, genderColRaw) {
       genderPfx = g === 'F' ? 'W' : 'M';
       const digits = gRaw.slice(1).split('-').map(Number);
       let start = digits[0], end = digits[1];
-      if (start < 18) start = 18;
+      // Clamp only a band that reaches adulthood; a youth band ("M00-17")
+      // clamped to 18 became the inverted "M 18–17".
+      if (start < 18 && end >= 18) start = 18;
       ageCat = `${start}-${end}`;
     }
     // "M3539", "F4044", "M4549" (compact 4-digit, no dash)
@@ -76,7 +80,7 @@ function parseCatAndGender(catRaw, genderColRaw) {
       const digits = gRaw.slice(1);
       let start = parseInt(digits.slice(0, 2), 10);
       const end   = parseInt(digits.slice(2, 4), 10);
-      if (start < 18) start = 18;
+      if (start < 18 && end >= 18) start = 18;
       ageCat = `${start}-${end}`;
     }
     // "M75+", "F75+"
