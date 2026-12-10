@@ -1,12 +1,15 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { normalizeCat } from './normalizeCats.mjs';
+import { normalizeCat } from './normalizeCats.mjs';
+
 import { parseCsvGrid } from './lib/parseCsv.mjs';
+import { attachSecondTime, describeSecondTime } from './lib/secondTime.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const csvDir = 'C:\\Users\\Dylan Logan\\logs-simple\\Race Files\\Kerikeri Half Marathon';
-const outDir = path.join(__dirname, '../public/data');
+const csvDir = path.join(__dirname, '../Race Files/Kerikeri Half Marathon');
+// OUT_DIR lets a re-conversion be written to a scratch folder and diffed.
+const outDir = process.env.OUT_DIR ?? path.join(__dirname, '../public/data');
 
 function toSec(t) {
   if (!t) return 0;
@@ -115,9 +118,13 @@ function parseCSV(text) {
       ? 'Open'
       : normalizeCat(`${genderPfx} ${ageCat}`);
 
-    rows.push({ pos, name, bib, nat: '', cat, club: '—', time, sec });
+    rows.push({ pos, name, bib, nat: '', cat, club: '—', time, sec, _other: hasNetTime ? (cols[4] ?? '') : '' });
   }
-  return rows;
+  // Net time kept alongside by the shared rule (scripts/lib/secondTime.mjs).
+  const second = attachSecondTime(rows, toSec);
+  const note = describeSecondTime('net time', second, rows.length);
+  if (note) console.log(note);
+  return second.rows;
 }
 
 function fmt(s) {

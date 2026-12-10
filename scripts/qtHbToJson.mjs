@@ -17,6 +17,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { normalizeCat } from './normalizeCats.mjs';
+import { attachSecondTime, describeSecondTime } from './lib/secondTime.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -147,8 +148,15 @@ const INVERSION_LIMIT = 0.01;
 function rankingTime(rows) {
   const n = rows.length;
   const timeInv = inversions(rows, r => r.sec);
-  const out = rows.map(({ _run, ...r }) => r);
-  if (timeInv <= n * INVERSION_LIMIT) return out;
+  // Positions follow `Time` (or neither): `Run`, where published, is kept as
+  // the second time by the shared rule (scripts/lib/secondTime.mjs).
+  const withSecond = () => {
+    const res = attachSecondTime(rows.map(({ _run, ...r }) => ({ ...r, _other: _run ?? '' })), toSec);
+    const note = describeSecondTime('Run', res, n);
+    if (note) console.log(note);
+    return res.rows;
+  };
+  if (timeInv <= n * INVERSION_LIMIT) return withSecond();
 
   const runSec = r => (r._run && toSec(r._run) >= 60 ? toSec(r._run) : null);
   const hasRun = rows.some(r => runSec(r) !== null);
@@ -161,7 +169,7 @@ function rankingTime(rows) {
   }
   console.warn(`  WARNING positions do not follow Time (${timeInv} inversions in ${n} rows)` +
     (hasRun ? ` or Run (${runInv})` : '') + '; left as published');
-  return out;
+  return withSecond();
 }
 
 function computeStats(rows, year) {

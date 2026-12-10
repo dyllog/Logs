@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import catCodes from './lib/categoryCodes.cjs';
+import { attachSecondTime, describeSecondTime } from './lib/secondTime.mjs';
 import { parseCsvGrid } from './lib/parseCsv.mjs';
 
 const { mapRaceCategory } = catCodes;
@@ -47,6 +48,7 @@ function parseCSV(text) {
   const timeI = header.indexOf('time');
   const catI  = header.indexOf('category');
   const genI  = header.indexOf('gender');
+  const netI  = header.indexOf('net time');
 
   const rows = [];
   let nextPos = 1;
@@ -64,9 +66,13 @@ function parseCSV(text) {
     const catRaw    = cols[catI]?.trim() ?? 'MOPEN';
     const genderRaw = cols[genI]?.trim() ?? 'M';
     const cat = mapRaceCategory(catRaw, genderRaw, noteUnknown);
-    rows.push({ pos, name, bib, nat: '', cat, catRaw, club: '—', time, sec });
+    rows.push({ pos, name, bib, nat: '', cat, catRaw, club: '—', time, sec, _other: netI >= 0 ? (cols[netI] ?? '') : '' });
   }
-  return rows;
+  // Net time kept alongside by the shared rule (scripts/lib/secondTime.mjs).
+  const second = attachSecondTime(rows, toSec);
+  const note = describeSecondTime('net time', second, rows.length);
+  if (note) console.log(note);
+  return second.rows;
 }
 
 function fmt(s) {

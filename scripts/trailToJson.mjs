@@ -38,6 +38,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { normalizeCat } from './normalizeCats.mjs';
+import { attachSecondTime, describeSecondTime } from './lib/secondTime.mjs';
 import { TRAIL_EVENT_FAMILIES, trailResultsFile } from '../src/data/trailEvents.mjs';
 import { readOldGhostPdf } from './lib/oldGhostPdf.mjs';
 import { readWuu2kPdf } from './lib/wuu2kPdf.mjs';
@@ -315,6 +316,14 @@ function convertCourse(family, edition, ci) {
       inversions = runInv;
       invRate = runInv / rows.length;
     }
+  }
+  // Positions follow `Time`: `Run`, where published, is kept as the second
+  // time by the shared rule (scripts/lib/secondTime.mjs).
+  if (!rankedOnRun) {
+    const second = attachSecondTime(rows.map(({ _run, ...r }) => ({ ...r, _other: _run ?? '' })), toSec);
+    const note = describeSecondTime('Run', second, rows.length);
+    if (note) console.log(note);
+    rows.splice(0, rows.length, ...second.rows);
   }
   for (const r of rows) delete r._run;
 
