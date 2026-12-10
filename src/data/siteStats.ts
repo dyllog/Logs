@@ -7,7 +7,7 @@ export const SITE_STATS = {
   /** Race families with a race page: road (raceMeta) + trail (trailEvents). */
   trackedEvents: 36,
   /** Athletes with 2+ logged races — the cohort that gets a profile page. */
-  athleteProfiles: 89472,
+  athleteProfiles: 89285,
   /** Published course records: road distances + trail course eras. */
   courseRecords: 69,
   /** Oldest edition on file (kepler-challenge-challenge-1988). */

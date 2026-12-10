@@ -61,3 +61,18 @@ test('a corrected bib replaces the published one and keeps it as published', () 
   assert.equal(out[4].published.bib, 0);
   assert.equal(out[4].sec, 6313);
 });
+
+test('one code per country, applied to every row', async () => {
+  const { displayNat } = await import('../../src/lib/nationality.mjs');
+  assert.equal(displayNat('GER'), 'DEU');
+  assert.equal(displayNat('eng'), 'GBR');
+  assert.equal(displayNat('SNG'), 'SGP');
+  assert.equal(displayNat('NZL'), 'NZL');
+  assert.equal(displayNat('US2'), '');
+  assert.equal(displayNat('—'), '');
+  assert.equal(displayNat('ATA'), '');
+  const plain = [{ pos: 1, name: 'A', nat: 'NED', sec: 1 }, { pos: 2, name: 'B', nat: 'NZL', sec: 2 }];
+  const out = applyResultStatus(plain, undefined);
+  assert.equal(out[0].nat, 'NLD');
+  assert.equal(out[1], plain[1]);
+});

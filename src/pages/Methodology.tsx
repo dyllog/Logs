@@ -330,6 +330,26 @@ export default function Methodology() {
               </span>
             </li>
             <li>
+              <span className="k">Results with no recorded gender</span>
+              <span>
+                Some results files record no gender. Such a result joins the one athlete of the
+                same name only when the evidence fits: no one else shares that name, they did not
+                already finish that race, the time is within 15% of their other times at that
+                distance, and the year is within three years of their other races. Otherwise it
+                stays in a separate profile. Either way it keeps its unknown gender and never
+                counts in men&rsquo;s or women&rsquo;s rankings.
+              </span>
+            </li>
+            <li>
+              <span className="k">One code per country</span>
+              <span>
+                Nationality is shown as a three-letter ISO code. Sources also use Olympic codes
+                (GER, NED, SUI) and home-nation codes (ENG, SCO, WAL), which are shown as the ISO
+                code for the same country, with the home nations as GBR. A value that names no
+                country is shown as not recorded.
+              </span>
+            </li>
+            <li>
               <span className="k">Field percentile</span>
               <span>
                 Computed as finishing position over the number of finishers in that event and year.
