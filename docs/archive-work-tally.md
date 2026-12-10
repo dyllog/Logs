@@ -96,8 +96,8 @@ step of its own into the audit report.
       stays retired.
 - [ ] Waterfront's 4 corrected rows still have bib 0 (the source has 9993, 5052,
       2487, 3514); the layer has no `setBib`. Add it if bibs matter, else leave.
-- [ ] The 24 mojibake names (`--check name.mojibake`) and 48 digit names can now
-      be corrected with `setName` and a source, one by one.
+- [ ] The 48 digit names (`--check name.digits`) can be corrected with
+      `setName` and a source, one by one. (Mojibake done in 7a.)
 - [ ] Trail family stats (`public/data/trail/*-stats.json`, written by
       `trailToJson.mjs`) are built from raw rows, not through the layer. No
       trail result has a status today; route them through `readResults` before
@@ -128,11 +128,12 @@ step of its own into the audit report.
       the published band would rewrite bands on tens of thousands of rows and
       change which shape the audit and age grading accept. Leave, or store as
       published?
-- [ ] **12 recovered Auckland names carry the source's literal quotes**
-      (`"Cliff, Wingchuen" Ng`, `'Hill,' Jarred`, `George "Cleland, V"`).
-      As published; tidy with sourced `setName` in step 7 if wanted. George
-      "Cleland, V" (2015 marathon, 3:33:41) and George Cleland IV (3:34:30)
-      are two finishers in one race.
+- [x] ~~12 recovered Auckland names carry the source's literal quotes~~ Tidied
+      in 7a with the 23 garbled names. George "Cleland, V" (2015 marathon,
+      3:33:41, now "George Cleland V") and George Cleland IV (3:34:30) are two
+      finishers in one race: identity review.
+- [ ] Names with "?" where an apostrophe was lost ("Patrick O?sullivan",
+      Auckland 2018–19) are not caught by `name.mojibake`; extend the check.
 - [ ] Converters now honour `OUT_DIR` (run21, Omaha, Maraetai) so a
       re-conversion can be diffed on scratch; give the rest the same switch
       as they are touched.

@@ -10,7 +10,7 @@
     "row.nationality-malformed": 1518,
     "name.email": 0,
     "name.placeholder": 0,
-    "name.mojibake": 24,
+    "name.mojibake": 0,
     "name.annotation": 253,
     "name.digits": 48,
     "name.single-word": 112,
