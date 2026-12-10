@@ -99,7 +99,7 @@ information. Everything else is charcoal and greys. No further accent colours.
 
 | Role | Family | Token / class | Size |
 | --- | --- | --- | --- |
-| Wordmark | Cormorant Garamond 600 | `.wordmark-title` | 26px nav, 32px footer |
+| Wordmark | Cormorant Garamond 700 | `.wordmark-title` | 26px nav, 32px footer |
 | Display (home hero, athlete name) | DM Serif Display | `--fs-display` | clamp(44px, 7vw, 86px) |
 | Page title | DM Serif Display | `--fs-title`, `.page-title` | clamp(38px, 5vw, 64px) |
 | Section title | DM Serif Display | `--fs-h2`, `.section-title` | clamp(24px, 2.6vw, 32px) |
