@@ -1790,6 +1790,7 @@ a.btn, a.btn-ghost { display: inline-block; text-decoration: none; }
   line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+  color: var(--record); /* a standing course record: terracotta, as on the race page (.feat-time.accent) */
 }
 .lp-record-meta {
   font-family: var(--font-mono);
