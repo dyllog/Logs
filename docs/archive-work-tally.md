@@ -94,8 +94,11 @@ step of its own into the audit report.
       hit its default (every Auckland row has a gender). Converters still do
       not store the source gender (`genderRaw`), so `row.gender-inferred`
       stays retired.
-- [ ] Waterfront's 4 corrected rows still have bib 0 (the source has 9993, 5052,
-      2487, 3514); the layer has no `setBib`. Add it if bibs matter, else leave.
+- [x] ~~Waterfront's 4 corrected rows still have bib 0~~ `setBib` added (7b).
+- [ ] **Nationality codes (decision for Dylan):** one country under two codes
+      (DEU 323 / GER 49, NLD 167 / NED 29, CHE 59 / SUI 17, GBR / ENG 6) counts
+      as two in national placings. Map IOC onto ISO everywhere, or leave as
+      published? Also Queenstown "US2" (2016) and "DO2" ×2 (2019).
 - [ ] The 48 digit names (`--check name.digits`) can be corrected with
       `setName` and a source, one by one. (Mojibake done in 7a.)
 - [ ] Trail family stats (`public/data/trail/*-stats.json`, written by

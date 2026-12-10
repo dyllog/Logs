@@ -84,6 +84,17 @@ function parseCsv(text) {
 // Collapse NBSP/tabs/newlines inside a cell to single spaces.
 const clean = (s) => String(s ?? '').replace(/[\u00A0\s]+/g, ' ').trim();
 
+// Old Ghost (2020+) publishes the country's name where every other source
+// gives the three-letter code the archive uses (ISO 3166 alpha-3, as most
+// sources do). A full name maps to exactly one code, so this is a spelling
+// change, not a guess. A name not listed here is kept as published.
+const COUNTRY_CODES = {
+  'new zealand': 'NZL', 'australia': 'AUS', 'united states': 'USA', 'united kingdom': 'GBR',
+  'france': 'FRA', 'hong kong': 'HKG', 'switzerland': 'CHE', 'new caledonia': 'NCL',
+  'canada': 'CAN', 'belgium': 'BEL', 'netherlands': 'NLD',
+};
+const natCode = (s) => { const v = clean(s); return COUNTRY_CODES[v.toLowerCase()] ?? v; };
+
 function toSec(t) {
   const p = t.split(':').map(Number);
   if (p.some(isNaN)) return 0;
@@ -208,7 +219,7 @@ function convertCourse(family, edition, ci) {
       noGender++;
       rows.push({
         pos, name: titleCase(rawName), bib: parseBib(cells[iBib] ?? ''),
-        nat: iNat >= 0 ? clean(cells[iNat]) : '', cat: '—', club: '—', time, sec,
+        nat: iNat >= 0 ? natCode(cells[iNat]) : '', cat: '—', club: '—', time, sec,
       });
       continue;
     }
@@ -239,7 +250,7 @@ function convertCourse(family, edition, ci) {
       pos,
       name: titleCase(rawName),
       bib: parseBib(cells[iBib] ?? ''),
-      nat: iNat >= 0 ? clean(cells[iNat]) : '',
+      nat: iNat >= 0 ? natCode(cells[iNat]) : '',
       cat: normalizeCat(`${genderPfx} ${ageCat}`),
       club: '—',
       time,

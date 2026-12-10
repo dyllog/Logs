@@ -12,14 +12,14 @@ export const WELLINGTON_HALF_YEARS = [
 ] as const;
 
 export const wellingtonMarStats: YearStat[] = [
-  { year: 2005, finishers:   186, avg: 14000, avgMen: 14038, avgWomen: 15824, winnerM:  9507, winnerW: 12015, top10M: 10391, top10W: 13458 },
+  { year: 2005, finishers:   187, avg: 14000, avgMen: 14038, avgWomen: 15923, winnerM:  9507, winnerW: 12015, top10M: 10391, top10W: 13458 },
   { year: 2006, finishers:   195, avg: 14081, avgMen: 13947, avgWomen: 14777, winnerM:  9098, winnerW: 11428, top10M: 10302, top10W: 12905 },
   { year: 2007, finishers:   242, avg: 14061, avgMen: 14015, avgWomen: 15294, winnerM:  9687, winnerW: 11575, top10M: 10456, top10W: 12722 },
   { year: 2008, finishers:   233, avg: 14079, avgMen: 13973, avgWomen: 15209, winnerM:  9436, winnerW: 11228, top10M: 10432, top10W: 12249 },
   { year: 2009, finishers:   299, avg: 13880, avgMen: 13758, avgWomen: 15503, winnerM:  9415, winnerW: 10857, top10M: 10294, top10W: 12564 },
   { year: 2010, finishers:   387, avg: 14337, avgMen: 14297, avgWomen: 15581, winnerM:  9331, winnerW: 11313, top10M: 10167, top10W: 12053 },
   { year: 2011, finishers:   370, avg: 14260, avgMen: 14301, avgWomen: 15536, winnerM:  9489, winnerW: 11017, top10M: 10210, top10W: 12221 },
-  { year: 2012, finishers:   361, avg: 13884, avgMen: 13705, avgWomen: 15252, winnerM:  9238, winnerW: 10120, top10M:  9817, top10W: 12104 },
+  { year: 2012, finishers:   362, avg: 13884, avgMen: 13702, avgWomen: 15252, winnerM:  9238, winnerW: 10120, top10M:  9817, top10W: 12104 },
   { year: 2013, finishers:   443, avg: 13817, avgMen: 13569, avgWomen: 14953, winnerM:  8733, winnerW: 10418, top10M:  9331, top10W: 11768 },
   { year: 2014, finishers:   375, avg: 14381, avgMen: 14199, avgWomen: 15885, winnerM:  9445, winnerW: 12022, top10M: 10006, top10W: 12871 },
   { year: 2015, finishers:   416, avg: 14286, avgMen: 14365, avgWomen: 15677, winnerM:  9611, winnerW: 10148, top10M: 10032, top10W: 11664 },
@@ -48,7 +48,7 @@ export const wellingtonHalfStats: YearStat[] = [
   { year: 2007, finishers:  1281, avg:  6791, avgMen:  6514, avgWomen:  7404, winnerM:  4301, winnerW:  4975, top10M:  4503, top10W:  5307 },
   { year: 2008, finishers:  1358, avg:  6927, avgMen:  6553, avgWomen:  7586, winnerM:  4407, winnerW:  4669, top10M:  4568, top10W:  5050 },
   { year: 2009, finishers:  1597, avg:  6862, avgMen:  6506, avgWomen:  7586, winnerM:  4155, winnerW:  4691, top10M:  4375, top10W:  5146 },
-  { year: 2010, finishers:  1687, avg:  6780, avgMen:  6473, avgWomen:  7467, winnerM:  4082, winnerW:  4821, top10M:  4268, top10W:  5110 },
+  { year: 2010, finishers:  1688, avg:  6780, avgMen:  6473, avgWomen:  7467, winnerM:  4082, winnerW:  4821, top10M:  4268, top10W:  5110 },
   { year: 2011, finishers:  1451, avg:  7028, avgMen:  6744, avgWomen:  7748, winnerM:  4394, winnerW:  5005, top10M:  4572, top10W:  5227 },
   { year: 2012, finishers:  1504, avg:  6883, avgMen:  6565, avgWomen:  7598, winnerM:  3987, winnerW:  4883, top10M:  4363, top10W:  5200 },
   { year: 2013, finishers:  1565, avg:  6959, avgMen:  6644, avgWomen:  7539, winnerM:  4182, winnerW:  4826, top10M:  4479, top10W:  5142 },
