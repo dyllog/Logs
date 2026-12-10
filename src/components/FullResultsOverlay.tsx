@@ -21,7 +21,8 @@ import type { RaceResultsId } from '@/data/raceMeta';
 import { ResultName } from '@/components/ResultName';
 import { asPublished } from '@/lib/asPublished';
 import '../styles/race-results.css';
-import { fmtTime } from '@/lib/formatTime';
+import { ResultTime } from '@/components/ResultTime';
+import { clockInfo } from '@/lib/secondTime';
 
 interface FullResultsOverlayProps {
   open: boolean;
@@ -146,6 +147,8 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
   }, [onClose]);
 
   const ql = normalise(q.trim());
+  // Which clock the second time on these rows is, for the hover on each time.
+  const clockInfoOf = useMemo(() => clockInfo(all), [all]);
   const filtered = useMemo(() => {
     let rs = all;
     if (gender !== 'all') rs = rs.filter(r => r.cat.startsWith(gender));
@@ -344,7 +347,7 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
                       <span className="dimmed" style={{ marginLeft: 8, fontSize: 10.5 }}>{r.nat}</span>
                     </div>
                     <div className="dimmed res-sub" title={asPublished(r, 'cat')}>{r.cat}</div>
-                    <div className="num time" title={asPublished(r, 'time')}>{fmtTime(r.time)}</div>
+                    <ResultTime as="div" className="num time" r={r} info={clockInfoOf} shown="official" />
                   </div>
                 );
               })}

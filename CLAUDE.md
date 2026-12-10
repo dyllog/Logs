@@ -15,4 +15,5 @@
 
 ## Times
 
+- Second published time (chip or gun): stored as `netSec`/`gunSec` by `scripts/lib/secondTime.mjs`; shown via `ResultTime` (hover/tap) and the gun/chip switch (`src/lib/secondTime.ts`, `useClockView`), only where ≥ 95% of rows have it. Chip order is labelled unofficial; PBs, records and podiums use the official time only.
 - Race times display without leading zeros: `2:19:55`, `47:32`, never `02:19:55` or `00:47:32`. Render every time string through `fmtTime` and every seconds value through `fmtSec` (`src/lib/formatTime.ts`). Stored data keeps the time as published; sorting and maths use `sec`.

@@ -22,8 +22,9 @@ import FullResultsOverlay from './FullResultsOverlay';
 import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athleteProfiles';
 import type { RaceResultsId } from '@/data/raceMeta';
 import { ResultName } from '@/components/ResultName';
+import { ResultTime, ClockSwitch, ClockNote } from '@/components/ResultTime';
+import { useClockView } from '@/lib/useClockView';
 import { asPublished } from '@/lib/asPublished';
-import { fmtTime } from '@/lib/formatTime';
 import { raceDayLong } from '@/data/raceDates';
 import '../styles/race-results.css';
 
@@ -187,18 +188,22 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
     () => (sex === 'all' ? all : all.filter(r => r.cat.startsWith(sex))),
     [all, sex],
   );
-  const placeOf = useMemo(() => new Map(field.map((r, i) => [r, i + 1])), [field]);
-  const leadSec = field.length ? field[0].sec : 0;
+  // Official order, or the other clock's where the table allows it and the
+  // reader chose it (src/lib/secondTime.ts). Places and gaps follow the order shown.
+  const clock = useClockView(all, field);
+  const placeOf = clock.places;
+  const leadSec = clock.rows.length ? clock.rows[0].sec : 0;
   const filtered = useMemo(() => {
-    if (!ql) return field;
+    const rows = clock.rows;
+    if (!ql) return rows;
     if (bibSearch) {
-      return field.filter(r => String(r.bib).includes(ql) || String(r.pos) === ql);
+      return rows.filter(r => String(r.bib).includes(ql) || String(r.pos) === ql);
     }
-    return field.filter(r =>
+    return rows.filter(r =>
       normalise(r.name).includes(ql) ||
       r.nat.toLowerCase().includes(ql)
     );
-  }, [field, ql, bibSearch]);
+  }, [clock.rows, ql, bibSearch]);
 
   // Reset to latest year when the *distance* prop changes (skip the initial mount so URL params survive)
   useEffect(() => {
@@ -316,6 +321,9 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
                     onClick={() => { setSex(k); setPage(1); }}>{l}</button>
           ))}
         </div>
+        {clock.info?.canSwitch && !loading && (
+          <ClockSwitch info={clock.info} shown={clock.shown} onChange={c => { clock.setShown(c); setPage(1); }} />
+        )}
         <div className="res-search">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"
                style={{ position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }}>
@@ -326,6 +334,7 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
         </div>
         <button className="res-full" onClick={() => { setFullQ(q); setFullOpen(true); }}>Full results →</button>
       </div>
+      {clock.otherView && clock.info && <ClockNote info={clock.info} untimed={clock.untimed} />}
       {ql && !loading && (
         <div className="label mb-16">
           {filtered.length.toLocaleString()} match{filtered.length === 1 ? '' : 'es'} in {year}
@@ -350,13 +359,14 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
             <tr><td colSpan={4} className="dimmed" style={{ padding: 40, textAlign: 'center' }}>
               {ql ? `No results match "${q}" in ${year}.` : `No ${sexLabel} recorded in ${year}.`}
             </td></tr>
-          ) : pageRows.map(r => {
+          ) : pageRows.map((r, i) => {
             const slug = r.withheld ? null : getAthleteSlug(r.name);
-            const place = placeOf.get(r) ?? r.pos;
-            const isHighlighted = r.pos === urlPos && !ql && sex === 'all';
+            const place = placeOf.get(r);
+            const isHighlighted = r.pos === urlPos && !ql && sex === 'all' && !clock.otherView;
             return (
-              <tr key={r.pos} className={`row${isHighlighted ? ' row-hl' : ''}`}>
-                <td className={`pos ${place <= 3 ? 'res-podium' : ''}`}>{place}</td>
+              // Not keyed by position alone: tied finishers share one.
+              <tr key={`${r.pos}:${r.sec}:${i}`} className={`row${isHighlighted ? ' row-hl' : ''}`}>
+                <td className={`pos ${place !== undefined && place <= 3 && !clock.otherView ? 'res-podium' : ''}`}>{place ?? '—'}</td>
                 <td>
                   <div>
                     <ResultName r={r} slug={slug} />
@@ -364,12 +374,12 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
                   </div>
                   <div className="res-sub">
                     <span title={asPublished(r, 'cat')}>{r.cat}</span>
-                    {sex !== 'all' && ` · ${r.pos.toLocaleString()} overall`}
+                    {clock.otherView ? ` · official ${r.pos.toLocaleString()}` : sex !== 'all' && ` · ${r.pos.toLocaleString()} overall`}
                     {(bibSearch || isHighlighted) && r.bib ? ` · Bib ${r.bib}` : ''}
                   </div>
                 </td>
-                <td className="num time res-tcol" title={asPublished(r, 'time')}>{fmtTime(r.time)}</td>
-                <td className="num time dimmed res-gcol">{gap(r.sec)}</td>
+                <ResultTime r={r} info={clock.info} shown={clock.shown} />
+                <td className="num time dimmed res-gcol">{place !== undefined ? gap(r.sec) : '—'}</td>
               </tr>
             );
           })}
