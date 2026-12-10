@@ -41,6 +41,7 @@
  *
  *   node scripts/auditArchive.mjs                   report only (exit 0)
  *   node scripts/auditArchive.mjs --strict          fail on any count above baseline
+ *                                                   (the last step of `npm run generate`, so it gates the build)
  *   node scripts/auditArchive.mjs --write-baseline  record current counts
  *   node scripts/auditArchive.mjs --check name.email   list every finding of one check
  *
