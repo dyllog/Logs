@@ -49,9 +49,12 @@ export const DISTANCE_OPTIONS: DistanceOption[] = [
       time: '1:04:10', holder: 'William Sinclair', nationality: 'NZL', club: '—', year: 2026,
       previous: '1:04:37 — Tim Vincent (AUS) 2023', broken: true,
     },
+    // Organiser's published record (aucklandmarathon.co.nz, Dec 2026). It
+    // predates the archive's results (2014 on), so the fastest on file
+    // (Eva Pringle 1:13:37, 2026) does not beat it.
     recordW: {
-      time: '1:13:37', holder: 'Eva Pringle', nationality: 'NZL', club: '—', year: 2026,
-      previous: '1:13:45 — Camille Buscomb (NZL) 2020', broken: true,
+      time: '1:13:08', holder: 'Danielle Trevis', nationality: '—', club: '—', year: 2010,
+      previous: '—',
     },
   },
   {
@@ -75,7 +78,7 @@ export const race = {
   location: "Auckland, New Zealand",
   surface: "Road",
   distances: ["42.2 km", "21.1 km", "11 km", "5 km"],
-  nextDate: "2027",
+  nextDate: "31 Oct 2027",
   established: 1992,
   editions: 34,
   organiser: "IRONMAN New Zealand Limited",
@@ -200,7 +203,7 @@ export const results2025: Result[] = [
 export const upcoming = [
   { name: "Hawke's Bay Marathon",  date: "7 Jun 2026",  loc: "Napier",        dists: "42.2 / 21.1",         href: '/races/hawkes-bay-marathon' },
   { name: "Christchurch Marathon", date: "12 Jul 2026", loc: "Christchurch",  dists: "42.2 / 21.1",         href: '/races/christchurch-marathon' },
-  { name: "Auckland Marathon",     date: "2027",        loc: "Auckland",      dists: "42.2 / 21.1 / 11 / 5", href: '/races/auckland-marathon' },
+  { name: "Auckland Marathon",     date: "31 Oct 2027",  loc: "Auckland",      dists: "42.2 / 21.1 / 11 / 5", href: '/races/auckland-marathon' },
   { name: "Queenstown Marathon",   date: "21 Nov 2026", loc: "Queenstown",    dists: "42.2 / 21.1 / 10",    href: '/races/queenstown-marathon' },
   { name: "Taupō Ultramarathon",   date: "6 Dec 2026",  loc: "Taupō",         dists: "50 / 100",             href: null },
   { name: "Rotorua Marathon",      date: "2 May 2027",  loc: "Rotorua",       dists: "42.2 / 21.1 / 10",    href: '/races/rotorua-marathon' },

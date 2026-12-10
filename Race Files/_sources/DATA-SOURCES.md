@@ -84,17 +84,6 @@ shape mid-history, the change is recorded here: a shift in what the source
 records is not a data error to repair, but it does change what the archive can
 honestly say about those years.
 
-### Auckland Marathon — 2026 half marathon export is cut off
-
-`Auckland Marathon - Half Results - 2026.csv` (supplied 10 Dec 2026, identical
-to the "Half Results - 2026" tab of the Auckland Marathon workbook) ends at place
-4,651, 2:22:34, with no DNF/DNS/DQ rows. Every other year runs to the last
-finisher. The 4,650 rows held are kept as published; the 2026 half field size,
-median and average are understated until a full export replaces the file
-(drop it in, run `npm run generate`). Recorded in `scripts/buildCoverageGaps.mjs`
-and the race page's averages note. The 2026 marathon file is complete (2,991
-finishers, 27 DNF, 491 DNS, 3 DQ).
-
 ### Saint Clair Vineyard Half — timing provider changed at the 2022 edition
 
 Three anomalies appear together in the 2022 exports, and they are one event

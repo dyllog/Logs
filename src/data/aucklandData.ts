@@ -36,5 +36,5 @@ export const aucklandHalfStats: YearStat[] = [
   { year: 2023, finishers: 4293, avg:  7726, avgMen:  7575, avgWomen:  8696, winnerM:  3877, winnerW:  4592, top10M:  4086, top10W:  4965 },
   { year: 2024, finishers: 6161, avg:  7758, avgMen:  7655, avgWomen:  8720, winnerM:  3994, winnerW:  4645, top10M:  4137, top10W:  4932 },
   { year: 2025, finishers: 6614, avg:  7872, avgMen:  7721, avgWomen:  8785, winnerM:  3924, winnerW:  4528, top10M:  4179, top10W:  4844 },
-  { year: 2026, finishers: 4650, avg:  7117, avgMen:  6888, avgWomen:  7371, winnerM:  3850, winnerW:  4417, top10M:  4152, top10W:  4840 },
+  { year: 2026, finishers: 7183, avg:  7837, avgMen:  7711, avgWomen:  8738, winnerM:  3850, winnerW:  4417, top10M:  4152, top10W:  4840 },
 ];
