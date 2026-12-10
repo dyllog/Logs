@@ -40,7 +40,7 @@ const OUT = process.env.OUT_DIR ?? path.join(__dirname, '..', 'public', 'data');
 
 // The half from 2026 is held back: the export stops at 500 finishers.
 const DISTANCES = [
-  { id: 'half', label: 'Half', years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] },
+  { id: 'half', label: 'Half', years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026] },
   { id: '10k',  label: '10k',  years: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026] },
 ];
 

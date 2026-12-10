@@ -202,9 +202,10 @@ reproduced every committed file before 2026 was added.
 - [x] Trail: "Not disclosed" gender (Crater Rim 22K, 2 rows) kept with no
       gender; Tekapo "Unknown" category → Open.
 - [x] Next editions: Rotorua 1 May 2027, Wellington 4 Jul 2027.
-- [ ] **Held back:** Omaha half 2026 and Devonport half 2026 stop at exactly
-      500 finishers (2025: 1,149 and 718), so the exports are capped. Need
-      full downloads. Omaha 10k 2026 was not in the upload.
+- [x] Omaha half 2026 (1,117) and Devonport half 2026 (654) ingested from
+      full downloads; the first uploads stopped at 500 rows. One "---" gender
+      row in each is kept with "—".
+- [ ] Omaha 10k 2026 still missing.
 - [ ] Rotorua 2026: the file has only gun time, but places follow chip time
       (183 marathon / 296 half rows a few seconds out of order). Kept as
       published; in the audit baseline (order-inversions 12 → 14). A file
