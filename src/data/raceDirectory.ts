@@ -4,7 +4,7 @@
  * Labels must match RACE_LABELS in scripts/build-search-index.mjs.
  */
 
-import { YEARS, ROTORUA_YEARS }                from './logsDataExt';
+import { YEARS, HALF_YEARS, ROTORUA_YEARS }    from './logsDataExt';
 import { CHC_YEARS }                            from './chcData';
 import { HB_YEARS }                             from './hbData';
 import { QT_YEARS }                             from './qtData';
@@ -45,7 +45,7 @@ export interface RaceEntry {
 
 export const RACE_DIRECTORY: RaceEntry[] = [
   { label: 'Auckland Marathon',     dist: '42.2 km', route: '/races/auckland-marathon',         years: YEARS              },
-  { label: 'Auckland Half',         dist: '21.1 km', route: '/races/auckland-marathon',         years: YEARS              },
+  { label: 'Auckland Half',         dist: '21.1 km', route: '/races/auckland-marathon',         years: HALF_YEARS         },
   { label: 'Rotorua Marathon',      dist: '42.2 km', route: '/races/rotorua-marathon',          years: ROTORUA_YEARS      },
   { label: 'Rotorua Half',          dist: '21.1 km', route: '/races/rotorua-marathon',          years: ROTORUA_YEARS      },
   { label: 'Christchurch Marathon', dist: '42.2 km', route: '/races/christchurch-marathon',     years: CHC_YEARS          },

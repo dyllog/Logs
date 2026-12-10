@@ -48,7 +48,7 @@ function parseCSV(text) {
   const lines = parseCsvGrid(text);
   if (lines.length < 2) return [];
 
-  const header = lines[0].toLowerCase();
+  const header = lines[0].join(',').toLowerCase();
   const hasNetTime    = header.includes('net time');
   const hasNationality = header.includes('nationality');
 
@@ -137,47 +137,62 @@ function parseCSV(text) {
   return rows;
 }
 
-const years = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+// Years are discovered from the files on disk, never listed by hand. A
+// hardcoded list is how a newly supplied edition gets silently skipped: the
+// CSV sits in Race Files while the site keeps showing last year.
+const yearsFor = (label) => fs.readdirSync(csvDir)
+  .map(f => new RegExp(`^Auckland Marathon - ${label} Results - (\\d{4})\\.csv$`).exec(f))
+  .filter(Boolean).map(m => +m[1]).sort((a, b) => a - b);
 
 function fmt(s) {
   const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), ss = s%60;
   return `${h}:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
 }
 
+// Only editions with no results file yet are converted. Existing files are
+// the published archive: they were written by an earlier version of this
+// parser and some have been corrected since, so re-converting them would
+// silently rewrite history. Pass --rebuild to re-convert every year on purpose.
+const REBUILD = process.argv.includes('--rebuild');
+
 function processYear(year, csvName, outName) {
-  const file = path.join(csvDir, csvName);
-  const text = fs.readFileSync(file, 'utf8');
-  const rawRows = parseCSV(text);
-
-  const seen = new Set();
-  const rows = rawRows.filter(r => {
-    const key = `${r.name}|${r.sec}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-
-  const males   = rows.filter(r => r.cat.startsWith('M'));
-  const females = rows.filter(r => r.cat.startsWith('W'));
-  const sorted  = [...rows].sort((a, b) => a.sec - b.sec);
-  const median  = sorted[Math.floor(sorted.length / 2)]?.sec ?? 0;
-  const winnerM = [...males].sort((a, b) => a.sec - b.sec)[0]?.sec ?? 0;
-  const winnerW = [...females].sort((a, b) => a.sec - b.sec)[0]?.sec ?? 0;
-  const avgM    = Math.round(males.reduce((s, r) => s + r.sec, 0) / males.length);
-  const avgW    = Math.round(females.reduce((s, r) => s + r.sec, 0) / females.length);
-
   const outFile = path.join(outDir, outName);
-  fs.writeFileSync(outFile, JSON.stringify(rows));
+  let rows;
+  if (REBUILD || !fs.existsSync(outFile)) {
+    const text = fs.readFileSync(path.join(csvDir, csvName), 'utf8');
+    const seen = new Set();
+    rows = parseCSV(text).filter(r => {
+      const key = `${r.name}|${r.sec}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    fs.writeFileSync(outFile, JSON.stringify(rows));
+  } else {
+    rows = JSON.parse(fs.readFileSync(outFile, 'utf8'));
+  }
+
+  const males   = rows.filter(r => r.cat.startsWith('M')).sort((a, b) => a.sec - b.sec);
+  const females = rows.filter(r => r.cat.startsWith('W')).sort((a, b) => a.sec - b.sec);
+  const sorted  = [...rows].sort((a, b) => a.sec - b.sec);
+  const mean    = xs => (xs.length ? Math.round(xs.reduce((s, r) => s + r.sec, 0) / xs.length) : 0);
+  const median  = sorted[Math.floor(sorted.length / 2)]?.sec ?? 0;
+  const winnerM = males[0]?.sec ?? 0;
+  const winnerW = females[0]?.sec ?? 0;
+
   const kb = Math.round(fs.statSync(outFile).size / 1024);
   console.log(`  ${year}: ${rows.length} finishers (${males.length}M / ${females.length}W) · median ${fmt(median)} · winner ${fmt(winnerM)} / ${fmt(winnerW)} · ${kb}KB`);
 
-  return { year, finishers: rows.length, avg: median, avgMen: avgM, avgWomen: avgW, winnerM, winnerW };
+  return {
+    year, finishers: rows.length, avg: median, avgMen: mean(males), avgWomen: mean(females),
+    winnerM, winnerW, top10M: mean(males.slice(0, 10)), top10W: mean(females.slice(0, 10)),
+  };
 }
 
 // ── Marathon ──────────────────────────────────────────────────────────────────
 console.log('\n── Marathon (42.2 km) ──');
 const marathonStats = [];
-for (const year of years) {
+for (const year of yearsFor('Marathon')) {
   marathonStats.push(processYear(year,
     `Auckland Marathon - Marathon Results - ${year}.csv`,
     `results-${year}.json`
@@ -187,7 +202,7 @@ for (const year of years) {
 // ── Half marathon ─────────────────────────────────────────────────────────────
 console.log('\n── Half Marathon (21.1 km) ──');
 const halfStats = [];
-for (const year of years) {
+for (const year of yearsFor('Half')) {
   halfStats.push(processYear(year,
     `Auckland Marathon - Half Results - ${year}.csv`,
     `results-half-${year}.json`
@@ -195,14 +210,33 @@ for (const year of years) {
 }
 
 // ── Stats output ──────────────────────────────────────────────────────────────
+// Written, not pasted. These figures used to be copied by hand from this
+// script's console output into logsDataExt.ts, so a new edition changed the
+// results files but not the year tables, charts or athlete field sizes.
+const pad = (n, w) => String(n).padStart(w);
 const fmtRow = s =>
-  `  { year: ${s.year}, finishers: ${String(s.finishers).padStart(4)}, avg: ${String(s.avg).padStart(5)}, avgMen: ${String(s.avgMen).padStart(5)}, avgWomen: ${String(s.avgWomen).padStart(5)}, winnerM: ${String(s.winnerM).padStart(5)}, winnerW: ${String(s.winnerW).padStart(5)} },`;
+  `  { year: ${s.year}, finishers: ${pad(s.finishers, 4)}, avg: ${pad(s.avg, 5)}, avgMen: ${pad(s.avgMen, 5)}, ` +
+  `avgWomen: ${pad(s.avgWomen, 5)}, winnerM: ${pad(s.winnerM, 5)}, winnerW: ${pad(s.winnerW, 5)}, ` +
+  `top10M: ${pad(s.top10M, 5)}, top10W: ${pad(s.top10W, 5)} },`;
 
-console.log('\nyearStats (marathon) to paste into logsDataExt.ts:');
-console.log(marathonStats.map(fmtRow).join('\n'));
-console.log('\nhalfStats to paste into logsDataExt.ts:');
-console.log(halfStats.map(fmtRow).join('\n'));
-
-// Rebuild search index and stats after data update
-import { execSync } from 'child_process';
-execSync('node scripts/build-search-index.mjs', { stdio: 'inherit' });
+const tsOut = path.join(__dirname, '../src/data/aucklandData.ts');
+fs.writeFileSync(tsOut, [
+  '// GENERATED by scripts/csvToJson.mjs — do not edit by hand.',
+  '// Re-run: node scripts/csvToJson.mjs (also run by `npm run generate`)',
+  '',
+  "import type { YearStat } from './logsDataExt';",
+  '',
+  `export const AUCKLAND_MAR_YEARS = [${marathonStats.map(s => s.year).join(', ')}] as const;`,
+  '',
+  'export const aucklandMarStats: YearStat[] = [',
+  ...marathonStats.map(fmtRow),
+  '];',
+  '',
+  `export const AUCKLAND_HALF_YEARS = [${halfStats.map(s => s.year).join(', ')}] as const;`,
+  '',
+  'export const aucklandHalfStats: YearStat[] = [',
+  ...halfStats.map(fmtRow),
+  '];',
+  '',
+].join('\n'));
+console.log('\n  → src/data/aucklandData.ts written');

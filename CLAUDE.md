@@ -16,3 +16,14 @@
 ## Times
 
 - Race times display without leading zeros: `2:19:55`, `47:32`, never `02:19:55` or `00:47:32`. Render every time string through `fmtTime` and every seconds value through `fmtSec` (`src/lib/formatTime.ts`). Stored data keeps the time as published; sorting and maths use `sec`.
+
+## Results data: every figure follows the files
+
+Whenever race result files are supplied (a new race or a new edition), update every figure on the site that is counted or derived from results, by default and in the same change. Nothing is "results only". The order is in `docs/ADDING-A-RACE.md` (part C for a new edition). In short:
+
+1. **Convert** the files (`node scripts/csvToJson.mjs` for Auckland, which also runs in `generate`; `node scripts/roadToJson.mjs <family>` for the road families; the family's own converter otherwise). Profile them first: row counts against earlier years, last finisher's time, DNF/DQ rows present. A cut-off export goes in `scripts/buildCoverageGaps.mjs`, the race's averages note and `Race Files/_sources/DATA-SOURCES.md`, and is reported to Dylan.
+2. **Run `npm run generate`**. It regenerates the year tables and stats, athlete profiles (new athletes, PBs, starts), search, race insights (editions, finishers, longevity), the home page scale strip (`siteStats.ts`), the home page boards and featured athlete (`landingFigures.ts`), and the `/races` counts.
+3. **Fix what `scripts/auditDerivedFigures.mjs` reports.** It fails the build when a hand-kept figure has fallen behind the files: a source year not converted, a year table missing a year or disagreeing on finishers, a course record beaten by a later finish on file, or a "next edition" date (race page, `/races` row) that is already on file. With that date, also raise the editions count (`INDEX_NOTES` in `src/data/raceIndex.ts`; `race` in `src/data/logsData.ts` for Auckland) and add the race day to `src/data/raceDates.ts`.
+4. **Report to Dylan** what changed: finishers added, new course records (with the previous mark), and anything that needs confirming.
+
+Never paste per-year stats, counts or leaderboards by hand: make the script that writes them derive them. Never add an entry to the audit's `BACKLOG`; a new problem is fixed, or goes in `ACCEPTED` with a reason someone can check.

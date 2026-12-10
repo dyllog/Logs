@@ -30,7 +30,7 @@ export interface RaceIndexEntry {
 type Notes = Partial<Omit<RaceIndexEntry, 'name' | 'slug' | 'distances'>>;
 
 const INDEX_NOTES: Record<string, Notes> = {
-  "auckland-marathon": {location: "Auckland",date: "1 Nov 2026",surface: "Road",since: 1992,editions: 33,tagline: "New Zealand's largest field marathon.",cat: "road"},
+  "auckland-marathon": {location: "Auckland",date: "2027",surface: "Road",since: 1992,editions: 34,tagline: "New Zealand's largest field marathon.",cat: "road"},
   "christchurch-marathon": {location: "Christchurch",date: "12 Jul 2026",surface: "Road",since: 2007,editions: 19,tagline: "South Island's premier marathon.",cat: "road"},
   "coatesville-half-marathon": {location: "Coatesville, Rodney",date: "2027",surface: "Road & trail",since: 2011,editions: 14,tagline: "Scenic countryside run through Rodney.",cat: "road"},
   "devonport-half-marathon": {location: "Devonport",date: "27 Sep 2026",surface: "Mixed",since: 2015,editions: 11,tagline: "Harbour views and rolling climbs.",cat: "road"},

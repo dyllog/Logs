@@ -24,6 +24,18 @@ const OUT = path.join(path.resolve(__dirname, '..'), 'public', 'data', 'coverage
 
 const GAPS = [
   {
+    raceSlug: 'auckland-marathon',
+    race: 'Auckland Marathon',
+    missing: 'Half marathon 2026, finishers after 4,650th place (slower than 2:22:34), and all DNF/DQ rows',
+    held: 'Half marathon 2026, places 1–4,650',
+    evidence: 'The supplied "Half Results - 2026" file (and the matching tab in the Auckland Marathon '
+            + 'workbook) stops at place 4,651 at 2:22:34 with no DNF, DNS or DQ rows. Every other '
+            + 'year runs to the last finisher, past 3:30, and 2024–25 held 6,100–6,600 finishers. '
+            + 'Its field size, median and average are therefore low for 2026.',
+    lead: 'https://aucklandmarathon.co.nz/athlete-info/results-records/',
+    note: 'An export cut-off, not a gap in the event. Re-exporting the full half results would close it.',
+  },
+  {
     raceSlug: 'huntly-half-marathon',
     race: 'Huntly Half Marathon',
     missing: 'Half marathon, 1981–2018 and 2020–2021',

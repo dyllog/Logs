@@ -2,87 +2,59 @@ import { useRef, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import InlineSearchDropdown from '@/components/InlineSearch';
 import { recordsMen } from '@/data/logsData';
-import { upcoming } from '@/data/logsData';
 import { SITE_STATS } from '@/data/siteStats';
 import { RECENTLY_ADDED } from '@/data/recentlyAdded';
+import { LANDING } from '@/data/landingFigures';
 import { fmtTime } from '@/lib/formatTime';
 
 const EXAMPLES = [
   { label: 'Daniel Balchin', href: '/athletes/daniel-balchin' },
-  { label: 'Auckland Marathon 2025', href: '/races/auckland-marathon' },
+  { label: `Auckland Marathon ${LANDING.aucklandLatest}`, href: '/races/auckland-marathon' },
   { label: 'Christchurch Marathon', href: '/races/christchurch-marathon' },
   { label: 'Cameron Graves', href: '/athletes/cameron-graves' },
   { label: 'Rotorua 2024', href: '/races/rotorua-marathon' },
 ];
 
+// The numbers on these cards are generated from the archive
+// (scripts/buildLandingFigures.mjs); only the headings are written here.
 const HOLES = [
   {
     num: 'No. 01 · All-time',
     title: 'Fastest marathon performances, NZ soil',
-    desc: 'Every sub-2:25 on record from a New Zealand road course, men\'s field.',
-    items: [
-      { nm: 'Beyn, I.', vv: '2:19:32', faded: false },
-      { nm: 'Balchin, D.', vv: '2:19:55', faded: false },
-      { nm: 'Baynes, O.', vv: '2:20:36', faded: false },
-      { nm: 'Voss, M.', vv: '2:21:01', faded: true },
-      { nm: 'Graves, C.', vv: '2:21:04', faded: true },
-    ],
+    desc: `All ${LANDING.boards.fastest.count} sub-2:25 runs on record from a New Zealand road course, men's field.`,
+    items: LANDING.boards.fastest.items,
     more: 'See all performances →',
     href: '/records',
   },
   {
     num: 'No. 02 · Career',
     title: 'Sub-2:30 New Zealand marathoners',
-    desc: 'Every athlete to break two-thirty over the marathon in NZ, ranked by lifetime best.',
-    items: [
-      { nm: 'Beyn, I.', vv: '2:19:32', faded: false },
-      { nm: 'Balchin, D.', vv: '2:19:55', faded: false },
-      { nm: 'Voss, M.', vv: '2:21:01', faded: false },
-      { nm: 'Faherty, C.', vv: '2:24:12', faded: true },
-      { nm: 'Graves, C.', vv: '2:25:18', faded: true },
-    ],
+    desc: `The ${LANDING.boards.career.count} athletes to break two-thirty over the marathon in NZ, ranked by lifetime best.`,
+    items: LANDING.boards.career.items,
     more: 'See all athletes →',
     href: '/athletes',
   },
   {
     num: 'No. 03 · Progressions',
     title: 'Course-record progressions',
-    desc: 'How marks at the country\'s major events have come down since the archive began.',
-    items: [
-      { nm: 'Auckland · M', vv: '−7:54', faded: false },
-      { nm: 'Rotorua · M', vv: '−12:04', faded: false },
-      { nm: 'Auckland · W', vv: '−3:21', faded: false },
-      { nm: 'Christchurch · M', vv: '−9:41', faded: true },
-      { nm: 'Queenstown · W', vv: '−6:18', faded: true },
-    ],
+    desc: 'How far each marathon record sits below the winning time at the first edition on file.',
+    items: LANDING.boards.progression.items,
     more: 'Open progression atlas →',
     href: '/records',
   },
   {
     num: 'No. 04 · Rivalries',
     title: 'Head-to-heads, decided over years',
-    desc: 'Two athletes, same race, repeated meetings. The archive keeps the ledger.',
-    items: [
-      { nm: 'Balchin v Voss', vv: '3–2', faded: false },
-      { nm: 'Faherty v Graves', vv: '4–3', faded: false },
-      { nm: 'Beyn v Baynes', vv: '2–1', faded: false },
-      { nm: 'Logan v Twyman', vv: '2–3', faded: true },
-      { nm: 'Thorby v Thorby', vv: '3–3', faded: true },
-    ],
+    desc: 'Two top-ten finishers, same race, repeated meetings. The archive keeps the ledger.',
+    items: LANDING.boards.rivalry.items,
     more: 'See all rivalries →',
     href: '/compare',
   },
   {
     num: 'No. 05 · Longevity',
-    title: 'Most-finished — Auckland Marathon',
-    desc: 'Athletes with five or more recorded finishes at a single event, sorted by total starts.',
-    items: [
-      { nm: 'Godfrey, B.', vv: '8×', faded: false },
-      { nm: 'Pulford, A.', vv: '7×', faded: false },
-      { nm: 'Logan, D.', vv: '6×', faded: false },
-      { nm: 'Thorburn, D.', vv: '5×', faded: true },
-      { nm: 'McWhirter, B.', vv: '5×', faded: true },
-    ],
+    title: LANDING.boards.longevity.title,
+    desc: 'Athletes with the most recorded finishes at a single event, sorted by total starts.',
+    items: LANDING.boards.longevity.items,
     more: 'See all longevity holders →',
     href: '/athletes',
   },
@@ -90,18 +62,16 @@ const HOLES = [
     num: 'No. 06 · Records',
     title: 'Current course records, by event',
     desc: 'The standing marks at every archived race — men\'s and women\'s, all distances.',
-    items: [
-      { nm: 'Auckland · 42k M', vv: '2:19:32', faded: false },
-      { nm: 'Auckland · 42k W', vv: '2:38:10', faded: false },
-      { nm: 'Rotorua · 42k M', vv: '2:21:44', faded: false },
-      { nm: 'Christchurch · 42k M', vv: '2:22:08', faded: true },
-      { nm: 'Queenstown · 42k W', vv: '2:51:03', faded: true },
-    ],
+    items: LANDING.boards.records.items,
     more: 'Open records →',
     href: '/records',
   },
 ];
 
+
+const FA = LANDING.featured;
+const listJoin = (xs: readonly string[]) =>
+  xs.length <= 1 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
 
 export default function Index() {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -303,44 +273,44 @@ export default function Index() {
               </div>
             </div>
 
-            {/* Featured athlete */}
+            {/* Featured athlete — figures from scripts/buildLandingFigures.mjs */}
             <div className="lp-cell">
               <div className="lp-cell-kicker">
                 <span>Athlete · Featured</span>
-                <span>Profile · 6 starts on file</span>
+                <span>Profile · {FA.starts} starts on file</span>
               </div>
-              <h3>Dylan Logan — <em>consistent across the distance.</em></h3>
+              <h3>{FA.name} — <em>consistent across the distance.</em></h3>
               <p className="lp-cell-lede">
-                Auckland-based runner with finishes across Auckland, Christchurch, and Waterfront.
-                Multiple sub-3:15 performances on file. Competed across half and full marathon distances since 2019.
+                Finishes across {listJoin(FA.topRaces)} and more: {FA.starts} results on file
+                from {FA.firstYear} to {FA.lastYear}, {FA.marathons} of them over the full marathon.
               </p>
 
               <div className="lp-athlete-row">
                 <div className="lp-portrait">Portrait</div>
                 <div style={{ flex: 1 }}>
-                  <div className="label" style={{ letterSpacing: '0.16em' }}>NZL · Auckland</div>
-                  <div className="serif" style={{ fontSize: 38, lineHeight: 1, letterSpacing: '-0.015em', marginTop: 8 }}>3:06:28</div>
-                  <div className="label" style={{ marginTop: 6 }}>Marathon PB · Christchurch 2025</div>
+                  <div className="label" style={{ letterSpacing: '0.16em' }}>{FA.nationality}</div>
+                  <div className="serif" style={{ fontSize: 38, lineHeight: 1, letterSpacing: '-0.015em', marginTop: 8 }}>{FA.marPB ? fmtTime(FA.marPB.time) : '—'}</div>
+                  {FA.marPB && <div className="label" style={{ marginTop: 6 }}>Marathon PB · {FA.marPB.race} {FA.marPB.year}</div>}
                 </div>
               </div>
 
               <div className="lp-athlete-stats">
                 <div>
                   <span className="label">42.2 km PB</span>
-                  <div className="lp-stat-val">3:06:28</div>
+                  <div className="lp-stat-val">{FA.marPB ? fmtTime(FA.marPB.time) : '—'}</div>
                 </div>
                 <div>
                   <span className="label">21.1 km PB</span>
-                  <div className="lp-stat-val">1:27:18</div>
+                  <div className="lp-stat-val">{FA.halfPB ? fmtTime(FA.halfPB.time) : '—'}</div>
                 </div>
                 <div>
                   <span className="label">Starts on file</span>
-                  <div className="lp-stat-val">6</div>
+                  <div className="lp-stat-val">{FA.starts}</div>
                 </div>
               </div>
 
               <div style={{ marginTop: 24 }}>
-                <Link to="/athletes/dylan-logan" className="lp-read-more">Open athlete page →</Link>
+                <Link to={`/athletes/${FA.slug}`} className="lp-read-more">Open athlete page →</Link>
               </div>
             </div>
           </div>
@@ -356,7 +326,7 @@ export default function Index() {
             <div className="lp-line" />
           </div>
           <p style={{ textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--meta)', margin: '-16px auto 36px', maxWidth: 560 }}>
-            Curated lists. Updated by hand. Each opens into the underlying results.
+            Computed from every result on file. Each opens into the underlying results.
           </p>
 
           <div className="lp-holes">
@@ -417,7 +387,7 @@ export default function Index() {
           </div>
           <div className="lp-az-bar">
             <div>
-              <h3>140+ names,<br />arranged alphabetically.</h3>
+              <h3>{SITE_STATS.athleteProfiles.toLocaleString()} names,<br />arranged alphabetically.</h3>
               <p>
                 Browse the index when you don't have a specific name in mind. Each entry links through to the athlete's career results and PB progressions.
               </p>

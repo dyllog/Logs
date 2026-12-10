@@ -31,6 +31,7 @@ export const RACE_DATES: Record<string, Record<number, RaceDay>> = {
     2021: { date: '2022-01-23', source: "https://marathonguide.com/races/run/auckland-marathon-21/2022/details/ (2021 edition, delayed by Covid-19)" },
     2023: { date: '2023-10-29', source: "https://marathonguide.com/races/run/auckland-marathon-22/2023/details/" },
     2025: { date: '2025-11-02', source: "https://marathonguide.com/races/run/auckland-marathon-24/2025/details/" },
+    2026: { date: '2026-11-01', source: "Race Info sheet, Auckland Marathon workbook (organiser's published date, aucklandmarathon.co.nz)" },
   },
   'rotorua-marathon': {
     2014: { date: '2014-05-03', source: "https://thetimingteamresults.co.nz/pages/event_summary/144/" },
