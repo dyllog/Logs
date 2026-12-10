@@ -99,3 +99,45 @@
    neither a PB nor a podium, only a result that needs checking. */
 .res-block .res-withheld { color: var(--meta); }
 .res-block .res-unverified { margin-left: 8px; padding: 0 5px; vertical-align: 1px; color: var(--meta); cursor: help; }
+
+/* Second published time (src/components/ResultTime.tsx). The time is a button:
+   hover, keyboard focus or a tap shows the other clock's time beneath it. A
+   dotted underline says there is more; rows without a second time have none. */
+.res-block .res-t2 {
+  position: relative;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: help;
+  text-decoration: underline dotted var(--rule);
+  text-underline-offset: 3px;
+}
+.res-block .res-t2:focus-visible { outline: 1px solid var(--focus); outline-offset: 2px; }
+.res-block .res-t2-alt {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 5;
+  white-space: nowrap;
+  padding: 4px 8px;
+  font-family: var(--res-mono);
+  font-size: var(--fs-small);
+  color: var(--ink);
+  background: var(--bg);
+  border: var(--hair) solid var(--rule);
+}
+.res-block .res-t2:hover .res-t2-alt,
+.res-block .res-t2:focus-visible .res-t2-alt,
+.res-block .res-t2.open .res-t2-alt { display: block; }
+
+/* The line under the control bar while the other clock's order is shown. */
+.res-block .res-clock-note {
+  font-family: var(--res-sans);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--meta);
+  max-width: 720px;
+}

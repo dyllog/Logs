@@ -6,9 +6,11 @@ import {
 } from '@/data/trailEventConfig';
 import { withStatus, type ResultStatusFields } from '@/data/logsDataExt';
 import { ResultName } from '@/components/ResultName';
+import { ResultTime, ClockSwitch, ClockNote } from '@/components/ResultTime';
+import { useClockView } from '@/lib/useClockView';
 import { asPublished } from '@/lib/asPublished';
 import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athleteProfiles';
-import { fmtSec, fmtTime } from '@/lib/formatTime';
+import { fmtSec } from '@/lib/formatTime';
 import '../styles/race-results.css';
 
 /**
@@ -241,8 +243,11 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
     () => (sex === 'all' ? rows : rows.filter(r => r.cat.startsWith(sex))),
     [rows, sex],
   );
-  const placeOf = useMemo(() => new Map(field.map((r, i) => [r, i + 1])), [field]);
-  const leadSec = field.length ? field[0].sec : 0;
+  // Official order, or the other clock's where the table allows it and the
+  // reader chose it (src/lib/secondTime.ts), as on the road results.
+  const clock = useClockView(rows, field);
+  const placeOf = clock.places;
+  const leadSec = clock.rows.length ? clock.rows[0].sec : 0;
   const gap = (sec: number) => {
     const d = Math.round(sec - leadSec);
     if (d <= 0) return '—';
@@ -254,10 +259,11 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
   const ql = normalise(q.trim());
   const bibSearch = /^\d+$/.test(ql);
   const filtered = useMemo(() => {
-    if (!ql) return field;
-    if (bibSearch) return field.filter(r => String(r.bib).includes(ql) || String(r.pos) === ql);
-    return field.filter(r => normalise(r.name).includes(ql) || r.nat.toLowerCase().includes(ql));
-  }, [field, ql, bibSearch]);
+    const shown = clock.rows;
+    if (!ql) return shown;
+    if (bibSearch) return shown.filter(r => String(r.bib).includes(ql) || String(r.pos) === ql);
+    return shown.filter(r => normalise(r.name).includes(ql) || r.nat.toLowerCase().includes(ql));
+  }, [clock.rows, ql, bibSearch]);
   const pages = Math.max(1, Math.ceil(filtered.length / perPage));
   const pageRows = filtered.slice((page - 1) * perPage, page * perPage);
 
@@ -461,6 +467,9 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
                             onClick={() => { setSex(k); setPage(1); }}>{l}</button>
                   ))}
                 </div>
+                {clock.info?.canSwitch && !loading && (
+                  <ClockSwitch info={clock.info} shown={clock.shown} onChange={c => { clock.setShown(c); setPage(1); }} />
+                )}
                 <div className="res-search">
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"
                        style={{ position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }}>
@@ -470,6 +479,7 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
                          value={q} onChange={e => { setQ(e.target.value); setPage(1); }} />
                 </div>
               </div>
+              {clock.otherView && clock.info && <ClockNote info={clock.info} untimed={clock.untimed} />}
               {ql && !loading && (
                 <div className="label mb-16">
                   {filtered.length.toLocaleString()} match{filtered.length === 1 ? '' : 'es'} in {year}
@@ -492,12 +502,13 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
                     <tr><td colSpan={4} className="dimmed" style={{ padding: 40, textAlign: 'center' }}>
                       {ql ? `No results match "${q}" in ${year}.` : `No ${sexLabel} recorded in ${year}.`}
                     </td></tr>
-                  ) : pageRows.map(r => {
+                  ) : pageRows.map((r, i) => {
                     const slug = r.withheld ? null : getAthleteSlug(r.name);
-                    const place = placeOf.get(r) ?? r.pos;
+                    const place = placeOf.get(r);
                     return (
-                      <tr key={r.pos} className="row">
-                        <td className={`pos ${place <= 3 ? 'res-podium' : ''}`}>{place}</td>
+                      // Not keyed by position alone: tied finishers share one.
+                      <tr key={`${r.pos}:${r.sec}:${i}`} className="row">
+                        <td className={`pos ${place !== undefined && place <= 3 && !clock.otherView ? 'res-podium' : ''}`}>{place ?? '—'}</td>
                         <td>
                           <div>
                             <ResultName r={r} slug={slug} />
@@ -505,12 +516,12 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
                           </div>
                           <div className="res-sub">
                             <span title={asPublished(r, 'cat')}>{r.cat}</span>
-                            {sex !== 'all' && ` · ${r.pos.toLocaleString()} overall`}
+                            {clock.otherView ? ` · official ${r.pos.toLocaleString()}` : sex !== 'all' && ` · ${r.pos.toLocaleString()} overall`}
                             {bibSearch && r.bib ? ` · Bib ${r.bib}` : ''}
                           </div>
                         </td>
-                        <td className="num time res-tcol" title={asPublished(r, 'time')}>{fmtTime(r.time)}</td>
-                        <td className="num time dimmed res-gcol">{gap(r.sec)}</td>
+                        <ResultTime r={r} info={clock.info} shown={clock.shown} />
+                        <td className="num time dimmed res-gcol">{place !== undefined ? gap(r.sec) : '—'}</td>
                       </tr>
                     );
                   })}
