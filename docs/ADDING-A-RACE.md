@@ -52,7 +52,9 @@ club, nationality, exact age.
 Auckland conversion, athlete pages (new athletes created, existing ones
 re-linked to their new results, PBs and starts), search, race insights, the
 home page figures (results, races tracked, athletes, course records), the home
-page boards and featured athlete (`scripts/buildLandingFigures.mjs`) and the
+page boards and featured athlete (`scripts/buildLandingFigures.mjs`), the home
+page "Recently added" panel (`scripts/buildResultsLedger.mjs`; commit
+`src/data/resultsLedger.json`) and the
 `/races` index and its hero figures. **Checked:** the build fails if a results
 file, race page, search entry or map position is missing for any race
 (`scripts/auditRaceRegistry.mjs`), or if a hand-kept figure has fallen behind
@@ -108,8 +110,9 @@ files, in the same change.
    `scripts/buildCoverageGaps.mjs`, the race's `averagesNote` in RACE_META and
    `Race Files/_sources/DATA-SOURCES.md`.
 2. **Convert.** Auckland: nothing to do, `generate` runs `scripts/csvToJson.mjs`,
-   which converts any year without a results file and rewrites
-   `src/data/aucklandData.ts`. Road families: `node scripts/roadToJson.mjs {key}`.
+   which converts any year without a results file or whose CSV changed since
+   it was converted (hashes in `Race Files/_sources/converted-auckland.json`),
+   and rewrites `src/data/aucklandData.ts`. Road families: `node scripts/roadToJson.mjs {key}`.
    Others: the family's converter, and its data file's year list and stats.
 3. **`npm run generate`.** Then fix everything `auditDerivedFigures.mjs`
    reports. It covers the figures a person has to confirm:
