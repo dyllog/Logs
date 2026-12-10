@@ -1,7 +1,7 @@
 import type { YearStat } from './logsDataExt';
 
 export const OMAHA_HALF_YEARS = [
-  2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
+  2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026,
 ] as const;
 
 export const OMAHA_10K_YEARS = [
@@ -19,6 +19,7 @@ export const omahaHalfStats: YearStat[] = [
   { year: 2023, finishers: 1147, avg: 7392, avgMen: 7057, avgWomen: 7872, winnerM: 4613, winnerW: 5227, top10M: 4745, top10W: 5652 },
   { year: 2024, finishers: 1144, avg: 7476, avgMen: 7155, avgWomen: 7993, winnerM: 4363, winnerW: 4880, top10M: 4820, top10W: 5686 },
   { year: 2025, finishers: 1149, avg: 7629, avgMen: 7140, avgWomen: 8210, winnerM: 4545, winnerW: 5394, top10M: 4853, top10W: 5783 },
+  { year: 2026, finishers: 1117, avg: 7515, avgMen: 7071, avgWomen: 8171, winnerM: 4492, winnerW: 5079, top10M: 4772, top10W: 5615 },
 ];
 
 export const omaha10kStats: YearStat[] = [

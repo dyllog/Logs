@@ -1,7 +1,7 @@
 import type { YearStat } from './logsDataExt';
 
 export const DEV_HALF_YEARS = [
-  2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
+  2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026,
 ] as const;
 
 export const DEV_10K_YEARS = [
@@ -20,6 +20,7 @@ export const devHalfStats: YearStat[] = [
   { year: 2023, finishers:  657, avg: 7419, avgMen: 7093, avgWomen: 8092, winnerM: 4607, winnerW: 5350, top10M: 4979, top10W: 5700 },
   { year: 2024, finishers:  708, avg: 7386, avgMen: 7038, avgWomen: 8185, winnerM: 4501, winnerW: 5472, top10M: 4733, top10W: 5832 },
   { year: 2025, finishers:  718, avg: 7243, avgMen: 6938, avgWomen: 8144, winnerM: 4655, winnerW: 5162, top10M: 4912, top10W: 5589 },
+  { year: 2026, finishers:  654, avg: 7137, avgMen: 6910, avgWomen: 8016, winnerM: 4594, winnerW: 5341, top10M: 4857, top10W: 5810 },
 ];
 
 export const dev10kStats: YearStat[] = [
