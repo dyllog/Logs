@@ -56,6 +56,7 @@ e.g. `cambridge-half-marathon:2022:10k:p1:2004`):
 | `setName` | the corrected name | Display name corrected; published name kept and shown on hover | Mojibake ("AURÚLIE" → "Aurélie"), "Ute Covell20" → "Ute Covell", with a source |
 | `setCategory` | category, or `—` | Category corrected (`—` = unknown gender) | Waterfront rows with a time in the category field |
 | `setTime` | time | Time corrected; published time shown on hover | Waterfront rows, only where the source shows the true time |
+| `setBib` | bib number | Bib corrected (added 10 Dec, step 7) | Waterfront rows whose bib the split lost |
 | `notAResult` | — | Row hidden from every view and count | A source row that is not a finisher at all (none known yet) |
 
 `notAResult` is the only action that changes counts and placings, so it should

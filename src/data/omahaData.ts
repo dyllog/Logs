@@ -30,7 +30,7 @@ export const omaha10kStats: YearStat[] = [
   { year: 2020, finishers:  618, avg: 4032, avgMen: 3508, avgWomen: 4345, winnerM: 2176, winnerW: 2509, top10M: 2382, top10W: 2715 },
   { year: 2021, finishers:  315, avg: 4053, avgMen: 3557, avgWomen: 4398, winnerM: 2089, winnerW: 2339, top10M: 2487, top10W: 2909 },
   { year: 2022, finishers:  436, avg: 4054, avgMen: 3576, avgWomen: 4402, winnerM: 2209, winnerW: 2495, top10M: 2485, top10W: 2923 },
-  { year: 2023, finishers:  595, avg: 3951, avgMen: 3624, avgWomen: 4140, winnerM: 2272, winnerW: 2467, top10M: 2460, top10W: 2825 },
+  { year: 2023, finishers:  595, avg: 3951, avgMen: 3624, avgWomen: 4139, winnerM: 2272, winnerW: 2649, top10M: 2460, top10W: 2888 },
   { year: 2024, finishers:  649, avg: 3988, avgMen: 3662, avgWomen: 4142, winnerM: 2229, winnerW: 2405, top10M: 2408, top10W: 2810 },
   { year: 2025, finishers:  598, avg: 4118, avgMen: 3719, avgWomen: 4420, winnerM: 2171, winnerW: 2404, top10M: 2494, top10W: 2725 },
 ];

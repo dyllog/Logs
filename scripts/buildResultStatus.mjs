@@ -46,6 +46,7 @@ const ACTIONS = {
   setName:      { value: true },
   setCategory:  { value: true },
   setTime:      { value: true },
+  setBib:       { value: true },
   notAResult:   { value: false },
 };
 
@@ -72,6 +73,7 @@ for (const c of corrections) {
   if (a.value && !String(c.value ?? '').trim()) err(c, 'missing value');
   if (!a.value && c.value != null) err(c, 'takes no value');
   if (c.action === 'setTime' && toSec(c.value) == null) err(c, `"${c.value}" is not a time`);
+  if (c.action === 'setBib' && !/^[1-9]\d{0,5}$/.test(String(c.value).trim())) err(c, `"${c.value}" is not a bib number`);
   if (c.action === 'setCategory' && !isKnownCatShape(c.value)) err(c, `"${c.value}" is not a category shape the archive stores`);
   const dup = `${c.recordId}\u0000${c.action}`;
   if (seen.has(dup)) err(c, 'listed twice');
@@ -86,7 +88,7 @@ for (const c of corrections) {
   // A correction that would change nothing is stale (the source was
   // re-converted, or the entry was never needed): remove it, so the file only
   // ever lists real differences from what was published.
-  const field = { setName: 'name', setCategory: 'cat', setTime: 'time' }[c.action];
+  const field = { setName: 'name', setCategory: 'cat', setTime: 'time', setBib: 'bib' }[c.action];
   if (field && String(hits[0][field] ?? '').trim() === String(c.value).trim()) {
     err(c, `already "${c.value}" as published in ${file}: remove this correction`); continue;
   }
@@ -125,6 +127,7 @@ for (const file of resultFiles()) {
     if (act('setName')) set.name = act('setName').value.trim();
     if (act('setCategory')) set.cat = act('setCategory').value.trim();
     if (act('setTime')) { set.time = act('setTime').value.trim(); set.sec = toSec(set.time); }
+    if (act('setBib')) set.bib = Number(String(act('setBib').value).trim());
     if (Object.keys(set).length) { e.set = set; counts.corrected++; }
     const row = { ...r, ...set };
 

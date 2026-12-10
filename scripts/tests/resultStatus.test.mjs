@@ -54,3 +54,10 @@ test('name rules', () => {
   assert.equal(withheldName(0), 'Name withheld');
   assert.equal(withheldName('—'), 'Name withheld');
 });
+
+test('a corrected bib replaces the published one and keeps it as published', () => {
+  const out = applyResultStatus(rows, { 'p401:0': { set: { name: 'Janice XiaoJun Li', bib: 9993, time: '01:45:13', sec: 6313 } } });
+  assert.equal(out[4].bib, 9993);
+  assert.equal(out[4].published.bib, 0);
+  assert.equal(out[4].sec, 6313);
+});

@@ -11,7 +11,7 @@ export interface ResultStatusFields {
   /** Why the result is unverified: shown, counted, never a record or PB. */
   unverified?: string;
   /** The published values a sourced correction replaced. */
-  published?: { name?: string; cat?: string; time?: string; sec?: number };
+  published?: { name?: string; cat?: string; time?: string; sec?: number; bib?: number };
 }
 
 export interface ResultRow extends Result, ResultStatusFields {
