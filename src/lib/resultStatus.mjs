@@ -18,6 +18,7 @@
  * Shared by the app (TypeScript, via allowJs) and the Node scripts, like
  * ageBand.mjs and roadEvents.mjs, so the two cannot drift.
  */
+import { displayNat } from './nationality.mjs';
 
 // ─── Name rules ──────────────────────────────────────────────────────────────
 
@@ -117,12 +118,23 @@ export function applyEntry(r, e) {
  * 99.9% of rows it does not concern.
  */
 export function applyResultStatus(rows, entries) {
-  if (!entries || !Array.isArray(rows)) return rows;
-  const keys = rowKeys(rows);
+  if (!Array.isArray(rows)) return rows;
+  const keys = entries ? rowKeys(rows) : null;
   const out = [];
   rows.forEach((r, i) => {
-    const row = applyEntry(r, entries[keys[i]]);
+    const row = withDisplayNat(entries ? applyEntry(r, entries[keys[i]]) : r);
     if (row) out.push(row);
   });
   return out;
+}
+
+/**
+ * Display standard: one code per country (src/lib/nationality.mjs). Applied
+ * to every row, with or without a status; a row whose code is already the
+ * standard one is returned as the same object.
+ */
+function withDisplayNat(r) {
+  if (!r || r.nat === undefined) return r;
+  const nat = displayNat(r.nat);
+  return nat === r.nat ? r : { ...r, nat };
 }

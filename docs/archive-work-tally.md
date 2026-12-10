@@ -71,18 +71,18 @@ step of its own into the audit report.
       source CSVs under `Race Files/`, and the GitHub repository is public, with
       history. Removing them means editing published data and rewriting git
       history. Needs Dylan's decision.
-- [ ] **Unknown gender still merges on name alone** (decision 3). Step 5
-      measured it: 2,892 results from whole files without gender (Kerikeri 2003,
-      Wellington half 1996/2002, South Island 2017–22, Saint Clair, WUU2K) sit in
-      2,573 gendered profiles. Stopping it splits each of those histories in two;
-      the row keeps its "—" category either way, so it never counts in men's or
-      women's records. Needs Dylan's decision. The canon now refuses any such
-      merge that would create two finishes in one edition (none today). The canon
-      re-attaches a `?`-gender cluster to the only gendered cluster of the same
-      name. With the 52 corrections this moved, for example, Anna Stevenson's and
-      Elizabeth Meanata's "X" results (Run21 2025) into their women's profiles,
-      and Liam Kelly's and Hollie Brotherhood's "---" results into theirs.
-      Probably right, but by name alone; change in step 5 and review the moves.
+- [x] ~~Unknown gender still merges on name alone~~ Decided 10 Dec: a
+      no-gender result joins the one same-name athlete only when it is not a
+      shared name, the edition is not already theirs (and no other no-gender
+      finisher of that name ran it), the time is within 15% of their range at
+      that distance and the year within 3 of their others. 2,220 joined, 672
+      kept apart for evidence (491 years, 124 time, 53 shared name, 4 two in
+      one edition); 1,185 more have no gendered athlete of that name. Slugs
+      are now reserved before fresh ones are given, so no existing link
+      changed person (0 of 229,259); 644 new no-gender profiles.
+- [x] ~~Nationality codes~~ Decided 10 Dec: ISO alpha-3, home nations as GBR,
+      applied when rows are read (`src/lib/nationality.mjs`). Review the
+      "mapped by evidence" list in `docs/display-standard.md`.
 - [ ] **"Danielle Hooper" with gender "---" in 11 races** (Auckland Half series
       2023–26, times 1:20 to 3:00). Looks like a sweeper or a timer's stand-in
       rather than one runner; now an unknown-gender profile of 13 results.
@@ -95,10 +95,6 @@ step of its own into the audit report.
       not store the source gender (`genderRaw`), so `row.gender-inferred`
       stays retired.
 - [x] ~~Waterfront's 4 corrected rows still have bib 0~~ `setBib` added (7b).
-- [ ] **Nationality codes (decision for Dylan):** one country under two codes
-      (DEU 323 / GER 49, NLD 167 / NED 29, CHE 59 / SUI 17, GBR / ENG 6) counts
-      as two in national placings. Map IOC onto ISO everywhere, or leave as
-      published? Also Queenstown "US2" (2016) and "DO2" ×2 (2019).
 - [ ] The 48 digit names (`--check name.digits`) can be corrected with
       `setName` and a source, one by one. (Mojibake done in 7a.)
 - [ ] Trail family stats (`public/data/trail/*-stats.json`, written by

@@ -106,10 +106,10 @@ const files = fs.readdirSync(DATA_DIR)
 
 // ─── Nationality ─────────────────────────────────────────────────────────────
 // Sources write '—' for "not recorded"; it is a placeholder, not a value.
-// Normalisation is mechanical only — trim and upper-case. Codes are NOT mapped
-// onto a canonical IOC list: a handful of low-frequency values are non-IOC
-// ('IRA', 'PRU', 'MLD'), and guessing what a provider meant would be curation
-// dressed up as cleaning. They are reported instead, for a curated decision.
+// Rows arrive through readResults, which already shows one code per country
+// (src/lib/nationality.mjs, decided Dec 2026: ISO alpha-3, home nations as
+// GBR, values that name no country shown as not recorded). Here it is only
+// trimmed and upper-cased.
 const normNat = (v) => {
   const s = (v ?? '').toString().trim().toUpperCase();
   return s && s !== '—' && s !== '-' ? s : '';
@@ -257,27 +257,63 @@ for (const file of files) {
   }
 }
 
-// Reattach '?'-gender clusters onto the sole real-gender cluster of the same name,
-// when unambiguous (name key has exactly one real gender). Otherwise keep separate.
+// Results with no recorded gender (decision 10 Dec 2026). Each one joins the
+// only gendered athlete of the same name when the evidence fits, and is
+// otherwise kept in a separate "gender not recorded" athlete:
+//   - exactly one gendered athlete has the name;
+//   - that athlete is not a shared name (two finishes in one edition, or
+//     listed as knownMultiPerson in athleteIdentityOverrides.json);
+//   - they did not already finish that edition, and no other no-gender
+//     finisher of that name ran it;
+//   - the time is within 15% of their range at that distance (when they have
+//     another result at that distance to compare);
+//   - the year is within 3 years of their other results.
+// Gender is never inferred for the result itself: its category stays "—", so
+// it never counts in men's or women's rankings.
+const UNKNOWN_TIME_MARGIN = 0.15;
+const UNKNOWN_YEAR_MARGIN = 3;
+const unknownGender = { attached: 0, kept: 0, reasons: {} };
 {
+  const knownMulti = new Set((() => {
+    try { return JSON.parse(fs.readFileSync(OVERRIDES_PATH, 'utf8')).knownMultiPerson ?? []; } catch { return []; }
+  })());
+  const keep = (why) => { unknownGender.kept++; unknownGender.reasons[why] = (unknownGender.reasons[why] ?? 0) + 1; };
   const byName = new Map();
   for (const c of clusters.values()) {
     if (!byName.has(c.key)) byName.set(c.key, []);
     byName.get(c.key).push(c);
   }
   for (const group of byName.values()) {
+    const unknown = group.find(c => c.gender === '?');
+    if (!unknown) continue;
     const real = group.filter(c => c.gender !== '?');
-    const unknown = group.filter(c => c.gender === '?');
-    const realGenders = new Set(real.map(c => c.gender));
-    if (unknown.length && realGenders.size === 1) {
-      const target = real[0];
-      for (const u of unknown) {
-        const clash = editionClash(target, u);
-        if (clash.length) { refuse('unknown-gender re-attach', target, u, clash); continue; }
-        target.results.push(...u.results);
-        clusters.delete(`${u.key}|?`);
+    if (real.length !== 1) { for (const _ of unknown.results) keep(real.length ? 'name has a man and a woman' : 'no gendered athlete of that name'); continue; }
+    const target = real[0];
+    const own = [...target.results];                       // judged against these only
+    const editions = own.map(editionOf);
+    const sharedName = editions.length !== new Set(editions).size || knownMulti.has(slugify(target.display));
+    const years = own.map(r => r.year);
+    const yLo = Math.min(...years) - UNKNOWN_YEAR_MARGIN, yHi = Math.max(...years) + UNKNOWN_YEAR_MARGIN;
+    const stay = [];
+    // Two no-gender finishers of this name in one edition: nothing says which
+    // (if either) is the athlete, so neither joins.
+    const uEd = unknown.results.map(editionOf);
+    const twice = new Set(uEd.filter((k, i) => uEd.indexOf(k) !== i));
+    for (const u of unknown.results) {
+      let why = null;
+      if (sharedName) why = 'athlete is a shared name';
+      else if (twice.has(editionOf(u))) why = 'two of that name in one edition';
+      else if (editions.includes(editionOf(u))) { why = 'already finished that edition'; refuse('unknown-gender re-attach', target, { display: unknown.display, gender: '?' }, [editionOf(u)]); }
+      else if (u.year < yLo || u.year > yHi) why = 'outside the years they otherwise ran';
+      else {
+        const same = own.filter(r => r.distId === u.distId && r.sec > 0).map(r => r.sec);
+        if (same.length && u.sec > 0 && (u.sec < Math.min(...same) * (1 - UNKNOWN_TIME_MARGIN) || u.sec > Math.max(...same) * (1 + UNKNOWN_TIME_MARGIN))) why = 'time does not fit their other results';
       }
+      if (why) { keep(why); stay.push(u); }
+      else { target.results.push(u); unknownGender.attached++; }
     }
+    if (stay.length) unknown.results = stay;
+    else clusters.delete(`${unknown.key}|?`);
   }
 }
 
@@ -402,7 +438,9 @@ for (const sp of overrides.splits ?? []) {
         else console.warn(`⚠️  split ${sp.sourceSlug}: recordId ${id} collides across ${cands.length} runners and none match sourceSlug; using "${hit.c.display}"`);
       }
       rows.push(hit.row);
-      srcCluster = srcCluster ?? hit.c;
+      // Prefer a gendered source: a split group can hold results with no
+      // recorded gender that sit apart in the "?" cluster (decision 10 Dec).
+      if (!srcCluster || (srcCluster.gender === '?' && hit.c.gender !== '?')) srcCluster = hit.c;
     }
     if (!rows.length) continue;
     const rowSet = new Set(rows);
@@ -473,8 +511,14 @@ function assignSlug(base) {
   }
 }
 
+// Two passes: every slug the athlete already owns (split pin, registry pin,
+// prior canon) is reserved before any fresh slug is handed out. In one pass a
+// new, larger cluster sorted earlier ("john nash|?", the no-gender results
+// kept apart) took the free base slug and pushed the man who had it to
+// "john-nash-2", so an existing link changed person.
+const owned = new Map();
 for (const c of list) {
-  // 0) split-pinned slug (reviewer's call), 1) registry pin, 2) prior canon, 3) fresh
+  // 0) split-pinned slug (reviewer's call), 1) registry pin, 2) prior canon
   let slug = c.forcedSlug ?? registrySlugByKey.get(c.key);
   if (!slug) {
     for (const k of c.nameKeys) {
@@ -482,9 +526,15 @@ for (const c of list) {
       if (p) { slug = p; break; }
     }
   }
-  if (slug && !usedSlugs.has(slug)) usedSlugs.add(slug);
-  else if (!slug) slug = assignSlug(slugify(c.display));
-  else slug = assignSlug(slug); // prior slug collided (shouldn't) — resuffix defensively
+  if (slug && !usedSlugs.has(slug)) { usedSlugs.add(slug); owned.set(c, slug); }
+}
+for (const c of list) {
+  let slug = owned.get(c);
+  if (!slug) {
+    const want = c.forcedSlug ?? registrySlugByKey.get(c.key);
+    // 3) fresh, or a prior slug that collided (shouldn't): resuffix defensively
+    slug = assignSlug(want ?? slugify(c.display));
+  }
   c.slug = slug;
   c.id = priorBySlug.get(slug)?.id ?? nextId++;
 }
@@ -731,6 +781,9 @@ const report = {
     splitGroupsApplied,
     splitRecordsMoved,
     refusedPlaceholderRows,
+    // Results with no recorded gender: joined to the one same-name athlete, or
+    // kept apart, with the reason (decision 10 Dec 2026).
+    unknownGender,
     fuzzyAutoMerge: false,
     note: 'autoMerged reflects deterministic registry-alias + manual-override merges only; fuzzy candidates are review-queue-only and never auto-merged.',
   },
@@ -747,6 +800,7 @@ console.log(`   Unique name keys       : ${report.uniqueNameKeys.toLocaleString(
 console.log(`   Canonical athletes     : ${report.canonicalAthletes.toLocaleString()}`);
 console.log(`   Auto-merged records    : ${report.autoMerged.toLocaleString()}  (registry aliases + overrides; NO fuzzy auto-merge)`);
 console.log(`   Flagged for review     : ${report.flaggedForReview.toLocaleString()}  (fuzzy candidate pairs, human-decided)`);
+console.log(`   No-gender results      : ${unknownGender.attached} joined a same-name athlete, ${unknownGender.kept} kept apart (${Object.entries(unknownGender.reasons).map(([k, n]) => `${k} ${n}`).join(', ')})`);
 console.log(`   Merges refused         : ${refusedMerges.length}  (would put two finishes of one edition in one athlete; see athlete-canon-report.json)`);
 for (const m of refusedMerges.filter(m => !m.kind.startsWith('unknown-gender'))) {
   console.warn(`   ⚠️  refused ${m.kind}: ${m.from} into ${m.into} — both ran ${m.editions.slice(0, 3).join(', ')}`);
