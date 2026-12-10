@@ -52,14 +52,10 @@ const ACCEPTED = {
 // printed on every run until fixed: delete the entry once the figure is right.
 // Nothing new may be added here; a new problem is fixed or ACCEPTED with a reason.
 const BACKLOG = {
-  'record:hawkes-bay-marathon:42.2 km:M': 'HB 2026 results beat the men\'s record; confirm with the organiser',
-  'record:hawkes-bay-marathon:42.2 km:W': 'HB 2026 results beat the women\'s record; confirm with the organiser',
   'finishers:wellington-marathon:42.2 km:2005': 'hand-copied stats in wellingtonData.ts differ by one row',
   'finishers:wellington-marathon:42.2 km:2012': 'hand-copied stats in wellingtonData.ts differ by one row',
   'finishers:wellington-marathon:21.1 km:2010': 'hand-copied stats in wellingtonData.ts differ by one row',
   'stats:nelson-half-marathon:21.1 km': 'nelsonData.ts has no rows for 2019–20, which have results files',
-  'next:hawkes-bay-marathon': 'next edition still Jun 2026 after the 2026 results were added',
-  'next:taupo-marathon': 'next edition still 2026 after the 2026 results were added',
 };
 const backlogSeen = new Set();
 const accepted = key => {

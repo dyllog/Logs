@@ -34,7 +34,7 @@ const INDEX_NOTES: Record<string, Notes> = {
   "christchurch-marathon": {location: "Christchurch",date: "12 Jul 2026",surface: "Road",since: 2007,editions: 19,tagline: "South Island's premier marathon.",cat: "road"},
   "coatesville-half-marathon": {location: "Coatesville, Rodney",date: "2027",surface: "Road & trail",since: 2011,editions: 14,tagline: "Scenic countryside run through Rodney.",cat: "road"},
   "devonport-half-marathon": {location: "Devonport",date: "27 Sep 2026",surface: "Mixed",since: 2015,editions: 11,tagline: "Harbour views and rolling climbs.",cat: "road"},
-  "hawkes-bay-marathon": {location: "Napier",date: "7 Jun 2026",surface: "Road",since: 2016,editions: 10,tagline: "Flat and fast along the coast.",cat: "road"},
+  "hawkes-bay-marathon": {location: "Napier",date: "15 May 2027",surface: "Road",since: 2016,editions: 10,tagline: "Flat and fast along the coast.",cat: "road"},
   "kerikeri-half-marathon": {location: "Kerikeri, Northland",date: "2026",surface: "Road",since: 2003,editions: 21,tagline: "Bay of Islands running classic.",cat: "road"},
   "maraetai-half-marathon": {location: "Maraetai Beach",date: "2027",surface: "Road",since: 2019,editions: 8,tagline: "Coastal run on Auckland's eastern shore.",cat: "road"},
   "mount-maunganui-half-marathon": {location: "Mount Maunganui, Bay of Plenty",date: "2026",surface: "Road",since: 2016,editions: 9,tagline: "Ocean and harbour course at the Mount.",cat: "road"},
@@ -57,7 +57,7 @@ const INDEX_NOTES: Record<string, Notes> = {
   "north-shore-marathon": {location: "North Shore, Auckland",date: "—",surface: "Road",since: 2007,editions: 6,tagline: "Marathon on Auckland's North Shore.",cat: "road"},
   "saint-clair-vineyard-half-marathon": {location: "Blenheim, Marlborough",date: "2027",surface: "Mixed",since: 2007,editions: 18,tagline: "Vineyard rows, stop banks and river tracks.",cat: "road"},
   "south-island-half-marathon": {location: "Ashburton, Canterbury",date: "—",surface: "Road",since: 2017,editions: 8,tagline: "Mid-Canterbury half marathon in Ashburton.",cat: "road"},
-  "taupo-marathon": {location: "Taupō",date: "2026",surface: "Road",since: 2019,editions: 8,tagline: "Lake Taupō shoreline and the Great Lake Pathway.",cat: "road"},
+  "taupo-marathon": {location: "Taupō",date: "7 Aug 2027",surface: "Road",since: 2019,editions: 8,tagline: "Lake Taupō shoreline and the Great Lake Pathway.",cat: "road"},
   "whanganui-three-bridges-marathon": {location: "Whanganui",date: "2026",surface: "Road",since: 2016,editions: 9,tagline: "Along the Whanganui River banks from Kowhai Park.",cat: "road"},
 };
 

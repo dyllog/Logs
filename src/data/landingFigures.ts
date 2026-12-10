@@ -78,18 +78,18 @@ export const LANDING = {
           "faded": false
         },
         {
-          "nm": "Hawke's Bay · W",
-          "vv": "−13:55",
+          "nm": "Hawke's Bay · M",
+          "vv": "−15:18",
           "faded": false
+        },
+        {
+          "nm": "Hawke's Bay · W",
+          "vv": "−14:58",
+          "faded": true
         },
         {
           "nm": "Auckland · M",
           "vv": "−12:09",
-          "faded": true
-        },
-        {
-          "nm": "Hawke's Bay · M",
-          "vv": "−11:08",
           "faded": true
         }
       ]

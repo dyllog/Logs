@@ -201,7 +201,7 @@ export const results2025: Result[] = [
 }));
 
 export const upcoming = [
-  { name: "Hawke's Bay Marathon",  date: "7 Jun 2026",  loc: "Napier",        dists: "42.2 / 21.1",         href: '/races/hawkes-bay-marathon' },
+  { name: "Hawke's Bay Marathon",  date: "15 May 2027", loc: "Napier",        dists: "42.2 / 21.1",         href: '/races/hawkes-bay-marathon' },
   { name: "Christchurch Marathon", date: "12 Jul 2026", loc: "Christchurch",  dists: "42.2 / 21.1",         href: '/races/christchurch-marathon' },
   { name: "Auckland Marathon",     date: "31 Oct 2027",  loc: "Auckland",      dists: "42.2 / 21.1 / 11 / 5", href: '/races/auckland-marathon' },
   { name: "Queenstown Marathon",   date: "21 Nov 2026", loc: "Queenstown",    dists: "42.2 / 21.1 / 10",    href: '/races/queenstown-marathon' },
