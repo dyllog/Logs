@@ -134,7 +134,7 @@ function fmtRow(s) {
   return `  { year: ${s.year}, finishers: ${String(s.finishers).padStart(4)}, avg: ${String(s.avg).padStart(5)}, avgMen: ${String(s.avgMen).padStart(5)}, avgWomen: ${String(s.avgWomen).padStart(5)}, winnerM: ${String(s.winnerM).padStart(5)}, winnerW: ${String(s.winnerW).padStart(5)}, top10M: ${String(s.top10M).padStart(5)}, top10W: ${String(s.top10W).padStart(5)} },`;
 }
 
-const years = [2021, 2022, 2023, 2024, 2025];
+const years = [2021, 2022, 2023, 2024, 2025, 2026];
 
 const races = [
   { name: 'Onehunga Half Marathon', dir: 'Onehunga Half Marathon', slug: 'onehunga' },

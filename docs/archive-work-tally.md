@@ -179,6 +179,38 @@ re-conversion to check the results rules (findings in
 - [ ] North Shore quarter 2024: 19% of rows have a net time (the PDF lists it
       for few runners), so it gets hover but no switch.
 
+## 2026 results ingested (10 Dec)
+
+Source files uploaded by Dylan (one zip, 27 CSVs), filed under `Race Files/`
+in each race's naming. Every converter was first re-run on a scratch copy and
+reproduced every committed file before 2026 was added.
+
+- [x] Rotorua marathon / half, Wellington marathon / half, Kerikeri half,
+      Onehunga / Orewa / Tamaki half and 10k, Mount Maunganui half / 10k / 5k,
+      Devonport 10k, Crater Rim 53K / 30K / 22K, Race Tekapo 50K / 32K / 21K /
+      16K / 12K, Kepler Challenge and Grunt. Stats modules and year lists updated.
+- [x] Mount Maunganui 2026 is one export for all three distances
+      (`All Results - 2026.csv`); the converter splits it by Contest. Its
+      Windows-only input path is fixed and it now honours `OUT_DIR`. One row
+      per distance has a time but no position and is left out, as before.
+- [x] Devonport had no converter (I9). New `scripts/devonportToJson.mjs`
+      reproduces every committed file except the 7 "---" rows the corrections
+      layer already fixed; those 7 corrections are retired.
+- [x] Kepler 2026 Challenge ran on the alternate course (high winds); marked
+      contingency, so the 4:03:28 is not a course record. "Over 50 / 60" →
+      50+ / 60+; bare "Veteran" kept by name (no ages printed), as Old Ghost.
+- [x] Trail: "Not disclosed" gender (Crater Rim 22K, 2 rows) kept with no
+      gender; Tekapo "Unknown" category → Open.
+- [x] Next editions: Rotorua 1 May 2027, Wellington 4 Jul 2027.
+- [ ] **Held back:** Omaha half 2026 and Devonport half 2026 stop at exactly
+      500 finishers (2025: 1,149 and 718), so the exports are capped. Need
+      full downloads. Omaha 10k 2026 was not in the upload.
+- [ ] Rotorua 2026: the file has only gun time, but places follow chip time
+      (183 marathon / 296 half rows a few seconds out of order). Kept as
+      published; in the audit baseline (order-inversions 12 → 14). A file
+      with the chip column would let the leaderboard rule apply.
+- [ ] Race dates for the 2026 editions are not added (no source yet).
+
 ## Carried over from the audit (outside the step plan)
 
 - [ ] Legacy `scripts/buildSearchIndex.cjs` and `public/data/search-index.json`:

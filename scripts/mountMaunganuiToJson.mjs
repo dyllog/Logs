@@ -4,8 +4,9 @@ import { fileURLToPath } from 'url';
 import { normalizeCat } from './normalizeCats.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const csvDir = 'C:\\Users\\Dylan Logan\\logs-simple\\Race Files\\Mount Maunganui Half Marathon';
-const outDir = path.join(__dirname, '../public/data');
+const csvDir = path.join(__dirname, '..', 'Race Files', 'Mount Maunganui Half Marathon');
+// OUT_DIR lets a re-conversion be written to a scratch folder and diffed.
+const outDir = process.env.OUT_DIR ?? path.join(__dirname, '../public/data');
 
 function toSec(t) {
   if (!t) return 0;
@@ -26,18 +27,36 @@ function parseBib(raw) {
   return isNaN(n) ? 0 : n;
 }
 
-// Format: Position,Name,Bib,Time,Gender,Gender Position,Age Group,Age Group Position
-// Col 0: Position, Col 1: Name, Col 2: Bib, Col 3: Time,
-// Col 4: Gender (M/F), Col 5: Gender Position, Col 6: Age Group, Col 7: Age Group Position
-function parseCSV(text) {
+// Two source layouts, read by header:
+//   2016–2025: Position,Name,Bib,Time,Gender,Gender Position,Age Group,Age Group Position
+//              (one file per distance; Gender is M/F)
+//   2026:      Position,Name,Bib,Time,Category,Category Position,Gender,Gender Position,Contest
+//              (one export for all distances; Category "Male 20-29 Years",
+//              Gender Male/Female, Contest 21KM / 10KM / 5KM)
+// `contest`, when given, keeps only that distance's rows.
+// A row with a time but no position (one per distance in 2026) has no official
+// place and is left out, as in every other year; it is counted in the report.
+let unplaced = 0;
+function parseCSV(text, contest) {
   const lines = parseCsvGrid(text);
   if (lines.length < 2) return [];
+  const header = lines[0].map(h => h.trim().toLowerCase());
+  const col = n => header.indexOf(n);
+  const iGender = col('gender');
+  const iAge = col('age group') >= 0 ? col('age group') : col('category');
+  const iContest = col('contest');
+  if (iGender < 0 || iAge < 0) throw new Error(`unrecognised header: ${lines[0].join(',')}`);
+  if (contest && iContest < 0) throw new Error('contest given but the file has no Contest column');
 
   const rows = [];
   for (let i = 1; i < lines.length; i++) {
     const cols = lines[i];
+    if (contest && (cols[iContest] ?? '').trim().toUpperCase() !== contest) continue;
     const pos = parseInt(cols[0]?.trim() ?? '', 10);
-    if (!pos || pos <= 0 || isNaN(pos)) continue;
+    if (!pos || pos <= 0 || isNaN(pos)) {
+      if ((cols[3] ?? '').includes(':')) unplaced++;
+      continue;
+    }
 
     const time = cols[3]?.trim() ?? '';
     if (!time || !time.includes(':')) continue;
@@ -46,10 +65,12 @@ function parseCSV(text) {
 
     const name     = titleCase(cols[1]?.trim() ?? '');
     const bib      = parseBib(cols[2]?.trim() ?? '');
-    const genderRaw = cols[4]?.trim() ?? '';
-    const ageCat    = cols[6]?.trim() ?? 'Open';
+    const genderRaw = cols[iGender]?.trim() ?? '';
+    // "Male 20-29 Years" → "20-29"; "Female Under 10 Years" → "Under 10".
+    const ageCat    = (cols[iAge]?.trim() || 'Open')
+      .replace(/^(?:male|female)\s+/i, '').replace(/\s+years?$/i, '');
 
-    const genderPfx = genderRaw.toUpperCase() === 'F' ? 'W' : 'M';
+    const genderPfx = /^f/i.test(genderRaw) ? 'W' : 'M';
     const cat = normalizeCat(`${genderPfx} ${ageCat}`);
 
     rows.push({ pos, name, bib, nat: '', cat, club: '—', time, sec });
@@ -74,12 +95,12 @@ function safeTop10Avg(arr) {
   return Math.round(top.reduce((s, r) => s + r.sec, 0) / top.length);
 }
 
-function processYear(csvName, outName, year) {
+function processYear(csvName, outName, year, contest) {
   const file = path.join(csvDir, csvName);
   if (!fs.existsSync(file)) { console.log(`  ${year}: MISSING (${csvName})`); return null; }
 
   const text = fs.readFileSync(file, 'utf8');
-  const rawRows = parseCSV(text);
+  const rawRows = parseCSV(text, contest);
 
   const seen = new Set();
   const rows = rawRows.filter(r => {
@@ -115,7 +136,12 @@ function fmtRow(s) {
   return `  { year: ${s.year}, finishers: ${String(s.finishers).padStart(4)}, avg: ${String(s.avg).padStart(5)}, avgMen: ${String(s.avgMen).padStart(5)}, avgWomen: ${String(s.avgWomen).padStart(5)}, winnerM: ${String(s.winnerM).padStart(5)}, winnerW: ${String(s.winnerW).padStart(5)}, top10M: ${String(s.top10M).padStart(5)}, top10W: ${String(s.top10W).padStart(5)} },`;
 }
 
-const years = [2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025];
+const years = [2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025, 2026];
+// 2026 is one export for all three distances, split here by its Contest column.
+const ALL_FROM = 2026;
+const source = (year, perDistance, contest) => year >= ALL_FROM
+  ? [`All Results - ${year}.csv`, contest]
+  : [perDistance, undefined];
 
 // ── Half Marathon ─────────────────────────────────────────────────────────────
 console.log('\n── Mt Maunganui Half Marathon (21.1 km) ──');
@@ -125,7 +151,8 @@ for (const year of years) {
   const csvName = year === 2024
     ? `Half Reuslts - ${year}.csv`
     : `Half Results - ${year}.csv`;
-  const s = processYear(csvName, `results-mtm-half-${year}.json`, year);
+  const [f, c] = source(year, csvName, '21KM');
+  const s = processYear(f, `results-mtm-half-${year}.json`, year, c);
   if (s) halfStats.push(s);
 }
 
@@ -137,7 +164,8 @@ for (const year of years) {
   const csvName = year === 2025
     ? `10k Reuslts - ${year}.csv`
     : `10k Results - ${year}.csv`;
-  const s = processYear(csvName, `results-mtm-10k-${year}.json`, year);
+  const [f, c] = source(year, csvName, '10KM');
+  const s = processYear(f, `results-mtm-10k-${year}.json`, year, c);
   if (s) tenKStats.push(s);
 }
 
@@ -145,7 +173,8 @@ for (const year of years) {
 console.log('\n── Mt Maunganui 5k ──');
 const fiveKStats = [];
 for (const year of years) {
-  const s = processYear(`5k Results - ${year}.csv`, `results-mtm-5k-${year}.json`, year);
+  const [f, c] = source(year, `5k Results - ${year}.csv`, '5KM');
+  const s = processYear(f, `results-mtm-5k-${year}.json`, year, c);
   if (s) fiveKStats.push(s);
 }
 
@@ -160,10 +189,10 @@ fiveKStats.forEach(s => console.log(fmtRow(s)));
 // ── Winner breakdown (for course records) ─────────────────────────────────────
 console.log('\n── Half winners by year ──');
 for (const year of years) {
-  const csvName = year === 2024 ? `Half Reuslts - ${year}.csv` : `Half Results - ${year}.csv`;
+  const [csvName, c] = source(year, year === 2024 ? `Half Reuslts - ${year}.csv` : `Half Results - ${year}.csv`, '21KM');
   const file = path.join(csvDir, csvName);
   if (!fs.existsSync(file)) continue;
-  const rows = parseCSV(fs.readFileSync(file, 'utf8'));
+  const rows = parseCSV(fs.readFileSync(file, 'utf8'), c);
   const males   = rows.filter(r => r.cat.startsWith('M')).sort((a, b) => a.sec - b.sec);
   const females = rows.filter(r => r.cat.startsWith('W')).sort((a, b) => a.sec - b.sec);
   const mW = males[0];
@@ -171,7 +200,9 @@ for (const year of years) {
   console.log(`  ${year}: ♂ ${mW ? fmt(mW.sec) + ' ' + mW.name : '?'}  ♀ ${fW ? fmt(fW.sec) + ' ' + fW.name : '?'}`);
 }
 
+if (unplaced) console.log(`\n  Rows with a time but no position, left out (counted once per pass): ${unplaced}`);
+
 // Rebuild search index
 import { execSync } from 'child_process';
 import { parseCsvGrid } from './lib/parseCsv.mjs';
-execSync('node scripts/build-search-index.mjs', { stdio: 'inherit' });
+if (!process.env.OUT_DIR) execSync('node scripts/build-search-index.mjs', { stdio: 'inherit' });

@@ -183,7 +183,7 @@ function convertRows(rows, header, minSec, maxSec, label) {
   return second.rows.sort((a, b) => a.pos - b.pos);
 }
 
-const years = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+const years = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
 const stats = [];
 
 for (const year of years) {
