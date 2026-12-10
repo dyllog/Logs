@@ -286,7 +286,10 @@ export default function Methodology() {
                 requirement, not a preference: showing one time against positions scored on the
                 other would let a results table contradict itself — showing a runner as faster than
                 the person recorded ahead of them. Where a source publishes the other time as well,
-                it is kept, but it is not what is shown.
+                it is kept and shown when you hover over the time. Where nearly every finisher has
+                both, a results table can be switched to chip-time order. That order is ours, not
+                the organiser&rsquo;s: the official position stays beside each runner, and personal
+                bests, records and podiums always use the official time.
               </span>
             </li>
             <li>

@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { normalizeCat } from './normalizeCats.mjs';
 import { parseCsvGrid } from './lib/parseCsv.mjs';
+import { attachSecondTime, describeSecondTime } from './lib/secondTime.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Sources moved under "Race Files/" when the archive was reorganised. This path
@@ -11,7 +12,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // converters routinely and a converter that cannot open its input is silent
 // until someone tries.
 const csvDir = path.join(__dirname, '..', 'Race Files', 'Rotorua Marathon');
-const outDir = path.join(__dirname, '..', 'public', 'data');
+// OUT_DIR lets a re-conversion be written to a scratch folder and diffed.
+const outDir = process.env.OUT_DIR ?? path.join(__dirname, '..', 'public', 'data');
 
 function toTitle(s) {
   return s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
@@ -85,6 +87,102 @@ function normCat(cat, genderCol) {
 // checked on re-ingest, and exactly how the shifted rows got in elsewhere.
 const parseCsv = parseCsvGrid;
 
+/** More than this share of inverted pairs means positions do not follow a column. */
+const INVERSION_LIMIT = 0.01;
+
+function inversions(rows, secOf) {
+  let n = 0, prev = null;
+  for (const r of rows) { const v = secOf(r); if (v == null) continue; if (prev != null && v < prev) n++; prev = v; }
+  return n;
+}
+
+/**
+ * One results table to rows. Shared by the marathon and the half.
+ *
+ * Positions are kept as published, never renumbered: a gap left by a removed
+ * walker stays a gap (docs/display-standard.md). Until 2026-12 this converter
+ * re-sorted by time and renumbered, which moved the published placings in
+ * 2014 (one blank-category finisher dropped, everyone after shifted up one),
+ * in 2025 (walkers removed) and in 2024–25 (ranked on the wrong column).
+ *
+ * The 2014 and 2019 files carry award tables under the results (top five per
+ * category, clubs), numbered 1, 2, 3 … in plain figures where the results use
+ * ordinals ("166th"). A change of numbering style, or a position back at 1,
+ * ends the results.
+ *
+ * Leaderboard rule, as in qtHbToJson and trailToJson: store the time the
+ * published positions follow. Where that is `Run` (the gun time), `Time` is
+ * the chip time and is kept as netTime. Where positions follow `Time`, `Run`
+ * is kept as the second time by the shared rule (scripts/lib/secondTime.mjs).
+ */
+function convertRows(rows, header, minSec, maxSec, label) {
+  const hasGenderCol = header.includes('gender');
+  const hasBibCol = header.includes('bib');
+  const bibIdx = hasBibCol ? header.indexOf('bib') : -1;
+  const timeIdx = hasBibCol ? 3 : 2;  // 2024/2025 has bib before time
+  const catIdx = hasBibCol ? 4 : 3;
+  const genderIdx = hasGenderCol ? header.indexOf('gender') : -1;
+  const runIdx = header.indexOf('run');
+
+  const results = [];
+  let top = 0, style = null, walkers = 0, outside = 0;
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    const posRaw = r[0]?.trim() || '';
+    // DNF, DNS, NYS and "Started" rows have no position: not finishers.
+    if (!/^\d/.test(posRaw)) continue;
+    const pos = parseOrdinalPos(posRaw);
+    if (!pos || pos < 1) continue;
+    const thisStyle = /^\d+$/.test(posRaw) ? 'plain' : 'ordinal';
+    style ??= thisStyle;
+    if (thisStyle !== style || (pos === 1 && top > 1)) break;   // award tables follow
+    top = Math.max(top, pos);
+
+    const nameRaw = r[1]?.trim() || '';
+    const timeRaw = r[timeIdx]?.trim() || '';
+    const catRaw  = r[catIdx]?.trim()  || '';
+    const genderRaw = genderIdx >= 0 ? (r[genderIdx]?.trim() || '') : '';
+
+    // Walkers have their own category and are not shown (display standard).
+    if (catRaw.toLowerCase().includes('walker')) { walkers++; continue; }
+
+    const sec = toSec(timeRaw);
+    if (sec < minSec || sec > maxSec) { outside++; continue; }
+
+    const name = hasBibCol ? toTitle(nameRaw) : nameRaw;
+    const bib = bibIdx >= 0 ? (parseInt(r[bibIdx]?.trim() || '0', 10) || 0) : 0;
+    const cat = normCat(catRaw, hasGenderCol ? genderRaw : '');
+    const time = normTime(timeRaw);
+    const run = runIdx >= 0 ? normTime(r[runIdx]?.trim() || '') : '';
+
+    results.push({ pos, name, bib, time, cat: normalizeCat(cat), nat: '—', sec, _other: run });
+  }
+
+  const byPos = [...results].sort((a, b) => a.pos - b.pos);
+  const n = results.length;
+  const timeInv = inversions(byPos, r => r.sec);
+  if (timeInv > n * INVERSION_LIMIT) {
+    const runSec = r => (r._other && toSec(r._other) >= 60 ? toSec(r._other) : null);
+    const runInv = inversions(byPos, r => runSec(r) ?? r.sec);
+    if (results.some(r => runSec(r) !== null) && runInv <= n * INVERSION_LIMIT) {
+      console.warn(`  ${label}: ranked on Run (Time ${timeInv} inversions, Run ${runInv}); Run stored, Time kept alongside`);
+      for (const r of results) {
+        const v = runSec(r);
+        if (v === null) continue;
+        const chip = r.time;
+        r.time = r._other; r.sec = v; r._other = chip;
+      }
+    } else {
+      console.warn(`  ${label}: WARNING positions do not follow Time (${timeInv} inversions) or Run; left as published`);
+    }
+  }
+  const second = attachSecondTime(results, toSec);
+  const note = describeSecondTime(label, second, n);
+  if (note) console.log(note);
+  if (walkers || outside) console.log(`  ${label}: not kept: ${walkers} walkers, ${outside} outside the time window`);
+  return second.rows.sort((a, b) => a.pos - b.pos);
+}
+
 const years = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
 const stats = [];
 
@@ -96,50 +194,7 @@ for (const year of years) {
   const rows = parseCsv(text);
   const header = rows[0].map(h => h.trim().toLowerCase());
 
-  const hasGenderCol = header.includes('gender');
-  const hasBibCol = header.includes('bib');
-  const posIdx = 0;  // always first
-  const nameIdx = 1; // always second
-  const bibIdx = hasBibCol ? header.indexOf('bib') : -1;
-  const timeIdx = hasBibCol ? 3 : 2;  // 2024/2025 has bib before time
-  const catIdx = hasBibCol ? 4 : 3;
-  const genderIdx = hasGenderCol ? header.indexOf('gender') : -1;
-
-  const results = [];
-
-  for (let i = 1; i < rows.length; i++) {
-    const r = rows[i];
-    if (!r[0] || !r[0].trim()) continue;
-
-    const posRaw = r[posIdx]?.trim() || '';
-    const nameRaw = r[nameIdx]?.trim() || '';
-    const timeRaw = r[timeIdx]?.trim() || '';
-    const catRaw  = r[catIdx]?.trim()  || '';
-    const genderRaw = genderIdx >= 0 ? (r[genderIdx]?.trim() || '') : '';
-
-    // Skip header rows, "Started" (DNF) rows, Walker rows, relay teams
-    if (posRaw === 'Position' || posRaw === '' || posRaw === 'Started') continue;
-    if (catRaw.toLowerCase().includes('walker')) continue;
-    if (catRaw === '' && genderRaw === '') continue; // no category = other distance
-
-    const pos = parseOrdinalPos(posRaw);
-    if (!pos || pos < 1) continue;
-
-    const sec = toSec(timeRaw);
-    // Filter: marathon time must be >= 1:30:00 and <= 12:00:00
-    if (sec < 5400 || sec > 43200) continue;
-
-    const name = hasBibCol ? toTitle(nameRaw) : nameRaw;
-    const bib = bibIdx >= 0 ? (parseInt(r[bibIdx]?.trim() || '0', 10) || 0) : 0;
-    const cat = normCat(catRaw, hasGenderCol ? genderRaw : '');
-    const time = normTime(timeRaw);
-
-    results.push({ pos, name, bib, time, cat: normalizeCat(cat), nat: '—', sec });
-  }
-
-  // Re-sequence positions (in case of filtering gaps)
-  results.sort((a, b) => a.sec - b.sec);
-  results.forEach((r, i) => { r.pos = i + 1; });
+  const results = convertRows(rows, header, 5400, 43200, `marathon ${year}`);
 
   const outFile = path.join(outDir, `results-rot-${year}.json`);
   fs.writeFileSync(outFile, JSON.stringify(results));
@@ -181,46 +236,7 @@ for (const year of years) {
   const rows = parseCsv(text);
   const header = rows[0].map(h => h.trim().toLowerCase());
 
-  const hasGenderCol = header.includes('gender');
-  const hasBibCol = header.includes('bib');
-  const bibIdx = hasBibCol ? header.indexOf('bib') : -1;
-  const timeIdx = hasBibCol ? 3 : 2;
-  const catIdx = hasBibCol ? 4 : 3;
-  const genderIdx = hasGenderCol ? header.indexOf('gender') : -1;
-
-  const results = [];
-
-  for (let i = 1; i < rows.length; i++) {
-    const r = rows[i];
-    if (!r[0] || !r[0].trim()) continue;
-
-    const posRaw = r[0]?.trim() || '';
-    const nameRaw = r[1]?.trim() || '';
-    const timeRaw = r[timeIdx]?.trim() || '';
-    const catRaw  = r[catIdx]?.trim()  || '';
-    const genderRaw = genderIdx >= 0 ? (r[genderIdx]?.trim() || '') : '';
-
-    if (posRaw === 'Position' || posRaw === '' || posRaw === 'Started') continue;
-    if (catRaw.toLowerCase().includes('walker')) continue;
-    if (catRaw === '' && genderRaw === '') continue;
-
-    const pos = parseOrdinalPos(posRaw);
-    if (!pos || pos < 1) continue;
-
-    const sec = toSec(timeRaw);
-    // Half marathon: 40 min to 6 hours
-    if (sec < 2400 || sec > 21600) continue;
-
-    const name = hasBibCol ? toTitle(nameRaw) : nameRaw;
-    const bib = bibIdx >= 0 ? (parseInt(r[bibIdx]?.trim() || '0', 10) || 0) : 0;
-    const cat = normCat(catRaw, hasGenderCol ? genderRaw : '');
-    const time = normTime(timeRaw);
-
-    results.push({ pos, name, bib, time, cat: normalizeCat(cat), nat: '—', sec });
-  }
-
-  results.sort((a, b) => a.sec - b.sec);
-  results.forEach((r, i) => { r.pos = i + 1; });
+  const results = convertRows(rows, header, 2400, 21600, `half ${year}`);
 
   const outFile = path.join(outDir, `results-rot-half-${year}.json`);
   fs.writeFileSync(outFile, JSON.stringify(results));
@@ -251,4 +267,4 @@ halfStats.forEach(s => {
 
 // Rebuild search index and stats after data update
 import { execSync } from 'child_process';
-execSync('node scripts/build-search-index.mjs', { stdio: 'inherit' });
+if (!process.env.OUT_DIR) execSync('node scripts/build-search-index.mjs', { stdio: 'inherit' });

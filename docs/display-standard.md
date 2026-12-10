@@ -34,7 +34,7 @@ Each rule below is marked **Done** (in force today), **Partly done** or
 | | |
 |---|---|
 | Rule | The organiser's overall position, unchanged. Men's and women's positions are counted from it. A tie is shown as a tie (both runners share the position). |
-| Today | **Done.** Positions are never renumbered. Where walkers or relay teams were removed, positions can skip; the gap stays. |
+| Today | **Done** (since 10 Dec). Positions are never renumbered. Where walkers or relay teams were removed, positions can skip; the gap stays. The 10 Dec rules check found one converter that did renumber (Rotorua); fixed, see "Rules check" below. |
 | Decide | [ ] Show a small "=" for tied positions (e.g. "=12")? Today a tie just shows the same number twice. |
 
 ## 2. Name
@@ -53,8 +53,10 @@ Each rule below is marked **Done** (in force today), **Partly done** or
 | | |
 |---|---|
 | Rule | No leading zeros: `2:19:55`, `47:32`. Whole seconds. The time shown is the one the published positions were decided on (gun for most races; net where the organiser ranked on net: Saint Clair, Hamilton, Queenstown 2023). |
-| Today | **Done.** Where a source publishes the other time as well, it is kept in the data (`netTime` or `gunTime`). |
-| Decide | [ ] Show the other time on hover (e.g. "Net 3:10:26")? Today it is stored but not shown anywhere. |
+| Today | **Done.** Where a source publishes the other time as well, it is kept in the data (`netSec`, or `gunSec` where the other time is the gun). One shared rule decides which it is (`scripts/lib/secondTime.mjs`): 159 result files, 168,558 rows. |
+| Decided 10 Dec | [x] **Hover:** a row with a second time shows it on hover or tap ("Chip 3:10:26", "Gun 3:12:04"). |
+| Decided 10 Dec | [x] **Gun / chip switch:** shown on a results table only where at least 95% of rows have both times. Chip view orders by chip time, says plainly that it is not the official placing, and keeps the official position visible. Rows without a chip time are listed after, not mixed in. The official view is the default; the switch is reset on every page (chosen by hand each time, never remembered). |
+| Decided 10 Dec | [x] **PBs, records, podiums and profiles use the official time only.** A chip time never counts as a PB. |
 | Decide | [ ] Show tenths or hundredths where a source publishes them? Today they are dropped everywhere. |
 
 ## 4. Gap
@@ -161,6 +163,20 @@ official code for the same country in the same races):
 | Today | **Done**, pending the identity review (step 8). |
 
 ---
+
+## Rules check (10 Dec)
+
+Re-converting nine converters to keep second times was used to check that each one applies the rules above. Every result file was rebuilt on scratch and compared row by row with what is published.
+
+| Finding | Status |
+|---|---|
+| **Rotorua renumbered positions** (re-sorted by time): 2014 marathon shifted from 166th on, after a finisher with no category ("Unknown Partic. 4051") was dropped; 2025 marathon renumbered after removing walkers. | **Fixed.** Published positions kept; the 2014 finisher restored (name withheld as a placeholder). |
+| **Rotorua 2024 (both) and 2025 half ranked on the gun time**, but the chip time was stored and positions renumbered to match it, so the archive's placings were not the organiser's (e.g. 2024 half winner). | **Fixed** by the leaderboard rule: gun stored, chip kept as the second time. |
+| Rotorua 2014 and 2019 files have award tables pasted under the results. | Already skipped; now by an explicit rule (numbering style changes, or position restarts at 1). |
+| Youth bands raised to 18 by the archive-wide band pass (Christchurch 2026 half "15–19" stored as "18–19"; Rotorua 2019 "M 11–34" as "18–34"). | **Open**: same decision as §6 "Youth bands". Converters now apply the pass themselves, so re-runs reproduce what is published. |
+| No-gender rows stored with category "Open": Kerikeri half (916 rows), Wellington half (973). §6 says unknown gender shows "—". | **Open.** Suggest the display layer shows "—" for a bare "Open" with no gender. |
+| Names title-cased and times reformatted (`02:24:41` → `2:24:41`) at conversion in some converters (Wellington, Kerikeri, Run21, Rotorua, road), so stored data is not exactly as published. | **Open, low risk.** Display is unaffected (both go through the display rules). Changing it would rewrite every row for no visible gain; suggest leaving it. |
+| A second time that runs against the file's direction (a "chip" time slower than the gun, 20 rows) is not kept. A `Run` column that copies the official time (most trail files, Queenstown 2022/2024) is not kept. | Rule, in `secondTime.mjs`. |
 
 ## Not yet covered (suggestions)
 

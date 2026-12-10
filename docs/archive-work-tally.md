@@ -12,11 +12,12 @@ step of its own into the audit report.
       look, because changing the dependency list can change behaviour.
 - [ ] Five stale `eslint-disable` comments (`athleteProfiles.ts`,
       `searchIndex.ts`, `Calculator.tsx`, `Compare.tsx`). Remove them.
-- [ ] **`chcToJson.mjs --batch` is broken**: it reads `Christchurch Marathon/`
-      at the repo root, but the sources moved to `Race Files/`.
-- [ ] **Christchurch output can't be reproduced**: re-running the converter adds
+- [x] **`chcToJson.mjs --batch` is broken**: it reads `Christchurch Marathon/`
+      at the repo root, but the sources moved to `Race Files/`. *Fixed 10 Dec.*
+- [x] **Christchurch output can't be reproduced**: re-running the converter adds
       `netTime`/`netSec` to all 36 files, which the committed files lack. Decide
-      whether to regenerate (adds data, changes no position or time).
+      whether to regenerate (adds data, changes no position or time). *Done 10 Dec
+      with the chip-time work: net times added, every other field unchanged.*
 - [ ] **Hawke's Bay and Queenstown "16–19" bands are stored as "18–19"** (24
       files differ on re-conversion), apparently from the in-place
       `normalizeCats.mjs` pass. Store the band as published. This changes some
@@ -144,10 +145,39 @@ step of its own into the audit report.
       column to settle it): Tarawera 2015 100K (19.5%), 60K (20.7%), 85K
       (8.1%); WUU2K 21K 2021 (17%), 62K 2019 (8.2%), 2022 43K/21K, 2026 45K/21K,
       42K 2017. Check each source (mixed courses? net-ranked?) before any change.
-- [ ] `gunTime`/`gunSec` (Queenstown 2023) are stored but not shown; show the
-      published gun time on hover, like `netTime`, if wanted.
+- [x] `gunTime`/`gunSec` (Queenstown 2023) are stored but not shown; show the
+      published gun time on hover, like `netTime`, if wanted. *Decided 10 Dec:
+      hover on every second time; see "Chip times" below.*
 - [ ] Converters with a broken input path found so far: `csvToJson`,
       `wellingtonToJson` (fixed). Check the rest when each is next run.
+
+## Chip times and rules check (10 Dec)
+
+Decisions (Dylan): hover shows the second time; a gun/chip switch on tables
+where at least 95% of rows have both; chip order is labelled unofficial and
+keeps the official position; the switch resets on every page; PBs, records and
+podiums never use chip. Recover second times from the sources and use the
+re-conversion to check the results rules (findings in
+`docs/display-standard.md`, "Rules check").
+
+- [x] Shared rule `scripts/lib/secondTime.mjs`, used by chc, Wellington,
+      Kerikeri, Run21, Rotorua, Queenstown/Hawke's Bay, road and trail
+      converters. 29 → 159 files with a second time (47k → 168,558 rows).
+      Every file rebuilt on scratch: all rows identical apart from the
+      second time, except Rotorua (below).
+- [x] `OUT_DIR` added to chc, Kerikeri, Rotorua and road (road's stats
+      modules go to `OUT_DIR/ts`); chc and Kerikeri input paths fixed.
+- [x] **Rotorua**: published positions kept (were renumbered); 2024 marathon,
+      2024 and 2025 half stored on the gun time the positions follow; 2014
+      "Unknown Partic. 4051" restored (withheld). 5 files, about 5,500 rows'
+      positions and 3,300 rows' times change. Stats in `logsDataExt.ts`,
+      one identity override (p1909 → p1910) updated.
+- [ ] Auckland (`csvToJson`) is not on the shared rule; its data already
+      conforms (net on every row, none against direction). Move it when next touched.
+- [ ] Bare "Open" category with no gender (Kerikeri 916, Wellington 973 rows):
+      show "—"? See display standard.
+- [ ] North Shore quarter 2024: 19% of rows have a net time (the PDF lists it
+      for few runners), so it gets hover but no switch.
 
 ## Carried over from the audit (outside the step plan)
 

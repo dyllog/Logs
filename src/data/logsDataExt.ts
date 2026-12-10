@@ -176,7 +176,7 @@ export function getCachedChcHalf(year: number): ResultRow[] {
 }
 
 export const rotoruaStats: YearStat[] = [
-  { year: 2014, finishers: 2144, avg: 14630, avgMen: 14388, avgWomen: 15150, winnerM: 8865, winnerW: 9958, top10M: 9280, top10W: 10570 },
+  { year: 2014, finishers: 2145, avg: 14629, avgMen: 14388, avgWomen: 15150, winnerM: 8865, winnerW: 9958, top10M: 9280, top10W: 10570 },
   { year: 2015, finishers: 1172, avg: 16834, avgMen: 15927, avgWomen: 18233, winnerM: 8943, winnerW: 10402, top10M: 9380, top10W: 11083 },
   { year: 2016, finishers: 1018, avg: 17352, avgMen: 16476, avgWomen: 18867, winnerM: 8859, winnerW: 10525, top10M: 9254, top10W: 11059 },
   { year: 2017, finishers:  833, avg: 17433, avgMen: 16590, avgWomen: 18797, winnerM: 8518, winnerW: 10454, top10M: 9569, top10W: 11548 },
@@ -186,7 +186,7 @@ export const rotoruaStats: YearStat[] = [
   { year: 2021, finishers:  746, avg: 16909, avgMen: 15884, avgWomen: 18955, winnerM: 8969, winnerW: 10451, top10M: 9498, top10W: 11765 },
   { year: 2022, finishers:  476, avg: 17795, avgMen: 16749, avgWomen: 19860, winnerM: 8961, winnerW: 10808, top10M: 10272, top10W: 12482 },
   { year: 2023, finishers:  796, avg: 16534, avgMen: 15706, avgWomen: 18193, winnerM: 8509, winnerW: 10468, top10M: 9533, top10W: 11823 },
-  { year: 2024, finishers: 1151, avg: 16866, avgMen: 15821, avgWomen: 18658, winnerM: 8628, winnerW:  9990, top10M: 9391, top10W: 11364 },
+  { year: 2024, finishers: 1151, avg: 16910, avgMen: 15858, avgWomen: 18713, winnerM: 8628, winnerW:  9990, top10M: 9391, top10W: 11367 },
   { year: 2025, finishers:  897, avg: 16717, avgMen: 15899, avgWomen: 18149, winnerM: 8681, winnerW: 11029, top10M: 9224, top10W: 11564 },
 ];
 
@@ -201,8 +201,8 @@ export const rotoruaHalfStats: YearStat[] = [
   { year: 2021, finishers:  958, avg: 8957, avgMen: 7951, avgWomen: 9838, winnerM: 4348, winnerW: 5520, top10M: 4773, top10W: 5940 },
   { year: 2022, finishers:  568, avg: 9003, avgMen: 8311, avgWomen: 9657, winnerM: 4753, winnerW: 5863, top10M: 5473, top10W: 6143 },
   { year: 2023, finishers: 1132, avg: 8725, avgMen: 8075, avgWomen: 9356, winnerM: 4738, winnerW: 5153, top10M: 5195, top10W: 5655 },
-  { year: 2024, finishers: 1111, avg: 8318, avgMen: 7717, avgWomen: 8869, winnerM: 4478, winnerW: 5077, top10M: 4644, top10W: 5569 },
-  { year: 2025, finishers: 1100, avg: 8806, avgMen: 7914, avgWomen: 9597, winnerM: 4298, winnerW: 4918, top10M: 4798, top10W: 5609 },
+  { year: 2024, finishers: 1111, avg: 8491, avgMen: 7879, avgWomen: 9051, winnerM: 4479, winnerW: 5077, top10M: 4644, top10W: 5585 },
+  { year: 2025, finishers: 1100, avg: 8966, avgMen: 8051, avgWomen: 9777, winnerM: 4314, winnerW: 4935, top10M: 4816, top10W: 5639 },
 ];
 
 const hbCache: Record<number, ResultRow[]> = {};

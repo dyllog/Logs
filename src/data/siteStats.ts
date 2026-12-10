@@ -3,7 +3,7 @@
 // drift from the archive again. Change the derivation, not these values.
 export const SITE_STATS = {
   /** Every row across public/data/results-*.json (726 files). */
-  finisherRecords: 517215,
+  finisherRecords: 517216,
   /** Race families with a race page: road (raceMeta) + trail (trailEvents). */
   trackedEvents: 36,
   /** Athletes with 2+ logged races — the cohort that gets a profile page. */

@@ -14,6 +14,8 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { normalizeCat as archiveCat } from './normalizeCats.mjs';
+import { attachSecondTime, describeSecondTime } from './lib/secondTime.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -103,21 +105,24 @@ function parseCSV(text) {
     // Skip if category looks like a time (malformed row)
     if (/^\d{2}:\d{2}/.test(catRaw)) continue;
 
-    const netRaw = get(iNet);
-    const netSec = netRaw.includes(':') ? toSec(netRaw) : 0;
-
     rows.push({
       pos:  parseInt(get(iPos), 10) || i,
       bib:  parseInt(get(iBib), 10) || 0,
       name: get(iName).replace(/\s+/g, ' '),
       nat:  '—',
-      cat:  normalizeCat(catRaw),
+      // archiveCat is the archive-wide band pass (normalizeCats.mjs), which the
+      // committed files have had applied; without it a re-run would not reproduce them.
+      cat:  archiveCat(normalizeCat(catRaw)),
       time,
       sec:  toSec(time),
-      ...(netSec > 0 ? { netTime: netRaw, netSec } : {}),
+      _other: get(iNet),
     });
   }
-  return rows;
+  // Net time kept alongside by the shared rule (scripts/lib/secondTime.mjs).
+  const second = attachSecondTime(rows, toSec);
+  const note = describeSecondTime('net time', second, rows.length);
+  if (note) console.log(note);
+  return second.rows;
 }
 
 function computeStats(rows, year) {
@@ -153,7 +158,8 @@ function processFile(csvPath, year, isHalf) {
   const outFile = isHalf
     ? `results-chc-half-${year}.json`
     : `results-chc-${year}.json`;
-  const outDir = path.join(root, 'public', 'data');
+  // OUT_DIR lets a re-conversion be written to a scratch folder and diffed.
+  const outDir = process.env.OUT_DIR ?? path.join(root, 'public', 'data');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, outFile), JSON.stringify(rows));
   const stats = computeStats(rows, year);
@@ -166,7 +172,7 @@ function processFile(csvPath, year, isHalf) {
 const batchMode = process.argv[2] === '--batch';
 
 if (batchMode) {
-  const folder = path.join(root, 'Christchurch Marathon');
+  const folder = path.join(root, 'Race Files', 'Christchurch Marathon');
   const files = fs.readdirSync(folder).filter(f => f.endsWith('.csv'));
 
   const marStats = [];
@@ -201,4 +207,4 @@ if (batchMode) {
 
 // Rebuild search index and stats after data update
 import { execSync } from 'child_process';
-execSync('node scripts/build-search-index.mjs', { stdio: 'inherit' });
+if (!process.env.OUT_DIR) execSync('node scripts/build-search-index.mjs', { stdio: 'inherit' });
