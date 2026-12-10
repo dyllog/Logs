@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { normalizeCat } from './normalizeCats.mjs';
 import { parseCsvGrid } from './lib/parseCsv.mjs';
@@ -149,28 +150,39 @@ function fmt(s) {
   return `${h}:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
 }
 
-// Only editions with no results file yet are converted. Existing files are
-// the published archive: they were written by an earlier version of this
-// parser and some have been corrected since, so re-converting them would
-// silently rewrite history. Pass --rebuild to re-convert every year on purpose.
+// A year is converted when it has no results file yet, or when its source CSV
+// has changed since it was last converted (a corrected or completed export
+// dropped over the old one). The hash of each converted source is kept in
+// Race Files/_sources/converted-auckland.json. Files converted before that
+// manifest existed are recorded as they stand, not re-converted: they were
+// written by an earlier version of this parser and some were corrected since,
+// so re-converting them would silently rewrite history. --rebuild forces all.
 const REBUILD = process.argv.includes('--rebuild');
+const MANIFEST = path.join(__dirname, '../Race Files/_sources/converted-auckland.json');
+const manifestExisted = fs.existsSync(MANIFEST);
+const manifest = manifestExisted ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : {};
+const sha = buf => crypto.createHash('sha256').update(buf).digest('hex');
 
 function processYear(year, csvName, outName) {
   const outFile = path.join(outDir, outName);
+  const src = fs.readFileSync(path.join(csvDir, csvName));
+  const hash = sha(src);
+  const changed = manifestExisted ? manifest[csvName] !== hash : !fs.existsSync(outFile);
   let rows;
-  if (REBUILD || !fs.existsSync(outFile)) {
-    const text = fs.readFileSync(path.join(csvDir, csvName), 'utf8');
+  if (REBUILD || !fs.existsSync(outFile) || changed) {
     const seen = new Set();
-    rows = parseCSV(text).filter(r => {
+    rows = parseCSV(src.toString('utf8')).filter(r => {
       const key = `${r.name}|${r.sec}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     });
     fs.writeFileSync(outFile, JSON.stringify(rows));
+    console.log(`  ${year}: converted from ${csvName}`);
   } else {
     rows = JSON.parse(fs.readFileSync(outFile, 'utf8'));
   }
+  manifest[csvName] = hash;
 
   const males   = rows.filter(r => r.cat.startsWith('M')).sort((a, b) => a.sec - b.sec);
   const females = rows.filter(r => r.cat.startsWith('W')).sort((a, b) => a.sec - b.sec);
@@ -240,3 +252,4 @@ fs.writeFileSync(tsOut, [
   '',
 ].join('\n'));
 console.log('\n  → src/data/aucklandData.ts written');
+fs.writeFileSync(MANIFEST, JSON.stringify(Object.fromEntries(Object.entries(manifest).sort()), null, 2) + '\n');

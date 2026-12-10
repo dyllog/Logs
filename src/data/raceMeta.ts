@@ -525,7 +525,7 @@ export const RACE_META: RaceMeta[] = [
     surface: courseStats.surface,
     secondaryLabel: 'Certification',
     secondaryBody: courseStats.certified,
-    averagesNote: 'Computed from every finish on record. 2020·21 editions cancelled. 2026 half marathon: the supplied results stop at the 4,650th finisher (2:22:34), so its field size and median are understated.',
+    averagesNote: 'Computed from every finish on record. 2020·21 editions cancelled.',
     distances: aucklandDistances,
   },
   {

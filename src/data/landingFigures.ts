@@ -127,27 +127,27 @@ export const LANDING = {
       "title": "Most-finished — Auckland Marathon",
       "items": [
         {
+          "nm": "Chang, A.",
+          "vv": "13×",
+          "faded": false
+        },
+        {
           "nm": "Leveridge, A.",
+          "vv": "13×",
+          "faded": false
+        },
+        {
+          "nm": "Van Kuyk, A.",
           "vv": "13×",
           "faded": false
         },
         {
           "nm": "Gibson, B.",
           "vv": "13×",
-          "faded": false
-        },
-        {
-          "nm": "Hill, D.",
-          "vv": "13×",
-          "faded": false
-        },
-        {
-          "nm": "Skilton, D.",
-          "vv": "13×",
           "faded": true
         },
         {
-          "nm": "Frost, I.",
+          "nm": "Hill, D.",
           "vv": "13×",
           "faded": true
         }

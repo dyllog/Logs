@@ -3,11 +3,11 @@
 // drift from the archive again. Change the derivation, not these values.
 export const SITE_STATS = {
   /** Every row across public/data/results-*.json (728 files). */
-  finisherRecords: 524840,
+  finisherRecords: 527373,
   /** Race families with a race page: road (raceMeta) + trail (trailEvents). */
   trackedEvents: 36,
   /** Athletes with 2+ logged races — the cohort that gets a profile page. */
-  athleteProfiles: 90842,
+  athleteProfiles: 91283,
   /** Published course records: road distances + trail course eras. */
   courseRecords: 69,
   /** Oldest edition on file (kepler-challenge-challenge-1988). */
