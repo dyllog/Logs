@@ -216,7 +216,8 @@ function convertCourse(family, edition, ci) {
     const genderPfx = /^(female|f$)/i.test(gender) ? 'W' : /^(male|m$)/i.test(gender) ? 'M' : '?';
     // No gender given (blank or "-"; WUU2K 2021): kept on the leaderboard with
     // category "—", as on road. No gender is invented.
-    if (genderPfx === '?' && /^-?$/.test(gender)) {
+    // "Not disclosed" (Crater Rim 2026, with a counter: "Not disclosed (1)") is the same.
+    if (genderPfx === '?' && (/^-?$/.test(gender) || /^not disclosed\b/i.test(gender))) {
       noGender++;
       rows.push({
         pos, name: titleCase(rawName), bib: parseBib(cells[iBib] ?? ''),
@@ -229,7 +230,8 @@ function convertCourse(family, edition, ci) {
     // Trail category vocabulary: 'Solo' is the relay-era individual category
     // (no age data → Open); everything else should be an age band.
     let ageCat;
-    if (/^solo$/i.test(catRaw) || catRaw === '') ageCat = 'Open';
+    // "Unknown" (Race Tekapo 2026, one row) says no category was given.
+    if (/^(solo|unknown)$/i.test(catRaw) || catRaw === '') ageCat = 'Open';
     else if (KNOWN_CAT.test(catRaw)) ageCat = catRaw;
     // Named categories with no ages printed (Old Ghost: Open / Vet / Super Vet;
     // from 2025 Open / Masters / Veteran / Super Veteran). Kept by name: the
@@ -239,6 +241,8 @@ function convertCourse(family, edition, ci) {
     }
     // Named open-ended bands (Kepler: "Veteran 40+", "Veteran 50+", "Legend 60+").
     else if (/^(veteran|legend|master|masters)\s+\d{2}\s*\+$/i.test(catRaw)) ageCat = catRaw.replace(/^\D+/, '').replace(/\s+/g, '');
+    // "Over 50", "Over 60" (Kepler 2026): the open-ended band.
+    else if (/^over\s+\d{2}$/i.test(catRaw)) ageCat = catRaw.replace(/^over\s+/i, '') + '+';
     // Any other named band that prints its ages (WUU2K: "Open 18-39",
     // "Vet 40-59", "Almost Golden 50-59", "Super Duper Vets 70+"): the band.
     else if (/^[a-z][a-z ]*?\s+(\d{1,2}\s*[-–]\s*\d{1,3}|\d{2}\s*\+)$/i.test(catRaw)) ageCat = catRaw.replace(/^[a-z ]+?\s+(?=\d)/i, '').replace(/\s+/g, '');

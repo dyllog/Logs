@@ -6,7 +6,7 @@ export const DEV_HALF_YEARS = [
 
 export const DEV_10K_YEARS = [
   2010, 2011, 2012, 2013, 2014, 2015,
-  2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
+  2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026,
 ] as const;
 
 export const devHalfStats: YearStat[] = [
@@ -39,4 +39,5 @@ export const dev10kStats: YearStat[] = [
   { year: 2023, finishers: 403, avg: 4100, avgMen: 3581, avgWomen: 4230, winnerM: 2247, winnerW: 2827, top10M: 2420, top10W: 2991 },
   { year: 2024, finishers: 448, avg: 4085, avgMen: 3670, avgWomen: 4318, winnerM: 2073, winnerW: 2412, top10M: 2449, top10W: 2714 },
   { year: 2025, finishers: 496, avg: 4031, avgMen: 3664, avgWomen: 4280, winnerM: 2312, winnerW: 2450, top10M: 2499, top10W: 2766 },
+  { year: 2026, finishers: 452, avg: 3964, avgMen: 3530, avgWomen: 4282, winnerM: 2396, winnerW: 2313, top10M: 2480, top10W: 2735 },
 ];

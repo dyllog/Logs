@@ -206,7 +206,7 @@ function fmtRow(s) {
 }
 
 // ── Marathon (2005–2025, missing 2020/2021) ──────────────────────────────────
-const marYears = [2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2022,2023,2024,2025];
+const marYears = [2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2022,2023,2024,2025,2026];
 console.log('\n── Wellington Marathon (42.2 km) ──');
 const marStats = [];
 for (const year of marYears) {
@@ -217,7 +217,7 @@ console.log('\n── Paste into wellingtonData.ts — marStats ──');
 marStats.forEach(s => console.log(fmtRow(s)));
 
 // ── Half Marathon (1996–2025, missing 2020/2021) ─────────────────────────────
-const halfYears = [1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2022,2023,2024,2025];
+const halfYears = [1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2022,2023,2024,2025,2026];
 console.log('\n── Wellington Half Marathon (21.1 km) ──');
 const halfStats = [];
 for (const year of halfYears) {

@@ -48,7 +48,7 @@ export interface YearStat {
 }
 
 export const YEARS = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] as const;
-export const ROTORUA_YEARS = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] as const;
+export const ROTORUA_YEARS = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const yearStats: YearStat[] = [
   { year: 2014, finishers: 2306, avg: 15720, avgMen: 15467, avgWomen: 17176, winnerM:  8858, winnerW: 10062, top10M:  9202, top10W: 11092 },
@@ -188,6 +188,7 @@ export const rotoruaStats: YearStat[] = [
   { year: 2023, finishers:  796, avg: 16534, avgMen: 15706, avgWomen: 18193, winnerM: 8509, winnerW: 10468, top10M: 9533, top10W: 11823 },
   { year: 2024, finishers: 1151, avg: 16910, avgMen: 15858, avgWomen: 18713, winnerM: 8628, winnerW:  9990, top10M: 9391, top10W: 11367 },
   { year: 2025, finishers:  897, avg: 16717, avgMen: 15899, avgWomen: 18149, winnerM: 8681, winnerW: 11029, top10M: 9224, top10W: 11564 },
+  { year: 2026, finishers:  803, avg: 16592, avgMen: 15861, avgWomen: 18136, winnerM: 8372, winnerW:  9824, top10M: 9250, top10W: 11512 },
 ];
 
 export const rotoruaHalfStats: YearStat[] = [
@@ -203,6 +204,7 @@ export const rotoruaHalfStats: YearStat[] = [
   { year: 2023, finishers: 1132, avg: 8725, avgMen: 8075, avgWomen: 9356, winnerM: 4738, winnerW: 5153, top10M: 5195, top10W: 5655 },
   { year: 2024, finishers: 1111, avg: 8491, avgMen: 7879, avgWomen: 9051, winnerM: 4479, winnerW: 5077, top10M: 4644, top10W: 5585 },
   { year: 2025, finishers: 1100, avg: 8966, avgMen: 8051, avgWomen: 9777, winnerM: 4314, winnerW: 4935, top10M: 4816, top10W: 5639 },
+  { year: 2026, finishers:  815, avg: 8214, avgMen: 7612, avgWomen: 8824, winnerM: 4389, winnerW: 4576, top10M: 4785, top10W: 5509 },
 ];
 
 const hbCache: Record<number, ResultRow[]> = {};

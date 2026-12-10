@@ -2,13 +2,13 @@ import type { YearStat } from './logsDataExt';
 
 export const WELLINGTON_MAR_YEARS = [
   2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,
-  2022,2023,2024,2025,
+  2022,2023,2024,2025,2026,
 ] as const;
 
 export const WELLINGTON_HALF_YEARS = [
   1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,
   2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,
-  2022,2023,2024,2025,
+  2022,2023,2024,2025,2026,
 ] as const;
 
 export const wellingtonMarStats: YearStat[] = [
@@ -31,6 +31,7 @@ export const wellingtonMarStats: YearStat[] = [
   { year: 2023, finishers:   373, avg: 14380, avgMen: 14435, avgWomen: 16740, winnerM:  8900, winnerW: 10099, top10M:  9446, top10W: 11907 },
   { year: 2024, finishers:   498, avg: 14327, avgMen: 14287, avgWomen: 16810, winnerM:  8851, winnerW: 11160, top10M:  9448, top10W: 11828 },
   { year: 2025, finishers:   479, avg: 14390, avgMen: 14299, avgWomen: 16085, winnerM:  8725, winnerW: 10372, top10M:  9470, top10W: 11216 },
+  { year: 2026, finishers:   426, avg: 14946, avgMen: 14610, avgWomen: 16965, winnerM:  9171, winnerW:  9966, top10M:  9638, top10W: 12149 },
 ];
 
 export const wellingtonHalfStats: YearStat[] = [
@@ -62,4 +63,5 @@ export const wellingtonHalfStats: YearStat[] = [
   { year: 2023, finishers:  1227, avg:  7100, avgMen:  6851, avgWomen:  8022, winnerM:  3981, winnerW:  4544, top10M:  4184, top10W:  4966 },
   { year: 2024, finishers:  1549, avg:  7242, avgMen:  6978, avgWomen:  8058, winnerM:  3929, winnerW:  4705, top10M:  4157, top10W:  5071 },
   { year: 2025, finishers:  1628, avg:  7175, avgMen:  6903, avgWomen:  7995, winnerM:  3872, winnerW:  4417, top10M:  4165, top10W:  4786 },
+  { year: 2026, finishers:  1494, avg:  7183, avgMen:  6898, avgWomen:  7980, winnerM:  4169, winnerW:  4715, top10M:  4256, top10W:  4991 },
 ];

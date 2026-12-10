@@ -2,7 +2,7 @@ import type { YearStat } from './logsDataExt';
 
 export const KERIKERI_YEARS = [
   2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011,
-  2013, 2014, 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025,
+  2013, 2014, 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026,
 ] as const;
 
 export const kerikeriStats: YearStat[] = [
@@ -26,4 +26,5 @@ export const kerikeriStats: YearStat[] = [
   { year: 2023, finishers:  613, avg:  7102, avgMen:  6870, avgWomen:  7934, winnerM:  4286, winnerW:  4859, top10M:  4472, top10W:  5247 },
   { year: 2024, finishers:  773, avg:  7412, avgMen:  7145, avgWomen:  8476, winnerM:  4205, winnerW:  4870, top10M:  4507, top10W:  5249 },
   { year: 2025, finishers:  807, avg:  7155, avgMen:  6998, avgWomen:  8074, winnerM:  4225, winnerW:  5159, top10M:  4543, top10W:  5341 },
+  { year: 2026, finishers:  847, avg:  7169, avgMen:  6828, avgWomen:  8161, winnerM:  4058, winnerW:  4569, top10M:  4439, top10W:  5020 },
 ];
