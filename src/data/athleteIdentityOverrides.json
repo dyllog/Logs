@@ -111,6 +111,2382 @@
           ]
         }
       ]
+    },
+    {
+      "sourceSlug": "adrian-hunt",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1969: 4 results · born 1979–1986: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "adrian-hunt-2",
+          "recordIds": [
+            "hawkes-bay-marathon:2016:half:p1519:9315",
+            "hawkes-bay-marathon:2017:half:p717:7542",
+            "hawkes-bay-marathon:2018:half:p731:7581"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "aimee-elliott",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1977–1978: 16 results · born 1997–2000: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "aimee-elliott-2",
+          "recordIds": [
+            "queenstown-marathon:2020:half:p3171:9321",
+            "christchurch-marathon:2026:half:p1010:6659",
+            "auckland-marathon:2020:half:p2837:8327"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "alexander-brown",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1972–1974: 2 results · born 1987–1995: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "alexander-brown-2",
+          "recordIds": [
+            "motatapu:2025:ultra:p51:33187",
+            "motatapu:2026:ultra:p64:34442"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "amanda-johnson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1986–1993: 7 results · born 1970–1971: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "amanda-johnson-2",
+          "recordIds": [
+            "saint-clair-vineyard-half-marathon:2021:half:p678:14878",
+            "saint-clair-vineyard-half-marathon:2024:12k:p373:7200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "andrew-baker",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1987–1990: 4 results · born 1965–1967: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "andrew-baker-3",
+          "recordIds": [
+            "auckland-marathon:2014:half:p1221:6760",
+            "auckland-marathon:2017:half:p5459:12532"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "andrew-hamilton",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1987–1989: 5 results · born 1966–1970: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "andrew-hamilton-2",
+          "recordIds": [
+            "queenstown-marathon:2015:half:p360:6194",
+            "queenstown-marathon:2025:half:p2310:7651"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "andrew-rogers",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1961–1965: 3 results · born 1988–1996: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "andrew-rogers-3",
+          "recordIds": [
+            "queenstown-marathon:2016:half:p614:6636",
+            "queenstown-marathon:2017:half:p3171:9986"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "anna-kelly",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1984–1985: 2 results · born 1999–2003: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "anna-kelly-2",
+          "recordIds": [
+            "auckland-marathon:2023:half:p3388:9296"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "anna-mcclean",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 2004: 3 results · born 1974–1983: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "anna-mcclean-2",
+          "recordIds": [
+            "tarawera-ultra:2023:t50:p851:26736",
+            "motatapu:2023:marathon:p304:20994"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "anthony-king",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1985–1986: 8 results · born 1969: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "anthony-king-2",
+          "recordIds": [
+            "auckland-marathon:2014:half:p3434:8174",
+            "queenstown-marathon:2016:half:p3861:10889",
+            "saint-clair-vineyard-half-marathon:2018:half:p817:8327"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "anthony-mackintosh",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1973–1981: 2 results · born 1994–2003: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "anthony-mackintosh-2",
+          "recordIds": [
+            "tarawera-ultra:2021:t50:p129:20940",
+            "tarawera-ultra:2023:t50:p345:21914"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "ben-parsons",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1994: 17 results · born 1973–1975: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "ben-parsons-2",
+          "recordIds": [
+            "auckland-marathon:2015:half:p780:6677",
+            "auckland-marathon:2017:half:p787:6544",
+            "taupo-marathon:2021:half:p122:6017",
+            "taupo-marathon:2022:10k:p150:3630"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "ben-ross",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1995: 7 results · born 1981–1983: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "ben-ross-2",
+          "recordIds": [
+            "auckland-marathon:2023:half:p4269:13961",
+            "auckland-marathon:2024:half:p5965:12360",
+            "auckland-marathon:2025:half:p6201:11541"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "beth-clarke",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 2001–2003: 3 results · born 1981–1983: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "beth-clarke-2",
+          "recordIds": [
+            "kerikeri-half-marathon:2023:half:p398:7668",
+            "kerikeri-half-marathon:2025:half:p613:8411"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "brian-hayes",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1946–1947: 11 results · born 1980–1988: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "brian-hayes-2",
+          "recordIds": [
+            "hawkes-bay-marathon:2018:half:p542:7187",
+            "wellington-marathon:2019:half:p701:7829"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "callum-wood",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1963–1965: 7 results · born 1986–1994: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "callum-wood-2",
+          "recordIds": [
+            "mount-maunganui-half-marathon:2024:half:p768:7119",
+            "mount-maunganui-half-marathon:2025:5k:p229:2439",
+            "wuu2k:2026:21k:p128:13284"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "cameron-lewis",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1966–1970: 2 results · born 1991–1995: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "cameron-lewis-2",
+          "recordIds": [
+            "tarawera-ultra:2025:t102:p183:49013",
+            "auckland-marathon:2025:half:p1095:6547"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "charlotte-cahill",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1996: 8 results · born 1967–1975: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "charlotte-cahill-2",
+          "recordIds": [
+            "christchurch-marathon:2015:half:p1470:7721",
+            "queenstown-marathon:2016:half:p2203:8096"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "chris-french",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1971–1974: 2 results · born 1990: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "chris-french-2",
+          "recordIds": [
+            "auckland-marathon:2024:half:p1796:6983",
+            "auckland-marathon:2025:half:p2108:7142"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "chris-sims",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1996: 3 results · born 1986–1989: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "chris-sims-2",
+          "recordIds": [
+            "auckland-marathon:2024:half:p247:5660",
+            "auckland-marathon:2025:half:p584:6072"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "claire-robertson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1992–1993: 4 results · born 1968–1973: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "claire-robertson-2",
+          "recordIds": [
+            "queenstown-marathon:2017:mar:p1074:18163",
+            "tarawera-ultra:2023:t50:p1085:29485"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "claire-williams",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1958: 10 results · born 1982–1984: 5 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "claire-williams-2",
+          "recordIds": [
+            "saint-clair-vineyard-half-marathon:2016:half:p407:7220",
+            "queenstown-marathon:2017:half:p1292:7247",
+            "queenstown-marathon:2018:half:p2334:8027",
+            "crater-rim-ultra:2019:30k:p132:17738",
+            "christchurch-marathon:2015:half:p1326:7452"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "colin-edwards",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1967–1971: 2 results · born 1947–1950: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "colin-edwards-2",
+          "recordIds": [
+            "auckland-marathon:2015:half:p4620:11531",
+            "rotorua-marathon:2016:half:p779:10464"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "corinne-smith",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1967: 6 results · born 1995–1999: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "corinne-smith-2",
+          "recordIds": [
+            "queenstown-marathon:2022:half:p2913:9477",
+            "auckland-marathon:2024:half:p3517:8086"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "craig-callander",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1960–1964: 2 results · born 1985–1989: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "craig-callander-2",
+          "recordIds": [
+            "mount-maunganui-half-marathon:2019:half:p30:5275",
+            "taupo-marathon:2019:half:p80:5753"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "damian-wilson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1964–1968: 3 results · born 1991–1993: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "damian-wilson-2",
+          "recordIds": [
+            "auckland-marathon:2023:half:p1719:7315",
+            "auckland-marathon:2025:half:p4737:8923"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "daniel-lincoln",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1994: 18 results · born 1979–1981: 6 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "daniel-lincoln-2",
+          "recordIds": [
+            "wellington-marathon:2017:half:p167:5951",
+            "hawkes-bay-marathon:2018:half:p382:6811",
+            "hawkes-bay-marathon:2021:half:p462:6439",
+            "hawkes-bay-marathon:2022:half:p182:5962",
+            "wellington-marathon:2023:mar:p206:14810",
+            "wellington-marathon:2024:mar:p228:14128"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "daniel-petersen",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1964: 6 results · born 1992–1994: 5 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "daniel-petersen-2",
+          "recordIds": [
+            "queenstown-marathon:2020:half:p324:6184",
+            "hawkes-bay-marathon:2021:mar:p556:16521",
+            "hawkes-bay-marathon:2024:mar:p329:14147",
+            "mount-maunganui-half-marathon:2024:half:p257:5966",
+            "kerikeri-half-marathon:2025:half:p166:6083"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "dave-kennedy",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1945–1947: 8 results · born 1986–1989: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "dave-kennedy-2",
+          "recordIds": [
+            "queenstown-marathon:2024:mar:p1380:16144",
+            "queenstown-marathon:2025:mar:p1351:15353",
+            "south-island-half-marathon:2024:half:p139:6972"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "david-burton",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1993–1998: 4 results · born 1959: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "david-burton-2",
+          "recordIds": [
+            "kerikeri-half-marathon:2009:half:p1381:10034",
+            "queenstown-marathon:2024:half:p3438:9129"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "david-chamberlain",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1971: 10 results · born 1993–1994: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "david-chamberlain-2",
+          "recordIds": [
+            "christchurch-marathon:2012:mar:p111:12753",
+            "hawkes-bay-marathon:2024:half:p751:6758"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "david-hadley",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1981–1989: 6 results · born 1965–1969: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "david-hadley-2",
+          "recordIds": [
+            "tarawera-ultra:2020:t50:p237:22920",
+            "whanganui-three-bridges-marathon:2024:quarter:p9:2775"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "david-han",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1963–1965: 3 results · born 1991–1993: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "david-han-2",
+          "recordIds": [
+            "auckland-marathon:2023:half:p4074:11737",
+            "auckland-marathon:2025:half:p6096:11209",
+            "auckland-marathon:2022:half:p3537:10676"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "david-lindsay",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1964–1968: 4 results · born 1985–1988: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "david-lindsay-2",
+          "recordIds": [
+            "north-shore-marathon:2023:half:p59:6462",
+            "north-shore-marathon:2024:mar:p80:15261",
+            "christchurch-marathon:2010:half:p767:6482",
+            "auckland-marathon:2016:mar:p690:14952"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "dean-chandler",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1975–1979: 4 results · born 1962–1966: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "dean-chandler-2",
+          "recordIds": [
+            "wellington-marathon:2006:half:p538:6436",
+            "wellington-marathon:2009:half:p312:5995"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "dean-harris",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1976: 3 results · born 2002–2006: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "dean-harris-2",
+          "recordIds": [
+            "christchurch-marathon:2026:half:p593:6074",
+            "race-tekapo:2026:12k:p36:4369"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "donna-stewart",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1970–1972: 5 results · born 1988–1996: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "donna-stewart-2",
+          "recordIds": [
+            "queenstown-marathon:2016:half:p2998:8988",
+            "queenstown-marathon:2017:half:p2816:9155"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "drew-gordon",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1980–1984: 2 results · born 2000–2004: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "drew-gordon-2",
+          "recordIds": [
+            "mount-maunganui-half-marathon:2024:half:p290:6087",
+            "queenstown-marathon:2024:mar:p1074:15297"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "elizabeth-lee",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1965–1968: 3 results · born 1995–1999: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "elizabeth-lee-2",
+          "recordIds": [
+            "hawkes-bay-marathon:2024:half:p676:6656"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "emily-parker",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1969: 5 results · born 1999: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "emily-parker-2",
+          "recordIds": [
+            "queenstown-marathon:2019:half:p4409:11291",
+            "auckland-marathon:2024:half:p2352:7283"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "emily-richardson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1996–1998: 6 results · born 1966–1975: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "emily-richardson-2",
+          "recordIds": [
+            "mount-maunganui-half-marathon:2025:half:p1673:11872"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "emma-bray",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1986: 2 results · born 1972–1975: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "emma-bray-2",
+          "recordIds": [
+            "tarawera-ultra:2025:t21:p1097:15445",
+            "tarawera-ultra:2026:t21:p1081:15088"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "emma-dickson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1990: 5 results · born 1964–1967: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "emma-dickson-2",
+          "recordIds": [
+            "queenstown-marathon:2017:half:p3482:11114",
+            "queenstown-marathon:2023:half:p3773:11147"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "emma-giles",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1970: 4 results · born 1987–1996: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "emma-giles-2",
+          "recordIds": [
+            "queenstown-marathon:2016:half:p1827:7758",
+            "saint-clair-vineyard-half-marathon:2018:half:p445:7282"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "emma-hart",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1986: 2 results · born 2002–2005: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "emma-hart-2",
+          "recordIds": [
+            "auckland-marathon:2025:half:p749:6265",
+            "hawkes-bay-marathon:2026:half:p522:6098"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "emma-saunders",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1975: 12 results · born 1990–1996: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "emma-saunders-2",
+          "recordIds": [
+            "queenstown-marathon:2019:half:p2469:8249",
+            "wellington-marathon:2026:half:p1444:10803"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "emma-young",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1972–1975: 5 results · born 2005: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "emma-young-2",
+          "recordIds": [
+            "auckland-marathon:2025:half:p4305:8561",
+            "queenstown-marathon:2025:half:p1458:7075"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "fergus-brown",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1974–1976: 8 results · born 1950–1956: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "fergus-brown-2",
+          "recordIds": [
+            "queenstown-marathon:2016:mar:p729:16153",
+            "queenstown-marathon:2018:half:p1681:7444",
+            "queenstown-marathon:2019:half:p2713:8489"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "fraser-mackenzie",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1980–1983: 2 results · born 1995–1999: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "fraser-mackenzie-2",
+          "recordIds": [
+            "queenstown-marathon:2023:half:p83:5481",
+            "queenstown-marathon:2024:mar:p1410:16231"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "gillian-campbell",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1966–1970: 1 result · born 1976–1980: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "gillian-campbell-2",
+          "recordIds": [
+            "auckland-marathon:2015:half:p3650:9444"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "graham-macdonald",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1963–1964: 4 results · born 1948–1952: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "graham-macdonald-2",
+          "recordIds": [
+            "auckland-marathon:2017:half:p5318:11860"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "greg-carter",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1961–1963: 5 results · born 1980–1988: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "greg-carter-2",
+          "recordIds": [
+            "omaha-half-marathon:2018:10k:p35:2983",
+            "waterfront-half-marathon:2018:10k:p111:3255",
+            "waterfront-half-marathon:2019:10k:p169:3331"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "hamish-martin",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1980: 19 results · born 2001–2004: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "hamish-martin-2",
+          "recordIds": [
+            "hawkes-bay-marathon:2024:half:p287:6048",
+            "hawkes-bay-marathon:2025:mar:p380:13977",
+            "taupo-marathon:2024:half:p176:5994",
+            "taupo-marathon:2025:half:p250:6112"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "hannah-williams",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 2000: 4 results · born 1980: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "hannah-williams-2",
+          "recordIds": [
+            "queenstown-marathon:2023:half:p1289:7176",
+            "auckland-marathon:2024:mar:p1228:14874",
+            "crater-rim-ultra:2025:22k:p99:9685",
+            "crater-rim-ultra:2026:22k:p127:10177"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "harpreet-kaur",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1970–1974: 1 result · born 1990–1994: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "harpreet-kaur-2",
+          "recordIds": [
+            "north-shore-marathon:2024:quarter:p237:4966"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "harry-young",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1960: 16 results · born 2000: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "harry-young-2",
+          "recordIds": [
+            "taupo-marathon:2019:half:p515:7811",
+            "hawkes-bay-marathon:2021:half:p2340:9057",
+            "auckland-marathon:2025:half:p143:5371",
+            "hawkes-bay-marathon:2025:half:p153:5470"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "hayden-bennett",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1982–1986: 2 results · born 1996: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "hayden-bennett-2",
+          "recordIds": [
+            "christchurch-marathon:2026:half:p1979:7698",
+            "rotorua-marathon:2026:half:p95:6146"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "hayley-ashby",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1991–1995: 3 results · born 1966–1975: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "hayley-ashby-2",
+          "recordIds": [
+            "race-tekapo:2025:21k:p498:12507"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "hayley-jones",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1982–1984: 6 results · born 1970–1972: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "hayley-jones-2",
+          "recordIds": [
+            "wellington-marathon:2012:half:p1325:8443",
+            "queenstown-marathon:2014:mar:p282:13795",
+            "rotorua-marathon:2014:mar:p749:14024"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "heather-jones",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1971: 9 results · born 1995–1999: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "heather-jones-2",
+          "recordIds": [
+            "auckland-marathon:2024:half:p4940:9514"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "helen-white",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1981–1982: 3 results · born 1959–1966: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "helen-white-2",
+          "recordIds": [
+            "motatapu:2016:marathon:p320:22690",
+            "devonport-half-marathon:2018:10k:p148:3687"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "henry-clarke",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1941–1950: 1 result · born 1961–1970: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "henry-clarke-2",
+          "recordIds": [
+            "tarawera-ultra:2020:t21:p733:17078"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "henry-tuionetoa",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1987–1995: 2 results · born 2011–2015: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "henry-tuionetoa-2",
+          "recordIds": [
+            "mount-maunganui-half-marathon:2025:10k:p1101:6622",
+            "mount-maunganui-half-marathon:2026:10k:p1448:7093"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "holly-hanson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1970–1979: 1 result · born 1990–1999: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "holly-hanson-2",
+          "recordIds": [
+            "queenstown-marathon:2019:half:p2008:7844"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "holly-palmer",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1997–2005: 3 results · born 1972–1973: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "holly-palmer-2",
+          "recordIds": [
+            "queenstown-marathon:2023:half:p1785:7666",
+            "christchurch-marathon:2026:half:p1670:7333"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "holly-richardson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1978–1979: 5 results · born 1994–2000: 2 results · born 2007–2008: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "holly-richardson-2",
+          "recordIds": [
+            "mount-maunganui-half-marathon:2020:half:p531:8475",
+            "waterfront-half-marathon:2023:half:p1133:8518"
+          ]
+        },
+        {
+          "newSlug": "holly-richardson-3",
+          "recordIds": [
+            "mount-maunganui-half-marathon:2024:10k:p575:4071",
+            "mount-maunganui-half-marathon:2026:half:p1041:7040"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "ian-grant",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1943–1944: 47 results · born 1968–1970: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "ian-grant-2",
+          "recordIds": [
+            "auckland-marathon:2017:half:p439:6115",
+            "auckland-marathon:2020:half:p725:6457"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "jack-gibson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1993–2000: 2 results · born 2013–2022: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "jack-gibson-2",
+          "recordIds": [
+            "taupo-marathon:2022:5k:p25:1571",
+            "taupo-marathon:2025:5k:p18:1296"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "jackie-jones",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1983: 11 results · born 1967–1968: 7 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "jackie-jones-2",
+          "recordIds": [
+            "kerikeri-half-marathon:2011:half:p986:8520",
+            "saint-clair-vineyard-half-marathon:2015:half:p1087:10030",
+            "queenstown-marathon:2018:half:p4283:11530",
+            "queenstown-marathon:2019:half:p4403:11274",
+            "hawkes-bay-marathon:2021:half:p2874:10605",
+            "waterfront-half-marathon:2022:10k:p330:4313",
+            "queenstown-marathon:2022:half:p3832:12214"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "jacqueline-murphy",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1967–1976: 1 result · born 1987–1996: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "jacqueline-murphy-2",
+          "recordIds": [
+            "queenstown-marathon:2016:half:p2886:8852"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "jacques-du-preez",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1970: 5 results · born 1981–1983: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "jacques-du-preez-2",
+          "recordIds": [
+            "auckland-marathon:2020:mar:p856:15369",
+            "auckland-marathon:2023:mar:p367:12706",
+            "auckland-marathon:2024:mar:p490:12677",
+            "auckland-marathon:2025:mar:p396:12339"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "jaimee-smith",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1969–1978: 1 result · born 1999–2002: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "jaimee-smith-2",
+          "recordIds": [
+            "queenstown-marathon:2018:half:p2779:8500"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "james-brown",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1973–1974: 11 results · born 1986–1992: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "james-brown-2",
+          "recordIds": [
+            "devonport-half-marathon:2012:10k:p154:3602",
+            "queenstown-marathon:2015:half:p514:6431",
+            "christchurch-marathon:2015:half:p269:5755"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "james-robinson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1995: 6 results · born 1970–1971: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "james-robinson-2",
+          "recordIds": [
+            "auckland-marathon:2014:half:p471:6120",
+            "auckland-marathon:2016:half:p377:6018",
+            "auckland-marathon:2022:half:p608:6371"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "james-steel",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1982–1985: 2 results · born 2007–2011: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "james-steel-2",
+          "recordIds": [
+            "christchurch-marathon:2026:half:p2871:9073"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "jennifer-brown",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1987–1996: 4 results · born 1957–1965: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "jennifer-brown-2",
+          "recordIds": [
+            "queenstown-marathon:2015:half:p3670:10275",
+            "queenstown-marathon:2016:half:p3564:10049"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "jenny-clements",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1982: 8 results · born 1951–1959: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "jenny-clements-2",
+          "recordIds": [
+            "mount-maunganui-half-marathon:2019:half:p745:12082",
+            "mount-maunganui-half-marathon:2020:10k:p625:6418"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "jess-wilson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1974: 3 results · born 1991: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "jess-wilson-2",
+          "recordIds": [
+            "tarawera-ultra:2025:t50:p688:24971",
+            "tarawera-ultra:2026:t102:p548:73446",
+            "taupo-marathon:2024:half:p418:6799"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "jing-xu",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1989–1997: 4 results · born 1960–1968: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "jing-xu-2",
+          "recordIds": [
+            "queenstown-marathon:2018:mar:p1346:18852",
+            "maraetai-half-marathon:2019:10k:p449:5928"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "john-bartley",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1979: 10 results · born 1957–1964: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "john-bartley-3",
+          "recordIds": [
+            "wellington-marathon:2014:half:p872:7070",
+            "wellington-marathon:2015:half:p663:7137",
+            "wellington-marathon:2016:half:p595:7099"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "john-macdonald",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1946–1949: 3 results · born 1987–1989: 3 results · born 1966–1972: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "john-macdonald-2",
+          "recordIds": [
+            "rotorua-marathon:2024:half:p216:6851",
+            "rotorua-marathon:2026:half:p150:6542",
+            "rotorua-marathon:2023:half:p405:7720"
+          ]
+        },
+        {
+          "newSlug": "john-macdonald-3",
+          "recordIds": [
+            "coatesville-half-marathon:2012:half:p74:6236",
+            "christchurch-marathon:2015:mar:p130:12548"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "john-mann",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1981–1987: 3 results · born 1955–1959: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "john-mann-2",
+          "recordIds": [
+            "tarawera-ultra:2020:t21:p378:10643",
+            "tarawera-ultra:2024:t50:p1456:38601"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "john-middleton",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1952–1955: 5 results · born 1972–1975: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "john-middleton-2",
+          "recordIds": [
+            "auckland-marathon:2015:half:p2382:8013",
+            "hawkes-bay-marathon:2016:half:p690:7335",
+            "kerikeri-half-marathon:2016:half:p378:6895"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "john-murphy",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1979–1986: 3 results · born 1957–1961: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "john-murphy-2",
+          "recordIds": [
+            "rotorua-marathon:2016:mar:p472:16147",
+            "mount-maunganui-half-marathon:2024:10k:p537:3988",
+            "mount-maunganui-half-marathon:2026:10k:p790:4087"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "jonathon-yu",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1985–1989: 1 result · born 2005–2008: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "jonathon-yu-2",
+          "recordIds": [
+            "auckland-marathon:2024:half:p2043:7107"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "josh-wilson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1980–1981: 7 results · born 2003–2004: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "josh-wilson-2",
+          "recordIds": [
+            "queenstown-marathon:2022:mar:p105:12497",
+            "hawkes-bay-marathon:2026:half:p3361:9805"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "karen-chapman",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1961–1963: 5 results · born 1974–1978: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "karen-chapman-2",
+          "recordIds": [
+            "christchurch-marathon:2008:mar:p430:17685",
+            "wellington-marathon:2008:half:p1052:7889"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "karen-hill",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1966: 18 results · born 1980–1984: 5 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "karen-hill-2",
+          "recordIds": [
+            "auckland-marathon:2019:half:p2954:8160",
+            "queenstown-marathon:2019:half:p3695:9648",
+            "waterfront-half-marathon:2019:half:p1465:8487",
+            "christchurch-marathon:2007:half:p1491:8301",
+            "christchurch-marathon:2010:mar:p598:17788"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "kate-jenkins",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1961: 4 results · born 2000: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "kate-jenkins-2",
+          "recordIds": [
+            "hawkes-bay-marathon:2024:half:p1134:7175",
+            "hawkes-bay-marathon:2025:half:p1479:7173",
+            "hawkes-bay-marathon:2026:mar:p562:14303",
+            "wellington-marathon:2022:half:p625:7569"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "kathryn-baldwin",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1978: 8 results · born 1990–1994: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "kathryn-baldwin-2",
+          "recordIds": [
+            "queenstown-marathon:2019:mar:p250:13148",
+            "auckland-marathon:2024:mar:p383:12370",
+            "auckland-marathon:2022:half:p970:6776"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "keith-johnston",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1981–1985: 8 results · born 1967–1972: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "keith-johnston-2",
+          "recordIds": [
+            "queenstown-marathon:2016:half:p2591:8521",
+            "queenstown-marathon:2022:half:p2118:8322"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "kelly-knight",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1974–1980: 3 results · born 2000–2002: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "kelly-knight-2",
+          "recordIds": [
+            "hawkes-bay-marathon:2022:half:p1209:8585",
+            "hamilton-half-marathon:2024:half:p452:8460",
+            "hawkes-bay-marathon:2024:half:p1820:8236"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "kelly-mcdonald",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1971: 5 results · born 1989–1990: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "kelly-mcdonald-2",
+          "recordIds": [
+            "queenstown-marathon:2020:mar:p830:17235",
+            "hawkes-bay-marathon:2023:half:p390:6808",
+            "saint-clair-vineyard-half-marathon:2023:12k:p39:3980",
+            "christchurch-marathon:2014:half:p859:7012"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "kevin-hann",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1950–1951: 5 results · born 1987–1990: 5 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "kevin-hann-2",
+          "recordIds": [
+            "auckland-marathon:2025:mar:p2499:19584",
+            "waterfront-half-marathon:2025:half:p970:6912",
+            "waterfront-half-marathon:2026:half:p1430:6973",
+            "auckland-marathon:2014:half:p3453:8190",
+            "auckland-marathon:2019:half:p458:6066"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "kevin-yang",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1977–1981: 3 results · born 1993–2002: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "kevin-yang-2",
+          "recordIds": [
+            "waterfront-half-marathon:2022:half:p172:5735",
+            "auckland-marathon:2021:half:p1302:8045",
+            "auckland-marathon:2022:mar:p414:13520"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "kim-parry",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1976: 9 results · born 1957–1966: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "kim-parry-2",
+          "recordIds": [
+            "queenstown-marathon:2016:half:p1669:7625"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "kirsten-donovan",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1995: 4 results · born 1976–1979: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "kirsten-donovan-2",
+          "recordIds": [
+            "queenstown-marathon:2024:half:p4751:14523",
+            "queenstown-marathon:2025:half:p3332:8422"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "kirsty-robertson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1991–1993: 5 results · born 1971–1975: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "kirsty-robertson-2",
+          "recordIds": [
+            "queenstown-marathon:2025:half:p5060:11080"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "laura-clarke",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 2000: 3 results · born 1990–1994: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "laura-clarke-2",
+          "recordIds": [
+            "auckland-marathon:2024:half:p753:6293"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "laura-cooper",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1980: 2 results · born 1995–1998: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "laura-cooper-2",
+          "recordIds": [
+            "auckland-marathon:2023:half:p2537:8100",
+            "hawkes-bay-marathon:2024:half:p1836:8266"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "laura-jones",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1972–1975: 6 results · born 1997–1998: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "laura-jones-3",
+          "recordIds": [
+            "saint-clair-vineyard-half-marathon:2017:half:p1174:12254",
+            "hamilton-half-marathon:2026:10k:p78:3335",
+            "auckland-marathon:2020:half:p1523:7141",
+            "taupo-marathon:2026:half:p741:7043"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "liam-ward",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1994–1995: 2 results · born 1979–1983: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "liam-ward-2",
+          "recordIds": [
+            "auckland-marathon:2023:half:p3695:10060"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "liam-wilson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1971–1972: 11 results · born 2002–2003: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "liam-wilson-2",
+          "recordIds": [
+            "wellington-marathon:2023:half:p1048:8889",
+            "christchurch-marathon:2026:half:p942:6569",
+            "rotorua-marathon:2024:half:p790:9188",
+            "rotorua-marathon:2025:half:p663:8946"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "lily-li",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1980: 14 results · born 2000: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "lily-li-2",
+          "recordIds": [
+            "auckland-marathon:2024:half:p4621:9112",
+            "auckland-marathon:2025:half:p5718:10199",
+            "auckland-marathon:2015:half:p3220:8883"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "lisa-downie",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1964–1968: 5 results · born 1983–1988: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "lisa-downie-2",
+          "recordIds": [
+            "queenstown-marathon:2018:half:p3936:10488",
+            "queenstown-marathon:2022:half:p4129:15419"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "lisa-whyte",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1983–1991: 5 results · born 1969–1972: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "lisa-whyte-2",
+          "recordIds": [
+            "auckland-marathon:2018:half:p5269:12423",
+            "auckland-marathon:2022:half:p3742:11764"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "louise-rose",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1947–1948: 4 results · born 1969–1973: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "louise-rose-2",
+          "recordIds": [
+            "kerikeri-half-marathon:2008:half:p1158:9005"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "louise-wilson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1980–1987: 4 results · born 1969–1973: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "louise-wilson-2",
+          "recordIds": [
+            "auckland-marathon:2023:half:p4056:11646",
+            "taupo-marathon:2024:10k:p81:3001"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "lucy-burrows",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1989–1996: 3 results · born 1970–1972: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "lucy-burrows-2",
+          "recordIds": [
+            "auckland-marathon:2014:half:p2345:7497",
+            "auckland-marathon:2017:half:p3166:8396"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "lucy-peters",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1980: 13 results · born 1997–1999: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "lucy-peters-2",
+          "recordIds": [
+            "auckland-marathon:2024:half:p3055:7735",
+            "omaha-half-marathon:2026:10k:p128:3379"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "lucy-taylor",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 2007–2008: 5 results · born 1977: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "lucy-taylor-2",
+          "recordIds": [
+            "motatapu:2017:marathon:p50:16357",
+            "kepler-challenge:2025:challenge:p181:29469",
+            "hawkes-bay-marathon:2026:mar:p555:14270",
+            "crater-rim-ultra:2026:30k:p89:14919"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "luke-johnson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1975–1979: 3 results · born 1996–1999: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "luke-johnson-2",
+          "recordIds": [
+            "auckland-marathon:2024:half:p1398:6757",
+            "queenstown-marathon:2025:half:p1094:6833"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "mark-campbell",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1985: 11 results · born 1963–1964: 10 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "mark-campbell-2",
+          "recordIds": [
+            "auckland-marathon:2014:half:p1607:7034",
+            "rotorua-marathon:2014:mar:p1428:15724",
+            "auckland-marathon:2015:half:p1498:7273",
+            "rotorua-marathon:2015:mar:p614:16166",
+            "tarawera-ultra:2016:t102:p211:55706",
+            "rotorua-marathon:2020:mar:p322:19693",
+            "hawkes-bay-marathon:2021:mar:p882:20336",
+            "queenstown-marathon:2022:mar:p1075:17363",
+            "hamilton-half-marathon:2025:half:p652:14307",
+            "hamilton-half-marathon:2026:half:p594:15263"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "mark-charlesworth",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1978: 4 results · born 1986–1994: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "mark-charlesworth-2",
+          "recordIds": [
+            "devonport-half-marathon:2024:10k:p76:3316",
+            "omaha-half-marathon:2024:10k:p94:3216",
+            "maraetai-half-marathon:2025:10k:p48:2982",
+            "waterfront-half-marathon:2025:10k:p116:2901"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "mark-dickson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1975: 4 results · born 1959–1961: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "mark-dickson-2",
+          "recordIds": [
+            "auckland-marathon:2016:mar:p742:15231",
+            "auckland-marathon:2018:mar:p892:15784"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "mark-evans",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1989: 3 results · born 1967–1973: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "mark-evans-2",
+          "recordIds": [
+            "queenstown-marathon:2016:half:p3236:9346",
+            "motatapu:2023:marathon:p342:22410",
+            "motatapu:2024:marathon:p365:25248"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "matt-clarke",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1973–1975: 3 results · born 1987–1989: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "matt-clarke-2",
+          "recordIds": [
+            "queenstown-marathon:2016:half:p117:5725",
+            "queenstown-marathon:2019:mar:p607:14698",
+            "kerikeri-half-marathon:2023:half:p97:5832"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "matt-hughes",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1970–1974: 7 results · born 1992–1999: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "matt-hughes-2",
+          "recordIds": [
+            "maraetai-half-marathon:2019:half:p1122:10575",
+            "hawkes-bay-marathon:2021:half:p1088:7158",
+            "rotorua-marathon:2019:half:p480:9556",
+            "auckland-marathon:2020:half:p1470:7101"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "matt-sinclair",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1989–1990: 8 results · born 1973–1977: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "matt-sinclair-2",
+          "recordIds": [
+            "auckland-marathon:2017:half:p185:5656",
+            "kerikeri-half-marathon:2017:half:p74:5345",
+            "auckland-marathon:2022:half:p448:6158"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "matthew-currie",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1997–1998: 8 results · born 1972–1975: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "matthew-currie-2",
+          "recordIds": [
+            "christchurch-marathon:2025:half:p1523:7399",
+            "christchurch-marathon:2026:half:p2132:7865"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "matthew-rennie",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1990: 4 results · born 1975–1978: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "matthew-rennie-2",
+          "recordIds": [
+            "whanganui-three-bridges-marathon:2023:half:p41:6215",
+            "whanganui-three-bridges-marathon:2024:half:p52:6527"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "megan-carter",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1981–1985: 2 results · born 1996–2000: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "megan-carter-2",
+          "recordIds": [
+            "auckland-marathon:2025:mar:p953:13982",
+            "queenstown-marathon:2025:half:p2913:8090"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "megan-duffy",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1997–1998: 4 results · born 1978–1979: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "megan-duffy-2",
+          "recordIds": [
+            "kerikeri-half-marathon:2007:half:p414:6747",
+            "auckland-marathon:2024:half:p3956:8420"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "megan-webb",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1963: 6 results · born 1992–2001: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "megan-webb-2",
+          "recordIds": [
+            "hawkes-bay-marathon:2021:half:p1428:7565",
+            "whanganui-three-bridges-marathon:2022:quarter:p95:4285",
+            "auckland-marathon:2020:half:p1480:7112"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "melissa-jenkins",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1981–1984: 5 results · born 1968–1970: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "melissa-jenkins-2",
+          "recordIds": [
+            "kerikeri-half-marathon:2016:half:p300:6668",
+            "mount-maunganui-half-marathon:2020:10k:p239:3690",
+            "hawkes-bay-marathon:2022:half:p1014:7930",
+            "rotorua-marathon:2022:half:p414:9825"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "michael-gordon",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1991–1993: 2 results · born 1981–1984: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "michael-gordon-2",
+          "recordIds": [
+            "hawkes-bay-marathon:2024:half:p813:6840",
+            "hawkes-bay-marathon:2025:mar:p809:16770"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "michael-jamieson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1978–1981: 3 results · born 1968–1971: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "michael-jamieson-2",
+          "recordIds": [
+            "hawkes-bay-marathon:2021:half:p3249:12259",
+            "cambridge-half-marathon:2022:10k:p65:3842"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "michael-jenkins",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1981–1985: 2 results · born 1997–2000: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "michael-jenkins-2",
+          "recordIds": [
+            "auckland-marathon:2025:mar:p431:12440",
+            "hawkes-bay-marathon:2026:mar:p132:11751"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "michael-o-brien",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1967–1970: 5 results · born 2000–2004: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "michael-o-brien-2",
+          "recordIds": [
+            "queenstown-marathon:2024:mar:p1744:17377",
+            "tarawera-ultra:2026:miler:p247:124610"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "michael-pearce",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1958–1962: 4 results · born 1985–1986: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "michael-pearce-2",
+          "recordIds": [
+            "kerikeri-half-marathon:2006:half:p285:6167",
+            "auckland-marathon:2024:mar:p475:12602",
+            "auckland-marathon:2014:half:p4065:8596"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "michaela-murray",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1966–1971: 5 results · born 1987–1991: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "michaela-murray-2",
+          "recordIds": [
+            "queenstown-marathon:2015:half:p1796:7620",
+            "saint-clair-vineyard-half-marathon:2021:half:p445:8160",
+            "christchurch-marathon:2026:half:p2559:8483",
+            "christchurch-marathon:2023:mar:p453:17802"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "michelle-coffey",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1967: 13 results · born 1989: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "michelle-coffey-2",
+          "recordIds": [
+            "maraetai-half-marathon:2019:10k:p319:4551",
+            "auckland-marathon:2024:half:p4427:8912"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "mike-gibson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1966–1969: 6 results · born 1982–1985: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "mike-gibson-2",
+          "recordIds": [
+            "hawkes-bay-marathon:2025:half:p2487:8347",
+            "hawkes-bay-marathon:2026:half:p2041:7563"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "mike-phillips",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1991: 10 results · born 1969–1972: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "mike-phillips-2",
+          "recordIds": [
+            "wellington-marathon:2007:half:p713:6945",
+            "wellington-marathon:2008:mar:p71:13016",
+            "devonport-half-marathon:2017:half:p138:6375"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "mike-roberts",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1984–1990: 4 results · born 1965–1968: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "mike-roberts-2",
+          "recordIds": [
+            "saint-clair-vineyard-half-marathon:2013:half:p97:5918",
+            "saint-clair-vineyard-half-marathon:2019:half:p276:6836",
+            "saint-clair-vineyard-half-marathon:2012:half:p77:5838"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "nick-close",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1974–1975: 6 results · born 2001–2003: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "nick-close-2",
+          "recordIds": [
+            "wellington-marathon:2023:half:p592:7032",
+            "queenstown-marathon:2024:half:p1357:7079",
+            "queenstown-marathon:2025:half:p1658:7183",
+            "christchurch-marathon:2025:mar:p748:16498"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "nick-johnson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1968: 15 results · born 1991: 9 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "nick-johnson-2",
+          "recordIds": [
+            "queenstown-marathon:2020:half:p549:6508",
+            "hawkes-bay-marathon:2021:half:p2444:9253",
+            "tarawera-ultra:2024:t102:p303:60431",
+            "auckland-marathon:2025:half:p5094:9310",
+            "waterfront-half-marathon:2026:half:p2346:8258",
+            "crater-rim-ultra:2019:22k:p119:9857",
+            "crater-rim-ultra:2020:30k:p95:15247",
+            "taupo-marathon:2021:10k:p197:3706",
+            "christchurch-marathon:2025:half:p833:6590"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "nick-owen",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1965–1968: 5 results · born 1981–1989: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "nick-owen-2",
+          "recordIds": [
+            "tarawera-ultra:2019:t102:p182:54786",
+            "tarawera-ultra:2020:t50:p319:24232"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "nick-rennie",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1987–1991: 6 results · born 1967–1971: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "nick-rennie-2",
+          "recordIds": [
+            "auckland-marathon:2021:half:p1887:9490",
+            "motatapu:2023:marathon:p430:26515",
+            "motatapu:2026:marathon:p444:28944"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "nick-thompson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1971–1972: 7 results · born 1983–1986: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "nick-thompson-2",
+          "recordIds": [
+            "queenstown-marathon:2022:mar:p819:16129",
+            "kerikeri-half-marathon:2026:half:p636:8394"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "nicola-williams",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1958–1962: 3 results · born 1988–1995: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "nicola-williams-2",
+          "recordIds": [
+            "queenstown-marathon:2015:half:p3847:10833",
+            "queenstown-marathon:2017:half:p2624:8816",
+            "auckland-marathon:2016:half:p5479:12529"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "paul-davis",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1986: 3 results · born 1976: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "paul-davis-2",
+          "recordIds": [
+            "auckland-marathon:2021:half:p617:6941",
+            "north-shore-marathon:2022:half:p70:6662",
+            "auckland-marathon:2025:half:p1859:7017"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "paul-wilkinson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1955: 21 results · born 1979–1982: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "paul-wilkinson-2",
+          "recordIds": [
+            "auckland-marathon:2017:half:p1306:6985",
+            "queenstown-marathon:2017:mar:p1317:20199",
+            "auckland-marathon:2018:half:p513:6308",
+            "auckland-marathon:2016:half:p1297:6948"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "peter-wood",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1960: 15 results · born 1978–1987: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "peter-wood-2",
+          "recordIds": [
+            "devonport-half-marathon:2017:10k:p191:4115",
+            "omaha-half-marathon:2017:10k:p242:4641"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "philip-williams",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1992–1993: 5 results · born 1960: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "philip-williams-2",
+          "recordIds": [
+            "wellington-marathon:2011:mar:p339:18220",
+            "auckland-marathon:2015:half:p3565:9315",
+            "rotorua-marathon:2015:mar:p1018:21727"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "rachel-murdoch",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1992–1993: 6 results · born 1975–1976: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "rachel-murdoch-2",
+          "recordIds": [
+            "rotorua-marathon:2014:half:p1001:8195",
+            "hawkes-bay-marathon:2016:half:p1471:9124",
+            "waterfront-half-marathon:2018:half:p962:8163",
+            "waterfront-half-marathon:2019:half:p1430:8339"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "rachel-williams",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1982–1984: 4 results · born 1992–1996: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "rachel-williams-2",
+          "recordIds": [
+            "buller-gorge-marathon:2025:mar:p86:17312",
+            "christchurch-marathon:2026:half:p2531:8420",
+            "christchurch-marathon:2024:half:p1529:7971"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "rebecca-butler",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1992: 7 results · born 1971–1975: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "rebecca-butler-2",
+          "recordIds": [
+            "tarawera-ultra:2015:t102:p168:46912",
+            "tarawera-ultra:2020:miler:p72:100354"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "rebecca-mason",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1977–1980: 2 results · born 1992–1996: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "rebecca-mason-2",
+          "recordIds": [
+            "hawkes-bay-marathon:2026:half:p1962:7475"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "regan-king",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1987–1991: 4 results · born 1977–1981: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "regan-king-2",
+          "recordIds": [
+            "tarawera-ultra:2021:t50:p333:24805",
+            "rotorua-marathon:2026:half:p313:7266"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "rhonda-williams",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1958–1965: 2 results · born 1979–1982: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "rhonda-williams-2",
+          "recordIds": [
+            "rotorua-marathon:2017:mar:p394:16271",
+            "saint-clair-vineyard-half-marathon:2018:half:p915:8710"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "ruth-bell",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1992–1999: 9 results · born 1966–1968: 4 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "ruth-bell-2",
+          "recordIds": [
+            "queenstown-marathon:2015:half:p2194:7973",
+            "auckland-marathon:2018:mar:p1154:17112",
+            "auckland-marathon:2019:half:p3150:8350",
+            "tarawera-ultra:2020:t50:p541:26773"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "sam-perkins",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1990–1994: 4 results · born 1972–1973: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "sam-perkins-2",
+          "recordIds": [
+            "auckland-marathon:2016:half:p4017:9219",
+            "auckland-marathon:2018:half:p3750:9106"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "sarah-cosgrove",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1977–1979: 4 results · born 2002–2005: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "sarah-cosgrove-2",
+          "recordIds": [
+            "wellington-marathon:2025:half:p1487:9623",
+            "christchurch-marathon:2026:half:p2983:9328"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "sarah-mackay",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1966: 16 results · born 1986: 5 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "sarah-mackay-2",
+          "recordIds": [
+            "hawkes-bay-marathon:2016:mar:p738:21897",
+            "hawkes-bay-marathon:2017:half:p1274:9510",
+            "hawkes-bay-marathon:2018:half:p1351:9807",
+            "tarawera-ultra:2019:t50:p700:45108",
+            "race-tekapo:2025:32k:p243:16675"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "sarah-rowe",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1976–1978: 5 results · born 1999–2003: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "sarah-rowe-2",
+          "recordIds": [
+            "auckland-marathon:2023:half:p2167:7745",
+            "whanganui-three-bridges-marathon:2025:quarter:p92:3738"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "sean-martin",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1970–1974: 8 results · born 1984–1989: 7 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "sean-martin-2",
+          "recordIds": [
+            "wellington-marathon:2019:half:p98:5574",
+            "waterfront-half-marathon:2022:10k:p36:2614",
+            "maraetai-half-marathon:2023:10k:p37:3001",
+            "rotorua-marathon:2014:mar:p1188:15055",
+            "wellington-marathon:2014:half:p164:5467",
+            "wellington-marathon:2016:half:p54:5313",
+            "auckland-marathon:2022:half:p1664:7402"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "simon-woodward",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1956–1957: 7 results · born 1981–1989: 6 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "simon-woodward-2",
+          "recordIds": [
+            "devonport-half-marathon:2019:half:p51:5630",
+            "maraetai-half-marathon:2019:half:p57:5771",
+            "omaha-half-marathon:2019:half:p47:5602",
+            "waterfront-half-marathon:2019:half:p130:5390",
+            "maraetai-half-marathon:2020:half:p66:5703",
+            "auckland-marathon:2018:mar:p231:12524"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "stephen-lowe",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1981–1982: 5 results · born 1960–1969: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "stephen-lowe-2",
+          "recordIds": [
+            "queenstown-marathon:2019:half:p357:6223"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "stephen-moore",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1986–1989: 6 results · born 1969–1970: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "stephen-moore-2",
+          "recordIds": [
+            "queenstown-marathon:2018:half:p919:6847",
+            "queenstown-marathon:2020:half:p1988:7882",
+            "race-tekapo:2023:32k:p94:15457"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "steve-sutton",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1962: 4 results · born 1973–1979: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "steve-sutton-2",
+          "recordIds": [
+            "kepler-challenge:2019:challenge:p395:35768",
+            "kepler-challenge:2020:challenge:p436:34033",
+            "kepler-challenge:2022:challenge:p394:39925"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "steven-bell",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1995–1998: 10 results · born 1971–1980: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "steven-bell-2",
+          "recordIds": [
+            "queenstown-marathon:2020:half:p519:6467"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "steven-wilson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1987–1989: 10 results · born 1964–1968: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "steven-wilson-2",
+          "recordIds": [
+            "christchurch-marathon:2019:half:p1405:9828",
+            "rotorua-marathon:2023:half:p798:9451"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "taylor-ward",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1996–2005: 3 results · born 2013–2014: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "taylor-ward-2",
+          "recordIds": [
+            "mount-maunganui-half-marathon:2024:10k:p452:3774",
+            "taupo-marathon:2025:10k:p611:4179"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "theo-moller",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1987–1995: 2 results · born 1957–1966: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "theo-moller-2",
+          "recordIds": [
+            "wellington-marathon:2026:half:p1332:9149"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "tim-morrison",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1970: 8 results · born 1992–1996: 5 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "tim-morrison-2",
+          "recordIds": [
+            "queenstown-marathon:2016:half:p236:6060",
+            "queenstown-marathon:2017:mar:p463:14782",
+            "queenstown-marathon:2018:half:p363:6212",
+            "hawkes-bay-marathon:2021:half:p65:5372",
+            "auckland-marathon:2019:mar:p256:12899"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "todd-wilson",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1988–1993: 3 results · born 1971–1975: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "todd-wilson-2",
+          "recordIds": [
+            "queenstown-marathon:2015:half:p2061:7854",
+            "tarawera-ultra:2020:t21:p483:11651"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "tony-pearce",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1985–1986: 4 results · born 1958–1966: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "tony-pearce-2",
+          "recordIds": [
+            "mount-maunganui-half-marathon:2016:10k:p373:5203",
+            "mount-maunganui-half-marathon:2017:10k:p373:5195"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "tracy-smith",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1960–1964: 4 results · born 1977–1979: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "tracy-smith-2",
+          "recordIds": [
+            "auckland-marathon:2014:half:p6683:11957",
+            "mount-maunganui-half-marathon:2026:10k:p417:3486"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "wade-brunt",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1982: 13 results · born 2003–2009: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "wade-brunt-2",
+          "recordIds": [
+            "taupo-marathon:2022:half:p648:11606"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "will-parker",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1960–1966: 3 results · born 1977–1985: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "will-parker-2",
+          "recordIds": [
+            "queenstown-marathon:2015:half:p2921:8702",
+            "queenstown-marathon:2016:half:p3048:9054"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "william-doney",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1958: 9 results · born 1984–1986: 3 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "william-doney-2",
+          "recordIds": [
+            "tarawera-ultra:2016:t102:p282:60797",
+            "tarawera-ultra:2020:t50:p373:24976",
+            "rotorua-marathon:2023:mar:p207:13780"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "william-o-connell",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 2007: 3 results · born 1989–1993: 2 results. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "william-o-connell-2",
+          "recordIds": [
+            "auckland-marathon:2023:half:p1669:7274",
+            "auckland-marathon:2022:half:p843:6647"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceSlug": "willie-rossouw",
+      "_evidence": "Age bands (scripts/proposeAgeSplits.mjs, 11 Dec 2026): born 1961–1970: 1 result · born 2005–2010: 1 result. The first group keeps the URL.",
+      "groups": [
+        {
+          "newSlug": "willie-rossouw-2",
+          "recordIds": [
+            "mount-maunganui-half-marathon:2020:5k:p176:2798"
+          ]
+        }
+      ]
     }
   ]
 }

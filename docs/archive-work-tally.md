@@ -99,10 +99,15 @@ step of its own into the audit report.
 - [x] ~~Nationality codes~~ Decided 10 Dec: ISO alpha-3, home nations as GBR,
       applied when rows are read (`src/lib/nationality.mjs`). Review the
       "mapped by evidence" list in `docs/display-standard.md`.
-- [ ] **"Danielle Hooper" with gender "---" in 11 races** (Auckland Half series
+- [x] **"Danielle Hooper" with gender "---" in 11 races** (Auckland Half series
       2023–26, times 1:20 to 3:00). Looks like a sweeper or a timer's stand-in
       rather than one runner; now an unknown-gender profile of 13 results.
       Identity review (step 8).
+      *Checked 11 Dec:* one runner. She wears one series bib per season (1181 in
+      2023–24, 1099 in 2024–25, 163 in 2025–26), her times are steady (10 km
+      1:10–1:20, half 2:43–3:00) and she finishes mid-to-back of the field, not
+      last as a sweeper would. The source never gives a gender, so the profile
+      stays unknown-gender; no change.
 - [ ] **Converters wrote a gender the source did not give.** Fixed in 6a for
       `categoryCodes.cjs` (Run21, Omaha) and `maraetaiToJson.mjs`; 29 of the
       52 gender corrections retired. The other 23 (Devonport, Waterfront)
@@ -132,6 +137,19 @@ step of its own into the audit report.
       category is probably mis-entered. Handle in the identity review (step 8),
       using the flagger's suggested groups (`athlete-split-review-queue.json`)
       as a starting point and recording each decision as a manual split.
+      *Step 8 started 11 Dec:* `scripts/proposeAgeSplits.mjs` splits a flagged
+      profile only where the age bands leave no doubt (rules in the script's
+      header: groups of consistent birth years more than 2 years apart, a lone
+      result only when it shares a race with another group, and every other
+      result fitting exactly one group). 174 profiles split into 350 (176 new
+      URLs; no existing URL changed person), each split recorded in
+      `athleteIdentityOverrides.json` with its evidence. Flagged profiles
+      2,096 → 1,922; same-edition-twice 645 → 592. 8 old URLs held two people
+      with one result each, so they now show "Profile not found" (one-result
+      athletes get no page; both results stay searchable). Left alone, by
+      reason: 754 one age group (the conflict rests on wide bands), 614 a lone
+      result that could be a mis-entered category, 301 bands that chain across
+      ages, 138 a result that fits more than one group, 86 too few bands.
 
 ## From step 6 (converters)
 
