@@ -1332,8 +1332,8 @@ export const RACE_META: RaceMeta[] = [
     title: 'Dunedin Marathon',
     location: 'Dunedin, Otago',
     secondaryLabel: 'Character',
-    secondaryBody: "Run in Dunedin since 1979 and organised by Caversham Harrier and Athletic Club; Emerson's Dunedin Marathon from 2022. The 2018 and 2019 half marathons doubled as the Athletics New Zealand Half Marathon Championships. The archive holds 2018–2019 and 2022–2025; the race was not held in 2020 or 2021, and the earlier editions are still to be added.",
-    averagesNote: 'Computed from every finish on record. Places follow the gun time; 2023–25 also publish a net time.',
+    secondaryBody: "Run in Dunedin since 1979 and organised by Caversham Harrier and Athletic Club; Emerson's Dunedin Marathon from 2022. The 2018 and 2019 half marathons doubled as the Athletics New Zealand Half Marathon Championships. The archive holds 2018–2019 and 2022–2026; the race was not held in 2020 or 2021, and the earlier editions are still to be added.",
+    averagesNote: 'Computed from every finish on record. Places follow the gun time to 2025 (2023–25 also publish a net time); 2026 was started in waves and its official times and places are net.',
     distances: [
       { key: 'dunedin-mar', raceId: 'dunedin-mar', matchRace: 'dunedin-mar',
         distLabel: '42.2 km', profileLong: 'Marathon', stats: dunedinMarStats },

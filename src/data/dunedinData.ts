@@ -3,7 +3,7 @@
 
 import type { YearStat } from './logsDataExt';
 
-export const DUNEDIN_MAR_YEARS = [2018, 2019, 2022, 2023, 2024, 2025] as const;
+export const DUNEDIN_MAR_YEARS = [2018, 2019, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const dunedinMarStats: YearStat[] = [
   { year: 2018, finishers:  161, avg: 14774, avgMen: 14575, avgWomen: 16159, winnerM:  9518, winnerW: 11730, top10M: 10979, top10W: 13442 },
@@ -12,9 +12,10 @@ export const dunedinMarStats: YearStat[] = [
   { year: 2023, finishers:  328, avg: 14710, avgMen: 14673, avgWomen: 15137, winnerM:  9271, winnerW: 10219, top10M: 10245, top10W: 11747 },
   { year: 2024, finishers:  370, avg: 14362, avgMen: 14251, avgWomen: 15125, winnerM:  9131, winnerW: 10871, top10M:  9721, top10W: 11658 },
   { year: 2025, finishers:  466, avg: 15366, avgMen: 15271, avgWomen: 15995, winnerM:  9588, winnerW: 10430, top10M: 10113, top10W: 11428 },
+  { year: 2026, finishers:  487, avg: 15170, avgMen: 15003, avgWomen: 16054, winnerM:  9786, winnerW: 10604, top10M: 10166, top10W: 11537 },
 ];
 
-export const DUNEDIN_HALF_YEARS = [2018, 2019, 2022, 2023, 2024, 2025] as const;
+export const DUNEDIN_HALF_YEARS = [2018, 2019, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const dunedinHalfStats: YearStat[] = [
   { year: 2018, finishers:  779, avg:  7036, avgMen:  6557, avgWomen:  7852, winnerM:  4030, winnerW:  4658, top10M:  4315, top10W:  5401 },
@@ -23,9 +24,10 @@ export const dunedinHalfStats: YearStat[] = [
   { year: 2023, finishers:  892, avg:  7193, avgMen:  6883, avgWomen:  7757, winnerM:  4163, winnerW:  4964, top10M:  4711, top10W:  5408 },
   { year: 2024, finishers: 1272, avg:  7237, avgMen:  6919, avgWomen:  7910, winnerM:  4351, winnerW:  4945, top10M:  4643, top10W:  5190 },
   { year: 2025, finishers: 1308, avg:  7022, avgMen:  6822, avgWomen:  7701, winnerM:  4225, winnerW:  4920, top10M:  4500, top10W:  5255 },
+  { year: 2026, finishers: 1289, avg:  7167, avgMen:  6924, avgWomen:  7789, winnerM:  4167, winnerW:  4898, top10M:  4483, top10W:  5346 },
 ];
 
-export const DUNEDIN_10K_YEARS = [2018, 2019, 2022, 2023, 2024, 2025] as const;
+export const DUNEDIN_10K_YEARS = [2018, 2019, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const dunedin10kStats: YearStat[] = [
   { year: 2018, finishers:  388, avg:  3608, avgMen:  3352, avgWomen:  3844, winnerM:  1964, winnerW:  2452, top10M:  2167, top10W:  2575 },
@@ -34,4 +36,5 @@ export const dunedin10kStats: YearStat[] = [
   { year: 2023, finishers:  417, avg:  3647, avgMen:  3407, avgWomen:  4014, winnerM:  1947, winnerW:  2304, top10M:  2073, top10W:  2632 },
   { year: 2024, finishers:  630, avg:  3711, avgMen:  3439, avgWomen:  3998, winnerM:  1920, winnerW:  2432, top10M:  2010, top10W:  2678 },
   { year: 2025, finishers:  563, avg:  3764, avgMen:  3425, avgWomen:  3965, winnerM:  1985, winnerW:  2108, top10M:  2134, top10W:  2590 },
+  { year: 2026, finishers:  498, avg:  3723, avgMen:  3431, avgWomen:  3952, winnerM:  1934, winnerW:  2384, top10M:  2127, top10W:  2611 },
 ];

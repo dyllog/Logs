@@ -191,6 +191,7 @@ export const RACE_DATES: Record<string, Record<number, RaceDay>> = {
     2023: { date: '2023-09-10', source: "Results PDF, 2023 Emerson's Dunedin Marathon" },
     2024: { date: '2024-09-15', source: "Results PDF, 2024 Emerson's Dunedin Marathon" },
     2025: { date: '2025-09-14', source: "Results PDF, 2025 Emerson's Dunedin Marathon" },
+    2026: { date: '2026-09-13', source: "Results PDF, 2026 Emerson's Dunedin Marathon (46th)" },
   },
   'hamilton-half-marathon': {
     2024: { date: '2024-03-17', source: "https://my.raceresult.com/280469/results" },

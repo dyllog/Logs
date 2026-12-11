@@ -17,6 +17,13 @@
     },
     {
       "check": "name.annotation",
+      "target": "dunedin-marathon:2026:10k:p19:2517",
+      "reason": "Preferred name in brackets, as printed: \"Isabella (Bella) Arnold\".",
+      "source": "Race Files/Dunedin Marathon/10K Results - 2026.csv, as printed in the results PDF supplied by Dylan (see DATA-SOURCES.md, Dunedin Marathon)",
+      "date": "2026-12-11"
+    },
+    {
+      "check": "name.annotation",
       "target": "dunedin-marathon:2022:half:p541:8622",
       "reason": "Preferred name in brackets, as printed: \"Philippa (pippa) Hibbert\".",
       "source": "Race Files/Dunedin Marathon/Half Results - 2022.csv, as printed in the results PDF (Drive; see DATA-SOURCES.md, Dunedin Marathon)",

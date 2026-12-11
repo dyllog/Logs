@@ -14,6 +14,14 @@ export const RECENTLY_ADDED: LedgerEntry[] = [
     "date": "12 Dec 2026",
     "tag": "results",
     "accent": false,
+    "em": "Dunedin Marathon 2026",
+    "rest": " · 2,274 results indexed.",
+    "href": "/races/dunedin-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
     "em": "Dunedin Marathon 2018",
     "rest": " · 1,328 results indexed.",
     "href": "/races/dunedin-marathon"
@@ -81,13 +89,5 @@ export const RECENTLY_ADDED: LedgerEntry[] = [
     "em": "Auckland Marathon 2014",
     "rest": " · 7,125 results updated.",
     "href": "/races/auckland-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Queenstown Marathon 2014",
-    "rest": " · 1,446 results updated.",
-    "href": "/races/queenstown-marathon"
   }
 ];

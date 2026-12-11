@@ -16,7 +16,7 @@ in the build would have to keep several fragile parsers working for ever. This
 extracts each PDF once to a plain table that can be reviewed and diffed, and
 from there Dunedin is an ordinary CSV family.
 
-WHAT EACH PDF HOLDS (2018–2025, Emerson's / Dunedin Marathon):
+WHAT EACH PDF HOLDS (2018–2026, Emerson's / Dunedin Marathon):
   · the main list: every finisher in finish order, with gender place, prize
     division place (Senior U35 / 35–49 / 50+), age, club and city;
   · the same finishers again in age-group views, one per gender, with the
@@ -54,7 +54,7 @@ HEADER_MAP = {
     'raceno': 'bib', 'no': 'bib', 'number': 'bib', 'racenumber': 'bib', 'bib': 'bib',
     'time': 'gun', 'guntime': 'gun', 'nettime': 'net',
     'club': 'club',
-    'overallpos': 'pos', 'overallposition': 'pos', 'overallplace': 'pos', 'pos': 'pos',
+    'overallpos': 'pos', 'overall': 'pos', 'overallposition': 'pos', 'overallplace': 'pos', 'pos': 'pos',
     'men': 'men', 'women': 'women',
     'seniormen': 'div_smen', 'seniorwomen': 'div_swomen',
     'seniormenu35': 'div_smen', 'seniorwomenu35': 'div_swomen',
@@ -62,9 +62,12 @@ HEADER_MAP = {
     'mastersmen': 'masters_men', 'masterswomen': 'masters_women',
     'age': 'age', 'city': 'city', 'citytown': 'city', 'suburbtowncountry': 'city',
     'gender': 'gender_text',
+    'cat': 'cat', 'catplace': 'catplace',
 }
 DIVISIONS = {'div_smen': 'Senior Men (U35)', 'div_swomen': 'Senior Women (U35)',
              'div_m35': 'M35-49', 'div_w35': 'W35-49', 'div_m50': 'M50+', 'div_w50': 'W50+'}
+
+CAT_RE = re.compile(r'[MW](U\d+|\d+-\d+|\d+\+)')
 
 norm = lambda s: re.sub(r'[^a-z0-9+<]', '', (s or '').lower())
 clean = lambda s: re.sub(r'\s+', ' ', (s or '')).strip()
@@ -178,6 +181,23 @@ def extract(pdf_path):
                                 cell['band:<35'] = cell[k]
                         filled = [c[5:] for c in cols + ['band:<35'] if c and c.startswith('band:') and cell.get(c)]
                         filled = list(dict.fromkeys(filled))
+                        # 2026: one "Cat" column holding the band ("MU14",
+                        # "W20-24", "M80-84") and a "Cat place" beside it.
+                        # The gender letter is dropped, as in earlier years.
+                        if cell.get('cat'):
+                            cat = cell['cat']
+                            # A long club name overruns into the Cat cell and
+                            # interleaves with it ("oWn7 C5l-u7b9" for W75-79,
+                            # 2026 marathon). The band's own characters are
+                            # kept; anything that still is not a band is fatal.
+                            if not CAT_RE.fullmatch(cat):
+                                fixed = re.sub(r'[^MWU0-9+-]', '', cat)
+                                notes.append(f'p{pno}: Cat {cat!r} read as {fixed!r} (overrun)'
+                                             if CAT_RE.fullmatch(fixed) else f'p{pno}: Cat {cat!r} unreadable')
+                                cat = fixed
+                            b = re.sub(r'^[MW](?=U?\d)', '', cat)
+                            cell['band:' + b] = cell.get('catplace', '')
+                            filled = [b]
                         band_count += 1
                         # Joined on bib and surname. The first names in an
                         # age-group view are not reliable: in the 2025 half they
@@ -223,13 +243,21 @@ OUT_COLS = ['Position', 'Bib', 'Name', 'First Name', 'Last Name', 'Gun Time', 'N
 def build(pdf_path):
     main, bands, band_count, notes = extract(pdf_path)
     rows, extra_cols = [], []
-    used, first_mismatch = set(), []
+    used, first_mismatch, notes_fixed = set(), [], []
     for c in main:
-        key = (c.get('bib'), c.get('last'))
+        # 2026: a long surname overruns its cell in the main list, and the
+        # split lands one letter early ("Urmeesha Pate" | "lNaginlal"). A
+        # surname that starts lowercase-then-capital gives the letter back.
+        m = re.match(r'^([a-z])([A-Z].*)$', c.get('last', ''))
+        if m and c.get('first'):
+            c['first'], c['last'] = c['first'] + m.group(1), m.group(2)
+            notes_fixed.append(f"{c['first']} | {c['last']}")
+        key = find_band(c, bands)
         gender = 'Male' if c.get('men') else ('Female' if c.get('women') else '')
         gpos = c.get('men') or c.get('women') or ''
         div = [(DIVISIONS[k], c[k]) for k in DIVISIONS if c.get(k)]
-        band = bands.get(key)
+        band = bands.get(key) if key else None
+        c['_banded'] = bool(band)
         if band:
             used.add(key)
             if band[2] and gender and band[2] != gender:
@@ -260,6 +288,7 @@ def build(pdf_path):
             'Age': c.get('age', ''),
             'Club': c.get('club', ''),
             'City': c.get('city', ''),
+            '_banded': c['_banded'],
         }
         if len(div) > 1:
             notes.append(f'{key}: places in {len(div)} prize categories')
@@ -280,12 +309,29 @@ def build(pdf_path):
     stats = {
         'main': len(main), 'agegroup_rows': band_count, 'banded': len(used),
         'agegroup_not_in_main': missing,
-        'no_band': [r['Name'] for r in rows if (r['Bib'], r['Last Name']) not in bands and r['Position'].isdigit()],
+        'no_band': [r['Name'] for r in rows if not r['_banded'] and r['Position'].isdigit()],
         'unbanded': [f"{r['Name']} ({r['Age']})" for r in rows if not r['Category'] and r['Position'].isdigit()
-                     and (r['Bib'], r['Last Name']) in bands],
+                     and r['_banded']],
+        'name_fixed': notes_fixed,
         'first_mismatch': first_mismatch,
     }
+    for r in rows:
+        del r['_banded']
     return rows, extra_cols, stats, notes
+
+
+def find_band(c, bands):
+    """The age-group view entry for a main-list row: by bib and surname, or,
+    where the view's text overruns its cells (2026: "t2839" / "Schmidt-Gran"
+    for 2839 Schmidt-Grant), by the bib's digits and a surname that is a
+    prefix of the main list's, ignoring case ("edwards" / "Edwards")."""
+    key = (c.get('bib'), c.get('last'))
+    if key in bands:
+        return key
+    bib, last = c.get('bib', ''), (c.get('last') or '').lower()
+    hits = [k for k in bands if re.sub(r'\D', '', k[0] or '') == bib
+            and k[1] and last.startswith(k[1].lower())]
+    return hits[0] if len(hits) == 1 else None
 
 
 def main():
@@ -309,6 +355,8 @@ def main():
               f'joined {st["banded"]} · placed but in no view {len(st["no_band"])} · '
               f'age-group only {len(st["agegroup_not_in_main"])}'
               + (f' · first names differ in the age-group view: {len(st["first_mismatch"])}' if st['first_mismatch'] else ''))
+        for n in st['name_fixed']:
+            print('   name split moved one letter:', n)
         if st['unbanded']:
             print('   in a view with no band printed:', ', '.join(st['unbanded']))
         for n in notes[:8]:
@@ -318,7 +366,7 @@ def main():
         # A repeat view disagreeing on a band is reported, not fatal: the first
         # (combined) set is used, and in the 2018 half it is the championship
         # women's view that sits one column left (age 60–63 under 55–59).
-        if st['agegroup_not_in_main'] or st['no_band'] or [n for n in notes if ' has bands ' not in n]:
+        if st['agegroup_not_in_main'] or st['no_band'] or [n for n in notes if ' has bands ' not in n and '(overrun)' not in n]:
             ok = False
             for k in st['agegroup_not_in_main'][:5]:
                 print('   in an age-group view but not the main list:', k)

@@ -938,12 +938,12 @@ Half, 37K, 30K, Moke Lake Run); "All Results - 2023.html" and "- 2026.html"
 saved web pages with their `_files` folders; and "Verticle Kilometre Results"
 xlsx for 2024 and 2025. Each format needs its own reader. See TODO.
 
-### Dunedin Marathon — 2018–2019 and 2022–2025, extracted from PDF
+### Dunedin Marathon — 2018–2019 and 2022–2026, extracted from PDF
 
 The organiser (Caversham Harrier and Athletic Club) publishes results as PDFs
 only. The CSVs in `Race Files/Dunedin Marathon/` are **extracted by us**, not
 exported by the organiser: `scripts/dunedinPdfToCsv.py` read each PDF once
-(11 Dec 2026). The PDFs stay on Drive (`Dunedin Marathon/Race Data/`, folder
+(11 Dec 2026; the 2026 PDFs were supplied by Dylan the same day). The PDFs stay on Drive (`Dunedin Marathon/Race Data/`, folder
 `1DWebAPV8qYPua1zAk5poXLPAnO8xJZw8`, subfolders Marathon, Half Marathon and
 10K) and are not in git. To re-extract, download them into a folder and run
 `python3 scripts/dunedinPdfToCsv.py <folder>`; the output should match the
@@ -968,6 +968,9 @@ a05e6745…d93b1fc1  Half Marathon Results - 2025.pdf   (Drive 1mTD3fkDzZVatFFri
 4651a068…f6e4da0e  10K Results - 2023.pdf             (Drive 1-64TUdqeKc0Lsneao4XTfI2eN_pWbQx9)
 0cff14c8…3e6557a2  10K Results - 2024.pdf             (Drive 1VnGv8h4Lg2Pqi8Wx7v_Sm9p2nqd1axWz)
 996df20c…322dfe79  10K Results - 2025.pdf             (Drive 16z329FmU7iI3cozYD4XJcl-YGrhgF6Nv)
+635e5597…4299bca46d  Marathon Results - 2026.pdf      (supplied by Dylan, 11 Dec 2026)
+02190abc…b25322cbe   Half Marathon Results - 2026.pdf (supplied by Dylan, 11 Dec 2026)
+7ca11687…12d7cdf8a   10K Results - 2026.pdf           (supplied by Dylan, 11 Dec 2026)
 ```
 
 Drive also holds a second "Dunedin Marathon" folder of CSVs from earlier
@@ -986,15 +989,35 @@ last joined) are composed.
 **Checks, all passing:**
 
 - every main-list finisher appears in exactly one age-group view, and the view
-  holds nobody else (10,191 finishers, 18 files);
-- every row's surname, bib and gun time appear together on one line of the
-  PDF's text rendering (`pdftotext -layout`), an independent extraction path;
-- places follow the gun time, with no gaps or repeats, except as below.
+  holds nobody else (12,465 finishers, 21 files);
+- every row's surname, bib and gun time (2026: net time) appear together on
+  one line of the PDF's text rendering (`pdftotext -layout`), an independent
+  extraction path (2026: one exception, Giullia Gasparotto da Silva, whose
+  surname wraps onto the next line; bib and time match);
+- places follow the official time, with no gaps or repeats, except as below.
 
 **Quirks, as published:**
 
-- Places follow the **gun** time. 2023–25 also publish a net time, kept as the
-  second time.
+- 2018–2025: places follow the **gun** time. 2023–25 also publish a net time,
+  kept as the second time.
+- **2026: wave start, net time official.** Each 2026 PDF opens with a note:
+  "The race was started in waves … The official times are net times rather
+  than gun times. Placings were generated from the net times. However prizes
+  were awarded to whoever crossed the line first." So 2026 stores the **net**
+  time (places follow it: 0 inversions in all three files) and keeps gun as
+  the second time (family option `netOfficial`). The note's example: in the
+  men's marathon Jordan Rose (2:47:10 net) is placed 2nd and Alistair
+  Richardson (2:47:11 net, first across the line) 3rd, though Richardson was
+  given the 2nd-place prize.
+- **2026 layout:** the age-group views print one "Cat" column ("MU14",
+  "W20-24", "M80-84") and a "Cat place" instead of a column per band, with
+  finer bands than before (U14, U16, U18, U20, then five-year bands). Long
+  text overruns its cell: in the age-group views bibs and surnames come out
+  interleaved ("t2839" / "Schmidt-Gran" for 2839 Schmidt-Grant), so the join
+  falls back to the bib's digits and a surname prefix; one Cat cell reads
+  "oWn7 C5l-u7b9" (Charlotte Nasey, W75-79, age 76), and the band's own
+  characters are kept; in the 10 km main list one name splits a letter early
+  ("Urmeesha Pate" | "lNaginlal"), given back as Urmeesha Patel | Naginlal.
 - **2025 half:** the age-group views print first names against the wrong
   runners (647 of 1,308; "Rod Griffin", bib 768, is Logan Griffin in the main
   list), as if one column was sorted separately. The main list is used; the
@@ -1008,18 +1031,22 @@ last joined) are composed.
   and not otherwise used.
 - **2023 half:** no runner is placed 33rd; the PDF goes from 32 to 34.
 - **2022 marathon:** two finishers are placed among 3:56 runners with times
-  over 5 hours (82nd Dave McLean 5:14:24, 148th Josh Alexander 5:06:09):
-  probably typos, kept as published.
+  over 5 hours (82nd Dave McLean 5:14:24, 148th Josh Alexander 5:06:09).
+  Dylan checked (11 Dec 2026): these are the published times and are taken
+  as correct; kept as published.
 - **2024 and 2025 marathons:** "*" marks a manually recorded time and "**" an
   estimated one (2024, 370th Emmett Cullen 7:01:00). The mark is moved to a
-  "Time Note" column. The estimated time is kept as published.
+  "Time Note" column. The estimated time is kept as published (Dylan, 11 Dec
+  2026: he is on the official results).
 - **2024:** DNF is printed in the gender-place column, overall place blank,
   once beside a time (half, bib 821); carried into Position as DNF.
 - **Age-group views stop at 70–74 in some years:** runners aged 75+ have no
   band and are stored with their age (2023 10 km John Dew 80; 2025 10 km John
   Dew 82, Jeanette Aker 82; 2025 marathon Charlotte Nasey 75).
-- **2023 10 km, Jemma Tunoka:** age 89 with 55:15, 43rd woman. Almost
-  certainly an age error in the source; kept as published (see TODO).
+- **2023 10 km, Jemma Tunoka:** age 89 with 55:15, 43rd woman. Probably an
+  age typo in the source, but not checkable (Dylan, 11 Dec 2026); kept as
+  published and listed as `value-doubtful` in `incomplete-records.json`
+  (family option `doubtful` in `scripts/roadToJson.mjs`) for correction.
 - **2025 PDFs wrap long cells**, sometimes mid-word ("Christchurc|h"). The
   extractor rejoins them by rule; every rejoin was listed and checked, and
   "Andersons|bay" is settled by an explicit override.

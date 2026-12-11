@@ -50,8 +50,11 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
       - [ ] **11.7 km, 2015–2017**: its own series (a different distance).
       - [ ] **Older eras**: marathon 1979–2017, half 1984–2017. Layouts differ
         (1985, 2005 …), so one reader per era, each checked the same way.
-      - [ ] Next edition date, and whether 2026 (the 46th) was held: nothing on
-        Drive for 2026.
+      - [x] **2026 (the 46th, 13 Sep 2026)**: 2,274 finishers (marathon 487,
+        half 1,289, 10 km 498) from the PDFs Dylan supplied. Wave start: the
+        official time is net and places follow it, so 2026 stores net with gun
+        as the second time. Done 2026-12-11.
+      - [ ] Next edition date (2027): not yet known.
 
 ## 2. Questions for Dylan
 - [x] **Taupō 10 km 2020–2024** — keep (Dylan, 2026-12-06).
@@ -69,12 +72,12 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
 - [x] Remaining high-priority road races (from the Phase 1 inventory in Drive):
       Kirikiriroa Marathon, Tauranga Marathon, Buller Gorge Marathon, plus Dunedin.
 
-- [ ] **Dunedin — three source checks** (all kept as published for now):
-      (a) 2023 10 km, Jemma Tunoka, age 89 with 55:15: an age typo?
-      (b) 2022 marathon, 82nd Dave McLean 5:14:24 and 148th Josh Alexander
-      5:06:09, placed among 3:56 finishers: time typos? (c) 2024 marathon,
-      370th Emmett Cullen 7:01:00 is printed as "estimated": keep it as a
-      result, or leave it out?
+- [x] **Dunedin — three source checks** (Dylan, 2026-12-11): (a) 2023 10 km,
+      Jemma Tunoka, age 89 with 55:15: probably a typo but not checkable; kept
+      as published and listed as `value-doubtful` in incomplete-records.json
+      for the contribute page. (b) 2022 marathon, Dave McLean 5:14:24 and Josh
+      Alexander 5:06:09: correct as published. (c) 2024 marathon, Emmett
+      Cullen 7:01:00 "estimated": kept, he is on the official results.
 
 - [ ] **Kirikiriroa page details.** kirikiriroamarathon.co.nz didn't resolve
       from here. Needed: the race website/entry link, start/finish venue, course
