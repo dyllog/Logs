@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -477,27 +477,23 @@ a { color: inherit; }
   display: inline-flex;
   flex-direction: row;
   align-items: center;
-  gap: 9px;
+  gap: 6px;
 }
+/* Mark height ≈ 0.92 × the title's cap height, so it sits level with the caps. */
 .wordmark-mark {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 3px;
-  width: 20px;
-}
-.wordmark-mark i {
   display: block;
-  height: 2px;
-  background: var(--ink);
+  flex: none;
+  height: 0.58em;
+  width: auto;
+  font-size: 26px;
 }
-.wordmark-mark i:nth-child(1) { width: 20px; background: var(--mark-a); }
-.wordmark-mark i:nth-child(2) { width: 15px; background: var(--mark-b); }
-.wordmark-mark i:nth-child(3) { width: 17px; }
-.wordmark-mark i:nth-child(4) { width: 10px; background: var(--meta); }
+.wordmark-mark .wm-a { fill: var(--mark-a); }
+.wordmark-mark .wm-b { fill: var(--mark-b); }
+.wordmark-mark .wm-c { fill: var(--ink); }
+.wordmark-mark .wm-d { fill: var(--meta); }
 .wordmark-title {
   font-family: var(--font-mark);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 26px;
   letter-spacing: 0.02em;
   line-height: 0.9;
@@ -1790,6 +1786,7 @@ a.btn, a.btn-ghost { display: inline-block; text-decoration: none; }
   line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+  color: var(--record); /* a standing course record: terracotta, as on the race page (.feat-time.accent) */
 }
 .lp-record-meta {
   font-family: var(--font-mono);
