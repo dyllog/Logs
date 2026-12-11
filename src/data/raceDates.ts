@@ -183,6 +183,15 @@ export const RACE_DATES: Record<string, Record<number, RaceDay>> = {
   'huntly-half-marathon': {
     2026: { date: '2026-05-17', source: "https://huntlyhalf.co.nz/" },
   },
+  // Dates as printed on each year's results PDF (Drive, Dunedin Marathon).
+  'dunedin-marathon': {
+    2018: { date: '2018-09-09', source: 'Results PDF, 2018 40th Dunedin Marathon' },
+    2019: { date: '2019-09-01', source: 'Results PDF, 41st Dunedin Marathon' },
+    2022: { date: '2022-09-11', source: "Results PDF, 2022 Emerson's Dunedin Marathon" },
+    2023: { date: '2023-09-10', source: "Results PDF, 2023 Emerson's Dunedin Marathon" },
+    2024: { date: '2024-09-15', source: "Results PDF, 2024 Emerson's Dunedin Marathon" },
+    2025: { date: '2025-09-14', source: "Results PDF, 2025 Emerson's Dunedin Marathon" },
+  },
   'hamilton-half-marathon': {
     2024: { date: '2024-03-17', source: "https://my.raceresult.com/280469/results" },
     2025: { date: '2025-03-16', source: "https://my.raceresult.com/330199/results" },

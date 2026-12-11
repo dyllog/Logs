@@ -937,3 +937,92 @@ Drive's Race Data folder (`1BeP1PnRePmuEOyBCkVT32bBC822r3CHx`) holds no CSVs:
 Half, 37K, 30K, Moke Lake Run); "All Results - 2023.html" and "- 2026.html"
 saved web pages with their `_files` folders; and "Verticle Kilometre Results"
 xlsx for 2024 and 2025. Each format needs its own reader. See TODO.
+
+### Dunedin Marathon — 2018–2019 and 2022–2025, extracted from PDF
+
+The organiser (Caversham Harrier and Athletic Club) publishes results as PDFs
+only. The CSVs in `Race Files/Dunedin Marathon/` are **extracted by us**, not
+exported by the organiser: `scripts/dunedinPdfToCsv.py` read each PDF once
+(11 Dec 2026). The PDFs stay on Drive (`Dunedin Marathon/Race Data/`, folder
+`1DWebAPV8qYPua1zAk5poXLPAnO8xJZw8`, subfolders Marathon, Half Marathon and
+10K) and are not in git. To re-extract, download them into a folder and run
+`python3 scripts/dunedinPdfToCsv.py <folder>`; the output should match the
+committed CSVs exactly. SHA-256 of the PDFs read:
+
+```
+7e7cb4cf…fc18e8a4  Marathon Results - 2018.pdf        (Drive 1LoRfFuD26OpJbAknGk4ysDULuN2WbN4A)
+36d7b750…5cdc5f6a  Marathon Results - 2019.pdf        (Drive 1q-HDkM5wN1n0NFO1_xAHgKioralsPT1J)
+d573fd85…cbf3e0f0  Marathon Results - 2022.pdf        (Drive 1ym_vyb5eibRZGD5UVPVftd7C9Wc6ydX4)
+02ad5e75…65ebdd21  Marathon Results - 2023.pdf        (Drive 1N_HusmrFleF_2tL3Q_Z3kM4PGyT7f45r)
+fa827973…faaeb0b9  Marathon Results - 2024.pdf        (Drive 1LSXPO5VADtZOL3vXtLlYbAJe0v6cMr-G)
+44833148…8d97a8e4  Marathon Results - 2025.pdf        (Drive 1h5GC44pPAteppe774-naTXhC_J3j67g7)
+9204c9c5…570ba9f8  Half Marathon Results - 2018.pdf   (Drive 1Ff1i_rsccX2qzSZgVOQqpNSVlUrPbM1w)
+84d8aa58…777263f0  Half Marathon Results - 2019.pdf   (Drive 1W6LxpfwC5zNX-vGyH8K9EBlxKamNM_oS)
+64784591…f111b44b  Half Marathon Results - 2022.pdf   (Drive 19gKPP8HapsRj8E8hc6Kgb-XKuun13ee0)
+ded1a21c…0f3380bf  Half Marathon Results - 2023.pdf   (Drive 1XW_YsgZVTwG8XTO1U1eJtL8DxecrWTbE)
+c433e568…c4a85845  Half Marathon Results - 2024.pdf   (Drive 18GAbFWDC3NQnKBdg7edq05v5Aty4WXBB)
+a05e6745…d93b1fc1  Half Marathon Results - 2025.pdf   (Drive 1mTD3fkDzZVatFFriqqv08g-v2k-Tu-3n)
+32aae91b…f8397811  10K Results - 2018.pdf             (Drive 1RvR93sc-PZCd2C9ca89rpvKMUCbBothJ)
+3f31cc5c…a4dd7dcf  10K Results - 2019.pdf             (Drive 1TD1R3nwkpn4tl3pHxpQpD44eXaN2kzra)
+5594d9c6…d061fc81  10K Results - 2022.pdf             (Drive 16I6b3YgMFL7WhDK3sq6qYVt2wMCFRWsc)
+4651a068…f6e4da0e  10K Results - 2023.pdf             (Drive 1-64TUdqeKc0Lsneao4XTfI2eN_pWbQx9)
+0cff14c8…3e6557a2  10K Results - 2024.pdf             (Drive 1VnGv8h4Lg2Pqi8Wx7v_Sm9p2nqd1axWz)
+996df20c…322dfe79  10K Results - 2025.pdf             (Drive 16z329FmU7iI3cozYD4XJcl-YGrhgF6Nv)
+```
+
+Drive also holds a second "Dunedin Marathon" folder of CSVs from earlier
+tooling (13 Sep 2026). They carry no category, age, club or net time, and
+their origin is not recorded, so they are not used.
+
+**What the extraction does.** Each PDF holds the main list (finish order,
+gender place, prize-category place, age, club, city; from 2023 a net time;
+in 2025 splits), the same finishers again in age-group views by gender, and
+from 2023 a clubs-and-teams view (ignored). Every row comes from the main
+list. The published five-year band ("<35", "35-39", … "70+") is joined from
+the age-group views on bib and surname. Columns are kept as printed; only
+Gender (which of the Men / Women place columns is filled) and Name (first and
+last joined) are composed.
+
+**Checks, all passing:**
+
+- every main-list finisher appears in exactly one age-group view, and the view
+  holds nobody else (10,191 finishers, 18 files);
+- every row's surname, bib and gun time appear together on one line of the
+  PDF's text rendering (`pdftotext -layout`), an independent extraction path;
+- places follow the gun time, with no gaps or repeats, except as below.
+
+**Quirks, as published:**
+
+- Places follow the **gun** time. 2023–25 also publish a net time, kept as the
+  second time.
+- **2025 half:** the age-group views print first names against the wrong
+  runners (647 of 1,308; "Rod Griffin", bib 768, is Logan Griffin in the main
+  list), as if one column was sorted separately. The main list is used; the
+  join uses bib and surname only.
+- **2018 half:** the age-group views come three times (combined field,
+  championship field, Dunedin-only field). The combined set is used; it
+  matches the main list. The championship women's view prints three
+  runners' places one column left (age 60–63 under 55–59).
+- **2018 and 2019 half:** combined with the Athletics NZ Half Marathon
+  Championships. The championship places are kept in "NZ Champs …" columns
+  and not otherwise used.
+- **2023 half:** no runner is placed 33rd; the PDF goes from 32 to 34.
+- **2022 marathon:** two finishers are placed among 3:56 runners with times
+  over 5 hours (82nd Dave McLean 5:14:24, 148th Josh Alexander 5:06:09):
+  probably typos, kept as published.
+- **2024 and 2025 marathons:** "*" marks a manually recorded time and "**" an
+  estimated one (2024, 370th Emmett Cullen 7:01:00). The mark is moved to a
+  "Time Note" column. The estimated time is kept as published.
+- **2024:** DNF is printed in the gender-place column, overall place blank,
+  once beside a time (half, bib 821); carried into Position as DNF.
+- **Age-group views stop at 70–74 in some years:** runners aged 75+ have no
+  band and are stored with their age (2023 10 km John Dew 80; 2025 10 km John
+  Dew 82, Jeanette Aker 82; 2025 marathon Charlotte Nasey 75).
+- **2023 10 km, Jemma Tunoka:** age 89 with 55:15, 43rd woman. Almost
+  certainly an age error in the source; kept as published (see TODO).
+- **2025 PDFs wrap long cells**, sometimes mid-word ("Christchurc|h"). The
+  extractor rejoins them by rule; every rejoin was listed and checked, and
+  "Andersons|bay" is settled by an explicit override.
+- Walks are separate events with their own PDFs and are not part of these
+  files. The 11.7 km run of 2015–2017 is a different distance and will be its
+  own series.

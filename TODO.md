@@ -41,14 +41,17 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
       5,221 results; page at `/races/north-shore-marathon`.
 - [x] **Kaikōura Marathon (Whale Run, new race, from Drive)** — half 2019 and
       2022–25; 416 results; page at `/races/kaikoura-marathon`.
-- [ ] **Dunedin Marathon (new race)** — ~100 MB of PDFs, all with a text layer:
-      - Marathon 1979–2025 (no 2020–21)
-      - Half 1984–2025
-      - 10 km 2018–2025, plus **11.7 km** 2015–2017 (a different distance — keep separate)
-      `scripts/dunedinPdfToJson.py` already exists but layouts change across eras
-      (1985, 2005 and 2024 all differ), so expect several parsers. Do it in eras,
-      modern first. Decide whether 100 MB of PDFs goes into git.
-      Race page needed afterwards.
+- [ ] **Dunedin Marathon (new race)** — page live at `/races/dunedin-marathon`.
+      - [x] **Modern era, 2018–2019 and 2022–2025** (marathon, half, 10 km):
+        10,191 finishers, extracted once from the PDFs to CSV
+        (`scripts/dunedinPdfToCsv.py`) and converted as an ordinary road
+        family. PDFs stay on Drive; provenance and quirks in DATA-SOURCES.
+        Done 2026-12-11.
+      - [ ] **11.7 km, 2015–2017**: its own series (a different distance).
+      - [ ] **Older eras**: marathon 1979–2017, half 1984–2017. Layouts differ
+        (1985, 2005 …), so one reader per era, each checked the same way.
+      - [ ] Next edition date, and whether 2026 (the 46th) was held: nothing on
+        Drive for 2026.
 
 ## 2. Questions for Dylan
 - [x] **Taupō 10 km 2020–2024** — keep (Dylan, 2026-12-06).
@@ -65,6 +68,13 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
       the archive holds every edition; coverage gap removed.
 - [x] Remaining high-priority road races (from the Phase 1 inventory in Drive):
       Kirikiriroa Marathon, Tauranga Marathon, Buller Gorge Marathon, plus Dunedin.
+
+- [ ] **Dunedin — three source checks** (all kept as published for now):
+      (a) 2023 10 km, Jemma Tunoka, age 89 with 55:15: an age typo?
+      (b) 2022 marathon, 82nd Dave McLean 5:14:24 and 148th Josh Alexander
+      5:06:09, placed among 3:56 finishers: time typos? (c) 2024 marathon,
+      370th Emmett Cullen 7:01:00 is printed as "estimated": keep it as a
+      result, or leave it out?
 
 - [ ] **Kirikiriroa page details.** kirikiriroamarathon.co.nz didn't resolve
       from here. Needed: the race website/entry link, start/finish venue, course

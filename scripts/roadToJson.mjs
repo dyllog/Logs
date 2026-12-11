@@ -522,6 +522,34 @@ export const ROAD_FAMILIES = {
     ],
   },
 
+  dunedin: {
+    label:    'Dunedin Marathon',
+    dir:      'Dunedin Marathon',
+    key:      'dunedin',
+    raceSlug: 'dunedin-marathon',
+    tsFile:   'dunedinData.ts',
+    tsPrefix: 'DUNEDIN',
+    tsVar:    'dunedin',
+    // The CSVs are EXTRACTED, not exported: the organiser (Caversham Harrier
+    // & Athletic Club) publishes PDFs only. scripts/dunedinPdfToCsv.py reads
+    // each PDF's main list once and joins the published five-year band from
+    // its age-group views; every row was checked against the PDF's text.
+    // Provenance and quirks: DATA-SOURCES.md, "Dunedin Marathon".
+    //
+    // Places follow the gun time (0 inversions in every file but two source
+    // typos in the 2022 marathon); 2023–25 also publish a net time, kept as
+    // the second time. The youngest band is printed "<35" (and from 2022 as
+    // the "Senior (U35)" column); read as under 35. Runners aged 75+ in years
+    // whose views stop at 70–74 have no band and fall back to their age.
+    // Walks are separate events with their own PDFs and are not here.
+    catMap: (v) => v.replace(/^<\s*(\d+)$/, 'U$1'),
+    distances: [
+      { distKey: 'mar',  distId: 'mar',  dist: '42.2 km', label: 'Dunedin Marathon', match: [/^Marathon Results - (\d{4})\.csv$/i] },
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Dunedin Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
+      { distKey: '10k',  distId: '10k',  dist: '10 km',   label: 'Dunedin 10k',      match: [/^10K Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
   buller: {
     label:    'Buller Gorge Marathon',
     dir:      'Buller Gorge Marathon',

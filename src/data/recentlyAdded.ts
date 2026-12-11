@@ -14,6 +14,54 @@ export const RECENTLY_ADDED: LedgerEntry[] = [
     "date": "12 Dec 2026",
     "tag": "results",
     "accent": false,
+    "em": "Dunedin Marathon 2018",
+    "rest": " · 1,328 results indexed.",
+    "href": "/races/dunedin-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Dunedin Marathon 2019",
+    "rest": " · 1,469 results indexed.",
+    "href": "/races/dunedin-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Dunedin Marathon 2022",
+    "rest": " · 1,148 results indexed.",
+    "href": "/races/dunedin-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Dunedin Marathon 2023",
+    "rest": " · 1,637 results indexed.",
+    "href": "/races/dunedin-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Dunedin Marathon 2024",
+    "rest": " · 2,272 results indexed.",
+    "href": "/races/dunedin-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Dunedin Marathon 2025",
+    "rest": " · 2,337 results indexed.",
+    "href": "/races/dunedin-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
     "em": "Christchurch Marathon 2026",
     "rest": " · 3,456 results updated.",
     "href": "/races/christchurch-marathon"
@@ -41,53 +89,5 @@ export const RECENTLY_ADDED: LedgerEntry[] = [
     "em": "Queenstown Marathon 2014",
     "rest": " · 1,446 results updated.",
     "href": "/races/queenstown-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Queenstown Marathon 2020",
-    "rest": " · 1,374 results updated.",
-    "href": "/races/queenstown-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Queenstown Marathon 2019",
-    "rest": " · 5,075 results updated.",
-    "href": "/races/queenstown-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Queenstown Marathon 2025",
-    "rest": " · 5,640 results updated.",
-    "href": "/races/queenstown-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Taupō Marathon 2025",
-    "rest": " · 1,177 results updated.",
-    "href": "/races/taupo-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Taupō Marathon 2026",
-    "rest": " · 535 results updated.",
-    "href": "/races/taupo-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Waterfront Half Marathon 2026",
-    "rest": " · 3,006 results updated.",
-    "href": "/races/waterfront-half-marathon"
   }
 ];

@@ -14,6 +14,41 @@
       "reason": "The source itself holds U+FFFD in place of one letter (\"Tr�ck-Nielsen\"); the letter cannot be recovered from any source in the archive, so the name stays as published.",
       "source": "Race Files/Old Ghost Ultra/2019/OGU Results - 2019.csv, line 48, position 47",
       "date": "2026-12-10"
+    },
+    {
+      "check": "name.annotation",
+      "target": "dunedin-marathon:2022:half:p541:8622",
+      "reason": "Preferred name in brackets, as printed: \"Philippa (pippa) Hibbert\".",
+      "source": "Race Files/Dunedin Marathon/Half Results - 2022.csv, as printed in the results PDF (Drive; see DATA-SOURCES.md, Dunedin Marathon)",
+      "date": "2026-12-11"
+    },
+    {
+      "check": "name.annotation",
+      "target": "dunedin-marathon:2022:half:p544:8653",
+      "reason": "Preferred name in brackets, as printed: \"Bhargav (ben) Vyas\".",
+      "source": "Race Files/Dunedin Marathon/Half Results - 2022.csv, as printed in the results PDF (Drive; see DATA-SOURCES.md, Dunedin Marathon)",
+      "date": "2026-12-11"
+    },
+    {
+      "check": "name.annotation",
+      "target": "dunedin-marathon:2024:half:p333:6499",
+      "reason": "Preferred name in brackets, as printed: \"Jennifer (liting) Zhou\".",
+      "source": "Race Files/Dunedin Marathon/Half Results - 2024.csv, as printed in the results PDF (Drive; see DATA-SOURCES.md, Dunedin Marathon)",
+      "date": "2026-12-11"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "dunedin-marathon:2022:10k:p352:15533",
+      "reason": "Last finisher of the 10 km run, 4:18:53 as printed, 2:26:30 behind the runner before. The 10 km walk is a separate event with its own PDF, so this is published in the run field; kept as published.",
+      "source": "Race Files/Dunedin Marathon/10K Results - 2022.csv, as printed in the results PDF (Drive; see DATA-SOURCES.md, Dunedin Marathon)",
+      "date": "2026-12-11"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "dunedin-marathon:2023:10k:p417:16145",
+      "reason": "Last finisher of the 10 km run, 4:29:05 as printed, 1:24:23 behind the runner before. The 10 km walk is a separate event with its own PDF, so this is published in the run field; kept as published.",
+      "source": "Race Files/Dunedin Marathon/10K Results - 2023.csv, as printed in the results PDF (Drive; see DATA-SOURCES.md, Dunedin Marathon)",
+      "date": "2026-12-11"
     }
   ]
 }

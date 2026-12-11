@@ -157,6 +157,24 @@
     "results-dev-half-2024.json": "834a3fa43c2f4826b1d8153a2e7dad2e0cc1608e0f888f4c6c16351a35080d25",
     "results-dev-half-2025.json": "55893833c2016ea1e37559d9221dc1a339ec1b5fbe93262d807d7064859728d7",
     "results-dev-half-2026.json": "570edc17024f433e7c31fc4e137e298d7c54640968782e564483bc775177e10b",
+    "results-dunedin-10k-2018.json": "ba5f950c42f62e0e65096d2b05a76af2a9490404cfc0c0b7a2d884075a24c172",
+    "results-dunedin-10k-2019.json": "dc5544cecfcbfea082a839961a04cd55aa37c9d2f03fd601d72b5a5cf9771e53",
+    "results-dunedin-10k-2022.json": "1a88a7af8a99ed6ef2ada5589fcabb16cf78a91e3a4ff248ef05606bb639a58f",
+    "results-dunedin-10k-2023.json": "45ad90ca2f384a7ce3e099ccd70ddc54cab01cd2ad15fb452a014aa07b9e5a9b",
+    "results-dunedin-10k-2024.json": "45d9b6a19972f0ea42aa61d725523a21aa2d406f22dcfffd1e25d6ad649b833b",
+    "results-dunedin-10k-2025.json": "d16015e5766e725a49cba453335bcb4e5fbda087cdb2cacab81bee3319a21de7",
+    "results-dunedin-half-2018.json": "c42d57cc4e6a492ae3abad7e762f5bd739babd70ecc15598e754cd315e448f38",
+    "results-dunedin-half-2019.json": "eb20e942f8a4a27dc18584e2fd9063b4ee5a2ee025ee49052f73b67238bb1896",
+    "results-dunedin-half-2022.json": "ec7e22d3aff9f058408531ae587d2d78b83e05d3dba01acef83deb75c15dfdb0",
+    "results-dunedin-half-2023.json": "f54533a9a1fb901188ea5fd76d618a83fb0f21bb317222deda28542d9fd2b614",
+    "results-dunedin-half-2024.json": "59aeb7ba49787e00853dfe074dc44b3eadedf50badc310b004bcba72bca98eb3",
+    "results-dunedin-half-2025.json": "f31ecce0844bdf242d30e3007794d955cdf981d79f8f95bdc391148ac7f3d9b9",
+    "results-dunedin-mar-2018.json": "5b0793a8b930e2f9187a7ead62a03dbdb1bf6cacaea368eaf2a3a240a0cc22ff",
+    "results-dunedin-mar-2019.json": "f825845f9fb814c1f750ccc56dc889009564bd44eb9d4a99a6dac07990221c30",
+    "results-dunedin-mar-2022.json": "5905e211069e11abc2fb82e5d31d6de39ed38aeca7e591af5a9aec3bf1693fa4",
+    "results-dunedin-mar-2023.json": "e4b5ead340f8544cb16605701635837160a60348f3d45fb9b5ed276de53db699",
+    "results-dunedin-mar-2024.json": "a01a47884a3e6de5577b8f75d57acd6a08d9b9085fa61c3579ec2ee9a62fcfe4",
+    "results-dunedin-mar-2025.json": "6da95d5f6f0d3b70704dd63ee9f3ddb955e63caca7be0a2fbc71c60fd7a7b7d9",
     "results-half-2014.json": "013f4d1d19b220457e352bf9fdbca24a66ec43ca4a22a7a0af635b9dd9704b1e",
     "results-half-2015.json": "e16a8de55050fe66cf91d7c0b60f7f469203a56f880fd26327b6fcd36444bacd",
     "results-half-2016.json": "ed2b8938bce810f83ad64e58c74504df6666e0fc0691b759ee470f9d395d40a6",
@@ -759,6 +777,54 @@
     "results-wuu2k-ultra-2026.json": "5775e346e04c70f8f62791e950f86cf3ba2ad901935e3e915867b024864296df"
   },
   "entries": [
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Dunedin Marathon 2018",
+      "rest": " · 1,328 results indexed.",
+      "href": "/races/dunedin-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Dunedin Marathon 2019",
+      "rest": " · 1,469 results indexed.",
+      "href": "/races/dunedin-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Dunedin Marathon 2022",
+      "rest": " · 1,148 results indexed.",
+      "href": "/races/dunedin-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Dunedin Marathon 2023",
+      "rest": " · 1,637 results indexed.",
+      "href": "/races/dunedin-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Dunedin Marathon 2024",
+      "rest": " · 2,272 results indexed.",
+      "href": "/races/dunedin-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Dunedin Marathon 2025",
+      "rest": " · 2,337 results indexed.",
+      "href": "/races/dunedin-marathon"
+    },
     {
       "date": "12 Dec 2026",
       "tag": "results",

@@ -39,6 +39,7 @@ export const PLACES = {
   Wānaka:         { x: 63.0,  y: 228.0 },
   Queenstown:     { x: 57.1,  y: 234.6 },
   'Te Anau':      { x: 45.2,  y: 242.0 },
+  Dunedin:        { x: 82.0,  y: 250.3 },
 };
 
 /** Race slug → place. @type {Record<string, string>} */
@@ -63,6 +64,7 @@ export const PLACE_OF = {
   'buller-gorge-marathon': 'Westport',
   'old-ghost-ultra': 'Lyell',
   'kaikoura-marathon': 'Kaikōura',
+  'dunedin-marathon': 'Dunedin',
   'christchurch-marathon': 'Christchurch', 'crater-rim-ultra': 'Christchurch',
   'south-island-half-marathon': 'Ashburton',
   'race-tekapo': 'Lake Tekapo',

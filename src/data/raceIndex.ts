@@ -57,6 +57,7 @@ const INDEX_NOTES: Record<string, Notes> = {
   "north-shore-marathon": {location: "North Shore, Auckland",date: "—",surface: "Road",since: 2007,editions: 6,tagline: "Marathon on Auckland's North Shore.",cat: "road"},
   "saint-clair-vineyard-half-marathon": {location: "Blenheim, Marlborough",date: "2027",surface: "Mixed",since: 2007,editions: 18,tagline: "Vineyard rows, stop banks and river tracks.",cat: "road"},
   "south-island-half-marathon": {location: "Ashburton, Canterbury",date: "—",surface: "Road",since: 2017,editions: 8,tagline: "Mid-Canterbury half marathon in Ashburton.",cat: "road"},
+  "dunedin-marathon": {location: "Dunedin",date: "—",surface: "Road",since: 1979,editions: 45,tagline: "Ōtepoti's marathon, run since 1979.",cat: "road"},
   "taupo-marathon": {location: "Taupō",date: "7 Aug 2027",surface: "Road",since: 2019,editions: 8,tagline: "Lake Taupō shoreline and the Great Lake Pathway.",cat: "road"},
   "whanganui-three-bridges-marathon": {location: "Whanganui",date: "2026",surface: "Road",since: 2016,editions: 9,tagline: "Along the Whanganui River banks from Kowhai Park.",cat: "road"},
 };

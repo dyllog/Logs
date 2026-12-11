@@ -1,7 +1,7 @@
 {
   "note": "Editions known to exist but not held by the archive. Authored, not derived — a gap cannot be computed from the data that is missing. Each entry records how the edition is known to exist and where it might be recovered from.",
   "authoredIn": "scripts/buildCoverageGaps.mjs",
-  "count": 10,
+  "count": 11,
   "gaps": [
     {
       "raceSlug": "huntly-half-marathon",
@@ -65,6 +65,15 @@
       "evidence": "Drive holds no files for 2008–2018, and no marathon file for 2019.",
       "lead": "",
       "note": "Not established which years between 2008 and 2021 were held."
+    },
+    {
+      "raceSlug": "dunedin-marathon",
+      "race": "Dunedin Marathon",
+      "missing": "Marathon 1979–2017, half 1984–2017, 11.7 km 2015–2017, and 2026",
+      "held": "Marathon, half and 10 km, 2018–2019 and 2022–2025",
+      "evidence": "Drive's Dunedin Marathon folder holds results PDFs for every edition from 1979; the older layouts need their own readers and are being added era by era. Nothing for 2026 yet.",
+      "lead": "",
+      "note": "Not held 2020 or 2021 (2019 was the 41st edition, 2022 the 42nd)."
     },
     {
       "raceSlug": "kaikoura-marathon",

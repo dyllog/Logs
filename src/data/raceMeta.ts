@@ -36,6 +36,7 @@ import { cambridgeHalfStats, cambridge10kStats, cambridge5kStats, cambridgeQuart
 import { southIslandHalfStats } from './southIslandData';
 import { nelsonHalfStats, nelson10kStats } from './nelsonData';
 import { kaikouraHalfStats } from './kaikouraData';
+import { dunedinMarStats, dunedinHalfStats, dunedin10kStats } from './dunedinData';
 import { northShoreMarStats, northShoreHalfStats, northShoreQuarterStats, northShore10kStats, northShore5kStats } from './northShoreData';
 
 export type RaceResultsId =
@@ -56,7 +57,8 @@ export type RaceResultsId =
   | 'southisland-half'
   | 'nelson-half' | 'nelson-10k'
   | 'northshore-mar' | 'northshore-half' | 'northshore-quarter' | 'northshore-10k' | 'northshore-5k'
-  | 'kaikoura-half';
+  | 'kaikoura-half'
+  | 'dunedin-mar' | 'dunedin-half' | 'dunedin-10k';
 
 export interface RaceRecord {
   time: string;
@@ -1318,6 +1320,27 @@ export const RACE_META: RaceMeta[] = [
     distances: [
       { key: 'kaikoura-half', raceId: 'kaikoura-half', matchRace: 'kaikoura-half',
         distLabel: '21.1 km', profileLong: 'Half marathon', stats: kaikouraHalfStats },
+    ],
+  },
+  {
+    // From the results PDFs (Drive): organised by Caversham Harrier and
+    // Athletic Club; the 40th edition was 2018, so first held 1979; no edition
+    // in 2020 or 2021 (2019 was the 41st, 2022 the 42nd). Course, venue and
+    // entry link are not held, so they are left out.
+    slug: 'dunedin-marathon',
+    eyebrow: 'Road · Otago · Dunedin',
+    title: 'Dunedin Marathon',
+    location: 'Dunedin, Otago',
+    secondaryLabel: 'Character',
+    secondaryBody: "Run in Dunedin since 1979 and organised by Caversham Harrier and Athletic Club; Emerson's Dunedin Marathon from 2022. The 2018 and 2019 half marathons doubled as the Athletics New Zealand Half Marathon Championships. The archive holds 2018–2019 and 2022–2025; the race was not held in 2020 or 2021, and the earlier editions are still to be added.",
+    averagesNote: 'Computed from every finish on record. Places follow the gun time; 2023–25 also publish a net time.',
+    distances: [
+      { key: 'dunedin-mar', raceId: 'dunedin-mar', matchRace: 'dunedin-mar',
+        distLabel: '42.2 km', profileLong: 'Marathon', stats: dunedinMarStats },
+      { key: 'dunedin-half', raceId: 'dunedin-half', matchRace: 'dunedin-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: dunedinHalfStats },
+      { key: 'dunedin-10k', raceId: 'dunedin-10k', matchRace: 'dunedin-10k',
+        distLabel: '10 km', profileLong: '10 km', stats: dunedin10kStats },
     ],
   },
 ];
