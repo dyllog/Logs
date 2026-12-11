@@ -1,0 +1,37 @@
+# Runs the archive checks on every push and pull request: the same steps a
+# deploy runs (generate ends with the archive audit against its baseline),
+# plus types, lint and tests. It also fails when generate changes a committed
+# file, which means someone changed data or code without regenerating.
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Generate (ends with the archive audit, strict)
+        run: npm run generate
+      - name: Generated files are committed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short | head -50
+            echo "::error::npm run generate changed committed files. Run it locally and commit the result."
+            exit 1
+          fi
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npx vite build
