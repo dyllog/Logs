@@ -652,6 +652,9 @@ export default function AthleteProfile() {
                       <td className="ti">
                         {fmtTime(r.time)}
                         {model.pbResults.has(r) && <span className="pb-tag">PB</span>}
+                        {r.unverified && (
+                          <span className="unv-tag" title="Unverified: this time needs checking before it can count as a PB. See Methodology.">Unverified</span>
+                        )}
                       </td>
                       <td className="pos">
                         {isPodium(r) && <i className="pod-sq" aria-label="Podium" />}

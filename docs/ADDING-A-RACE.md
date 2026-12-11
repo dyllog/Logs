@@ -91,10 +91,16 @@ Done in this order; each step has a check.
 10. **Rebuild and verify.** `npm run generate`. It rebuilds athlete pages,
     search, race insights and the home page figures from every results file,
     and `scripts/auditRaceRegistry.mjs` stops it with a list of what to add if
-    any step above was missed. Then
-    `node scripts/verifyMultiEventSplit.mjs`,
-    `node scripts/verifySlugContinuity.mjs` and `npx vite build`. Open the page
-    and check every distance and year loads.
+    any step above was missed. The last step, `scripts/auditArchive.mjs
+    --strict`, prints the archive audit and **fails the build** when any check
+    counts more findings than `scripts/auditBaseline.json` allows. A new race
+    that brings a new finding therefore stops `npm run build` until it is dealt
+    with (`npm run audit` prints the same report without failing).
+    Explain any genuine oddity in `src/data/auditExceptions.json` rather than
+    raising the baseline. A wrong or doubtful single result is corrected or
+    verified in `src/data/resultCorrections.json`, with its source; never by
+    editing the results JSON (see `docs/proposal-result-corrections.md`). Then `node scripts/verifySlugContinuity.mjs` and
+    `npx vite build`. Open the page and check every distance and year loads.
 11. **Tick it off** in `TODO.md`.
 
 ---

@@ -1,8 +1,8 @@
 import type { YearStat } from './logsDataExt';
 
-export const MTM_HALF_YEARS = [2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025] as const;
-export const MTM_10K_YEARS  = [2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025] as const;
-export const MTM_5K_YEARS   = [2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025] as const;
+export const MTM_HALF_YEARS = [2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025, 2026] as const;
+export const MTM_10K_YEARS  = [2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025, 2026] as const;
+export const MTM_5K_YEARS   = [2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const mtmHalfStats: YearStat[] = [
   { year: 2016, finishers:  947, avg:  7758, avgMen:  7360, avgWomen:  8810, winnerM:  4637, winnerW:  4919, top10M:  4797, top10W:  5512 },
@@ -14,6 +14,7 @@ export const mtmHalfStats: YearStat[] = [
   { year: 2023, finishers: 1008, avg:  7217, avgMen:  6994, avgWomen:  8438, winnerM:  4221, winnerW:  4604, top10M:  4455, top10W:  5150 },
   { year: 2024, finishers: 1654, avg:  7259, avgMen:  6998, avgWomen:  8162, winnerM:  4033, winnerW:  4682, top10M:  4333, top10W:  5103 },
   { year: 2025, finishers: 1739, avg:  7079, avgMen:  6922, avgWomen:  8151, winnerM:  4227, winnerW:  4788, top10M:  4475, top10W:  5053 },
+  { year: 2026, finishers: 2161, avg:  7094, avgMen:  6856, avgWomen:  8008, winnerM:  4133, winnerW:  4504, top10M:  4354, top10W:  4989 },
 ];
 
 export const mtm10kStats: YearStat[] = [
@@ -26,6 +27,7 @@ export const mtm10kStats: YearStat[] = [
   { year: 2023, finishers:  776, avg:  4034, avgMen:  3851, avgWomen:  4650, winnerM:  2077, winnerW:  2276, top10M:  2192, top10W:  2644 },
   { year: 2024, finishers: 1030, avg:  3932, avgMen:  3809, avgWomen:  4384, winnerM:  2134, winnerW:  2285, top10M:  2210, top10W:  2564 },
   { year: 2025, finishers: 1169, avg:  4066, avgMen:  4162, avgWomen:  4543, winnerM:  1960, winnerW:  2622, top10M:  2203, top10W:  2741 },
+  { year: 2026, finishers: 1484, avg:  4002, avgMen:  4040, avgWomen:  4480, winnerM:  1863, winnerW:  2068, top10M:  2106, top10W:  2318 },
 ];
 
 export const mtm5kStats: YearStat[] = [
@@ -38,4 +40,5 @@ export const mtm5kStats: YearStat[] = [
   { year: 2023, finishers:  388, avg:  2717, avgMen:  2676, avgWomen:  2962, winnerM:  1191, winnerW:  1343, top10M:  1296, top10W:  1582 },
   { year: 2024, finishers:  466, avg:  2710, avgMen:  2647, avgWomen:  2965, winnerM:  1198, winnerW:  1322, top10M:  1311, top10W:  1510 },
   { year: 2025, finishers:  451, avg:  2434, avgMen:  2405, avgWomen:  2737, winnerM:  1053, winnerW:  1202, top10M:  1240, top10W:  1465 },
+  { year: 2026, finishers:  549, avg:  2233, avgMen:  2245, avgWomen:  2588, winnerM:   912, winnerW:  1036, top10M:  1133, top10W:  1154 },
 ];

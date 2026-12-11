@@ -1,11 +1,11 @@
 import type { YearStat } from './logsDataExt';
 
 export const OMAHA_HALF_YEARS = [
-  2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
+  2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026,
 ] as const;
 
 export const OMAHA_10K_YEARS = [
-  2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
+  2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026,
 ] as const;
 
 export const omahaHalfStats: YearStat[] = [
@@ -19,6 +19,7 @@ export const omahaHalfStats: YearStat[] = [
   { year: 2023, finishers: 1147, avg: 7392, avgMen: 7057, avgWomen: 7872, winnerM: 4613, winnerW: 5227, top10M: 4745, top10W: 5652 },
   { year: 2024, finishers: 1144, avg: 7476, avgMen: 7155, avgWomen: 7993, winnerM: 4363, winnerW: 4880, top10M: 4820, top10W: 5686 },
   { year: 2025, finishers: 1149, avg: 7629, avgMen: 7140, avgWomen: 8210, winnerM: 4545, winnerW: 5394, top10M: 4853, top10W: 5783 },
+  { year: 2026, finishers: 1117, avg: 7515, avgMen: 7071, avgWomen: 8171, winnerM: 4492, winnerW: 5079, top10M: 4772, top10W: 5615 },
 ];
 
 export const omaha10kStats: YearStat[] = [
@@ -30,7 +31,8 @@ export const omaha10kStats: YearStat[] = [
   { year: 2020, finishers:  618, avg: 4032, avgMen: 3508, avgWomen: 4345, winnerM: 2176, winnerW: 2509, top10M: 2382, top10W: 2715 },
   { year: 2021, finishers:  315, avg: 4053, avgMen: 3557, avgWomen: 4398, winnerM: 2089, winnerW: 2339, top10M: 2487, top10W: 2909 },
   { year: 2022, finishers:  436, avg: 4054, avgMen: 3576, avgWomen: 4402, winnerM: 2209, winnerW: 2495, top10M: 2485, top10W: 2923 },
-  { year: 2023, finishers:  595, avg: 3951, avgMen: 3624, avgWomen: 4140, winnerM: 2272, winnerW: 2467, top10M: 2460, top10W: 2825 },
+  { year: 2023, finishers:  595, avg: 3951, avgMen: 3624, avgWomen: 4139, winnerM: 2272, winnerW: 2649, top10M: 2460, top10W: 2888 },
   { year: 2024, finishers:  649, avg: 3988, avgMen: 3662, avgWomen: 4142, winnerM: 2229, winnerW: 2405, top10M: 2408, top10W: 2810 },
   { year: 2025, finishers:  598, avg: 4118, avgMen: 3719, avgWomen: 4420, winnerM: 2171, winnerW: 2404, top10M: 2494, top10W: 2725 },
+  { year: 2026, finishers:  671, avg: 4040, avgMen: 3618, avgWomen: 4283, winnerM: 2379, winnerW: 2643, top10M: 2531, top10W: 2880 },
 ];

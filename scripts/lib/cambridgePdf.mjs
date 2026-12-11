@@ -65,7 +65,7 @@ function tables1318(pdfPath) {
     if (!START_1318.test(line)) continue;
     const m = line.match(ROW_1318);
     if (!m) throw new Error(`Cambridge ${pdfPath}: unreadable result row ${JSON.stringify(line.trim())}`);
-    const [, event, place, name, bib, , sex, grade, , , time] = m;
+    const [, event, place, name, bib, , sex, , , , time] = m;
     rows.push({
       event, pos: parseInt(place, 10), bibRaw: bib, name: (name ?? '').trim(),
       gender: sex === 'F' ? 'Female' : 'Male',

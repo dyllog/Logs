@@ -36,6 +36,14 @@ export interface CanonResult {
   cat: string;
   isPB?: boolean;
   trail?: boolean;
+  /**
+   * Why the result is unverified (src/lib/resultStatus.mjs): it stays in the
+   * athlete's history but is never a PB, a best or a progression step until
+   * it is verified. Absent for every verified or unflagged result.
+   */
+  unverified?: string;
+  /** Published seconds, where a sourced correction changed the time (recordId only). */
+  pubSec?: number;
   /** Present only where the source published a real age (not yet ingested). */
   age?: number;
   /** IOC-style code, present only where the source recorded one. */
@@ -190,7 +198,8 @@ export interface RoadBest {
 }
 
 export function roadBests(p: CanonProfile, opts: { withAgeGrade: boolean }): RoadBest[] {
-  const road = p.results.filter(isRoad);
+  // Unverified results are never a best (decision 2, 9 Dec 2026).
+  const road = p.results.filter(r => isRoad(r) && !r.unverified);
   if (!road.length) return [];
 
   const byDist = new Map<string, CanonResult>();
@@ -238,7 +247,7 @@ export const PROGRESSION_MIN_RESULTS = 3;
 
 export function progressions(p: CanonProfile): Progression[] {
   const byDist = new Map<string, CanonResult[]>();
-  for (const r of p.results.filter(isRoad)) {
+  for (const r of p.results.filter(r => isRoad(r) && !r.unverified)) {
     if (!byDist.has(r.distId)) byDist.set(r.distId, []);
     byDist.get(r.distId)!.push(r);
   }

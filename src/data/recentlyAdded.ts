@@ -11,83 +11,83 @@ export interface LedgerEntry {
 
 export const RECENTLY_ADDED: LedgerEntry[] = [
   {
-    "date": "10 Dec 2026",
+    "date": "11 Dec 2026",
     "tag": "results",
     "accent": false,
-    "em": "Auckland Marathon 2026",
-    "rest": " · 10,174 results indexed.",
+    "em": "Auckland Marathon 2015",
+    "rest": " · 1,508 results updated.",
     "href": "/races/auckland-marathon"
   },
   {
-    "date": "10 Dec 2026",
+    "date": "11 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Auckland Marathon 2016",
+    "rest": " · 7,306 results updated.",
+    "href": "/races/auckland-marathon"
+  },
+  {
+    "date": "11 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Auckland Marathon 2018",
+    "rest": " · 1,654 results updated.",
+    "href": "/races/auckland-marathon"
+  },
+  {
+    "date": "11 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Auckland Marathon 2019",
+    "rest": " · 1,651 results updated.",
+    "href": "/races/auckland-marathon"
+  },
+  {
+    "date": "11 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Christchurch Marathon 2007",
+    "rest": " · 2,012 results updated.",
+    "href": "/races/christchurch-marathon"
+  },
+  {
+    "date": "11 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Christchurch Marathon 2008",
+    "rest": " · 2,328 results updated.",
+    "href": "/races/christchurch-marathon"
+  },
+  {
+    "date": "11 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Christchurch Marathon 2009",
+    "rest": " · 2,652 results updated.",
+    "href": "/races/christchurch-marathon"
+  },
+  {
+    "date": "11 Dec 2026",
     "tag": "record",
     "accent": true,
-    "em": "Toby Gualter",
-    "rest": " · Auckland 42.2 km record, 2:15:29.",
-    "href": "/races/auckland-marathon"
+    "em": "Lisa Weightman",
+    "rest": " · Christchurch 21.1 km record, 1:12:28.",
+    "href": "/races/christchurch-marathon"
   },
   {
-    "date": "10 Dec 2026",
-    "tag": "record",
-    "accent": true,
-    "em": "William Sinclair",
-    "rest": " · Auckland 21.1 km record, 1:04:10.",
-    "href": "/races/auckland-marathon"
-  },
-  {
-    "date": "23 May 2026",
+    "date": "11 Dec 2026",
     "tag": "results",
     "accent": false,
-    "em": "Onehunga Half Marathon",
-    "rest": " · Results indexed.",
-    "href": "/races/onehunga-half-marathon"
+    "em": "Christchurch Marathon 2010",
+    "rest": " · 2,957 results updated.",
+    "href": "/races/christchurch-marathon"
   },
   {
-    "date": "23 May 2026",
+    "date": "11 Dec 2026",
     "tag": "results",
     "accent": false,
-    "em": "Orewa Half Marathon",
-    "rest": " · Results indexed.",
-    "href": "/races/orewa-half-marathon"
-  },
-  {
-    "date": "23 May 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Tamaki River Half Marathon",
-    "rest": " · Results indexed.",
-    "href": "/races/tamaki-river-half-marathon"
-  },
-  {
-    "date": "23 May 2026",
-    "tag": "profile",
-    "accent": false,
-    "em": "Amelia Lythe",
-    "rest": " · Athlete profile added.",
-    "href": "/athletes/amelia-lythe"
-  },
-  {
-    "date": "23 May 2026",
-    "tag": "profile",
-    "accent": false,
-    "em": "Kylie Brown",
-    "rest": " · Athlete profile added.",
-    "href": "/athletes/kylie-brown"
-  },
-  {
-    "date": "22 May 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Wellington Marathon",
-    "rest": " · Results indexed.",
-    "href": "/races/wellington-marathon"
-  },
-  {
-    "date": "20 May 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Kerikeri Half Marathon",
-    "rest": " · 14 years of results indexed.",
-    "href": "/races/kerikeri-half-marathon"
+    "em": "Christchurch Marathon 2011",
+    "rest": " · 1,659 results updated.",
+    "href": "/races/christchurch-marathon"
   }
 ];

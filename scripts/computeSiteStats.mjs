@@ -18,6 +18,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { TRAIL_EVENT_FAMILIES } from '../src/data/trailEvents.mjs';
+import { readResults } from './lib/archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT     = path.resolve(__dirname, '..');
@@ -41,13 +42,12 @@ for (const f of resultFiles) {
     if (y < earliestEdition) { earliestEdition = y; earliestFile = f; }
   }
   try {
-    const rows = JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), 'utf8'));
-    // A row without a finish time is not a finisher. Four such rows survive in
-    // the Waterfront files — column-shifted by the old naive CSV split, with a
-    // bib where the time should be — and counting them inflated the headline
-    // figure with results nobody ran. The parser that created them is fixed;
-    // these particular rows predate it and have no converter left to
-    // regenerate them, so the count excludes them rather than asserting them.
+    // Through the status layer (src/lib/resultStatus.mjs): a row corrected to
+    // "not a result" is not counted, and a corrected time counts. The four
+    // column-shifted Waterfront rows (a bib where the time should be) now carry
+    // their published times from the source CSV via src/data/resultCorrections.json.
+    // A row still without a finish time is not a finisher.
+    const rows = readResults(f);
     if (Array.isArray(rows)) finisherRecords += rows.filter(r => (r?.sec ?? 0) > 0).length;
   } catch { /* skip unreadable file */ }
 }

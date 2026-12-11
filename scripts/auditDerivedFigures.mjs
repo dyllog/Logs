@@ -52,9 +52,6 @@ const ACCEPTED = {
 // printed on every run until fixed: delete the entry once the figure is right.
 // Nothing new may be added here; a new problem is fixed or ACCEPTED with a reason.
 const BACKLOG = {
-  'finishers:wellington-marathon:42.2 km:2005': 'hand-copied stats in wellingtonData.ts differ by one row',
-  'finishers:wellington-marathon:42.2 km:2012': 'hand-copied stats in wellingtonData.ts differ by one row',
-  'finishers:wellington-marathon:21.1 km:2010': 'hand-copied stats in wellingtonData.ts differ by one row',
   'stats:nelson-half-marathon:21.1 km': 'nelsonData.ts has no rows for 2019–20, which have results files',
 };
 const backlogSeen = new Set();
@@ -183,7 +180,6 @@ for (const meta of site.RACE_META) {
 }
 
 // ─── 4. Next-edition dates ───────────────────────────────────────────────────
-const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
 const yearOf = s => +(/\b(20\d{2})\b/.exec(String(s ?? ''))?.[1] ?? 0);
 function staleNext(slug, dateStr) {
   const y = yearOf(dateStr);

@@ -28,6 +28,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { normalizeCat } from './normalizeCats.mjs';
+import { attachSecondTime, describeSecondTime } from './lib/secondTime.mjs';
 import { splitByHeading, describeSplit } from './lib/splitMultiEvent.mjs';
 import { pdfLines, taupoHeadingOf, resolveTaupoHeading, parseTaupoRow, repairTruncatedPositions } from './lib/taupoPdf.mjs';
 import { sc2007HeadingOf, resolveSc2007Heading, parseSc2007Row } from './lib/saintClair2007Pdf.mjs';
@@ -47,7 +48,10 @@ const TAUPO_PDF_READER = { headingOf: taupoHeadingOf, resolve: resolveTaupoHeadi
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT     = path.resolve(__dirname, '..');
 const RACE_DIR = path.join(ROOT, 'Race Files');
-const OUT_DIR  = path.join(ROOT, 'public', 'data');
+// OUT_DIR lets a re-conversion be written to a scratch folder and diffed; the
+// generated stats modules then go to OUT_DIR/ts rather than src/data.
+const OUT_DIR  = process.env.OUT_DIR ?? path.join(ROOT, 'public', 'data');
+const TS_DIR   = process.env.OUT_DIR ? path.join(process.env.OUT_DIR, 'ts') : path.join(ROOT, 'src', 'data');
 
 /**
  * Results the archive holds but knows to be incomplete.
@@ -577,7 +581,7 @@ export const ROAD_FAMILIES = {
 function parseCsv(text) {
   const rows = [];
   let field = '', row = [], inQuotes = false;
-  const src = text.replace(/^﻿/, '');
+  const src = text.replace(/^\uFEFF/, '');
   for (let i = 0; i < src.length; i++) {
     const c = src[i];
     if (inQuotes) {
@@ -603,7 +607,7 @@ function parseCsv(text) {
   return rows;
 }
 
-const clean = (s) => String(s ?? '').replace(/[ \s]+/g, ' ').trim();
+const clean = (s) => String(s ?? '').replace(/[\u00A0\s]+/g, ' ').trim();
 
 /**
  * Title-case a name. Word starts are found by PUNCTUATION, not \b\w, because
@@ -683,6 +687,9 @@ const COLUMNS = {
   bib:     ['bib', 'race number', 'number', 'no'],
   time:    ['time', 'gun time', 'finish time', 'chip time', 'nett time', 'net time'],
   netTime: ['net time', 'nett time', 'chip time'],
+  // A second time under a bare name: Saint Clair's 2021–23 `Run`. Which of gun
+  // or chip it is, the shared rule reads from the file (lib/secondTime.mjs).
+  other:   ['run'],
   cat:     ['category', 'division', 'age group', 'grade'],
   gender:  ['gender', 'sex'],
   age:     ['age'],
@@ -947,10 +954,9 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
       time: fmtSec(sec),
       sec,
     };
-    if (idx.netTime !== undefined) {
-      const net = toSec(g[idx.netTime]);
-      if (net > 0 && net !== sec) row.netSec = net;
-    }
+    // The second published time, kept by the shared rule in finaliseAndWrite.
+    const otherIdx = idx.netTime ?? idx.other;
+    if (otherIdx !== undefined) row._other = g[otherIdx];
     rows.push(row);
   }
 
@@ -1113,6 +1119,12 @@ function finaliseAndWrite(family, dist, year, rows, rel, warn, counts) {
     warn(`${rel}: ${inversions}/${rows.length} position/time inversions — position column may not be finish order`);
   }
 
+  // Second published time (net or gun), by the shared rule.
+  const second = attachSecondTime(rows, toSec);
+  const secondNote = describeSecondTime(rel, second, rows.length);
+  if (secondNote) console.log(secondNote);
+  rows = second.rows;
+
   const outName = `results-${family.key}-${dist.distKey}-${year}.json`;
   fs.writeFileSync(path.join(OUT_DIR, outName), JSON.stringify(rows));
 
@@ -1165,7 +1177,8 @@ function writeDataFile(family, statsByDist) {
     parts.push('];');
     parts.push('');
   }
-  const out = path.join(ROOT, 'src', 'data', family.tsFile);
+  fs.mkdirSync(TS_DIR, { recursive: true });
+  const out = path.join(TS_DIR, family.tsFile);
   fs.writeFileSync(out, parts.join('\n'));
   console.log(`\n  → src/data/${family.tsFile} written`);
 }
@@ -1284,8 +1297,8 @@ function convertFamily(famKey) {
             club: r.club || '—',
             time: fmtSec(toSec(r.time)),
             sec: toSec(r.time),
-            // A reader may also give a net time; kept, as for CSVs, where it differs.
-            ...(r.netTime && toSec(r.netTime) > 0 && toSec(r.netTime) !== toSec(r.time) ? { netSec: toSec(r.netTime) } : {}),
+            // A reader may also give a net time; kept, as for CSVs, by the shared rule.
+            ...(r.netTime ? { _other: r.netTime } : {}),
           };
         }).filter(r => r.sec > 0 && r.name);
         if (incomplete.length) {
@@ -1363,4 +1376,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     }, null, 2));
     console.log(`\n  → public/data/incomplete-records.json — ${records.length} known-incomplete record(s)`);
   }
+  if (targets.length > 1) console.log(`\n  ${warned} warning(s) across ${targets.length} families`);
 }

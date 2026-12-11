@@ -34,6 +34,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { roadWorksheetMeta } from '../src/data/roadEvents.mjs';
 import { trailFileMeta } from '../src/data/trailEvents.mjs';
+import { recordId, isBadBand, ageRange } from './lib/archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT     = path.resolve(__dirname, '..');
@@ -60,7 +61,6 @@ const FILE_META = roadWorksheetMeta();
 // Trail keys ({familySlug}-{subEventId}) come from the trail config, so the
 // join can't drift from what the converter emitted.
 const TRAIL_META = trailFileMeta();
-const TRAIL_KEYS = new Set(Object.keys(TRAIL_META));
 
 function fileMeta(filename) {
   const base = path.basename(filename);
@@ -73,33 +73,10 @@ function fileMeta(filename) {
   return null;
 }
 
-// Stable per-result identity — must match recordId() in buildAthleteCanon.mjs
-// and flagInconsistentClusters.mjs, so IDs copy straight into `splits`.
-const recordId  = r => `${r.raceSlug}:${r.year}:${r.distId}:p${r.pos}:${r.sec}`;
 // Sub-event scoped: distId holds the subEventId for trail families, so two
 // different Tarawera sub-events in one year are two editions, not a conflict.
 const editionKey = r => `${r.raceSlug}:${r.year}:${r.distId}`;
 
-/** True when a numeric band fails sanity (zero-width, inverted, implausible).
- *  Such bands are preserved in `ageBandRaw` but excluded from inference. */
-function isBadBand(cat) {
-  const s = String(cat || '');
-  let m = s.match(/(\d{2,3})\s*[–—-]\s*(\d{2,3})/);
-  if (m) { const lo = +m[1], hi = +m[2]; return lo >= hi || lo < 5 || hi > 110; }
-  m = s.match(/(\d{2,3})\s*\+/);
-  if (m) { const lo = +m[1]; return lo < 5 || lo > 110; }
-  return false;
-}
-/** Age category → inclusive [lo,hi] range, or null for open/unknown/bad bands. */
-function ageRange(cat) {
-  const s = String(cat || '');
-  if (isBadBand(s)) return null;
-  let m = s.match(/(\d{2,3})\s*[–—-]\s*(\d{2,3})/);
-  if (m) return { lo: +m[1], hi: +m[2], open: false };
-  m = s.match(/(\d{2,3})\s*\+/);
-  if (m) return { lo: +m[1], hi: 200, open: true };
-  return null;
-}
 /** Whole-year gap between two bands: 0 if overlapping/adjacent (a mid-year
  *  birthday can cross exactly one boundary), positive for a real gap. A wide
  *  band overlapping a narrow neighbour yields 0 — not a violation. */

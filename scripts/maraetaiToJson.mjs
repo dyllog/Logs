@@ -1,12 +1,15 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { normalizeCat } from './normalizeCats.mjs';
+import { normalizeCat } from './normalizeCats.mjs';
+
 import { parseCsvGrid } from './lib/parseCsv.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const csvDir = path.join('C:\\Users\\Dylan Logan\\logs-simple\\Race Files\\Auckland Half Marathon Series\\Maraetai Half Marathon');
-const outDir = path.join(__dirname, '../public/data');
+const csvDir = path.join(__dirname, '..', 'Race Files', 'Auckland Half Marathon Series', 'Maraetai Half Marathon');
+// OUT_DIR lets a re-conversion be written to a scratch folder and diffed
+// against the committed files before anything in public/data changes.
+const outDir = process.env.OUT_DIR ?? path.join(__dirname, '../public/data');
 
 function toSec(t) {
   if (!t) return 0;
@@ -28,10 +31,12 @@ function parseBib(raw) {
 }
 
 // Parse category like "M2029" → { genderPfx: 'M', ageCat: '20-29' }
+// Gender comes only from an M/F code prefix; a blank or unprefixed code gives
+// no gender (null), never a default.
 function parseOldCat(code) {
-  if (!code || code.length < 5) return { genderPfx: 'M', ageCat: 'Open' };
+  if (!code || code.length < 5) return { genderPfx: null, ageCat: code ? 'Open' : null };
   const gChar = code[0].toUpperCase();
-  const genderPfx = gChar === 'F' ? 'W' : 'M';
+  const genderPfx = gChar === 'F' ? 'W' : gChar === 'M' ? 'M' : null;
   const digits = code.slice(1).replace(/[^0-9]/g, '');
   if (digits.length >= 4) {
     let start = parseInt(digits.slice(0, 2), 10);
@@ -66,7 +71,11 @@ function parseCSV(text) {
     // Override gender from dedicated column if present
     const gFinal = genderRaw === 'Female' ? 'W' : genderRaw === 'Male' ? 'M' : genderPfx;
 
-    const cat = normalizeCat(`${gFinal} ${ageCat}`);
+    // No gender anywhere → stored as unknown: a bare band, or "—" when the
+    // category is blank too (decision 3, Dec 2026 audit).
+    const cat = gFinal
+      ? normalizeCat(`${gFinal} ${ageCat ?? 'Open'}`)
+      : ageCat ? normalizeCat(ageCat) : '—';
     rows.push({ pos, name, bib, nat: '', cat, club: '—', time, sec });
   }
   return rows;
@@ -75,11 +84,6 @@ function parseCSV(text) {
 function fmt(s) {
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
   return `${h}:${String(m).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-}
-
-function fmtMin(s) {
-  const m = Math.floor(s / 60), ss = s % 60;
-  return `${m}:${String(ss).padStart(2, '0')}`;
 }
 
 function processYear(year, csvName, outName) {

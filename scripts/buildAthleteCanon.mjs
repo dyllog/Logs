@@ -25,8 +25,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { normalizeName, nameKey } from './normalizeAthleteName.mjs';
-import { roadFileMeta } from '../src/data/roadEvents.mjs';
-import { trailFileMeta } from '../src/data/trailEvents.mjs';
+import { fileMeta, recordId, readResults } from './lib/archive.mjs';
+import { isEmailName, isPlaceholderName } from '../src/lib/resultStatus.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, '..');
@@ -40,37 +40,8 @@ const REGISTRY_PATH  = path.join(SRC_DATA, 'athleteRegistry.ts');
 const REVIEW_PATH    = path.join(ROOT, 'athlete-review-queue.csv');
 const REPORT_PATH    = path.join(ROOT, 'athlete-canon-report.json');
 
-// ─── File-key → race metadata ────────────────────────────────────────────────
-// key = filename minus "results-" prefix and "-YYYY.json" suffix.
-// Road events come from the shared registration module — see src/data/roadEvents.mjs.
-// Adding a family means editing that file and nothing here.
-const FILE_META = roadFileMeta();
-
-// Trail file keys ({familySlug}-{subEventId}) come from the trail config so the
-// canon can't drift from what the converter emitted. subEventId occupies the
-// distId slot — era-stable, so recordIds survive rebrands (TUM 102 → T102).
-// The dist string is the REAL measured distance for that year, per the config.
-const TRAIL_FILE_META = trailFileMeta();
-
-function fileMeta(filename) {
-  const base = path.basename(filename);
-  const key  = base.replace(/^results-/, '').replace(/-?\d{4}\.json$/, '');
-  const yM   = base.match(/(\d{4})\.json$/);
-  const year = yM ? parseInt(yM[1], 10) : 0;
-  const meta = FILE_META[key];
-  if (meta) return { ...meta, year, key };
-  const tm = TRAIL_FILE_META[key];
-  if (tm) {
-    const km = tm.distByYear[year];
-    return {
-      label: tm.label, raceSlug: tm.raceSlug, distId: tm.distId,
-      dist: km ? `${km} km` : 'trail',
-      trail: true, seasonMonth: tm.seasonMonth,
-      year, key,
-    };
-  }
-  return null;
-}
+// File-key → race metadata (road and trail) comes from scripts/lib/archive.mjs,
+// which derives it from src/data/roadEvents.mjs and src/data/trailEvents.mjs.
 
 function genderOf(cat) {
   const m = (cat ?? '').match(/^([MW])/);
@@ -83,13 +54,8 @@ function bandLower(cat) {
   return m ? parseInt(m[1], 10) : null;
 }
 
-// Stable per-result identity: one finisher occupies exactly one (race, year,
-// distance, position) slot, so this is globally unique and — unlike an array
-// index — survives re-runs regardless of clustering order. Used by manual splits
-// and by scripts/flagInconsistentClusters.mjs (must stay in sync).
-function recordId(r) {
-  return `${r.raceSlug}:${r.year}:${r.distId}:p${r.pos}:${r.sec}`;
-}
+// recordId (stable per-result identity) is shared from scripts/lib/archive.mjs
+// with the cluster flagger, the worksheets and the audit.
 
 function slugify(name) {
   return name
@@ -140,10 +106,10 @@ const files = fs.readdirSync(DATA_DIR)
 
 // ─── Nationality ─────────────────────────────────────────────────────────────
 // Sources write '—' for "not recorded"; it is a placeholder, not a value.
-// Normalisation is mechanical only — trim and upper-case. Codes are NOT mapped
-// onto a canonical IOC list: a handful of low-frequency values are non-IOC
-// ('IRA', 'PRU', 'MLD'), and guessing what a provider meant would be curation
-// dressed up as cleaning. They are reported instead, for a curated decision.
+// Rows arrive through readResults, which already shows one code per country
+// (src/lib/nationality.mjs, decided Dec 2026: ISO alpha-3, home nations as
+// GBR, values that name no country shown as not recorded). Here it is only
+// trimmed and upper-cased.
 const normNat = (v) => {
   const s = (v ?? '').toString().trim().toUpperCase();
   return s && s !== '—' && s !== '-' ? s : '';
@@ -175,13 +141,34 @@ const natCoverageByFile = new Map();
 
 // clusterKey (nameKey|gender) → cluster { key, display, gender, results[], nameKeys:Set }
 const clusters = new Map();
-let rowCount = 0, skippedFiles = 0;
+let rowCount = 0, skippedFiles = 0, refusedPlaceholderRows = 0;
+
+// ─── Hard constraint: one finish per edition per athlete ─────────────────────
+// One person cannot finish one race edition (race, year, distance; for trail,
+// sub-event) twice. The exact-name blocks above can still hold two such rows,
+// because two people can share a name: those are disclosed by
+// flagInconsistentClusters.mjs and left for review, since nothing in the data
+// says which of the two any OTHER result belongs to. But every merge this
+// script CHOOSES to make on top of the blocks (unknown-gender re-attachment,
+// registry aliases, manual merges) is refused when it would put two finishes
+// of one edition into one athlete, and reported. (Audit C5, step 5.)
+const editionOf = (r) => `${r.raceSlug}:${r.year}:${r.distId}`;
+function editionClash(into, from) {
+  const have = new Set(into.results.map(editionOf));
+  return [...new Set(from.results.map(editionOf).filter(k => have.has(k)))];
+}
+const refusedMerges = [];   // { kind, into, from, editions }
+function refuse(kind, into, from, editions) {
+  refusedMerges.push({ kind, into: `${into.display} (${into.gender})`, from: `${from.display} (${from.gender})`, editions });
+}
 
 for (const file of files) {
   const meta = fileMeta(file);
   if (!meta) { console.warn(`⚠️  Unmapped file key, skipping ${file}`); skippedFiles++; continue; }
   let rows;
-  try { rows = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), 'utf8')); }
+  // Read through the status layer (src/lib/resultStatus.mjs): corrected
+  // values, withheld names and unverified statuses, exactly as the site shows them.
+  try { rows = readResults(file); }
   catch { console.warn(`⚠️  Bad JSON, skipping ${file}`); skippedFiles++; continue; }
   if (!Array.isArray(rows)) continue;
   const total = rows.length;
@@ -217,8 +204,15 @@ for (const file of files) {
   }
 
   for (const r of rows) {
+    // A withheld name (an email address or a timer's placeholder) is a real
+    // result, counted in the field above, but it identifies nobody: it gets no
+    // profile and is never merged into one (decision 1, 9 Dec 2026).
+    if (r.withheld) continue;
     const raw = (r.name ?? '').trim();
     if (!raw) continue;
+    // Defence in depth: even if the status layer were missing, a timer's
+    // placeholder ("N.N. 664") or an email address never seeds an athlete.
+    if (isEmailName(raw) || isPlaceholderName(raw)) { refusedPlaceholderRows++; continue; }
     const key = nameKey(raw);
     if (!key) continue;
     rowCount++;
@@ -251,6 +245,11 @@ for (const file of files) {
         ? { natRaw: String(r.nat).trim() }
         : {}),
       ...(natRank.has(r) ? { natPos: natRank.get(r).pos } : {}),
+      // Doubtful until verified: shown in the athlete's history, never a PB or
+      // a best (decision 2). The reason travels for the audit and the page.
+      ...(r.unverified ? { unverified: r.unverified } : {}),
+      // A corrected time keeps the recordId of the published one.
+      ...(r.published?.sec !== undefined ? { pubSec: r.published.sec } : {}),
       // Trail rows are results-in-context: excluded from PBs, rendered with
       // family + sub-event + real distance on profiles (road-only Compare).
       ...(meta.trail ? { trail: true, seasonMonth: meta.seasonMonth ?? 6 } : {}),
@@ -258,25 +257,63 @@ for (const file of files) {
   }
 }
 
-// Reattach '?'-gender clusters onto the sole real-gender cluster of the same name,
-// when unambiguous (name key has exactly one real gender). Otherwise keep separate.
+// Results with no recorded gender (decision 10 Dec 2026). Each one joins the
+// only gendered athlete of the same name when the evidence fits, and is
+// otherwise kept in a separate "gender not recorded" athlete:
+//   - exactly one gendered athlete has the name;
+//   - that athlete is not a shared name (two finishes in one edition, or
+//     listed as knownMultiPerson in athleteIdentityOverrides.json);
+//   - they did not already finish that edition, and no other no-gender
+//     finisher of that name ran it;
+//   - the time is within 15% of their range at that distance (when they have
+//     another result at that distance to compare);
+//   - the year is within 3 years of their other results.
+// Gender is never inferred for the result itself: its category stays "—", so
+// it never counts in men's or women's rankings.
+const UNKNOWN_TIME_MARGIN = 0.15;
+const UNKNOWN_YEAR_MARGIN = 3;
+const unknownGender = { attached: 0, kept: 0, reasons: {} };
 {
+  const knownMulti = new Set((() => {
+    try { return JSON.parse(fs.readFileSync(OVERRIDES_PATH, 'utf8')).knownMultiPerson ?? []; } catch { return []; }
+  })());
+  const keep = (why) => { unknownGender.kept++; unknownGender.reasons[why] = (unknownGender.reasons[why] ?? 0) + 1; };
   const byName = new Map();
   for (const c of clusters.values()) {
     if (!byName.has(c.key)) byName.set(c.key, []);
     byName.get(c.key).push(c);
   }
   for (const group of byName.values()) {
+    const unknown = group.find(c => c.gender === '?');
+    if (!unknown) continue;
     const real = group.filter(c => c.gender !== '?');
-    const unknown = group.filter(c => c.gender === '?');
-    const realGenders = new Set(real.map(c => c.gender));
-    if (unknown.length && realGenders.size === 1) {
-      const target = real[0];
-      for (const u of unknown) {
-        target.results.push(...u.results);
-        clusters.delete(`${u.key}|?`);
+    if (real.length !== 1) { for (const _ of unknown.results) keep(real.length ? 'name has a man and a woman' : 'no gendered athlete of that name'); continue; }
+    const target = real[0];
+    const own = [...target.results];                       // judged against these only
+    const editions = own.map(editionOf);
+    const sharedName = editions.length !== new Set(editions).size || knownMulti.has(slugify(target.display));
+    const years = own.map(r => r.year);
+    const yLo = Math.min(...years) - UNKNOWN_YEAR_MARGIN, yHi = Math.max(...years) + UNKNOWN_YEAR_MARGIN;
+    const stay = [];
+    // Two no-gender finishers of this name in one edition: nothing says which
+    // (if either) is the athlete, so neither joins.
+    const uEd = unknown.results.map(editionOf);
+    const twice = new Set(uEd.filter((k, i) => uEd.indexOf(k) !== i));
+    for (const u of unknown.results) {
+      let why = null;
+      if (sharedName) why = 'athlete is a shared name';
+      else if (twice.has(editionOf(u))) why = 'two of that name in one edition';
+      else if (editions.includes(editionOf(u))) { why = 'already finished that edition'; refuse('unknown-gender re-attach', target, { display: unknown.display, gender: '?' }, [editionOf(u)]); }
+      else if (u.year < yLo || u.year > yHi) why = 'outside the years they otherwise ran';
+      else {
+        const same = own.filter(r => r.distId === u.distId && r.sec > 0).map(r => r.sec);
+        if (same.length && u.sec > 0 && (u.sec < Math.min(...same) * (1 - UNKNOWN_TIME_MARGIN) || u.sec > Math.max(...same) * (1 + UNKNOWN_TIME_MARGIN))) why = 'time does not fit their other results';
       }
+      if (why) { keep(why); stay.push(u); }
+      else { target.results.push(u); unknownGender.attached++; }
     }
+    if (stay.length) unknown.results = stay;
+    else clusters.delete(`${unknown.key}|?`);
   }
 }
 
@@ -316,6 +353,8 @@ for (const e of registry) {
       if (!from) continue;
       const into = clusters.get(`${primKey}|${g}`) ?? clusters.get(`${primKey}|M`) ?? clusters.get(`${primKey}|W`);
       if (!into) continue;
+      const clash = editionClash(into, from);
+      if (clash.length) { refuse(`registry alias "${alias}"`, into, from, clash); continue; }
       into.results.push(...from.results);
       into.nameKeys.add(aKey);
       aliasMergedRecords += from.results.length;
@@ -346,6 +385,8 @@ for (const m of overrides.merge ?? []) {
   for (const other of m.absorb ?? []) {
     const from = clusters.get(`${nameKey(other)}|${g}`);
     if (!from) continue;
+    const clash = editionClash(into, from);
+    if (clash.length) { refuse(`manual merge "${other}" → "${m.keep}"`, into, from, clash); continue; }
     into.results.push(...from.results);
     into.nameKeys.add(nameKey(other));
     overrideMergedRecords += from.results.length;
@@ -397,7 +438,9 @@ for (const sp of overrides.splits ?? []) {
         else console.warn(`⚠️  split ${sp.sourceSlug}: recordId ${id} collides across ${cands.length} runners and none match sourceSlug; using "${hit.c.display}"`);
       }
       rows.push(hit.row);
-      srcCluster = srcCluster ?? hit.c;
+      // Prefer a gendered source: a split group can hold results with no
+      // recorded gender that sit apart in the "?" cluster (decision 10 Dec).
+      if (!srcCluster || (srcCluster.gender === '?' && hit.c.gender !== '?')) srcCluster = hit.c;
     }
     if (!rows.length) continue;
     const rowSet = new Set(rows);
@@ -468,8 +511,14 @@ function assignSlug(base) {
   }
 }
 
+// Two passes: every slug the athlete already owns (split pin, registry pin,
+// prior canon) is reserved before any fresh slug is handed out. In one pass a
+// new, larger cluster sorted earlier ("john nash|?", the no-gender results
+// kept apart) took the free base slug and pushed the man who had it to
+// "john-nash-2", so an existing link changed person.
+const owned = new Map();
 for (const c of list) {
-  // 0) split-pinned slug (reviewer's call), 1) registry pin, 2) prior canon, 3) fresh
+  // 0) split-pinned slug (reviewer's call), 1) registry pin, 2) prior canon
   let slug = c.forcedSlug ?? registrySlugByKey.get(c.key);
   if (!slug) {
     for (const k of c.nameKeys) {
@@ -477,9 +526,15 @@ for (const c of list) {
       if (p) { slug = p; break; }
     }
   }
-  if (slug && !usedSlugs.has(slug)) usedSlugs.add(slug);
-  else if (!slug) slug = assignSlug(slugify(c.display));
-  else slug = assignSlug(slug); // prior slug collided (shouldn't) — resuffix defensively
+  if (slug && !usedSlugs.has(slug)) { usedSlugs.add(slug); owned.set(c, slug); }
+}
+for (const c of list) {
+  let slug = owned.get(c);
+  if (!slug) {
+    const want = c.forcedSlug ?? registrySlugByKey.get(c.key);
+    // 3) fresh, or a prior slug that collided (shouldn't): resuffix defensively
+    slug = assignSlug(want ?? slugify(c.display));
+  }
   c.slug = slug;
   c.id = priorBySlug.get(slug)?.id ?? nextId++;
 }
@@ -495,12 +550,12 @@ function toProfile(c) {
   // PBs (standing decision: no trail PBs anywhere, Compare stays road-only).
   const pbs = {};
   for (const r of results) {
-    if (!r.sec || r.trail) continue;
+    if (!r.sec || r.trail || r.unverified) continue;
     if (!pbs[r.distId] || r.sec < pbs[r.distId].sec) {
       pbs[r.distId] = { time: r.time, sec: r.sec, race: r.race, year: r.year };
     }
   }
-  for (const r of results) r.isPB = !r.trail && !!(pbs[r.distId] && r.sec === pbs[r.distId].sec && r.time === pbs[r.distId].time);
+  for (const r of results) r.isPB = !r.trail && !r.unverified && !!(pbs[r.distId] && r.sec === pbs[r.distId].sec && r.time === pbs[r.distId].time);
   // Headline PB: prefer marathon, then half, then whatever exists
   const headlineDist = pbs.mar ? 'mar' : pbs.half ? 'half' : Object.keys(pbs)[0];
   const headline = headlineDist ? pbs[headlineDist] : null;
@@ -725,10 +780,17 @@ const report = {
     overrideEntriesInFile: overridesInFile,
     splitGroupsApplied,
     splitRecordsMoved,
+    refusedPlaceholderRows,
+    // Results with no recorded gender: joined to the one same-name athlete, or
+    // kept apart, with the reason (decision 10 Dec 2026).
+    unknownGender,
     fuzzyAutoMerge: false,
     note: 'autoMerged reflects deterministic registry-alias + manual-override merges only; fuzzy candidates are review-queue-only and never auto-merged.',
   },
   nationality: natReport,
+  // Merges refused because they would put two finishes of one edition into
+  // one athlete (hard constraint, audit C5). Each stays a separate profile.
+  refusedMerges,
 };
 fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2));
 
@@ -738,6 +800,11 @@ console.log(`   Unique name keys       : ${report.uniqueNameKeys.toLocaleString(
 console.log(`   Canonical athletes     : ${report.canonicalAthletes.toLocaleString()}`);
 console.log(`   Auto-merged records    : ${report.autoMerged.toLocaleString()}  (registry aliases + overrides; NO fuzzy auto-merge)`);
 console.log(`   Flagged for review     : ${report.flaggedForReview.toLocaleString()}  (fuzzy candidate pairs, human-decided)`);
+console.log(`   No-gender results      : ${unknownGender.attached} joined a same-name athlete, ${unknownGender.kept} kept apart (${Object.entries(unknownGender.reasons).map(([k, n]) => `${k} ${n}`).join(', ')})`);
+console.log(`   Merges refused         : ${refusedMerges.length}  (would put two finishes of one edition in one athlete; see athlete-canon-report.json)`);
+for (const m of refusedMerges.filter(m => !m.kind.startsWith('unknown-gender'))) {
+  console.warn(`   ⚠️  refused ${m.kind}: ${m.from} into ${m.into} — both ran ${m.editions.slice(0, 3).join(', ')}`);
+}
 console.log(`   Overrides applied      : ${report.overridesApplied.toLocaleString()}  (of ${overridesInFile} entries in overrides file)`);
 console.log(`   Avg results / athlete  : ${report.avgResultsPerAthlete}`);
 console.log(`   Single-result athletes : ${report.singleResultAthletes.toLocaleString()}  (${((singleResultAthletes / profiles.length) * 100).toFixed(1)}% — main over-split symptom)`);
