@@ -84,6 +84,11 @@ function parseCSV(text) {
   const iCat  = colIdx('category');
   const iGend = colIdx('gender');
   const iRun  = colIdx('run');
+  // Queenstown 2017–2018 publish a second placing column for the time the
+  // file does carry: "Net Pos" (Time is the chip time) or, 2018 marathon,
+  // "Gun Pos" (Time is the gun time). See rankingTime.
+  const iAlt  = colIdx('net pos') >= 0 ? colIdx('net pos') : colIdx('gun pos');
+  const altName = iAlt >= 0 ? header[iAlt] : null;
 
   const rows = [];
   for (let i = 1; i < lines.length; i++) {
@@ -119,9 +124,10 @@ function parseCSV(text) {
       time,
       sec,
       ...(iRun >= 0 ? { _run: get(iRun).split('.')[0] } : {}),
+      ...(iAlt >= 0 && isValidPosition(get(iAlt)) ? { _alt: parseInt(get(iAlt), 10) } : {}),
     });
   }
-  return rankingTime(rows);
+  return rankingTime(rows, altName);
 }
 
 /** Times that go down as position goes up, in published order. */
@@ -142,12 +148,29 @@ const INVERSION_LIMIT = 0.01;
  * and the published `Time` is kept as gunTime/gunSec. A row whose `Run` is
  * "00:00:00" (8 marathon, 12 half in 2023) has no chip time; the organiser
  * placed it by `Time`, which it keeps. Ranked that way, 2023 has 0 inversions.
- * A file whose positions follow neither is left as published and reported:
- * Queenstown 2017 and 2018 (no `Run` column) wait on a decision.
+ *
+ * Queenstown 2017 and 2018 have no `Run` column. Their `Position` follows a
+ * time the file does not hold; a second published placing ("Net Pos", or
+ * "Gun Pos" for the 2018 marathon) follows `Time` with 0 inversions. That
+ * placing is stored, so place and time agree (decided 11 Dec 2026): the
+ * 2017 races and the 2018 half rank on chip time, as the organiser's results
+ * site lists them. The 2018 marathon file holds only the gun time, so it
+ * ranks on "Gun Pos" until a file with the chip time is found.
+ *
+ * A file whose positions follow none of these is left as published and reported.
  */
-function rankingTime(rows) {
+function rankingTime(rows, altName = null) {
   const n = rows.length;
-  const timeInv = inversions(rows, r => r.sec);
+  let timeInv = inversions(rows, r => r.sec);
+  if (timeInv > n * INVERSION_LIMIT && altName && rows.every(r => r._alt != null)) {
+    const altInv = inversions(rows.map(r => ({ ...r, pos: r._alt })), r => r.sec);
+    if (altInv <= n * INVERSION_LIMIT) {
+      console.warn(`  ranked on "${altName}": Position has ${timeInv} inversions against Time, "${altName}" ${altInv}`);
+      rows = rows.map(({ _alt, ...r }) => ({ ...r, pos: _alt })).sort((a, b) => a.pos - b.pos);
+      timeInv = altInv;
+    }
+  }
+  rows = rows.map(({ _alt, ...r }) => r);
   // Positions follow `Time` (or neither): `Run`, where published, is kept as
   // the second time by the shared rule (scripts/lib/secondTime.mjs).
   const withSecond = () => {

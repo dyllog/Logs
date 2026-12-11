@@ -20,7 +20,7 @@ export const qtStats: YearStat[] = [
 export const qtHalfStats: YearStat[] = [
   { year: 2015, finishers: 4273, avg: 7923, avgMen: 7497, avgWomen: 8701, winnerM: 4458, winnerW: 5167, top10M: 4634, top10W: 5338 },
   { year: 2016, finishers: 4384, avg: 8083, avgMen: 7650, avgWomen: 8953, winnerM: 4342, winnerW: 5339, top10M: 4584, top10W: 5492 },
-  { year: 2017, finishers: 3982, avg: 7978, avgMen: 7511, avgWomen: 8987, winnerM: 4047, winnerW: 4768, top10M: 4370, top10W: 5157 },
+  { year: 2017, finishers: 3982, avg: 7978, avgMen: 7511, avgWomen: 8987, winnerM: 4047, winnerW: 4768, top10M: 4370, top10W: 5134 },
   { year: 2018, finishers: 4851, avg: 8122, avgMen: 7711, avgWomen: 9176, winnerM: 4117, winnerW: 4781, top10M: 4402, top10W: 5313 },
   { year: 2019, finishers: 5075, avg: 8308, avgMen: 7801, avgWomen: 9234, winnerM: 4097, winnerW: 5178, top10M: 4589, top10W: 5367 },
   { year: 2020, finishers: 4418, avg: 8099, avgMen: 7683, avgWomen: 9171, winnerM: 4209, winnerW: 5289, top10M: 4517, top10W: 5481 },
