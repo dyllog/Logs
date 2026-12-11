@@ -32,9 +32,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { roadWorksheetMeta } from '../src/data/roadEvents.mjs';
-import { trailFileMeta } from '../src/data/trailEvents.mjs';
-import { recordId, isBadBand, ageRange } from './lib/archive.mjs';
+import { fileMeta, readPublished, resultFiles, recordId, isBadBand, ageRange } from './lib/archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT     = path.resolve(__dirname, '..');
@@ -53,25 +51,9 @@ const FALLBACK_NAMES = [
   'Gabriela Diver', 'Aaron Hill', 'Nick Brown', 'David Green',
 ];
 
-// ─── File-key → race metadata (must mirror buildAthleteCanon.mjs FILE_META) ───
-// Needed to reconstruct each source row's recordId so we can join back the raw
-// category / club / nationality that the profile shards drop.
-// Road event metadata, derived from the shared road registration.
-const FILE_META = roadWorksheetMeta();
-// Trail keys ({familySlug}-{subEventId}) come from the trail config, so the
-// join can't drift from what the converter emitted.
-const TRAIL_META = trailFileMeta();
-
-function fileMeta(filename) {
-  const base = path.basename(filename);
-  const key  = base.replace(/^results-/, '').replace(/-?\d{4}\.json$/, '');
-  const yM   = base.match(/(\d{4})\.json$/);
-  const year = yM ? parseInt(yM[1], 10) : 0;
-  if (FILE_META[key]) return { ...FILE_META[key], year, trail: false };
-  const tm = TRAIL_META[key];
-  if (tm) return { label: tm.label, raceSlug: tm.raceSlug, distId: tm.distId, year, trail: true };
-  return null;
-}
+// Race metadata per file (road and trail) and record ids come from
+// scripts/lib/archive.mjs, the same functions buildAthleteCanon.mjs uses, so
+// the join back to the source rows cannot drift from the canon.
 
 // Sub-event scoped: distId holds the subEventId for trail families, so two
 // different Tarawera sub-events in one year are two editions, not a conflict.
@@ -102,14 +84,16 @@ function birthMid(year, range) {
 // ─── Build recordId → { catRaw, club, nat } from source results files ─────────
 const rawByRecord = new Map();
 const trailRecords = new Set();
-for (const f of fs.readdirSync(DATA_DIR).filter(f => f.startsWith('results-') && f.endsWith('.json'))) {
+// Published rows (not the corrections layer): the worksheet shows the raw
+// category, club and nationality, and record ids use the published time.
+for (const f of resultFiles()) {
   const meta = fileMeta(f);
   if (!meta) continue;
   let rows;
-  try { rows = JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), 'utf8')); } catch { continue; }
+  try { rows = readPublished(f); } catch { continue; }
   if (!Array.isArray(rows)) continue;
   for (const r of rows) {
-    const id = `${meta.raceSlug}:${meta.year}:${meta.distId}:p${r.pos ?? 0}:${r.sec ?? 0}`;
+    const id = recordId({ ...meta, pos: r.pos ?? 0, sec: r.sec ?? 0 });
     rawByRecord.set(id, {
       catRaw: (r.catRaw && r.catRaw !== '—') ? r.catRaw : (r.cat ?? ''),
       club:   (r.club && r.club !== '—') ? r.club : '',
