@@ -197,25 +197,11 @@ export function RecordsTwoUp({ insights, dist, recordM, recordW }: {
 
 // ── Podium on file ──────────────────────────────────────────────────────────
 //
-// The three fastest athletes on file at this distance, men and women: each
-// athlete once, at their best time here. Built from the same `top` lists as
+// The three fastest performances on file at this distance, men and women. An
+// athlete can hold more than one place. Taken from the same `top` lists as
 // "Through this race" (unverified results already left out), so it is always
 // "on file" — an authored course record set before the archive starts can sit
 // above it, and the records two-up says so where it does.
-
-/** Each athlete once (profile slug, else the name as shown), fastest first. */
-export function podiumOf(top: Performance[], n = 3): Performance[] {
-  const seen = new Set<string>();
-  const out: Performance[] = [];
-  for (const p of top) {
-    const k = p.slug ?? `name:${p.name.toLowerCase()}`;
-    if (seen.has(k)) continue;
-    seen.add(k);
-    out.push(p);
-    if (out.length === n) break;
-  }
-  return out;
-}
 
 const PLACE = ['1st', '2nd', '3rd'];
 
@@ -253,8 +239,8 @@ export function RecordPodium({ insights, dist }: { insights: RaceInsights | null
   if (!d || (!d.men && !d.women)) return null;
   return (
     <div className="podium-twoup">
-      <PodiumPanel label={`Men · ${dist}`} ps={podiumOf(d.men?.top ?? [])} />
-      <PodiumPanel label={`Women · ${dist}`} ps={podiumOf(d.women?.top ?? [])} />
+      <PodiumPanel label={`Men · ${dist}`} ps={(d.men?.top ?? []).slice(0, 3)} />
+      <PodiumPanel label={`Women · ${dist}`} ps={(d.women?.top ?? []).slice(0, 3)} />
     </div>
   );
 }
