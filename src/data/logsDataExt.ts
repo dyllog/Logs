@@ -35,6 +35,20 @@ export function fetchResults(file: string): Promise<ResultRow[]> {
   return fetch(`/data/${file}`).then(r => r.json()).then((rows: ResultRow[]) => withStatus(file, rows));
 }
 
+// ─── One cache for every results file ────────────────────────────────────────
+// Each file is fetched once per visit, however many components ask for it;
+// `cachedFile` reads it back synchronously once loaded ([] until then).
+const fileCache: Record<string, ResultRow[]> = {};
+const fileInflight: Record<string, Promise<ResultRow[]>> = {};
+
+function loadFile(file: string): Promise<ResultRow[]> {
+  if (fileCache[file]) return Promise.resolve(fileCache[file]);
+  fileInflight[file] ??= fetchResults(file).then(rows => { fileCache[file] = rows; return rows; });
+  return fileInflight[file];
+}
+
+const cachedFile = (file: string): ResultRow[] => fileCache[file] ?? [];
+
 export interface YearStat {
   year: number;
   finishers: number;
@@ -80,100 +94,37 @@ export const halfStats: YearStat[] = [
   { year: 2025, finishers: 6614, avg:  7872, avgMen:  7721, avgWomen:  8785, winnerM:  3924, winnerW:  4528, top10M:  4179, top10W:  4844 },
 ];
 
-const marathonCache: Record<number, ResultRow[]> = {};
-const marathonInflight: Record<number, Promise<ResultRow[]>> = {};
-const halfCache: Record<number, ResultRow[]> = {};
-const halfInflight: Record<number, Promise<ResultRow[]>> = {};
+/** Auckland's files are "results-2019.json" and "results-half-2019.json". */
+const aucklandFile = (year: number, dist: '42.2 km' | '21.1 km') =>
+  dist === '21.1 km' ? `results-half-${year}.json` : `results-${year}.json`;
 
-export async function loadResults(year: number, dist: '42.2 km' | '21.1 km' = '42.2 km'): Promise<ResultRow[]> {
-  const isHalf = dist === '21.1 km';
-  const cache = isHalf ? halfCache : marathonCache;
-  const inflight = isHalf ? halfInflight : marathonInflight;
-  const file = isHalf ? `results-half-${year}.json` : `results-${year}.json`;
+export const loadResults = (year: number, dist: '42.2 km' | '21.1 km' = '42.2 km'): Promise<ResultRow[]> =>
+  loadFile(aucklandFile(year, dist));
 
-  if (cache[year]) return cache[year];
-  if (!inflight[year]) {
-    inflight[year] = fetchResults(file)
-      .then((rows: ResultRow[]) => {
-        cache[year] = rows;
-        return rows;
-      });
-  }
-  return inflight[year];
-}
+export const getResults = (year: number): ResultRow[] => cachedFile(aucklandFile(year, '42.2 km'));
 
-export function getResults(year: number): ResultRow[] {
-  return marathonCache[year] ?? [];
-}
+export const getCachedResults = (year: number, dist: '42.2 km' | '21.1 km' = '42.2 km'): ResultRow[] =>
+  cachedFile(aucklandFile(year, dist));
 
-export function getCachedResults(year: number, dist: '42.2 km' | '21.1 km' = '42.2 km'): ResultRow[] {
-  if (dist === '21.1 km') return halfCache[year] ?? [];
-  return marathonCache[year] ?? [];
-}
 
-const rotoruaCache: Record<number, ResultRow[]> = {};
-const rotoruaInflight: Record<number, Promise<ResultRow[]>> = {};
+export const loadRotorua = (year: number): Promise<ResultRow[]> => loadFile(`results-rot-${year}.json`);
 
-export async function loadRotorua(year: number): Promise<ResultRow[]> {
-  if (rotoruaCache[year]) return rotoruaCache[year];
-  if (!rotoruaInflight[year]) {
-    rotoruaInflight[year] = fetchResults(`results-rot-${year}.json`)
-      .then((rows: ResultRow[]) => { rotoruaCache[year] = rows; return rows; });
-  }
-  return rotoruaInflight[year];
-}
+export const getCachedRotorua = (year: number): ResultRow[] => cachedFile(`results-rot-${year}.json`);
 
-export function getCachedRotorua(year: number): ResultRow[] {
-  return rotoruaCache[year] ?? [];
-}
 
-const rotoruaHalfCache: Record<number, ResultRow[]> = {};
-const rotoruaHalfInflight: Record<number, Promise<ResultRow[]>> = {};
+export const loadRotoruaHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-rot-half-${year}.json`);
 
-export async function loadRotoruaHalf(year: number): Promise<ResultRow[]> {
-  if (rotoruaHalfCache[year]) return rotoruaHalfCache[year];
-  if (!rotoruaHalfInflight[year]) {
-    rotoruaHalfInflight[year] = fetchResults(`results-rot-half-${year}.json`)
-      .then((rows: ResultRow[]) => { rotoruaHalfCache[year] = rows; return rows; });
-  }
-  return rotoruaHalfInflight[year];
-}
+export const getCachedRotoruaHalf = (year: number): ResultRow[] => cachedFile(`results-rot-half-${year}.json`);
 
-export function getCachedRotoruaHalf(year: number): ResultRow[] {
-  return rotoruaHalfCache[year] ?? [];
-}
 
-const chcCache: Record<number, ResultRow[]> = {};
-const chcInflight: Record<number, Promise<ResultRow[]>> = {};
+export const loadChc = (year: number): Promise<ResultRow[]> => loadFile(`results-chc-${year}.json`);
 
-export async function loadChc(year: number): Promise<ResultRow[]> {
-  if (chcCache[year]) return chcCache[year];
-  if (!chcInflight[year]) {
-    chcInflight[year] = fetchResults(`results-chc-${year}.json`)
-      .then((rows: ResultRow[]) => { chcCache[year] = rows; return rows; });
-  }
-  return chcInflight[year];
-}
 
-const chcHalfCache: Record<number, ResultRow[]> = {};
-const chcHalfInflight: Record<number, Promise<ResultRow[]>> = {};
+export const loadChcHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-chc-half-${year}.json`);
 
-export async function loadChcHalf(year: number): Promise<ResultRow[]> {
-  if (chcHalfCache[year]) return chcHalfCache[year];
-  if (!chcHalfInflight[year]) {
-    chcHalfInflight[year] = fetchResults(`results-chc-half-${year}.json`)
-      .then((rows: ResultRow[]) => { chcHalfCache[year] = rows; return rows; });
-  }
-  return chcHalfInflight[year];
-}
+export const getCachedChc = (year: number): ResultRow[] => cachedFile(`results-chc-${year}.json`);
 
-export function getCachedChc(year: number): ResultRow[] {
-  return chcCache[year] ?? [];
-}
-
-export function getCachedChcHalf(year: number): ResultRow[] {
-  return chcHalfCache[year] ?? [];
-}
+export const getCachedChcHalf = (year: number): ResultRow[] => cachedFile(`results-chc-half-${year}.json`);
 
 export const rotoruaStats: YearStat[] = [
   { year: 2014, finishers: 2145, avg: 14629, avgMen: 14388, avgWomen: 15150, winnerM: 8865, winnerW: 9958, top10M: 9280, top10W: 10570 },
@@ -207,280 +158,80 @@ export const rotoruaHalfStats: YearStat[] = [
   { year: 2026, finishers:  815, avg: 8214, avgMen: 7612, avgWomen: 8824, winnerM: 4389, winnerW: 4576, top10M: 4785, top10W: 5509 },
 ];
 
-const hbCache: Record<number, ResultRow[]> = {};
-const hbInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadHb(year: number): Promise<ResultRow[]> {
-  if (hbCache[year]) return hbCache[year];
-  if (!hbInflight[year]) {
-    hbInflight[year] = fetchResults(`results-hb-${year}.json`).then((rows: ResultRow[]) => { hbCache[year] = rows; return rows; });
-  }
-  return hbInflight[year];
-}
-export function getCachedHb(year: number): ResultRow[] { return hbCache[year] ?? []; }
+export const loadHb = (year: number): Promise<ResultRow[]> => loadFile(`results-hb-${year}.json`);
+export const getCachedHb = (year: number): ResultRow[] => cachedFile(`results-hb-${year}.json`);
 
-const hbHalfCache: Record<number, ResultRow[]> = {};
-const hbHalfInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadHbHalf(year: number): Promise<ResultRow[]> {
-  if (hbHalfCache[year]) return hbHalfCache[year];
-  if (!hbHalfInflight[year]) {
-    hbHalfInflight[year] = fetchResults(`results-hb-half-${year}.json`).then((rows: ResultRow[]) => { hbHalfCache[year] = rows; return rows; });
-  }
-  return hbHalfInflight[year];
-}
-export function getCachedHbHalf(year: number): ResultRow[] { return hbHalfCache[year] ?? []; }
+export const loadHbHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-hb-half-${year}.json`);
+export const getCachedHbHalf = (year: number): ResultRow[] => cachedFile(`results-hb-half-${year}.json`);
 
-const qtCache: Record<number, ResultRow[]> = {};
-const qtInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadQt(year: number): Promise<ResultRow[]> {
-  if (qtCache[year]) return qtCache[year];
-  if (!qtInflight[year]) {
-    qtInflight[year] = fetchResults(`results-qt-${year}.json`).then((rows: ResultRow[]) => { qtCache[year] = rows; return rows; });
-  }
-  return qtInflight[year];
-}
-export function getCachedQt(year: number): ResultRow[] { return qtCache[year] ?? []; }
+export const loadQt = (year: number): Promise<ResultRow[]> => loadFile(`results-qt-${year}.json`);
+export const getCachedQt = (year: number): ResultRow[] => cachedFile(`results-qt-${year}.json`);
 
-const qtHalfCache: Record<number, ResultRow[]> = {};
-const qtHalfInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadQtHalf(year: number): Promise<ResultRow[]> {
-  if (qtHalfCache[year]) return qtHalfCache[year];
-  if (!qtHalfInflight[year]) {
-    qtHalfInflight[year] = fetchResults(`results-qt-half-${year}.json`).then((rows: ResultRow[]) => { qtHalfCache[year] = rows; return rows; });
-  }
-  return qtHalfInflight[year];
-}
-export function getCachedQtHalf(year: number): ResultRow[] { return qtHalfCache[year] ?? []; }
+export const loadQtHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-qt-half-${year}.json`);
+export const getCachedQtHalf = (year: number): ResultRow[] => cachedFile(`results-qt-half-${year}.json`);
 
-const wfHalfCache: Record<number, ResultRow[]> = {};
-const wfHalfInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadWaterfrontHalf(year: number): Promise<ResultRow[]> {
-  if (wfHalfCache[year]) return wfHalfCache[year];
-  if (!wfHalfInflight[year]) {
-    wfHalfInflight[year] = fetchResults(`results-wf-half-${year}.json`).then((rows: ResultRow[]) => { wfHalfCache[year] = rows; return rows; });
-  }
-  return wfHalfInflight[year];
-}
-export function getCachedWaterfrontHalf(year: number): ResultRow[] { return wfHalfCache[year] ?? []; }
+export const loadWaterfrontHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-wf-half-${year}.json`);
+export const getCachedWaterfrontHalf = (year: number): ResultRow[] => cachedFile(`results-wf-half-${year}.json`);
 
-const wf10kCache: Record<number, ResultRow[]> = {};
-const wf10kInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadWaterfront10k(year: number): Promise<ResultRow[]> {
-  if (wf10kCache[year]) return wf10kCache[year];
-  if (!wf10kInflight[year]) {
-    wf10kInflight[year] = fetchResults(`results-wf-10k-${year}.json`).then((rows: ResultRow[]) => { wf10kCache[year] = rows; return rows; });
-  }
-  return wf10kInflight[year];
-}
-export function getCachedWaterfront10k(year: number): ResultRow[] { return wf10kCache[year] ?? []; }
+export const loadWaterfront10k = (year: number): Promise<ResultRow[]> => loadFile(`results-wf-10k-${year}.json`);
+export const getCachedWaterfront10k = (year: number): ResultRow[] => cachedFile(`results-wf-10k-${year}.json`);
 
-const devHalfCache: Record<number, ResultRow[]> = {};
-const devHalfInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadDevHalf(year: number): Promise<ResultRow[]> {
-  if (devHalfCache[year]) return devHalfCache[year];
-  if (!devHalfInflight[year]) {
-    devHalfInflight[year] = fetchResults(`results-dev-half-${year}.json`).then((rows: ResultRow[]) => { devHalfCache[year] = rows; return rows; });
-  }
-  return devHalfInflight[year];
-}
-export function getCachedDevHalf(year: number): ResultRow[] { return devHalfCache[year] ?? []; }
+export const loadDevHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-dev-half-${year}.json`);
+export const getCachedDevHalf = (year: number): ResultRow[] => cachedFile(`results-dev-half-${year}.json`);
 
-const dev10kCache: Record<number, ResultRow[]> = {};
-const dev10kInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadDev10k(year: number): Promise<ResultRow[]> {
-  if (dev10kCache[year]) return dev10kCache[year];
-  if (!dev10kInflight[year]) {
-    dev10kInflight[year] = fetchResults(`results-dev-10k-${year}.json`).then((rows: ResultRow[]) => { dev10kCache[year] = rows; return rows; });
-  }
-  return dev10kInflight[year];
-}
-export function getCachedDev10k(year: number): ResultRow[] { return dev10kCache[year] ?? []; }
+export const loadDev10k = (year: number): Promise<ResultRow[]> => loadFile(`results-dev-10k-${year}.json`);
+export const getCachedDev10k = (year: number): ResultRow[] => cachedFile(`results-dev-10k-${year}.json`);
 
-const coastHalfCache: Record<number, ResultRow[]> = {};
-const coastHalfInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadCoastHalf(year: number): Promise<ResultRow[]> {
-  if (coastHalfCache[year]) return coastHalfCache[year];
-  if (!coastHalfInflight[year]) {
-    coastHalfInflight[year] = fetchResults(`results-coast-half-${year}.json`).then((rows: ResultRow[]) => { coastHalfCache[year] = rows; return rows; });
-  }
-  return coastHalfInflight[year];
-}
-export function getCachedCoastHalf(year: number): ResultRow[] { return coastHalfCache[year] ?? []; }
+export const loadCoastHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-coast-half-${year}.json`);
+export const getCachedCoastHalf = (year: number): ResultRow[] => cachedFile(`results-coast-half-${year}.json`);
 
-const omahaHalfCache: Record<number, ResultRow[]> = {};
-const omahaHalfInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadOmahaHalf(year: number): Promise<ResultRow[]> {
-  if (omahaHalfCache[year]) return omahaHalfCache[year];
-  if (!omahaHalfInflight[year]) {
-    omahaHalfInflight[year] = fetchResults(`results-omaha-half-${year}.json`).then((rows: ResultRow[]) => { omahaHalfCache[year] = rows; return rows; });
-  }
-  return omahaHalfInflight[year];
-}
-export function getCachedOmahaHalf(year: number): ResultRow[] { return omahaHalfCache[year] ?? []; }
+export const loadOmahaHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-omaha-half-${year}.json`);
+export const getCachedOmahaHalf = (year: number): ResultRow[] => cachedFile(`results-omaha-half-${year}.json`);
 
-const omaha10kCache: Record<number, ResultRow[]> = {};
-const omaha10kInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadOmaha10k(year: number): Promise<ResultRow[]> {
-  if (omaha10kCache[year]) return omaha10kCache[year];
-  if (!omaha10kInflight[year]) {
-    omaha10kInflight[year] = fetchResults(`results-omaha-10k-${year}.json`).then((rows: ResultRow[]) => { omaha10kCache[year] = rows; return rows; });
-  }
-  return omaha10kInflight[year];
-}
-export function getCachedOmaha10k(year: number): ResultRow[] { return omaha10kCache[year] ?? []; }
+export const loadOmaha10k = (year: number): Promise<ResultRow[]> => loadFile(`results-omaha-10k-${year}.json`);
+export const getCachedOmaha10k = (year: number): ResultRow[] => cachedFile(`results-omaha-10k-${year}.json`);
 
-const maraetaiHalfCache: Record<number, ResultRow[]> = {};
-const maraetaiHalfInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadMaraetaiHalf(year: number): Promise<ResultRow[]> {
-  if (maraetaiHalfCache[year]) return maraetaiHalfCache[year];
-  if (!maraetaiHalfInflight[year]) {
-    maraetaiHalfInflight[year] = fetchResults(`results-maraetai-half-${year}.json`).then((rows: ResultRow[]) => { maraetaiHalfCache[year] = rows; return rows; });
-  }
-  return maraetaiHalfInflight[year];
-}
-export function getCachedMaraetaiHalf(year: number): ResultRow[] { return maraetaiHalfCache[year] ?? []; }
+export const loadMaraetaiHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-maraetai-half-${year}.json`);
+export const getCachedMaraetaiHalf = (year: number): ResultRow[] => cachedFile(`results-maraetai-half-${year}.json`);
 
-const maraetai10kCache: Record<number, ResultRow[]> = {};
-const maraetai10kInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadMaraetai10k(year: number): Promise<ResultRow[]> {
-  if (maraetai10kCache[year]) return maraetai10kCache[year];
-  if (!maraetai10kInflight[year]) {
-    maraetai10kInflight[year] = fetchResults(`results-maraetai-10k-${year}.json`).then((rows: ResultRow[]) => { maraetai10kCache[year] = rows; return rows; });
-  }
-  return maraetai10kInflight[year];
-}
-export function getCachedMaraetai10k(year: number): ResultRow[] { return maraetai10kCache[year] ?? []; }
+export const loadMaraetai10k = (year: number): Promise<ResultRow[]> => loadFile(`results-maraetai-10k-${year}.json`);
+export const getCachedMaraetai10k = (year: number): ResultRow[] => cachedFile(`results-maraetai-10k-${year}.json`);
 
-const kerikeriHalfCache: Record<number, ResultRow[]> = {};
-const kerikeriHalfInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadKerikeriHalf(year: number): Promise<ResultRow[]> {
-  if (kerikeriHalfCache[year]) return kerikeriHalfCache[year];
-  if (!kerikeriHalfInflight[year]) {
-    kerikeriHalfInflight[year] = fetchResults(`results-kerikeri-half-${year}.json`).then((rows: ResultRow[]) => { kerikeriHalfCache[year] = rows; return rows; });
-  }
-  return kerikeriHalfInflight[year];
-}
-export function getCachedKerikeriHalf(year: number): ResultRow[] { return kerikeriHalfCache[year] ?? []; }
+export const loadKerikeriHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-kerikeri-half-${year}.json`);
+export const getCachedKerikeriHalf = (year: number): ResultRow[] => cachedFile(`results-kerikeri-half-${year}.json`);
 
-const wellingtonMarCache: Record<number, ResultRow[]> = {};
-const wellingtonMarInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadWellingtonMar(year: number): Promise<ResultRow[]> {
-  if (wellingtonMarCache[year]) return wellingtonMarCache[year];
-  if (!wellingtonMarInflight[year]) {
-    wellingtonMarInflight[year] = fetchResults(`results-wellington-mar-${year}.json`).then((rows: ResultRow[]) => { wellingtonMarCache[year] = rows; return rows; });
-  }
-  return wellingtonMarInflight[year];
-}
-export function getCachedWellingtonMar(year: number): ResultRow[] { return wellingtonMarCache[year] ?? []; }
+export const loadWellingtonMar = (year: number): Promise<ResultRow[]> => loadFile(`results-wellington-mar-${year}.json`);
+export const getCachedWellingtonMar = (year: number): ResultRow[] => cachedFile(`results-wellington-mar-${year}.json`);
 
-const wellingtonHalfCache: Record<number, ResultRow[]> = {};
-const wellingtonHalfInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadWellingtonHalf(year: number): Promise<ResultRow[]> {
-  if (wellingtonHalfCache[year]) return wellingtonHalfCache[year];
-  if (!wellingtonHalfInflight[year]) {
-    wellingtonHalfInflight[year] = fetchResults(`results-wellington-half-${year}.json`).then((rows: ResultRow[]) => { wellingtonHalfCache[year] = rows; return rows; });
-  }
-  return wellingtonHalfInflight[year];
-}
-export function getCachedWellingtonHalf(year: number): ResultRow[] { return wellingtonHalfCache[year] ?? []; }
+export const loadWellingtonHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-wellington-half-${year}.json`);
+export const getCachedWellingtonHalf = (year: number): ResultRow[] => cachedFile(`results-wellington-half-${year}.json`);
 
-const onehungaHalfCache: Record<number, ResultRow[]> = {};
-const onehungaHalfInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadOnehungaHalf(year: number): Promise<ResultRow[]> {
-  if (onehungaHalfCache[year]) return onehungaHalfCache[year];
-  if (!onehungaHalfInflight[year]) {
-    onehungaHalfInflight[year] = fetchResults(`results-onehunga-half-${year}.json`).then((rows: ResultRow[]) => { onehungaHalfCache[year] = rows; return rows; });
-  }
-  return onehungaHalfInflight[year];
-}
-export function getCachedOnehungaHalf(year: number): ResultRow[] { return onehungaHalfCache[year] ?? []; }
+export const loadOnehungaHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-onehunga-half-${year}.json`);
+export const getCachedOnehungaHalf = (year: number): ResultRow[] => cachedFile(`results-onehunga-half-${year}.json`);
 
-const onehunga10kCache: Record<number, ResultRow[]> = {};
-const onehunga10kInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadOnehunga10k(year: number): Promise<ResultRow[]> {
-  if (onehunga10kCache[year]) return onehunga10kCache[year];
-  if (!onehunga10kInflight[year]) {
-    onehunga10kInflight[year] = fetchResults(`results-onehunga-10k-${year}.json`).then((rows: ResultRow[]) => { onehunga10kCache[year] = rows; return rows; });
-  }
-  return onehunga10kInflight[year];
-}
-export function getCachedOnehunga10k(year: number): ResultRow[] { return onehunga10kCache[year] ?? []; }
+export const loadOnehunga10k = (year: number): Promise<ResultRow[]> => loadFile(`results-onehunga-10k-${year}.json`);
+export const getCachedOnehunga10k = (year: number): ResultRow[] => cachedFile(`results-onehunga-10k-${year}.json`);
 
-const orewaHalfCache: Record<number, ResultRow[]> = {};
-const orewaHalfInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadOrewaHalf(year: number): Promise<ResultRow[]> {
-  if (orewaHalfCache[year]) return orewaHalfCache[year];
-  if (!orewaHalfInflight[year]) {
-    orewaHalfInflight[year] = fetchResults(`results-orewa-half-${year}.json`).then((rows: ResultRow[]) => { orewaHalfCache[year] = rows; return rows; });
-  }
-  return orewaHalfInflight[year];
-}
-export function getCachedOrewaHalf(year: number): ResultRow[] { return orewaHalfCache[year] ?? []; }
+export const loadOrewaHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-orewa-half-${year}.json`);
+export const getCachedOrewaHalf = (year: number): ResultRow[] => cachedFile(`results-orewa-half-${year}.json`);
 
-const orewa10kCache: Record<number, ResultRow[]> = {};
-const orewa10kInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadOrewa10k(year: number): Promise<ResultRow[]> {
-  if (orewa10kCache[year]) return orewa10kCache[year];
-  if (!orewa10kInflight[year]) {
-    orewa10kInflight[year] = fetchResults(`results-orewa-10k-${year}.json`).then((rows: ResultRow[]) => { orewa10kCache[year] = rows; return rows; });
-  }
-  return orewa10kInflight[year];
-}
-export function getCachedOrewa10k(year: number): ResultRow[] { return orewa10kCache[year] ?? []; }
+export const loadOrewa10k = (year: number): Promise<ResultRow[]> => loadFile(`results-orewa-10k-${year}.json`);
+export const getCachedOrewa10k = (year: number): ResultRow[] => cachedFile(`results-orewa-10k-${year}.json`);
 
-const tamakiHalfCache: Record<number, ResultRow[]> = {};
-const tamakiHalfInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadTamakiHalf(year: number): Promise<ResultRow[]> {
-  if (tamakiHalfCache[year]) return tamakiHalfCache[year];
-  if (!tamakiHalfInflight[year]) {
-    tamakiHalfInflight[year] = fetchResults(`results-tamaki-half-${year}.json`).then((rows: ResultRow[]) => { tamakiHalfCache[year] = rows; return rows; });
-  }
-  return tamakiHalfInflight[year];
-}
-export function getCachedTamakiHalf(year: number): ResultRow[] { return tamakiHalfCache[year] ?? []; }
+export const loadTamakiHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-tamaki-half-${year}.json`);
+export const getCachedTamakiHalf = (year: number): ResultRow[] => cachedFile(`results-tamaki-half-${year}.json`);
 
-const tamaki10kCache: Record<number, ResultRow[]> = {};
-const tamaki10kInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadTamaki10k(year: number): Promise<ResultRow[]> {
-  if (tamaki10kCache[year]) return tamaki10kCache[year];
-  if (!tamaki10kInflight[year]) {
-    tamaki10kInflight[year] = fetchResults(`results-tamaki-10k-${year}.json`).then((rows: ResultRow[]) => { tamaki10kCache[year] = rows; return rows; });
-  }
-  return tamaki10kInflight[year];
-}
-export function getCachedTamaki10k(year: number): ResultRow[] { return tamaki10kCache[year] ?? []; }
+export const loadTamaki10k = (year: number): Promise<ResultRow[]> => loadFile(`results-tamaki-10k-${year}.json`);
+export const getCachedTamaki10k = (year: number): ResultRow[] => cachedFile(`results-tamaki-10k-${year}.json`);
 
-const mtmHalfCache: Record<number, ResultRow[]> = {};
-const mtmHalfInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadMtmHalf(year: number): Promise<ResultRow[]> {
-  if (mtmHalfCache[year]) return mtmHalfCache[year];
-  if (!mtmHalfInflight[year]) {
-    mtmHalfInflight[year] = fetchResults(`results-mtm-half-${year}.json`).then((rows: ResultRow[]) => { mtmHalfCache[year] = rows; return rows; });
-  }
-  return mtmHalfInflight[year];
-}
-export function getCachedMtmHalf(year: number): ResultRow[] { return mtmHalfCache[year] ?? []; }
+export const loadMtmHalf = (year: number): Promise<ResultRow[]> => loadFile(`results-mtm-half-${year}.json`);
+export const getCachedMtmHalf = (year: number): ResultRow[] => cachedFile(`results-mtm-half-${year}.json`);
 
-const mtm10kCache: Record<number, ResultRow[]> = {};
-const mtm10kInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadMtm10k(year: number): Promise<ResultRow[]> {
-  if (mtm10kCache[year]) return mtm10kCache[year];
-  if (!mtm10kInflight[year]) {
-    mtm10kInflight[year] = fetchResults(`results-mtm-10k-${year}.json`).then((rows: ResultRow[]) => { mtm10kCache[year] = rows; return rows; });
-  }
-  return mtm10kInflight[year];
-}
-export function getCachedMtm10k(year: number): ResultRow[] { return mtm10kCache[year] ?? []; }
+export const loadMtm10k = (year: number): Promise<ResultRow[]> => loadFile(`results-mtm-10k-${year}.json`);
+export const getCachedMtm10k = (year: number): ResultRow[] => cachedFile(`results-mtm-10k-${year}.json`);
 
-const mtm5kCache: Record<number, ResultRow[]> = {};
-const mtm5kInflight: Record<number, Promise<ResultRow[]>> = {};
-export async function loadMtm5k(year: number): Promise<ResultRow[]> {
-  if (mtm5kCache[year]) return mtm5kCache[year];
-  if (!mtm5kInflight[year]) {
-    mtm5kInflight[year] = fetchResults(`results-mtm-5k-${year}.json`).then((rows: ResultRow[]) => { mtm5kCache[year] = rows; return rows; });
-  }
-  return mtm5kInflight[year];
-}
-export function getCachedMtm5k(year: number): ResultRow[] { return mtm5kCache[year] ?? []; }
+export const loadMtm5k = (year: number): Promise<ResultRow[]> => loadFile(`results-mtm-5k-${year}.json`);
+export const getCachedMtm5k = (year: number): ResultRow[] => cachedFile(`results-mtm-5k-${year}.json`);
 
 export function yearStatsForDist(distId: string): YearStat[] {
   if (distId === '21') return halfStats;
