@@ -941,3 +941,27 @@ Drive's Race Data folder (`1BeP1PnRePmuEOyBCkVT32bBC822r3CHx`) holds no CSVs:
 Half, 37K, 30K, Moke Lake Run); "All Results - 2023.html" and "- 2026.html"
 saved web pages with their `_files` folders; and "Verticle Kilometre Results"
 xlsx for 2024 and 2025. Each format needs its own reader. See TODO.
+
+## Email addresses removed (11 Dec 2026)
+
+Eleven name fields published an email address (nine in the archive's
+results, two on rows it doesn't keep: an Auckland 2025 DNS and a Taupō Ultra
+2018 50 km row). Each field was replaced with "Unknown", in the source file
+and the stored results, on the site owner's instruction; the result is
+shown by bib only ("Name withheld · bib N"). Nothing else in those files
+changed. Hashes recorded above for these files are of the files as
+received:
+
+- Auckland Marathon - Half Results - 2014.csv, 2025.csv
+- Christchurch Marathon - Half Results - 2026.csv
+- Queenstown Marathon - Marathon Results - 2014.csv, 2020.csv; Half Results - 2019.csv, 2025.csv
+- Taupo Marathon/10K Results - 2025.csv, Marathon Results - 2026.csv
+- Taupo Ultramarathon/2018/50K Results - 2018.csv
+- Waterfront Half - Half Results - 2026.csv (and results-wf-half-2026.json,
+  which no converter rebuilds, edited in place)
+- Taupo Marathon/All Results - 2025.pdf: the address on page 75 overwritten
+  with "x" characters of the same length, so the file's layout is unchanged.
+
+Two names that carry a stray "@" but no address ("KIRSTY@ MORAN",
+Christchurch half 2025; "Shazia@ Khan", Wellington marathon 2025) are kept as
+published and corrected by `setName` in src/data/resultCorrections.json.

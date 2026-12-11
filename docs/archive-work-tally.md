@@ -78,12 +78,13 @@ step of its own into the audit report.
 
 ## From step 4 (corrections layer)
 
-- [ ] **Emails are still public in the raw files.** The layer keeps the 11
+- [~] **Emails are still public in the raw files.** The layer keeps the 11
       email addresses out of every page and every generated file, but they
       remain in `public/data/results-*.json` (served as static files) and in the
       source CSVs under `Race Files/`, and the GitHub repository is public, with
       history. Removing them means editing published data and rewriting git
       history. Needs Dylan's decision.
+      *11 Dec:* removed from the current files (each email name field → "Unknown", shown by bib; DATA-SOURCES.md lists the files). Still in git history: rewriting it needs Dylan's go-ahead (force-push).
 - [x] ~~Unknown gender still merges on name alone~~ Decided 10 Dec: a
       no-gender result joins the one same-name athlete only when it is not a
       shared name, the edition is not already theirs (and no other no-gender
