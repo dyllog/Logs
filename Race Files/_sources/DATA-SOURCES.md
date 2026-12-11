@@ -164,7 +164,8 @@ same PDFs by the same verified path:
 | 5 km | 2020–2025 | none — no CSV exists in any year |
 | Marathon | none | 2019–2025 |
 
-All of it passes `scripts/verifyMultiEventSplit.mjs`: no bib appears in two
+All of it passes the archive audit's edition checks (`npm run audit`:
+`edition.bib-shared`, `edition.winner-implausible`, `series.field-size-outlier`): no bib appears in two
 distances of one edition, every winning time is plausible for its distance,
 and no field size departs from its series.
 

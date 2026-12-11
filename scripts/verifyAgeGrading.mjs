@@ -175,13 +175,9 @@ for (const o of over100.sort((a, b2) => b2.pct - a.pct).slice(0, 12)) {
   console.log(`      ${o.pct.toFixed(1)}%  ${o.g}  ${o.slug}  ${o.r.race} ${o.r.year}  ${o.r.time}  pos ${o.r.pos}/${o.r.total}  ${o.r.cat} (age ${o.age})`);
 }
 
-// Over 100% is legitimate for a genuinely world-class masters run. It is only
-// a symptom when it happens to a mid-pack result.
-const midPack = over100.filter(o => o.r.total > 50 && o.r.pos / o.r.total > 0.10);
-if (midPack.length) {
-  warn.push(`${midPack.length} result(s) over 100% while finishing outside the top 10% of the field — inspect`);
-}
-check(5, `no mid-pack result grades over 100% (${over100.length} over 100%, all top-decile finishes)`);
+// Which grades over 100% need a verdict is the archive audit's job, row by row
+// (`npm run audit -- --check result.age-grade-over-100`); this is the report.
+console.log('   (row-by-row review: npm run audit -- --check result.age-grade-over-100)');
 
 console.log('\n===============================================================');
 for (const w of warn) console.log(`   WARN  ${w}`);
