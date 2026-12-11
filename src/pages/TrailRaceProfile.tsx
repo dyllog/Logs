@@ -219,17 +219,18 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
 
   const [rows, setRows] = useState<ResultRow[]>([]);
   const [loading, setLoading] = useState(false);
+  const resultsFile = course?.resultsFile;
   useEffect(() => {
-    if (!course) { setRows([]); return; }
+    if (!resultsFile) { setRows([]); return; }
     let cancelled = false;
     setLoading(true); setRows([]);
-    fetch(`/data/${course.resultsFile}`)
+    fetch(`/data/${resultsFile}`)
       .then(r => (r.ok ? r.json() : []))
-      .then((d: ResultRow[]) => withStatus(course.resultsFile, d))
+      .then((d: ResultRow[]) => withStatus(resultsFile, d))
       .then((d: ResultRow[]) => { if (!cancelled) { setRows(d); setLoading(false); } })
       .catch(() => { if (!cancelled) { setRows([]); setLoading(false); } });
     return () => { cancelled = true; };
-  }, [course?.resultsFile]);
+  }, [resultsFile]);
 
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);

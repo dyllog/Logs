@@ -129,12 +129,11 @@ export default function Calculator() {
       if (p == null) return { time: null, pace: null };
       return { time: p * dist.km, pace: p };
     }
-  }, [goalTime, pace, distId, dist.km, lastEdited]);
+  }, [goalTime, pace, dist.km, lastEdited]);
 
   useEffect(() => {
     if (lastEdited === 'time' && solved.pace != null) setPace(formatMS(solved.pace));
     else if (lastEdited === 'pace' && solved.time != null) setGoalTime(formatHMS(solved.time));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [solved.time, solved.pace, lastEdited]);
 
   const paceKm = solved.pace;
@@ -177,7 +176,7 @@ export default function Calculator() {
       out.push({ at: `${totalMi.toFixed(2)} mi`, time: solved.time! });
     }
     return out;
-  }, [paceKm, paceMi, unit, dist.km, solved.time]);
+  }, [paceKm, paceMi, unit, dist, solved.time]);
 
   const equiv = useMemo(() => {
     if (solved.time == null) return [];

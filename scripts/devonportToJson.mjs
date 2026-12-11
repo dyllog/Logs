@@ -64,7 +64,7 @@ for (const d of DISTANCES) {
   for (const year of d.years) {
     const file = path.join(SRC, `Devonport Half - ${d.label} Results - ${year}.csv`);
     if (!fs.existsSync(file)) { console.error(`❌  missing ${path.basename(file)}`); process.exit(1); }
-    const grid = parseCsvGrid(fs.readFileSync(file, 'utf8').replace(/^﻿/, ''));
+    const grid = parseCsvGrid(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
     const h = grid[0].map(x => x.trim().toLowerCase());
     const ix = n => h.indexOf(n);
     const [iPos, iName, iBib, iTime, iCat, iGen] = ['position', 'name', 'bib', 'time', 'category', 'gender'].map(ix);
