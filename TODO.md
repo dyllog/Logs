@@ -54,7 +54,7 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
         half 1,289, 10 km 498) from the PDFs Dylan supplied. Wave start: the
         official time is net and places follow it, so 2026 stores net with gun
         as the second time. Done 2026-12-11.
-      - [ ] Next edition date (2027): not yet known.
+      - [x] Next edition date: 12 Sep 2027 (Race Register).
 
 ## 2. Questions for Dylan
 - [x] **Taupō 10 km 2020–2024** — keep (Dylan, 2026-12-06).
@@ -201,10 +201,12 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
       Tamaki half 2021 (40 vs ~168).
 - [ ] 45 results with no surname (Taupō PDFs) — `public/data/incomplete-records.json`.
 - [x] **/races index**: now derived from the race pages (`src/data/raceIndex.ts`),
-      so every race appears. Still blank or vague: next dates for Buller Gorge,
-      Cambridge, Kaikōura, Kirikiriroa, Nelson, North Shore and South Island
-      ("—"), and Whanganui (says "2026"; the 2026 edition isn't on file and its
-      site can't be reached from the cloud sessions).
+      so every race appears. Next dates taken from the Race Register
+      (2026-12-12). Still blank or vague: Cambridge, Nelson and South Island
+      (the register's date is the 2026 edition, already past), Kaikōura and
+      Kirikiriroa (none given), and Whanganui ("2027"; the register's 6 Dec
+      2026 is past). Coatesville (4 Feb 2027) and Maraetai (4 Mar 2027) fall
+      on a Thursday, so the pages show the month only until confirmed.
 - [ ] **Course records not set** for Whanganui, Saint Clair, Taupō, Huntly and
       Hamilton — pages now say "not yet confirmed" instead of an empty section.
       Set them where the organiser publishes records or the archive holds every
