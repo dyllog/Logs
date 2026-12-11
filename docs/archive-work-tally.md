@@ -51,10 +51,11 @@ step of its own into the audit report.
       Confirm whether those fields include walkers and, if so, exclude them like
       every other walk.
       *Decided 11 Dec:* the 5 km and 10 km are open to all, with no separate walk category, so those finishers stay. No change.
-- [ ] **Old Ghost "Vet / Super Vet / Veteran" categories** make up 1,185 of the
+- [x] **Old Ghost "Vet / Super Vet / Veteran" categories** make up 1,185 of the
       1,206 `row.category-shape` findings. Needs Dylan's answer on the ages
       (TODO §2), then a shape or a mapping.
       *11 Dec:* ages from Dylan (Open 18–39, Masters 40–49, Vet 50–59, Super Vet 60–69, Legend 70+) mapped for 2025–2026, whose names match that scheme (category-shape 1,378 → 1,042). 2016–2024 use an older three-group scheme (Open / Vet / Super Vet) with no Masters group, so the same names may not mean the same ages: left by name until confirmed.
+      *Done 11 Dec:* the organiser's page has only the current scheme, so 2016–2024 were inferred from the same runners' 5-year bands in other races that year: Open 18–39, Vet 40–54, Super Vet 55+ (no Vet at 55–59, no Super Vet at 50–54). 1,646 rows; category-shape 1,042 → 16. Four profiles newly flagged as shared names (multi-person 1,922 → 1,926): three are genuine clashes; Margaret Hazelwood ran 2016 as a Vet while 60–69 elsewhere, likely a younger category entered.
 - [x] `row.bad-age-band` flags youth bands written with a leading zero
       ("M 01–11") because the sanity rule rejects a lower bound under 5. Check
       whether these are real youth bands and adjust the rule if so (it is shared

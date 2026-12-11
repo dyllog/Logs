@@ -132,9 +132,14 @@ const KNOWN_CAT = /^(solo|elite|open|\d{1,2}\s*[-–]\s*\d{1,3}|\d{1,2}\s*\+|und
 // ── Convert one course instance ──────────────────────────────────────────────
 /** Ages behind named categories, per family and year (see convertCourse). */
 const NAMED_BANDS = {
+  // 2025 on: the organiser's race-info page (Open 18–39, Master 40–49, Vet
+  // 50–59, Super Vet 60–69, Legend 70+). 2016–2024 used three groups and no
+  // published ages; inferred 11 Dec 2026 from the same runners' 5-year bands
+  // in other races that year: every Vet was 40–54 and every Super Vet 55 or
+  // over (Race Files/_sources/DATA-SOURCES.md).
   'old-ghost-ultra': year => year >= 2025
     ? { 'Open': '18–39', 'Masters': '40–49', 'Veteran': '50–59', 'Super Veteran': '60–69', 'Legend': '70+' }
-    : null,
+    : { 'Open': '18–39', 'Vet': '40–54', 'Super Vet': '55+' },
   'kepler-challenge': () => ({ 'Veteran': '40–49', 'Classic': '50–59', 'Legend': '60+' }),
 };
 

@@ -694,6 +694,18 @@ d501c93d…97744735  2025/OGU Results - 2025.csv   (Drive 1ZD_B_JxMqnkm-rt5WjiiH
 7a984157…99115ed7  2026/OGU Results - 2026.csv   (Drive 1x2lnh38DCaUJpbNkhHIWJQStHIiIDKSN)
 ```
 
+- **Age categories.** 2025 on, the organiser's race-info page gives the
+  ages: Open 18–39, Master 40–49, Vet 50–59, Super Vet 60–69, Legend 70+
+  (on day of race). 2016–2024 used three groups (Open / Vet / Super Vet) and
+  no published ages. They were inferred on 11 Dec 2026 from the same runners'
+  5-year age bands in other races in the same year: Open runners 20–39
+  (17), Vet 40–54 (68; 3 aged 35–39, probably a birthday between races),
+  Super Vet 55 and over (17), with no Vet at 55–59 and no Super Vet at 50–54.
+  So Open → 18–39, Vet → 40–54, Super Vet → 55+. Two Vets of about 300 sit in
+  a 60+ band elsewhere that year (e.g. Margaret Hazelwood, 2016), most likely
+  runners who entered a younger category. The category names are in the
+  source CSVs and PDFs; confirmation from the organiser would settle it.
+
 - **2016–2017 PDFs** (`scripts/lib/oldGhostPdf.mjs`): split-timing reports
   grouped by category, each row ending Overall place · Overall time ·
   Category place. The overall place is taken; rows are put back in overall

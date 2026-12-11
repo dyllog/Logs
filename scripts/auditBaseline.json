@@ -4,7 +4,7 @@
     "row.no-time": 0,
     "row.time-sec-mismatch": 0,
     "row.no-position": 0,
-    "row.category-shape": 1042,
+    "row.category-shape": 16,
     "row.bad-age-band": 80,
     "row.gender-unknown": 4104,
     "row.nationality-malformed": 3,
@@ -29,7 +29,7 @@
     "pb.unverified": 0,
     "identity.placeholder-profile": 0,
     "identity.same-edition-twice": 592,
-    "identity.multi-person": 1922,
+    "identity.multi-person": 1926,
     "stats.drift": 0,
     "exceptions.stale": 0,
     "exceptions.unknown-check": 0
