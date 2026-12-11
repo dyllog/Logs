@@ -42,6 +42,8 @@ import { attachSecondTime, describeSecondTime } from './lib/secondTime.mjs';
 import { TRAIL_EVENT_FAMILIES, trailResultsFile } from '../src/data/trailEvents.mjs';
 import { readOldGhostPdf } from './lib/oldGhostPdf.mjs';
 import { readWuu2kPdf } from './lib/wuu2kPdf.mjs';
+import { resultStatus } from './lib/archive.mjs';
+import { applyResultStatus } from '../src/lib/resultStatus.mjs';
 
 const PDF_READERS = { oldGhost: readOldGhostPdf, wuu2k: readWuu2kPdf };
 
@@ -352,9 +354,15 @@ function convertCourse(family, edition, ci) {
   const outName = trailResultsFile(family.familySlug, ci.subEventId, edition.year);
   fs.writeFileSync(path.join(OUT_DIR, outName), JSON.stringify(deduped));
 
-  const males   = deduped.filter(r => r.cat.startsWith('M'));
-  const females = deduped.filter(r => r.cat.startsWith('W'));
-  const bySec   = [...deduped].sort((a, b) => a.sec - b.sec);
+  // Stats are figures the page shows, so they read the rows as the site does:
+  // through the corrections layer (corrected values, withheld names, rows
+  // that are not results dropped). An unverified result counts in the field
+  // and the median but cannot be a winner. The file above stays as published.
+  const shown   = applyResultStatus(deduped, resultStatus()[outName]);
+  const eligible = shown.filter(r => !r.unverified);
+  const males   = eligible.filter(r => String(r.cat ?? '').startsWith('M'));
+  const females = eligible.filter(r => String(r.cat ?? '').startsWith('W'));
+  const bySec   = [...shown].sort((a, b) => a.sec - b.sec);
   const firstM  = [...males].sort((a, b) => a.sec - b.sec)[0] ?? null;
   const firstW  = [...females].sort((a, b) => a.sec - b.sec)[0] ?? null;
   const median  = bySec[Math.floor(bySec.length / 2)]?.sec ?? 0;
@@ -370,11 +378,11 @@ function convertCourse(family, edition, ci) {
     unknownCats.size ? `⚠️ unknown cats: ${[...unknownCats].map(([c, n]) => `"${c}"×${n}`).join(', ')}` : '',
   ].filter(Boolean).join(' · ');
 
-  console.log(`  ${String(edition.year)} ${ci.label.padEnd(14)} ${String(deduped.length).padStart(5)} finishers (${males.length}M/${females.length}W) · median ${fmtSec(median)}${flags ? ' · ' + flags : ''}`);
+  console.log(`  ${String(edition.year)} ${ci.label.padEnd(14)} ${String(shown.length).padStart(5)} finishers (${males.length}M/${females.length}W) · median ${fmtSec(median)}${flags ? ' · ' + flags : ''}`);
 
   return {
     year: edition.year,
-    finishers: deduped.length,
+    finishers: shown.length,
     medianSec: median,
     winnerM: firstM ? { name: firstM.name, sec: firstM.sec, time: firstM.time } : null,
     winnerW: firstW ? { name: firstW.name, sec: firstW.sec, time: firstW.time } : null,
