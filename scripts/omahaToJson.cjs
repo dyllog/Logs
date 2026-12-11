@@ -1,9 +1,10 @@
 const fs = require('fs');
 const path = require('path');
-const { mapRaceCategory } = require('./scripts/lib/categoryCodes.cjs');
+const { mapRaceCategory } = require('./lib/categoryCodes.cjs');
 
-const BASE = path.join(path.resolve('.'), 'Race Files', 'Auckland Half Marathon Series', 'Omaha Half Marathon');
-const OUT  = process.env.OUT_DIR ?? path.join(path.resolve('.'), 'public', 'data');
+const ROOT = path.resolve(__dirname, '..');
+const BASE = path.join(ROOT, 'Race Files', 'Auckland Half Marathon Series', 'Omaha Half Marathon');
+const OUT  = process.env.OUT_DIR ?? path.join(ROOT, 'public', 'data');
 
 // Collect any category codes the shared decoder can't parse so the import fails
 // loudly instead of silently corrupting bands (the original Omaha "70+" bug).

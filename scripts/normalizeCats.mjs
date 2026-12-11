@@ -77,50 +77,23 @@ export function normalizeCat(cat) {
 
 // ── Apply to every JSON file in public/data ───────────────────────────────────
 //
-// Guarded so that importing `normalizeCat` is side-effect free. Six converters
-// import this module for the function alone; without the guard, each of them
-// rewrote all ~390 result files as a side effect of the import. The pass is
-// idempotent, so it was silent rather than destructive — but a converter for
-// one race should not rewrite the whole archive. Running this file directly
-// still performs the pass exactly as before.
+// Converters import this module for `normalizeCat` alone. Run directly, it is
+// a READ-ONLY report: how many stored rows the band pass would still change.
+// It used to rewrite public/data/results-*.json in place, which left stored
+// bands that no converter reproduces (Hawke's Bay / Queenstown "16–19" kept as
+// "18–19"). public/data changes only through a converter re-run now.
 
 const isDirectRun = process.argv[1]
   && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
 
 if (isDirectRun) {
-  normalizeAllResultFiles();
-}
-
-function normalizeAllResultFiles() {
-let totalChanged = 0;
-const files = fs.readdirSync(dataDir).filter(f => f.startsWith('results-') && f.endsWith('.json'));
-
-for (const file of files) {
-  const filePath = path.join(dataDir, file);
-  const rows = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  if (!Array.isArray(rows)) continue;
-  let changed = 0;
-  const updated = rows.map(r => {
-    const newCat = normalizeCat(r.cat);
-    if (newCat !== r.cat) changed++;
-    return { ...r, cat: newCat };
-  });
-  if (changed > 0) {
-    fs.writeFileSync(filePath, JSON.stringify(updated));
-    console.log(`  ${file}: ${changed} rows updated`);
-    totalChanged += changed;
+  let total = 0;
+  const files = fs.readdirSync(dataDir).filter(f => f.startsWith('results-') && f.endsWith('.json'));
+  for (const file of files) {
+    const rows = JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf8'));
+    if (!Array.isArray(rows)) continue;
+    const n = rows.filter(r => normalizeCat(r.cat) !== r.cat).length;
+    if (n) { console.log(`  ${file}: ${n} rows differ from the band pass`); total += n; }
   }
-}
-
-console.log(`\nDone — ${totalChanged} rows updated across ${files.length} files.`);
-
-// Summary of unique categories remaining
-const allCats = new Set();
-for (const file of files) {
-  const rows = JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf8'));
-  if (!Array.isArray(rows)) continue;
-  rows.forEach(r => allCats.add(r.cat));
-}
-console.log('\nUnique categories after normalisation:');
-[...allCats].sort().forEach(c => console.log(' ', c));
+  console.log(`\n${total} rows across ${files.length} files differ from the band pass (nothing written).`);
 }
