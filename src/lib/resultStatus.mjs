@@ -32,10 +32,44 @@ const PLACEHOLDER = [
   /^\(#\d+\)$/,                        // (#25783)
   /^[\d\s]+$/,                         // 620 620
   /^n\/a(\s+n\/a)?$/i,
+  /^email\d*(\s+email\d*)?$/i,         // EMAIL1 EMAIL1
+  /^wearing bib\b/i,                   // Wearing Bib 954
 ];
 
 /** A placeholder the timer wrote for a finisher it had no name for. */
 export const isPlaceholderName = (name) => PLACEHOLDER.some(re => re.test(String(name ?? '').trim()));
+
+/**
+ * A published name tidied for display (decided 11 Dec 2026,
+ * docs/display-standard.md §1), or null when there is nothing to tidy:
+ *
+ *   nicknames and notes      "Wayne (nozz) Gillard", "James 'dog' Musgrave"
+ *                            → the name without them. Not when the quotes hold
+ *                            a comma: '"cliff, Wing Chuen" Ng' carries the
+ *                            given names. An unclosed bracket is left alone.
+ *   pacer labels             "Wade Pacer 1:30 Maurice" → "Wade Maurice"
+ *   "O' Neill"               → "O'Neill"
+ *   digits on a name word    "Ute Covell20", "Michael1 Fooy" → digits dropped
+ *   numbers before or after  ages, bibs, phone numbers: "Rogers 21865"
+ *
+ * The stored name stays as published; buildResultStatus.mjs applies this as
+ * a rule wherever no sourced setName exists, and the published name shows on
+ * hover. Whitespace-only differences don't count.
+ */
+export function tidyName(name) {
+  const orig = String(name ?? '');
+  let n = orig;
+  n = n.replace(/\s*\([^()]*\)\s*/g, ' ');
+  n = n.replace(/(^|\s)['"“‘][^'"”’,]+['"”’](?=\s|$)/g, ' ');
+  n = n.replace(/\s*-?\s*\bpacer\b(\s+\d{1,2}:\d{2})?/gi, ' ');
+  n = n.replace(/\b([Oo])'\s+(?=[A-Za-z])/g, "$1'");
+  n = n.replace(/\b([A-Za-z][A-Za-z'’-]*[A-Za-z]{2})-?\d+\b/g, '$1');
+  n = n.replace(/(\s+\d[\d\s-]*)$/, '');
+  n = n.replace(/^\d{6,}\s+/, '');
+  n = n.replace(/\s+/g, ' ').trim();
+  if (n === orig.replace(/\s+/g, ' ').trim() || !/[A-Za-z]{2,}/.test(n)) return null;
+  return n;
+}
 
 /**
  * How a withheld name is shown. The person is referred to by bib number only

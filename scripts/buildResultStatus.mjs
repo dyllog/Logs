@@ -33,7 +33,7 @@ import {
   ROOT, DATA_DIR, resultFiles, fileMeta, toSec, isKnownCatShape,
   doubtfulChecks, editionIndex, parseRecordId,
 } from './lib/archive.mjs';
-import { isEmailName, isPlaceholderName, statusKey, rowKeys } from '../src/lib/resultStatus.mjs';
+import { isEmailName, isPlaceholderName, tidyName, statusKey, rowKeys } from '../src/lib/resultStatus.mjs';
 
 const CORRECTIONS_PATH = path.join(ROOT, 'src', 'data', 'resultCorrections.json');
 const OUT_PATH = path.join(ROOT, 'src', 'data', 'resultStatus.json');
@@ -101,7 +101,7 @@ for (const c of corrections) {
 
 // ─── 2. Every file: corrections, then rules on the corrected row ───────────
 const out = {};
-const counts = { withheldEmail: 0, withheldPlaceholder: 0, withheldByRequest: 0, unverified: 0, disputed: 0, verified: 0, corrected: 0, notAResult: 0 };
+const counts = { tidied: 0, withheldEmail: 0, withheldPlaceholder: 0, withheldByRequest: 0, unverified: 0, disputed: 0, verified: 0, corrected: 0, notAResult: 0 };
 
 for (const file of resultFiles()) {
   const meta = fileMeta(file);
@@ -128,11 +128,18 @@ for (const file of resultFiles()) {
     if (act('setCategory')) set.cat = act('setCategory').value.trim();
     if (act('setTime')) { set.time = act('setTime').value.trim(); set.sec = toSec(set.time); }
     if (act('setBib')) set.bib = Number(String(act('setBib').value).trim());
-    if (Object.keys(set).length) { e.set = set; counts.corrected++; }
+    if (Object.keys(set).length) counts.corrected++;
+    // Display tidy (nicknames, pacer labels, "O' Neill", stray digits) where
+    // no sourced name exists and the name is shown at all.
+    if (!set.name && !isEmailName(r.name) && !isPlaceholderName(r.name)) {
+      const t = tidyName(r.name);
+      if (t) { set.name = t; counts.tidied++; }
+    }
+    if (Object.keys(set).length) e.set = set;
     const row = { ...r, ...set };
 
     // Names: a sourced setName replaces the published name, so the rule no
-    // longer applies to it.
+    // longer applies to it. (A tidied name was never an email or placeholder.)
     if (act('withholdName')) { e.withheld = 'request'; counts.withheldByRequest++; }
     else if (!set.name && isEmailName(r.name)) { e.withheld = 'email'; counts.withheldEmail++; }
     else if (!set.name && isPlaceholderName(r.name)) { e.withheld = 'placeholder'; counts.withheldPlaceholder++; }
@@ -171,4 +178,4 @@ console.log(`buildResultStatus: ${n} results with a status in ${Object.keys(out)
   + `(${corrections.length} corrections) → src/data/resultStatus.json`);
 console.log(`   withheld ${counts.withheldEmail} email · ${counts.withheldPlaceholder} placeholder · ${counts.withheldByRequest} by request`
   + ` | unverified ${counts.unverified} · disputed ${counts.disputed} · verified ${counts.verified}`
-  + ` | corrected ${counts.corrected} · not a result ${counts.notAResult}`);
+  + ` | corrected ${counts.corrected} · tidied ${counts.tidied} · not a result ${counts.notAResult}`);

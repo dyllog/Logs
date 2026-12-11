@@ -44,9 +44,9 @@ Each rule below is marked **Done** (in force today), **Partly done** or
 | Rule | Title case for display ("John O'Neill", "Aurélie Desjardins"), whatever case the source used. No stray quote marks or commas. Accents kept. |
 | Today | **Done**, with 37 sourced name corrections (garbled characters, quoted commas). Emails and timer placeholders ("N.N. 664") are withheld and shown as "Name withheld · bib N". |
 | Left as published | Apostrophes and spaces that belong to the name ("O' Neill", "Nur 'ain"), and nicknames in quotes ("Angela 'Flash' Gordon"). |
-| Decide | [ ] Nicknames: show as published, or remove them from the shown name (253 names)? |
-| Decide | [ ] Names with digits stuck on ("Ute Covell20", 48 names): fix one by one with sourced corrections? |
-| Decide | [ ] "O' Neill" with a space: close it up to "O'Neill" as a display rule? |
+| Decided 11 Dec | [x] **Nicknames and notes are removed** from the shown name where the real name is there: "Wayne (nozz) Gillard" → "Wayne Gillard", "James 'dog' Musgrave", pacer labels. Not when the quotes hold a comma ('"cliff, Wing Chuen" Ng' carries given names) or a bracket is left open. A rule in the status layer (`tidyName`, src/lib/resultStatus.mjs); the published name shows on hover. |
+| Decided 11 Dec | [x] **Digits are fixed where the name is clear:** digits on a name word or numbers before/after the name (ages, bibs, phone numbers) are dropped by `tidyName`; a digit typed for a letter ("Trusl0ve", "ELVIDG3") by a sourced `setName`. Left as published: names that are only codes ("SA MS112", "8769 Hala", "#1 Operator"). |
+| Decided 11 Dec | [x] "O' Neill" is closed up to "O'Neill" (`tidyName`). |
 
 ## 3. Time
 
@@ -57,7 +57,7 @@ Each rule below is marked **Done** (in force today), **Partly done** or
 | Decided 10 Dec | [x] **Hover:** a row with a second time shows it on hover or tap ("Chip 3:10:26", "Gun 3:12:04"). |
 | Decided 10 Dec | [x] **Gun / chip switch:** shown on a results table only where at least 95% of rows have both times. Chip view orders by chip time, says plainly that it is not the official placing, and keeps the official position visible. Rows without a chip time are listed after, not mixed in. The official view is the default; the switch is reset on every page (chosen by hand each time, never remembered). |
 | Decided 10 Dec | [x] **PBs, records, podiums and profiles use the official time only.** A chip time never counts as a PB. |
-| Decide | [ ] Show tenths or hundredths where a source publishes them? Today they are dropped everywhere. |
+| Decided 11 Dec | [x] **Tenths and hundredths are shown where the source publishes them** ("45:17.74": Buller, Hawke's Bay 2024, Kaikōura, Nelson, Old Ghost, Saint Clair, Whanganui). `sec` stays whole seconds, truncated, so places, gaps and PBs don't change. |
 
 ## 4. Gap
 
@@ -138,7 +138,7 @@ official code for the same country in the same races):
 |---|---|
 | Rule | Not shown. Some sources publish a team field, but it is entry-form text (company names, years baked in), not club membership. |
 | Today | **Done** (kept in the data, not shown). |
-| Decide | [ ] Leave hidden, or show where it is clearly a club? |
+| Decided 11 Dec | [x] **Hidden.** No results table shows a club or team column. |
 
 ## 10. Which results appear
 
@@ -146,8 +146,8 @@ official code for the same country in the same races):
 |---|---|
 | Rule | Finishers with a position and a time. Not shown: DNF, DNS, DQ, walkers in a separate walk category, relay and team entries. |
 | Today | **Done.** |
-| Decide | [ ] Walkers: some races mix walkers into the run results with no way to tell them apart, so they stay. Is that acceptable? |
-| Decide | [ ] Show a DNF count per race (not names), as context? |
+| Decided 11 Dec | [x] Yes: where a race has no separate walk category (e.g. Mt Maunganui 5 km and 10 km), its field is everyone who finished. |
+| Decided 11 Dec | [x] No DNF count, and no DNF, DNS or NYS rows in results. |
 
 ## 11. Doubtful and corrected results
 

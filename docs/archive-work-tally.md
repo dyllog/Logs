@@ -109,8 +109,9 @@ step of its own into the audit report.
       not store the source gender (`genderRaw`), so `row.gender-inferred`
       stays retired.
 - [x] ~~Waterfront's 4 corrected rows still have bib 0~~ `setBib` added (7b).
-- [ ] The 48 digit names (`--check name.digits`) can be corrected with
+- [x] The 48 digit names (`--check name.digits`) can be corrected with
       `setName` and a source, one by one. (Mojibake done in 7a.)
+      *Done 11 Dec:* `tidyName` (status layer) drops glued digits and numbers around a name; five digit-for-letter typos fixed by `setName`; names that are only codes left as published (name.digits 51 → 22). Nicknames and pacer labels removed the same way (name.annotation 258 → 5).
 - [x] Trail family stats (`public/data/trail/*-stats.json`, written by
       `trailToJson.mjs`) are built from raw rows, not through the layer. No
       trail result has a status today; route them through `readResults` before

@@ -80,9 +80,10 @@ export function recordId(r) {
 /** "H:MM:SS", "HH:MM:SS" or "MM:SS" → seconds; null when unparseable. */
 export function toSec(t) {
   const s = String(t ?? '').trim();
-  let m = s.match(/^(\d+):(\d{2}):(\d{2})$/);
+  // A published fraction of a second (".58") is truncated, as `sec` is.
+  let m = s.match(/^(\d+):(\d{2}):(\d{2})(?:\.\d+)?$/);
   if (m) return (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]);
-  m = s.match(/^(\d+):(\d{2})$/);
+  m = s.match(/^(\d+):(\d{2})(?:\.\d+)?$/);
   if (m) return (+m[1]) * 60 + (+m[2]);
   return null;
 }

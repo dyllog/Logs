@@ -98,9 +98,10 @@ function parseCSV(text) {
     const posRaw = get(iPos);
     if (!isValidPosition(posRaw)) continue;
 
-    // Hundredths ("02:25:25.51", Hawke's Bay 2024) are dropped from the stored
-    // string as they are from sec: whole seconds, as the committed files hold.
-    const time = get(iTime).split('.')[0];
+    // Hundredths ("02:25:25.51", Hawke's Bay 2024) stay on the displayed time
+    // as published (decided 11 Dec 2026); toSec truncates them, so sec stays
+    // whole seconds.
+    const time = get(iTime);
     if (!time || !time.includes(':')) continue;
 
     // Skip obvious DNF times (00:00:00)
@@ -123,7 +124,7 @@ function parseCSV(text) {
       club: '—',
       time,
       sec,
-      ...(iRun >= 0 ? { _run: get(iRun).split('.')[0] } : {}),
+      ...(iRun >= 0 ? { _run: get(iRun) } : {}),
       ...(iAlt >= 0 && isValidPosition(get(iAlt)) ? { _alt: parseInt(get(iAlt), 10) } : {}),
     });
   }
