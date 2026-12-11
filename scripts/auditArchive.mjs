@@ -93,6 +93,7 @@ const CHECKS = {
   'name.email':             { severity: 'error', title: 'Email address published as a name (privacy)' },
   'name.placeholder':       { severity: 'error', title: 'Placeholder for an unnamed finisher (N.N., Unknown, Competitor …)' },
   'name.mojibake':          { severity: 'error', title: 'Name mis-decoded before it reached the archive' },
+  'name.lost-char':         { severity: 'warn',  title: 'Name with a "?" where the source lost a character (apostrophe, accent, macron)' },
   'name.annotation':        { severity: 'warn',  title: 'Name carries an annotation (pacer, distance, birth year …)' },
   'name.digits':            { severity: 'warn',  title: 'Name contains digits (bib, age or typo glued on)' },
   'name.single-word':       { severity: 'info',  title: 'Name published as a single word' },
@@ -142,6 +143,9 @@ function nameCheck(name) {
   if (isPlaceholderName(n)) return ['name.placeholder', n];
   const moj = mojibakeIn(n);
   if (moj) return ['name.mojibake', `${n} — ${moj}`];
+  // The publisher's export replaced a character it could not encode with "?"
+  // ("O?neill", "Zo? Wood"). Only a sourced setName can restore it.
+  if (n.includes('?')) return ['name.lost-char', n];
   if (ANNOTATION.test(n)) return ['name.annotation', n];
   if (/\d/.test(n)) return ['name.digits', n];
   if (!/\s/.test(n)) return ['name.single-word', n];

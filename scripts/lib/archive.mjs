@@ -124,7 +124,9 @@ export function genderOf(cat) {
 export function isBadBand(cat) {
   const s = String(cat || '');
   let m = s.match(/(\d{2,3})\s*[–—-]\s*(\d{2,3})/);
-  if (m) { const lo = +m[1], hi = +m[2]; return lo >= hi || lo < 5 || hi > 110; }
+  // A lower bound under 5 is a youth "and under" band written with a leading
+  // zero ("M 00–19", "M 01–11"), real only when the band ends in the teens.
+  if (m) { const lo = +m[1], hi = +m[2]; return lo >= hi || (lo < 5 && hi > 19) || hi > 110; }
   m = s.match(/(\d{2,3})\s*\+/);
   if (m) { const lo = +m[1]; return lo < 5 || lo > 110; }
   return false;
