@@ -95,10 +95,12 @@
 
 /* ── Status layer (src/lib/resultStatus.mjs) ──
    A withheld name ("Name withheld · bib 754") reads as a note, not a person.
-   An unverified result carries a neutral tag: no brand colour, because it is
-   neither a PB nor a podium, only a result that needs checking. */
+   An unverified (queried) result is flagged in crimson (--flag): a rule down
+   the row's left edge, a faint wash and a flag-coloured tag. Never terracotta,
+   which means a PB. Decided 11 Dec 2026. */
 .res-block .res-withheld { color: var(--meta); }
-.res-block .res-unverified { margin-left: 8px; padding: 0 5px; vertical-align: 1px; color: var(--meta); cursor: help; }
+.res-block .res-unverified { margin-left: 8px; padding: 0 5px; vertical-align: 1px; color: var(--flag); border-color: var(--flag); cursor: help; }
+.res-block .res-queried { background: var(--flag-wash); box-shadow: inset 3px 0 0 var(--flag); }
 
 /* Second published time (src/components/ResultTime.tsx). The time is a button:
    hover, keyboard focus or a tap shows the other clock's time beneath it. A

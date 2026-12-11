@@ -335,10 +335,10 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
               {slice.map((r, i) => {
                 const slug = r.withheld ? null : getAthleteSlug(r.name);
                 return (
-                  <div key={startIdx + i} className="res-row"
+                  <div key={startIdx + i} className={`res-row${r.unverified ? ' res-queried' : ''}`}
                        style={{ display: 'grid', gridTemplateColumns: grid, padding: '0 28px', alignItems: 'center', height: rowH, borderBottom: '0.5px solid var(--rule-soft)', fontSize: 13, fontVariantNumeric: 'tabular-nums' }}
                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = 'var(--hover)'}
-                       onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'transparent'}>
+                       onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = ''}>
                     <div className={`pos ${r.pos <= 3 ? 'res-podium' : ''}`}>{r.pos}</div>
                     <div className="dimmed">{r.bib || '—'}</div>
                     <div>

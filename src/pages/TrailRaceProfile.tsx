@@ -508,7 +508,7 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
                     const place = placeOf.get(r);
                     return (
                       // Not keyed by position alone: tied finishers share one.
-                      <tr key={`${r.pos}:${r.sec}:${i}`} className="row">
+                      <tr key={`${r.pos}:${r.sec}:${i}`} className={`row${r.unverified ? ' res-queried' : ''}`}>
                         <td className={`pos ${place !== undefined && place <= 3 && !clock.otherView ? 'res-podium' : ''}`}>{place ?? '—'}</td>
                         <td>
                           <div>

@@ -40,6 +40,11 @@
   --accent-wash: rgba(185, 85, 42, 0.08);
   --accent-wash-strong: rgba(185, 85, 42, 0.14);
 
+  /* Flag — a queried (unverified) result. Crimson, kept well apart from
+     terracotta so it never reads as a PB. Text-safe: 6.3:1 on paper. */
+  --flag: #b3122e;
+  --flag-wash: rgba(179, 18, 46, 0.07);
+
   /* Sage — comparison data, supporting indicators */
   --sage: #7f9a7b;
   --sage-text: #566f52;     /* text: ≥ 4.5:1 on paper */
@@ -128,6 +133,8 @@ html[data-theme="dark"] {
   --accent-text: #d27c54;
   --accent-wash: rgba(210, 124, 84, 0.12);
   --accent-wash-strong: rgba(210, 124, 84, 0.2);
+  --flag: #f2667a;          /* 6.1:1 on the dark ground */
+  --flag-wash: rgba(242, 102, 122, 0.1);
   --sage: #93ad8f;
   --sage-text: #93ad8f;
   --sage-wash: rgba(147, 173, 143, 0.14);

@@ -83,6 +83,8 @@ because they are used in hundreds of places; semantic aliases sit alongside.
 | `--accent-wash` | 8% terracotta | 14% terracotta | Highlighted row / tile background |
 | `--sage` | `#7F9A7B` | `#93AD8F` | **Sage** — comparison data, supporting indicators (fills, lines) |
 | `--sage-text` | `#566F52` | `#93AD8F` | Sage for text (≥ 4.5:1) |
+| `--flag` | `#B3122E` | `#F2667A` | Queried (unverified) result: tag text and border, row rule (≥ 5.8:1) |
+| `--flag-wash` | 7% crimson | 10% crimson | Queried row background |
 | `--sage-wash` | 12% sage | 16% sage | Sage tile background |
 | `--surface-dark`, `--on-dark`, `--on-dark-meta`, `--on-dark-rule` | | | Inverted feature cards |
 | `--focus` | `--ink` | `--ink` | Focus ring |

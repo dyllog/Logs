@@ -365,7 +365,7 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
             const isHighlighted = r.pos === urlPos && !ql && sex === 'all' && !clock.otherView;
             return (
               // Not keyed by position alone: tied finishers share one.
-              <tr key={`${r.pos}:${r.sec}:${i}`} className={`row${isHighlighted ? ' row-hl' : ''}`}>
+              <tr key={`${r.pos}:${r.sec}:${i}`} className={`row${isHighlighted ? ' row-hl' : ''}${r.unverified ? ' res-queried' : ''}`}>
                 <td className={`pos ${place !== undefined && place <= 3 && !clock.otherView ? 'res-podium' : ''}`}>{place ?? '—'}</td>
                 <td>
                   <div>

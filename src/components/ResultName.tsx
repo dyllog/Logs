@@ -28,7 +28,7 @@ export function ResultName({ r, slug, onClick, linkStyle }: {
       {r.unverified && (
         <span
           className="tag res-unverified"
-          title="Unverified: this time needs checking before it can count as a record or a PB. See Methodology."
+          title="Unverified: this result is queried and needs checking before it can count as a record or a PB. Know the right result? See Methodology."
         >
           Unverified
         </span>
