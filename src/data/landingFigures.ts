@@ -6,7 +6,7 @@ export const LANDING = {
   "aucklandLatest": 2026,
   "boards": {
     "fastest": {
-      "count": 60,
+      "count": 62,
       "items": [
         {
           "nm": "Gualter, T.",
@@ -36,7 +36,7 @@ export const LANDING = {
       ]
     },
     "career": {
-      "count": 64,
+      "count": 65,
       "items": [
         {
           "nm": "Gualter, T.",
@@ -59,7 +59,7 @@ export const LANDING = {
           "faded": true
         },
         {
-          "nm": "Beyn, I.",
+          "nm": "Balchin, D.",
           "vv": "2:19:32",
           "faded": true
         }
@@ -69,7 +69,7 @@ export const LANDING = {
       "items": [
         {
           "nm": "Wellington · W",
-          "vv": "−31:56",
+          "vv": "−34:09",
           "faded": false
         },
         {
@@ -102,13 +102,13 @@ export const LANDING = {
           "faded": false
         },
         {
-          "nm": "Balchin v Jackson",
-          "vv": "9–0",
+          "nm": "Balchin v Voss",
+          "vv": "5–4",
           "faded": false
         },
         {
-          "nm": "Balchin v Voss",
-          "vv": "4–4",
+          "nm": "Balchin v Jackson",
+          "vv": "9–0",
           "faded": false
         },
         {
@@ -167,7 +167,7 @@ export const LANDING = {
         },
         {
           "nm": "Rotorua · 42k M",
-          "vv": "2:21:49",
+          "vv": "2:19:32",
           "faded": false
         },
         {
@@ -187,13 +187,13 @@ export const LANDING = {
     "slug": "dylan-logan",
     "name": "Dylan Logan",
     "nationality": "NZL",
-    "starts": 19,
+    "starts": 20,
     "firstYear": 2020,
     "lastYear": 2026,
     "topRaces": [
+      "Mt Maunganui Half",
       "Auckland Marathon",
-      "Coatesville Half",
-      "Mt Maunganui Half"
+      "Coatesville Half"
     ],
     "marathons": 4,
     "marPB": {

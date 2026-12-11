@@ -66,7 +66,7 @@ function isValidName(name) {
   // Not all caps (catches "DNF", "DNS", "NZL" etc)
   if (t === t.toUpperCase()) return false;
   // No slash, backslash, comma at start
-  if (/^[,\/\\]/.test(t)) return false;
+  if (/^[,/\\]/.test(t)) return false;
   // No obvious placeholders
   const low = t.toLowerCase();
   if (['unknown', 'n/a', 'tbc', 'tba', 'team', 'relay'].some(x => low.includes(x))) return false;

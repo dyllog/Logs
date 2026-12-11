@@ -1,0 +1,19 @@
+{
+  "_about": "Findings of scripts/auditArchive.mjs that have been checked and accepted. Each entry names the check, the exact target the audit printed, why it is accepted, and the source that shows it. For a doubtful result (faster than the world best, age grade over 100%), an entry here means it has been VERIFIED and may stand as a record or PB. Entries that stop matching a finding are reported as stale.",
+  "exceptions": [
+    {
+      "check": "series.field-size-outlier",
+      "target": "saint-clair-vineyard-half-marathon:half:2007",
+      "reason": "Complete first-year field: places 1–123 are contiguous in the source PDF.",
+      "source": "Race Files/_sources/DATA-SOURCES.md",
+      "date": "2026-12-06"
+    },
+    {
+      "check": "name.mojibake",
+      "target": "old-ghost-ultra:2019:ultra:p47:35424",
+      "reason": "The source itself holds U+FFFD in place of one letter (\"Tr�ck-Nielsen\"); the letter cannot be recovered from any source in the archive, so the name stays as published.",
+      "source": "Race Files/Old Ghost Ultra/2019/OGU Results - 2019.csv, line 48, position 47",
+      "date": "2026-12-10"
+    }
+  ]
+}

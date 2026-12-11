@@ -2,13 +2,16 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import catCodes from './lib/categoryCodes.cjs';
+import { attachSecondTime, describeSecondTime } from './lib/secondTime.mjs';
 import { parseCsvGrid } from './lib/parseCsv.mjs';
 
 const { mapRaceCategory } = catCodes;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BASE = path.join('C:\\Users\\Dylan Logan\\logs-simple\\Race Files\\Run21');
-const outDir = path.join(__dirname, '../public/data');
+const BASE = path.join(__dirname, '..', 'Race Files', 'Run21');
+// OUT_DIR lets a re-conversion be written to a scratch folder and diffed
+// against the committed files before anything in public/data changes.
+const outDir = process.env.OUT_DIR ?? path.join(__dirname, '../public/data');
 
 // Report any category codes the shared decoder can't parse, rather than letting
 // an unknown code silently become a fabricated band.
@@ -45,6 +48,7 @@ function parseCSV(text) {
   const timeI = header.indexOf('time');
   const catI  = header.indexOf('category');
   const genI  = header.indexOf('gender');
+  const netI  = header.indexOf('net time');
 
   const rows = [];
   let nextPos = 1;
@@ -62,9 +66,13 @@ function parseCSV(text) {
     const catRaw    = cols[catI]?.trim() ?? 'MOPEN';
     const genderRaw = cols[genI]?.trim() ?? 'M';
     const cat = mapRaceCategory(catRaw, genderRaw, noteUnknown);
-    rows.push({ pos, name, bib, nat: '', cat, catRaw, club: '—', time, sec });
+    rows.push({ pos, name, bib, nat: '', cat, catRaw, club: '—', time, sec, _other: netI >= 0 ? (cols[netI] ?? '') : '' });
   }
-  return rows;
+  // Net time kept alongside by the shared rule (scripts/lib/secondTime.mjs).
+  const second = attachSecondTime(rows, toSec);
+  const note = describeSecondTime('net time', second, rows.length);
+  if (note) console.log(note);
+  return second.rows;
 }
 
 function fmt(s) {
@@ -126,7 +134,7 @@ function fmtRow(s) {
   return `  { year: ${s.year}, finishers: ${String(s.finishers).padStart(4)}, avg: ${String(s.avg).padStart(5)}, avgMen: ${String(s.avgMen).padStart(5)}, avgWomen: ${String(s.avgWomen).padStart(5)}, winnerM: ${String(s.winnerM).padStart(5)}, winnerW: ${String(s.winnerW).padStart(5)}, top10M: ${String(s.top10M).padStart(5)}, top10W: ${String(s.top10W).padStart(5)} },`;
 }
 
-const years = [2021, 2022, 2023, 2024, 2025];
+const years = [2021, 2022, 2023, 2024, 2025, 2026];
 
 const races = [
   { name: 'Onehunga Half Marathon', dir: 'Onehunga Half Marathon', slug: 'onehunga' },

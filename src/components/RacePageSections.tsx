@@ -195,6 +195,56 @@ export function RecordsTwoUp({ insights, dist, recordM, recordW }: {
   );
 }
 
+// ── Podium on file ──────────────────────────────────────────────────────────
+//
+// The three fastest performances on file at this distance, men and women. An
+// athlete can hold more than one place. Taken from the same `top` lists as
+// "Through this race" (unverified results already left out), so it is always
+// "on file" — an authored course record set before the archive starts can sit
+// above it, and the records two-up says so where it does.
+
+const PLACE = ['1st', '2nd', '3rd'];
+
+function PodiumPanel({ label, ps }: { label: string; ps: Performance[] }) {
+  // Source order 1 · 2 · 3 (what a screen reader hears); CSS order shows 2 · 1 · 3.
+  const SHOW = [1, 0, 2];
+  return (
+    <div className="podium-panel">
+      <div className="kicker"><span>{label}</span><span>Fastest {ps.length} on file</span></div>
+      {ps.length === 0
+        ? <div className="race-empty">None on file yet.</div>
+        : (
+          <ol className="podium" aria-label={label}>
+            {ps.map((p, i) => {
+              return (
+                <li key={`${p.year}-${p.sec}-${p.name}`} className={`step p${i + 1}`} style={{ order: SHOW[i] }}>
+                  <div className="who">
+                    <div className="nm"><AthleteName p={p} /></div>
+                    <div className="tm">{fmtTime(p.time)}</div>
+                    <div className="yr">{p.year}</div>
+                  </div>
+                  <div className="block" aria-hidden="true" />
+                  <div className="place">{PLACE[i]}</div>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+    </div>
+  );
+}
+
+export function RecordPodium({ insights, dist }: { insights: RaceInsights | null; dist: string }) {
+  const d = insights?.dists[dist];
+  if (!d || (!d.men && !d.women)) return null;
+  return (
+    <div className="podium-twoup">
+      <PodiumPanel label={`Men · ${dist}`} ps={(d.men?.top ?? []).slice(0, 3)} />
+      <PodiumPanel label={`Women · ${dist}`} ps={(d.women?.top ?? []).slice(0, 3)} />
+    </div>
+  );
+}
+
 // ── Through this race ───────────────────────────────────────────────────────
 
 interface Row { key: string; nm: ReactNode; vv: ReactNode }

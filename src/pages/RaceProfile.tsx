@@ -8,7 +8,7 @@ import { getRaceMeta, RACE_META } from '@/data/raceMeta';
 import { useRaceInsights, useRaceIndex } from '@/data/raceInsights';
 import { NZLocator } from '@/components/NZMap';
 import {
-  RuleHead, RecordsTwoUp, ThroughThisRace, Neighbours, fmtClock, hasConfirmedRecords,
+  RuleHead, RecordsTwoUp, RecordPodium, ThroughThisRace, Neighbours, fmtClock, hasConfirmedRecords,
 } from '@/components/RacePageSections';
 import { getTrailFamily } from '@/data/trailEventConfig';
 import NotFound from './NotFound';
@@ -281,6 +281,19 @@ function RoadRaceProfile() {
               </div>}
         </div>
       </section>
+
+      {/* PODIUM ON FILE */}
+      {di && (
+        <section id="podium" className="race-sect">
+          <div className="page">
+            <RuleHead
+              title={`Podium on file · ${active.distLabel}`}
+              lead={`The three fastest men's and women's times on file at ${meta.title}, ${di.years[0] === di.years[di.years.length - 1] ? di.years[0] : `${di.years[0]}–${di.years[di.years.length - 1]}`}.`}
+            />
+            <RecordPodium insights={insights} dist={active.distLabel} />
+          </div>
+        </section>
+      )}
 
       {/* COURSE */}
       <section className="race-sect">

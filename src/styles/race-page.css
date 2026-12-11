@@ -371,3 +371,60 @@
   .race-page .neighbour-list .ct { display: none; }
   .race-page .prog-shell { padding: 24px 20px; }
 }
+
+/* Podium on file — three fastest athletes per sex. Sage marks a podium and is
+   used for the step blocks only (shapes, never text). */
+.race-page .podium-twoup {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-top: 0.5px solid var(--ink); border-bottom: 0.5px solid var(--ink);
+}
+.race-page .podium-panel { padding: 28px 40px 0; min-width: 0; display: flex; flex-direction: column; }
+.race-page .podium-panel + .podium-panel { border-left: 0.5px solid var(--rule); }
+.race-page .podium-panel .kicker {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--meta);
+  padding-bottom: 18px; border-bottom: 0.5px solid var(--rule-soft);
+}
+.race-page .podium {
+  list-style: none; margin: 0; padding: 28px 0 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  align-items: end; flex: 1;
+}
+.race-page .podium .step { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; text-align: center; }
+.race-page .podium .who { padding: 0 4px 12px; }
+.race-page .podium .nm {
+  font-family: var(--font-serif); font-size: 18px; line-height: 1.15; letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.race-page .podium .tm {
+  font-family: var(--font-serif); font-size: 26px; line-height: 1; letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums; margin-top: 8px;
+}
+.race-page .podium .p1 .tm { font-size: 34px; }
+.race-page .podium .yr {
+  font-family: var(--font-mono); font-size: 11px; color: var(--meta);
+  font-variant-numeric: tabular-nums; margin-top: 6px; letter-spacing: 0.04em;
+}
+.race-page .podium .block { background: var(--sage); }
+.race-page .podium .p1 .block { height: 96px; }
+.race-page .podium .p2 .block { height: 64px; opacity: 0.8; }
+.race-page .podium .p3 .block { height: 40px; opacity: 0.6; }
+.race-page .podium .place {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink); padding: 10px 0 14px; border-top: 0.5px solid var(--ink);
+}
+@media (max-width: 1100px) {
+  .race-page .podium-twoup { grid-template-columns: 1fr; }
+  .race-page .podium-panel + .podium-panel { border-left: 0; border-top: 0.5px solid var(--rule); }
+}
+@media (max-width: 600px) {
+  .race-page .podium-panel { padding: 22px 20px 0; }
+  .race-page .podium { gap: 6px; }
+  .race-page .podium .nm { font-size: 14px; }
+  .race-page .podium .tm { font-size: 20px; }
+  .race-page .podium .p1 .tm { font-size: 24px; }
+  .race-page .podium .p1 .block { height: 72px; }
+  .race-page .podium .p2 .block { height: 48px; }
+  .race-page .podium .p3 .block { height: 30px; }
+}

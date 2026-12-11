@@ -280,13 +280,16 @@ export default function Methodology() {
             <li>
               <span className="k">Times as published</span>
               <span>
-                The archive stores the official published time, which is <strong>gun time</strong>{' '}
-                where a source publishes both. This is a consistency requirement, not a preference:
-                finishing positions are determined by gun time, so displaying net times against
-                gun-derived positions would let a results table contradict itself — showing a runner
-                as faster than the person recorded ahead of them. Where a source publishes a net
-                time as well, it is kept, but it is not what the position was scored on and so is
-                not what is shown.
+                The archive stores the time the published finishing positions were scored on. For
+                most races that is <strong>gun time</strong>; where the organiser ranked on net
+                time (Saint Clair, Hamilton, Queenstown 2023), it is net time. This is a consistency
+                requirement, not a preference: showing one time against positions scored on the
+                other would let a results table contradict itself — showing a runner as faster than
+                the person recorded ahead of them. Where a source publishes the other time as well,
+                it is kept and shown when you hover over the time. Where nearly every finisher has
+                both, a results table can be switched to chip-time order. That order is ours, not
+                the organiser&rsquo;s: the official position stays beside each runner, and personal
+                bests, records and podiums always use the official time.
               </span>
             </li>
             <li>
@@ -297,6 +300,56 @@ export default function Methodology() {
                 appears as one hour; this is repaired using finish order, which determines the
                 answer unambiguously. Implausible values that cannot be repaired that way are
                 preserved as published rather than guessed at.
+              </span>
+            </li>
+            <li>
+              <span className="k">Unverified results</span>
+              <span>
+                A time faster than the world best for the distance, or one that age-grades above
+                100%, is marked <strong>unverified</strong> until it has been checked against the
+                organiser or another source. It stays in the results table and still counts for
+                placings and field size, because it is what was published; it is not counted as a
+                course record, a masters mark, a top performance or a personal best. The next
+                verified result stands in its place.
+              </span>
+            </li>
+            <li>
+              <span className="k">Withheld names</span>
+              <span>
+                Where a source published an email address in the name field, or a timer's
+                placeholder for a finisher it had no name for, the name is withheld and the result
+                is shown by bib number. It is still a result and still counted; it has no athlete
+                profile and is not searchable.
+              </span>
+            </li>
+            <li>
+              <span className="k">Corrections</span>
+              <span>
+                The stored results are never edited. A correction (a name split by the
+                conversion, a gender the source did not record) is kept separately with its reason
+                and its source, and the page shows the published value when you hover over the
+                corrected one. A gender the source did not record is shown as unknown, never
+                assumed.
+              </span>
+            </li>
+            <li>
+              <span className="k">Results with no recorded gender</span>
+              <span>
+                Some results files record no gender. Such a result joins the one athlete of the
+                same name only when the evidence fits: no one else shares that name, they did not
+                already finish that race, the time is within 15% of their other times at that
+                distance, and the year is within three years of their other races. Otherwise it
+                stays in a separate profile. Either way it keeps its unknown gender and never
+                counts in men&rsquo;s or women&rsquo;s rankings.
+              </span>
+            </li>
+            <li>
+              <span className="k">One code per country</span>
+              <span>
+                Nationality is shown as a three-letter ISO code. Sources also use Olympic codes
+                (GER, NED, SUI) and home-nation codes (ENG, SCO, WAL), which are shown as the ISO
+                code for the same country, with the home nations as GBR. A value that names no
+                country is shown as not recorded.
               </span>
             </li>
             <li>
