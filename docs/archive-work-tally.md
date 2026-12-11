@@ -7,24 +7,28 @@ step of its own into the audit report.
 
 ## From step 1 (tooling baseline)
 
-- [ ] **Five React hook-dependency warnings** (`npm run lint`): `Calculator.tsx`
-      132 and 180, `Compare.tsx` 1310, `TrailRaceProfile.tsx` 227. Each needs a
-      look, because changing the dependency list can change behaviour.
-- [ ] Five stale `eslint-disable` comments (`athleteProfiles.ts`,
-      `searchIndex.ts`, `Calculator.tsx`, `Compare.tsx`). Remove them.
+- [x] **React hook-dependency warnings**: resolved 11 Dec. Compare and
+      TrailRaceProfile keep their effects keyed on the slug / file name (now
+      plain locals); Calculator's splits follow the whole distance, so a custom
+      distance's label updates. A sixth, in `RaceResultsBlock.tsx`, was a real
+      gap: switching between two road races with the same year and distance
+      didn't reload. It now does.
+- [x] Stale `eslint-disable` comments removed 11 Dec (six, `InlineSearch.tsx`
+      included). `npm run lint` now reports only fast-refresh warnings.
 - [x] **`chcToJson.mjs --batch` is broken**: it reads `Christchurch Marathon/`
       at the repo root, but the sources moved to `Race Files/`. *Fixed 10 Dec.*
 - [x] **Christchurch output can't be reproduced**: re-running the converter adds
       `netTime`/`netSec` to all 36 files, which the committed files lack. Decide
       whether to regenerate (adds data, changes no position or time). *Done 10 Dec
       with the chip-time work: net times added, every other field unchanged.*
-- [ ] **Hawke's Bay and Queenstown "16–19" bands are stored as "18–19"** (24
-      files differ on re-conversion), apparently from the in-place
-      `normalizeCats.mjs` pass. Store the band as published. This changes some
-      identity flags, so regenerate and review together.
-- [ ] Retire `normalizeCats.mjs`'s in-place rewrite of `public/data`; keep its
-      `normalizeCat` function for the converters.
-- [ ] README.md is Next.js boilerplate; replace it with the real project README.
+- [ ] **Hawke's Bay and Queenstown "16–19" bands are stored as "18–19"**.
+      Since step 6 the converter applies `normalizeCat` itself, so a
+      re-conversion matches the committed files; storing "16–19" means
+      changing `normalizeCat`, which is the youth band clamp question under
+      step 6 (decision for Dylan). Folded into that question.
+- [x] `normalizeCats.mjs`'s in-place rewrite of `public/data` retired 11 Dec;
+      the module only exports `normalizeCat`.
+- [x] README replaced 11 Dec.
 
 ## From step 2 (archive audit)
 
@@ -42,7 +46,9 @@ step of its own into the audit report.
 - [ ] **Mt Maunganui walkers**: 12 of the 13 age grades under 15% are
       Mt Maunganui finishers (11 in the 5 km at over 1:36, one 10 km at 4:17:59).
       Confirm whether those fields include walkers and, if so, exclude them like
-      every other walk.
+      every other walk. (11 Dec: the CSVs have no walk marker. The same
+      organiser's Hamilton race offers every distance as "Run/Walk" and its
+      fields run as slow, so this is a question for both races: see TODO §4.)
 - [ ] **Old Ghost "Vet / Super Vet / Veteran" categories** make up 1,185 of the
       1,206 `row.category-shape` findings. Needs Dylan's answer on the ages
       (TODO §2), then a shape or a mapping.
@@ -59,10 +65,10 @@ step of its own into the audit report.
       sources.
 - [ ] `verifyAgeGrading.mjs` check 5's "mid-pack over 100%" warning is now
       covered row-by-row by the audit; reduce check 5 to the distribution report.
-- [ ] `spotCheckAthleteCanon.mjs` and `emitClusterWorksheets.mjs` still carry
-      their own file-key → metadata functions; move them onto `scripts/lib/archive.mjs`.
-- [ ] `Race Files/_sources/DATA-SOURCES.md` (line 167) cites the retired
-      `verifyMultiEventSplit.mjs`; reword to the audit's `edition.*` checks.
+- [x] `spotCheckAthleteCanon.mjs` and `emitClusterWorksheets.mjs` now take file
+      metadata and the corrections layer from `scripts/lib/archive.mjs` (11 Dec;
+      worksheet output unchanged). The spot check now also covers trail rows.
+- [x] DATA-SOURCES now cites the audit's checks instead of `verifyMultiEventSplit.mjs`.
 
 ## From step 4 (corrections layer)
 

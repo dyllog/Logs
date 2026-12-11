@@ -225,9 +225,14 @@ One disqualification (2024 half, position "DSQ") is excluded. The 2024 women's
 half winner ran 1:38:06, 12–17 minutes slower than the other two years; that is
 what both the CSV and the PDF publish, not a parse error.
 
-The organiser's site does not say when the race was first held. It publishes
-results for 2024–2026 only; whether earlier editions exist is an open question
-(`TODO.md`).
+First held in 2024 (Dylan, 6 Dec 2026), so the archive holds every edition.
+
+Walkers: the organiser's entry page (hamiltonhalfmarathon.co.nz, read 11 Dec
+2026) offers each distance as "Run/Walk" and asks 21 km walkers to start at the
+back. The results do not mark walkers, so they are in the fields as published.
+Next edition: Sunday 14 March 2027, start and finish at Hamilton Gardens. The
+same organiser (First Tier) runs Mount Maunganui, which has the same question
+(`docs/archive-work-tally.md`).
 
 ### Saint Clair Vineyard Half — 2007 recovered from PDF
 
