@@ -21,45 +21,25 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import { nameKey } from './normalizeAthleteName.mjs';
-import { roadWorksheetMeta } from '../src/data/roadEvents.mjs';
+import { ROOT, fileMeta, genderOf as bandGender, readResults, resultFiles } from './lib/archive.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT     = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT, 'public', 'data');
 const CANON_PATH = path.join(ROOT, 'src', 'data', 'athleteCanon.json');
 
-// ─── File-key → race metadata (mirrors buildAthleteCanon.mjs FILE_META) ───────
-// Road event metadata, derived from the shared road registration.
-const FILE_META = roadWorksheetMeta();
-
-function fileMeta(filename) {
-  const base = path.basename(filename);
-  const key  = base.replace(/^results-/, '').replace(/-?\d{4}\.json$/, '');
-  const yM   = base.match(/(\d{4})\.json$/);
-  const year = yM ? parseInt(yM[1], 10) : 0;
-  const meta = FILE_META[key];
-  return meta ? { ...meta, year } : null;
-}
-
-function genderOf(cat) {
-  const m = (cat ?? '').match(/^([MW])/);
-  return m ? m[1] : '?';
-}
+// File-key → race metadata (road and trail) and the corrections layer come from
+// scripts/lib/archive.mjs, the same source buildAthleteCanon.mjs reads.
+const genderOf = (cat) => bandGender(cat) ?? '?';
 
 // ─── Rebuild clusters (nameKey|gender → rows) exactly like the pipeline ───────
 console.log('Reconstructing result histories from raw rows…');
-const files = fs.readdirSync(DATA_DIR)
-  .filter(f => f.startsWith('results-') && f.endsWith('.json'))
-  .sort();
+const files = resultFiles();
 
 const clusters = new Map(); // `${key}|${gender}` → rows[]
 for (const file of files) {
   const meta = fileMeta(file);
   if (!meta) continue;
   let rows;
-  try { rows = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), 'utf8')); }
+  try { rows = readResults(file); }
   catch { continue; }
   if (!Array.isArray(rows)) continue;
   for (const r of rows) {

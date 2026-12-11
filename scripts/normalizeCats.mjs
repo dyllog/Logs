@@ -1,5 +1,10 @@
 /**
- * Normalise all result JSON files to the World Athletics / AIMS 5-year band standard.
+ * The archive's category band standard (World Athletics / AIMS 5-year bands),
+ * applied by the converters as they write each file.
+ *
+ * This module used to rewrite every public/data/results-*.json in place when run
+ * directly. That pass is retired: stored data is written only by the converters,
+ * so a re-conversion reproduces what is published.
  *
  * Standard output bands:
  *   M/W Elite
@@ -10,15 +15,9 @@
  * because we lack individual birth years to split them.
  */
 
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
 import catCodes from './lib/categoryCodes.cjs';
 
 const { decodePackedCat } = catCodes;
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dataDir = path.join(__dirname, '..', 'public', 'data');
 
 export function normalizeCat(cat) {
   if (!cat || cat === '—') return cat;
@@ -73,54 +72,4 @@ export function normalizeCat(cat) {
 
   // All other bands: return with normalised en-dash
   return `${g} ${rest}`;
-}
-
-// ── Apply to every JSON file in public/data ───────────────────────────────────
-//
-// Guarded so that importing `normalizeCat` is side-effect free. Six converters
-// import this module for the function alone; without the guard, each of them
-// rewrote all ~390 result files as a side effect of the import. The pass is
-// idempotent, so it was silent rather than destructive — but a converter for
-// one race should not rewrite the whole archive. Running this file directly
-// still performs the pass exactly as before.
-
-const isDirectRun = process.argv[1]
-  && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
-
-if (isDirectRun) {
-  normalizeAllResultFiles();
-}
-
-function normalizeAllResultFiles() {
-let totalChanged = 0;
-const files = fs.readdirSync(dataDir).filter(f => f.startsWith('results-') && f.endsWith('.json'));
-
-for (const file of files) {
-  const filePath = path.join(dataDir, file);
-  const rows = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  if (!Array.isArray(rows)) continue;
-  let changed = 0;
-  const updated = rows.map(r => {
-    const newCat = normalizeCat(r.cat);
-    if (newCat !== r.cat) changed++;
-    return { ...r, cat: newCat };
-  });
-  if (changed > 0) {
-    fs.writeFileSync(filePath, JSON.stringify(updated));
-    console.log(`  ${file}: ${changed} rows updated`);
-    totalChanged += changed;
-  }
-}
-
-console.log(`\nDone — ${totalChanged} rows updated across ${files.length} files.`);
-
-// Summary of unique categories remaining
-const allCats = new Set();
-for (const file of files) {
-  const rows = JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf8'));
-  if (!Array.isArray(rows)) continue;
-  rows.forEach(r => allCats.add(r.cat));
-}
-console.log('\nUnique categories after normalisation:');
-[...allCats].sort().forEach(c => console.log(' ', c));
 }

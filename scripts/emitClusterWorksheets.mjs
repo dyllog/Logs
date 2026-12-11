@@ -31,14 +31,10 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
-import { roadWorksheetMeta } from '../src/data/roadEvents.mjs';
-import { trailFileMeta } from '../src/data/trailEvents.mjs';
-import { recordId, isBadBand, ageRange } from './lib/archive.mjs';
+import {
+  ROOT, DATA_DIR, fileMeta, recordId, isBadBand, ageRange, readResults, resultFiles,
+} from './lib/archive.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT     = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT, 'public', 'data');
 const ATHLETES = path.join(DATA_DIR, 'athletes');
 const OUT_DIR  = path.join(ROOT, 'cluster-worksheets');
 const QUEUE    = path.join(ROOT, 'athlete-split-review-queue.json');
@@ -53,25 +49,9 @@ const FALLBACK_NAMES = [
   'Gabriela Diver', 'Aaron Hill', 'Nick Brown', 'David Green',
 ];
 
-// ─── File-key → race metadata (must mirror buildAthleteCanon.mjs FILE_META) ───
-// Needed to reconstruct each source row's recordId so we can join back the raw
-// category / club / nationality that the profile shards drop.
-// Road event metadata, derived from the shared road registration.
-const FILE_META = roadWorksheetMeta();
-// Trail keys ({familySlug}-{subEventId}) come from the trail config, so the
-// join can't drift from what the converter emitted.
-const TRAIL_META = trailFileMeta();
-
-function fileMeta(filename) {
-  const base = path.basename(filename);
-  const key  = base.replace(/^results-/, '').replace(/-?\d{4}\.json$/, '');
-  const yM   = base.match(/(\d{4})\.json$/);
-  const year = yM ? parseInt(yM[1], 10) : 0;
-  if (FILE_META[key]) return { ...FILE_META[key], year, trail: false };
-  const tm = TRAIL_META[key];
-  if (tm) return { label: tm.label, raceSlug: tm.raceSlug, distId: tm.distId, year, trail: true };
-  return null;
-}
+// File-key → race metadata (road and trail) comes from scripts/lib/archive.mjs,
+// the same source buildAthleteCanon.mjs reads, so the recordId join below can't
+// drift from the canon's.
 
 // Sub-event scoped: distId holds the subEventId for trail families, so two
 // different Tarawera sub-events in one year are two editions, not a conflict.
@@ -102,14 +82,16 @@ function birthMid(year, range) {
 // ─── Build recordId → { catRaw, club, nat } from source results files ─────────
 const rawByRecord = new Map();
 const trailRecords = new Set();
-for (const f of fs.readdirSync(DATA_DIR).filter(f => f.startsWith('results-') && f.endsWith('.json'))) {
+for (const f of resultFiles()) {
   const meta = fileMeta(f);
   if (!meta) continue;
   let rows;
-  try { rows = JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), 'utf8')); } catch { continue; }
+  // Through the status layer, as the canon reads them: a corrected time keeps
+  // its published seconds as pubSec, which recordId uses, so the join holds.
+  try { rows = readResults(f); } catch { continue; }
   if (!Array.isArray(rows)) continue;
   for (const r of rows) {
-    const id = `${meta.raceSlug}:${meta.year}:${meta.distId}:p${r.pos ?? 0}:${r.sec ?? 0}`;
+    const id = recordId({ ...meta, pos: r.pos ?? 0, sec: r.sec ?? 0, pubSec: r.pubSec });
     rawByRecord.set(id, {
       catRaw: (r.catRaw && r.catRaw !== '—') ? r.catRaw : (r.cat ?? ''),
       club:   (r.club && r.club !== '—') ? r.club : '',

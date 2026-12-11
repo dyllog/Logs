@@ -1267,7 +1267,6 @@ export default function Compare() {
         medianSec: sorted[Math.floor(sorted.length / 2)].sec,
       };
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sec, venue, distId, race, loadedKeys]);
 
   // Every registered road event and year (fields.json is built from
@@ -1299,15 +1298,19 @@ export default function Compare() {
   const bStats = useMemo(() => (profB.profile ? compareStats(profB.profile) : null), [profB.profile]);
 
   // Keep the URL shareable: canonical slugs once both are resolved.
+  // Keyed on the slugs, not the profile objects, so a re-fetch of the same
+  // athlete doesn't push a duplicate history entry.
+  const slugA = profA.profile?.slug;
+  const slugB = profB.profile?.slug;
   useEffect(() => {
     if (mode !== 'athletes') return;
-    if (profA.profile && profB.profile) {
+    if (slugA && slugB) {
       const url = new URL(window.location.href);
-      url.searchParams.set('a', profA.profile.slug);
-      url.searchParams.set('b', profB.profile.slug);
+      url.searchParams.set('a', slugA);
+      url.searchParams.set('b', slugB);
       history.pushState(null, '', url.toString());
     }
-  }, [profA.profile?.slug, profB.profile?.slug, mode]);
+  }, [slugA, slugB, mode]);
 
   const loadingA = profA.status === 'loading';
   const loadingB = profB.status === 'loading';

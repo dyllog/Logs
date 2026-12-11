@@ -1,38 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LOGS
 
-## Getting Started
+An archive of New Zealand road and trail race results: every finisher of every
+edition on file, with race pages, athlete profiles, records, a pace calculator
+and head-to-head comparison.
 
-First, run the development server:
+Built with Vite, React and TypeScript, styled with Tailwind and hand-written
+CSS, and deployed on Vercel as a static single-page app.
+
+## Running it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # dev server
+npm run build      # npm run generate, then vite build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+On Windows, `launch.bat` starts the dev server from a Desktop shortcut.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## How the data flows
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+Race Files/<race>/        results as the organiser published them (CSV, PDF)
+   │  converters in scripts/ (csvToJson, roadToJson, trailToJson, …)
+   ▼
+public/data/results-*.json  one file per race, distance and year
+   │  npm run generate
+   ▼
+athlete profiles, search index, race insights, site stats,
+landing figures, "Recently added" ledger, audits
+```
 
-## Learn More
+`npm run generate` rebuilds everything derived from the results files and ends
+with the checks that fail the build when a figure has fallen behind the files
+(`auditDerivedFigures.mjs`) or the archive has a data problem
+(`auditArchive.mjs --strict`). Corrections to published results go through
+the status layer (`src/data/resultCorrections.json`, applied by
+`src/lib/resultStatus.mjs`), never by editing a results file by hand.
 
-To learn more about Next.js, take a look at the following resources:
+## Useful commands
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | What it does |
+|---|---|
+| `npm run generate` | Rebuild every derived file and run the audits |
+| `npm run audit` | Archive audit report (`-- --check <id>` lists one check) |
+| `npm run check:encoding` | Look for garbled characters in source files |
+| `npm test` | Script tests (`scripts/tests/`) |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, app and node configs |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Where things are documented
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-"# Logs" 
-"# Logs" 
+| | |
+|---|---|
+| `CLAUDE.md` | Working rules: brand, times, and the results-data rule |
+| `TODO.md` | The working to-do list |
+| `docs/ADDING-A-RACE.md` | Taking a race (or a new edition) from files to a live page |
+| `docs/design-system.md` | Tokens, type scale, components |
+| `docs/display-standard.md` | How results are displayed, and the rules check |
+| `docs/archive-audit-2026-12.md` | Archive quality plan and findings |
+| `docs/archive-work-tally.md` | Follow-up work from the audit |
+| `Race Files/_sources/DATA-SOURCES.md` | Where each race's files came from, and their quirks |

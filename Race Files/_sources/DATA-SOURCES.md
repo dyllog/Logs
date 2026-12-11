@@ -164,9 +164,10 @@ same PDFs by the same verified path:
 | 5 km | 2020–2025 | none — no CSV exists in any year |
 | Marathon | none | 2019–2025 |
 
-All of it passes `scripts/verifyMultiEventSplit.mjs`: no bib appears in two
-distances of one edition, every winning time is plausible for its distance,
-and no field size departs from its series.
+All of it passes the archive audit (`npm run audit`): no bib appears in two
+distances of one edition (`edition.bib-shared`), every winning time is
+plausible for its distance (`edition.winner-implausible`), and no field size
+departs from its series (`series.field-size-outlier`).
 
 **Known-incomplete records.** 45 results are published without a surname in
 the PDF text layer — position 286 of the 2024 marathon is simply "Sarah". They
