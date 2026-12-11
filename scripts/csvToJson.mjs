@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { normalizeCat } from './normalizeCats.mjs';
+import { attachSecondTime, describeSecondTime } from './lib/secondTime.mjs';
 import { parseCsvGrid } from './lib/parseCsv.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -119,10 +120,9 @@ function parseCSV(text) {
 
     const cat = normalizeCat(`${genderPfx} ${ageCat}`);
 
-    // Preserved, never displayed. Only stored where it is actually present and
-    // parses — an unparseable cell is dropped rather than recorded as zero.
+    // The second published time, kept by the shared rule (lib/secondTime.mjs)
+    // once the whole file is read: it decides net or gun from the file.
     const netRaw = iNetTime >= 0 ? (cols[iNetTime]?.trim() ?? '') : '';
-    const netSec = netRaw.includes(':') ? toSec(netRaw) : 0;
 
     // Quoted fields with commas are parsed properly now (parseCsvGrid); the
     // column-count guard stays so a malformed row yields no club, not a wrong one.
@@ -132,7 +132,7 @@ function parseCSV(text) {
 
     rows.push({
       pos, name, bib, nat, cat, club: club || '—', time, sec,
-      ...(netSec > 0 ? { netTime: netRaw, netSec } : {}),
+      _other: netRaw,
     });
   }
   return rows;
@@ -150,8 +150,12 @@ function processYear(year, csvName, outName) {
   const text = fs.readFileSync(file, 'utf8');
   const rawRows = parseCSV(text);
 
+  const second = attachSecondTime(rawRows, toSec);
+  const note = describeSecondTime(csvName, second, rawRows.length);
+  if (note) console.log(note);
+
   const seen = new Set();
-  const rows = rawRows.filter(r => {
+  const rows = second.rows.filter(r => {
     const key = `${r.name}|${r.sec}`;
     if (seen.has(key)) return false;
     seen.add(key);
