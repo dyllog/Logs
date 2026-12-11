@@ -14,6 +14,34 @@
       "reason": "The source itself holds U+FFFD in place of one letter (\"Tr�ck-Nielsen\"); the letter cannot be recovered from any source in the archive, so the name stays as published.",
       "source": "Race Files/Old Ghost Ultra/2019/OGU Results - 2019.csv, line 48, position 47",
       "date": "2026-12-10"
+    },
+    {
+      "check": "name.mojibake",
+      "target": "queenstown-marathon:2016:mar:p1225:19232",
+      "reason": "Correct after the 11 Dec correction (Grønvall is a Norwegian surname); the all-caps rule mistakes Ø for a mis-decode.",
+      "source": "Race Files source file; reviewed 11 Dec 2026",
+      "date": "2026-12-11"
+    },
+    {
+      "check": "name.mojibake",
+      "target": "queenstown-marathon:2018:half:p327:6162",
+      "reason": "Mis-decoded in the organiser's file; the bytes give \"Yú\", which is not a convincing name. Left as published until someone with the entry confirms it (docs/contribution-list.md).",
+      "source": "Race Files source file; reviewed 11 Dec 2026",
+      "date": "2026-12-11"
+    },
+    {
+      "check": "name.mojibake",
+      "target": "tarawera-ultra:2020:t21:p90:7796",
+      "reason": "The organiser's file lost the first letter (\"+\", probably Å); not recoverable from the bytes. Listed in docs/contribution-list.md.",
+      "source": "Race Files source file; reviewed 11 Dec 2026",
+      "date": "2026-12-11"
+    },
+    {
+      "check": "name.mojibake",
+      "target": "tarawera-ultra:2020:t21:p94:7833",
+      "reason": "Mixed mis-decode that does not reverse to a convincing name. Listed in docs/contribution-list.md.",
+      "source": "Race Files source file; reviewed 11 Dec 2026",
+      "date": "2026-12-11"
     }
   ]
 }

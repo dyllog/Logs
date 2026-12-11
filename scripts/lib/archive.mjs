@@ -166,6 +166,8 @@ export const MOJIBAKE = [
   { re: /â€[\u0099\u009C\u009D“”˜™]/u, why: 'UTF-8 smart quote read as Latin-1 (â€™ / â€œ)' },
   { re: /[A-ZÀ-Þ]{2,}[ÆÚÕÐØÞ][A-ZÀ-Þ]/u, why: 'accented capital mid-word in an all-caps name (DOS codepage mis-decode)' },
   { re: /[a-zà-þ]+[ÆÚÕÐÞ][A-Za-z]/u, why: 'accented capital inside a lowercase word' },
+  { re: /[÷±þ¾³·§Θ]|\p{L}°\p{L}/u, why: 'DOS (code page 850) glyph for a Windows-1252 letter (÷ for ö, ± for ñ, · for ú …)' },
+  { re: /\p{L}Æ\p{L}/u, why: 'DOS glyph Æ for an apostrophe (OÆNEILL)' },
   { re: /\uFFFD/u, why: 'U+FFFD replacement character — file is NOT valid UTF-8' },
 ];
 

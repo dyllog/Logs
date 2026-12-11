@@ -154,6 +154,15 @@ step of its own into the audit report.
       Auckland 2018–19) are not caught by `name.mojibake`; extend the check.
       *Done 11 Dec.* New `name.lost-char` (warn): 360 rows / 301 names, apostrophes,
       accents and macrons. Each needs a sourced `setName`.
+      *11 Dec, follow-up:* 105 filled by `setName` where the same name is spelled in
+      full elsewhere in the archive (or an O' prefix): 360 → 255; the rest are on the
+      contribution list. The same pass found **DOS code-page garbling the mojibake
+      check missed** (Windows-1252 bytes shown as code page 850 glyphs: "OÆNEILL",
+      "ZOÙ", "SIOBHßN", mostly Queenstown, Hawke's Bay and Tarawera) and UTF-8
+      read as Windows-1252 then re-cased ("Ciarã¡n"): 111 more `setName` fixes,
+      reversed byte for byte and reviewed by hand (real ß, Ø and Ú names kept).
+      `name.mojibake` now also flags DOS glyphs (÷ ± þ ¾ ³ · §, Æ between
+      letters); 3 that don't reverse to a convincing name are exceptions.
 - [x] Converters now honour `OUT_DIR` (run21, Omaha, Maraetai) so a
       re-conversion can be diffed on scratch; give the rest the same switch
       as they are touched. *Done 11 Dec.* All of them do.

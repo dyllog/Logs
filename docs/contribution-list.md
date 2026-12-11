@@ -39,9 +39,14 @@ The race pages' coverage notes come from `public/data/coverage-gaps.json`
   gives Camille French (2023) as 1:12:03; the 2023 results give 1:14:43.
 - **Whanganui 2026.**
 - **Race dates for the 2026 editions.**
-- **Names that lost a character** (360, e.g. "Ferenc Kert?sz"): the source
-  printed a "?" for a letter it couldn't encode. A runner, club or the
-  organiser can supply the spelling.
+- **Names that lost a character** (255 left of 360, e.g. "Ferenc Kert?sz"):
+  the source printed a "?" for a letter it couldn't encode. 105 were filled on
+  11 Dec where the same name is spelled in full elsewhere in the archive, or
+  from an O' prefix. The rest have no spelling on file; a runner, club or the
+  organiser can supply it (`npm run audit -- --check name.lost-char`).
+- **Three garbled names** the bytes can't settle: "Emelie +str÷m" (Tarawera
+  21 km 2020, first letter lost), "Mat·ü Karaffa" (same race) and "FRED Y·"
+  (Queenstown half 2018).
 
 ## Settled
 
