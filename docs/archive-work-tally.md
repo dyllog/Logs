@@ -7,11 +7,14 @@ step of its own into the audit report.
 
 ## From step 1 (tooling baseline)
 
-- [ ] **Five React hook-dependency warnings** (`npm run lint`): `Calculator.tsx`
+- [x] **Five React hook-dependency warnings** (`npm run lint`): `Calculator.tsx`
       132 and 180, `Compare.tsx` 1310, `TrailRaceProfile.tsx` 227. Each needs a
       look, because changing the dependency list can change behaviour.
-- [ ] Five stale `eslint-disable` comments (`athleteProfiles.ts`,
-      `searchIndex.ts`, `Calculator.tsx`, `Compare.tsx`). Remove them.
+      *Done 11 Dec.* Effects that key on a slug or file read it from a local, so the
+      list is complete without extra runs; `RaceResultsBlock` now reloads on
+      `raceId`. Lint is clean apart from 14 fast-refresh notes.
+- [x] Five stale `eslint-disable` comments (`athleteProfiles.ts`,
+      `searchIndex.ts`, `Calculator.tsx`, `Compare.tsx`). Remove them. *Done 11 Dec.*
 - [x] **`chcToJson.mjs --batch` is broken**: it reads `Christchurch Marathon/`
       at the repo root, but the sources moved to `Race Files/`. *Fixed 10 Dec.*
 - [x] **Christchurch output can't be reproduced**: re-running the converter adds
@@ -22,9 +25,10 @@ step of its own into the audit report.
       files differ on re-conversion), apparently from the in-place
       `normalizeCats.mjs` pass. Store the band as published. This changes some
       identity flags, so regenerate and review together.
-- [ ] Retire `normalizeCats.mjs`'s in-place rewrite of `public/data`; keep its
-      `normalizeCat` function for the converters.
-- [ ] README.md is Next.js boilerplate; replace it with the real project README.
+- [x] Retire `normalizeCats.mjs`'s in-place rewrite of `public/data`; keep its
+      `normalizeCat` function for the converters. *Done 11 Dec.* Run directly it is a
+      read-only report (0 rows differ today).
+- [x] README.md is Next.js boilerplate; replace it with the real project README. *Done 11 Dec.*
 
 ## From step 2 (archive audit)
 
@@ -46,10 +50,13 @@ step of its own into the audit report.
 - [ ] **Old Ghost "Vet / Super Vet / Veteran" categories** make up 1,185 of the
       1,206 `row.category-shape` findings. Needs Dylan's answer on the ages
       (TODO §2), then a shape or a mapping.
-- [ ] `row.bad-age-band` flags youth bands written with a leading zero
+- [x] `row.bad-age-band` flags youth bands written with a leading zero
       ("M 01–11") because the sanity rule rejects a lower bound under 5. Check
       whether these are real youth bands and adjust the rule if so (it is shared
-      with the identity flagger, so re-check Tier 1 counts after).
+      with the identity flagger, so re-check Tier 1 counts after). *Done 11 Dec.*
+      A lower bound under 5 is accepted when the band ends at 19 or below
+      (91 → 80 findings; the rest are Tarawera 2015 "29–29"). Identity counts
+      and every derived file unchanged.
 - [x] ~~`row.gender-inferred` can only see families whose converter kept `catRaw`.~~
       Superseded in step 4: the check was wrong (see below) and is retired.
       `csvToJson.mjs` (Auckland) still turns any gender other than exactly
@@ -57,12 +64,14 @@ step of its own into the audit report.
 - [ ] Four files with two different times at one position (South Island 2017,
       Whanganui half 2025, WUU2K 21k 2021 and marathon 2017): check against the
       sources.
-- [ ] `verifyAgeGrading.mjs` check 5's "mid-pack over 100%" warning is now
-      covered row-by-row by the audit; reduce check 5 to the distribution report.
-- [ ] `spotCheckAthleteCanon.mjs` and `emitClusterWorksheets.mjs` still carry
+- [x] `verifyAgeGrading.mjs` check 5's "mid-pack over 100%" warning is now
+      covered row-by-row by the audit; reduce check 5 to the distribution report. *Done 11 Dec.*
+- [x] `spotCheckAthleteCanon.mjs` and `emitClusterWorksheets.mjs` still carry
       their own file-key → metadata functions; move them onto `scripts/lib/archive.mjs`.
-- [ ] `Race Files/_sources/DATA-SOURCES.md` (line 167) cites the retired
-      `verifyMultiEventSplit.mjs`; reword to the audit's `edition.*` checks.
+      *Done 11 Dec.* Worksheets byte-identical; the spot-check now includes trail
+      results and agrees with the canon (sampled mismatches 14/30 → 1/30).
+- [x] `Race Files/_sources/DATA-SOURCES.md` (line 167) cites the retired
+      `verifyMultiEventSplit.mjs`; reword to the audit's `edition.*` checks. *Done 11 Dec.*
 
 ## From step 4 (corrections layer)
 
@@ -98,13 +107,14 @@ step of its own into the audit report.
 - [x] ~~Waterfront's 4 corrected rows still have bib 0~~ `setBib` added (7b).
 - [ ] The 48 digit names (`--check name.digits`) can be corrected with
       `setName` and a source, one by one. (Mojibake done in 7a.)
-- [ ] Trail family stats (`public/data/trail/*-stats.json`, written by
+- [x] Trail family stats (`public/data/trail/*-stats.json`, written by
       `trailToJson.mjs`) are built from raw rows, not through the layer. No
       trail result has a status today; route them through `readResults` before
-      the first trail correction.
-- [ ] `src/data/logsDataExt.ts` still has 30 hand-copied per-race loaders. They
+      the first trail correction. *Done 11 Dec.* Output unchanged.
+- [x] `src/data/logsDataExt.ts` still has 30 hand-copied per-race loaders. They
       now all go through one `fetchResults`, so the layer is applied once;
-      collapsing them into `loadRoadResults` is optional clean-up.
+      collapsing them into `loadRoadResults` is optional clean-up. *Done 11 Dec.* One
+      `loadFile`/`cachedFile` cache; every export kept.
 
 ## From step 5 (canon hard constraints)
 
@@ -132,11 +142,13 @@ step of its own into the audit report.
       in 7a with the 23 garbled names. George "Cleland, V" (2015 marathon,
       3:33:41, now "George Cleland V") and George Cleland IV (3:34:30) are two
       finishers in one race: identity review.
-- [ ] Names with "?" where an apostrophe was lost ("Patrick O?sullivan",
+- [x] Names with "?" where an apostrophe was lost ("Patrick O?sullivan",
       Auckland 2018–19) are not caught by `name.mojibake`; extend the check.
-- [ ] Converters now honour `OUT_DIR` (run21, Omaha, Maraetai) so a
+      *Done 11 Dec.* New `name.lost-char` (warn): 360 rows / 301 names, apostrophes,
+      accents and macrons. Each needs a sourced `setName`.
+- [x] Converters now honour `OUT_DIR` (run21, Omaha, Maraetai) so a
       re-conversion can be diffed on scratch; give the rest the same switch
-      as they are touched.
+      as they are touched. *Done 11 Dec.* All of them do.
 
 - [ ] **Queenstown 2017 and 2018** still invert on `Time` (38–45%); they have
       no `Run` column but do carry "Net Pos" / "Gun Pos" columns. The
@@ -148,8 +160,9 @@ step of its own into the audit report.
 - [x] `gunTime`/`gunSec` (Queenstown 2023) are stored but not shown; show the
       published gun time on hover, like `netTime`, if wanted. *Decided 10 Dec:
       hover on every second time; see "Chip times" below.*
-- [ ] Converters with a broken input path found so far: `csvToJson`,
+- [x] Converters with a broken input path found so far: `csvToJson`,
       `wellingtonToJson` (fixed). Check the rest when each is next run.
+      *Done 11 Dec.* Every converter re-run on scratch reproduces `public/data` exactly.
 
 ## Chip times and rules check (10 Dec)
 
@@ -172,8 +185,9 @@ re-conversion to check the results rules (findings in
       "Unknown Partic. 4051" restored (withheld). 5 files, about 5,500 rows'
       positions and 3,300 rows' times change. Stats in `logsDataExt.ts`,
       one identity override (p1909 → p1910) updated.
-- [ ] Auckland (`csvToJson`) is not on the shared rule; its data already
+- [x] Auckland (`csvToJson`) is not on the shared rule; its data already
       conforms (net on every row, none against direction). Move it when next touched.
+      *Done 11 Dec.* Byte-identical output.
 - [ ] Bare "Open" category with no gender (Kerikeri 916, Wellington 973 rows):
       show "—"? See display standard.
 - [ ] North Shore quarter 2024: 19% of rows have a net time (the PDF lists it
@@ -225,12 +239,14 @@ reproduced every committed file before 2026 was added.
 
 ## Carried over from the audit (outside the step plan)
 
-- [ ] Legacy `scripts/buildSearchIndex.cjs` and `public/data/search-index.json`:
-      unused, delete both.
-- [ ] `convert-omaha.cjs` sits at the repo root; move it under `scripts/` or
-      fold it into `roadToJson.mjs`.
+- [x] Legacy `scripts/buildSearchIndex.cjs` and `public/data/search-index.json`:
+      unused, delete both. *Done 11 Dec.*
+- [x] `convert-omaha.cjs` sits at the repo root; move it under `scripts/` or
+      fold it into `roadToJson.mjs`. *Done 11 Dec.* Now `scripts/omahaToJson.cjs`;
+      reproduces all 23 files.
 - [x] Waterfront has no converter: the 4 broken rows have to be corrected
       through the corrections layer (step 4) or by re-sourcing. *Done in step 4:
       name, time and category from the source CSV.*
 - [ ] 18 remote branch heads (TODO §7).
-- [ ] Main JS bundle is 622 kB (vite warning); code-split.
+- [x] Main JS bundle is 622 kB (vite warning); code-split. *Done 11 Dec.* Pages
+      lazy-load; main bundle 642 → 371 kB, no warning.
