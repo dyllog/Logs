@@ -15,12 +15,26 @@ export function useClockView<T extends ClockRow>(all: readonly T[], field: reado
   const otherView = choice !== 'official' && !!info?.canSwitch;
   const view = useMemo(() => {
     if (!otherView) {
-      return { rows: field as readonly T[], places: new Map<T, number>(field.map((r, i) => [r, i + 1])), untimed: 0 };
+      // Organiser ties: rows that share a published position and time share a place
+      // ("=12"), and the next runner takes the place after both (14).
+      const places = new Map<T, number>();
+      const tied = new Set<T>();
+      field.forEach((r, i) => {
+        const prev = i > 0 ? field[i - 1] : undefined;
+        if (prev && prev.pos === r.pos && prev.sec === r.sec) {
+          places.set(r, places.get(prev)!);
+          tied.add(prev).add(r);
+        } else {
+          places.set(r, i + 1);
+        }
+      });
+      return { rows: field as readonly T[], places, tied: tied as ReadonlySet<T>, untimed: 0 };
     }
     const { timed, untimed } = inOtherOrder(field);
     return {
       rows: [...timed, ...untimed] as readonly T[],
       places: new Map<T, number>(timed.map((r, i) => [r, i + 1])),
+      tied: new Set<T>() as ReadonlySet<T>,
       untimed: untimed.length,
     };
   }, [field, otherView]);

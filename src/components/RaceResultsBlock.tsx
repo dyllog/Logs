@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
+import { fmtPlace } from '@/lib/formatPlace';
 import { fmtCat } from '@/lib/formatCat';
 import { useSearchParams } from 'react-router-dom';
 import { loadResults, loadRotorua, loadRotoruaHalf, loadChc, loadChcHalf, loadHb, loadHbHalf, loadQt, loadQtHalf, loadWaterfrontHalf, loadWaterfront10k, loadDevHalf, loadDev10k, loadCoastHalf, loadOmahaHalf, loadOmaha10k, loadMaraetaiHalf, loadMaraetai10k, loadKerikeriHalf, loadWellingtonMar, loadWellingtonHalf, loadOnehungaHalf, loadOnehunga10k, loadOrewaHalf, loadOrewa10k, loadTamakiHalf, loadTamaki10k, loadMtmHalf, loadMtm10k, loadMtm5k, yearStats, halfStats, rotoruaStats, rotoruaHalfStats, YEARS, ROTORUA_YEARS, type ResultRow } from '@/data/logsDataExt';
@@ -367,7 +368,7 @@ export default function RaceResultsBlock({ dist, raceId = 'auckland', years: yea
             return (
               // Not keyed by position alone: tied finishers share one.
               <tr key={`${r.pos}:${r.sec}:${i}`} className={`row${isHighlighted ? ' row-hl' : ''}${r.unverified ? ' res-queried' : ''}`}>
-                <td className={`pos ${place !== undefined && place <= 3 && !clock.otherView ? 'res-podium' : ''}`}>{place ?? '—'}</td>
+                <td className={`pos ${place !== undefined && place <= 3 && !clock.otherView ? 'res-podium' : ''}`}>{fmtPlace(place, clock.tied.has(r))}</td>
                 <td>
                   <div>
                     <ResultName r={r} slug={slug} />

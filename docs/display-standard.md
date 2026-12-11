@@ -35,7 +35,7 @@ Each rule below is marked **Done** (in force today), **Partly done** or
 |---|---|
 | Rule | The organiser's overall position, unchanged. Men's and women's positions are counted from it. A tie is shown as a tie (both runners share the position). |
 | Today | **Done** (since 10 Dec). Positions are never renumbered. Where walkers or relay teams were removed, positions can skip; the gap stays. The 10 Dec rules check found one converter that did renumber (Rotorua); fixed, see "Rules check" below. |
-| Decide | [ ] Show a small "=" for tied positions (e.g. "=12")? Today a tie just shows the same number twice. |
+| Decided 11 Dec | [x] **A tied position shows "=" ("=12")** in the race tables, the full results and the athlete profile. Only where both share the position **and** the time (2,007 pairs); the 8 shared positions with different times are organiser errors and show as published. Both runners share the place and the next runner takes the place after both (12, 12, 14), counted within the field shown (overall, men or women). The chip/gun order view has no ties. |
 
 ## 2. Name
 
@@ -57,7 +57,7 @@ Each rule below is marked **Done** (in force today), **Partly done** or
 | Decided 10 Dec | [x] **Hover:** a row with a second time shows it on hover or tap ("Chip 3:10:26", "Gun 3:12:04"). |
 | Decided 10 Dec | [x] **Gun / chip switch:** shown on a results table only where at least 95% of rows have both times. Chip view orders by chip time, says plainly that it is not the official placing, and keeps the official position visible. Rows without a chip time are listed after, not mixed in. The official view is the default; the switch is reset on every page (chosen by hand each time, never remembered). |
 | Decided 10 Dec | [x] **PBs, records, podiums and profiles use the official time only.** A chip time never counts as a PB. |
-| Decided 11 Dec | [x] **Tenths and hundredths are shown where the source publishes them** ("45:17.74": Buller, Hawke's Bay 2024, Kaikōura, Nelson, Old Ghost, Saint Clair, Whanganui). `sec` stays whole seconds, truncated, so places, gaps and PBs don't change. |
+| Decided 11 Dec | [x] **Fractions of a second are not shown.** Tenths and hundredths that some sources publish (Buller, Hawke's Bay 2024, Kaikōura, Nelson, Old Ghost, Saint Clair, Whanganui) are truncated to whole seconds, as on road, so "45:17.74" shows as 45:17. (First decided to show them, reversed the same day.) |
 
 ## 4. Gap
 

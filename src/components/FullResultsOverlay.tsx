@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef, type CSSProperties } from 'react';
+import { fmtPlace } from '@/lib/formatPlace';
 import { fmtCat } from '@/lib/formatCat';
 import { loadResults, loadRotorua, loadRotoruaHalf, loadChc, loadChcHalf, loadHb, loadHbHalf, loadQt, loadQtHalf, loadWaterfrontHalf, loadWaterfront10k, loadDevHalf, loadDev10k, loadCoastHalf, loadOmahaHalf, loadOmaha10k, loadMaraetaiHalf, loadMaraetai10k, loadKerikeriHalf, loadWellingtonMar, loadWellingtonHalf, loadOnehungaHalf, loadOnehunga10k, loadOrewaHalf, loadOrewa10k, loadTamakiHalf, loadTamaki10k, loadMtmHalf, loadMtm10k, loadMtm5k, YEARS, ROTORUA_YEARS, yearStats, halfStats, rotoruaStats, rotoruaHalfStats, type ResultRow } from '@/data/logsDataExt';
 import { chcStats, chcHalfStats, CHC_YEARS } from '@/data/chcData';
@@ -150,6 +151,13 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
   const ql = normalise(q.trim());
   // Which clock the second time on these rows is, for the hover on each time.
   const clockInfoOf = useMemo(() => clockInfo(all), [all]);
+  // Positions the organiser gave to more than one runner on the same time,
+  // shown as "=12" (a shared position with different times is not a tie).
+  const tiedPos = useMemo(() => {
+    const seen = new Set<string>(), tied = new Set<string>();
+    for (const r of all) { const k = `${r.pos}:${r.sec}`; if (seen.has(k)) tied.add(k); seen.add(k); }
+    return tied;
+  }, [all]);
   const filtered = useMemo(() => {
     let rs = all;
     if (gender !== 'all') rs = rs.filter(r => r.cat.startsWith(gender));
@@ -340,7 +348,7 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
                        style={{ display: 'grid', gridTemplateColumns: grid, padding: '0 28px', alignItems: 'center', height: rowH, borderBottom: '0.5px solid var(--rule-soft)', fontSize: 13, fontVariantNumeric: 'tabular-nums' }}
                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = 'var(--hover)'}
                        onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = ''}>
-                    <div className={`pos ${r.pos <= 3 ? 'res-podium' : ''}`}>{r.pos}</div>
+                    <div className={`pos ${r.pos <= 3 ? 'res-podium' : ''}`}>{fmtPlace(r.pos, tiedPos.has(`${r.pos}:${r.sec}`))}</div>
                     <div className="dimmed">{r.bib || '—'}</div>
                     <div>
                       <ResultName r={r} slug={slug} onClick={onClose}

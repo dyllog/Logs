@@ -660,7 +660,7 @@ export default function AthleteProfile() {
                       </td>
                       <td className="pos">
                         {isPodium(r) && <i className="pod-sq" aria-label="Podium" />}
-                        <span className="x">{nfmt(r.pos)}</span> / {nfmt(r.total)}
+                        <span className="x">{r.tie ? '=' : ''}{nfmt(r.pos)}</span> / {nfmt(r.total)}
                         {r.pos > 3 && pct != null && <span className="real"> · top {pct}%</span>}
                         {np && <span className="natp">{ordinal(np.pos)} {np.nat}</span>}
                       </td>

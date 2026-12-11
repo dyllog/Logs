@@ -20,8 +20,6 @@ masters mark until checked. The published time is what's stored.
 |---|---|---|
 | Heather Brand, Cambridge 10 km 2022, 1st, 33:24, W 70–74 | Age grade ~130%: about 10 minutes faster than the W70 age standard. Won the race outright. Her only result on file. | The organiser (OneTime Sport, event 1003) confirming the right name, age group or time for bib 711. The likeliest cause is a wrong name or category on the entry. |
 | Richard Brand, Cambridge 10 km 2022, 2nd, 33:27, M 75–79 | Age grade ~120%, 3 seconds behind Heather Brand. His only result on file. | As above, bib 712. |
-| Sally Gibbs, Wellington half 2024, 1:22:38, W 60–69 | Age grade ~106%: faster than the W60 age standard. | A finish photo, split or race report. **Evidence on file supports it:** 17 results 2013–2025, including 1:24:27 at Cambridge 2022 (55–59), 1:26:54 at Whanganui 2024 (60–64) and 18:55 for 5 km at Whanganui 2025 (60–64). A consistent world-class masters runner. |
-| Bernie Portenski, Christchurch half 2010, 1:24:56, W 60–69 | Age grade ~103%. | **Evidence on file supports it:** 13 results 1996–2015, including 1:25:25 at Wellington 2008 (55–59). A well-known New Zealand masters runner. |
 | Sarala Meenken, Kerikeri half 2008, 1:46:07, W 75+ | Age grade ~102%. Her only result on file. | Her age on race day, or a second result. |
 
 ## Missing or incomplete sources
@@ -47,4 +45,7 @@ The race pages' coverage notes come from `public/data/coverage-gaps.json`
 
 ## Settled
 
-None yet.
+| Item | Settled | How |
+|---|---|---|
+| Sally Gibbs, Wellington half 2024, 1:22:38, W 60–69 (age grade ~106%) | 11 Dec 2026 | Verified by the site owner on the evidence on file: 17 consistent results 2013–2025. `verified` entry in `resultCorrections.json`; the result now counts for PBs and records. |
+| Bernie Portenski, Christchurch half 2010, 1:24:56, W 60–69 (age grade ~103%) | 11 Dec 2026 | Verified by the site owner on the evidence on file: 13 consistent results 1996–2015. `verified` entry in `resultCorrections.json`. |

@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
+import { fmtPlace } from '@/lib/formatPlace';
 import { fmtCat } from '@/lib/formatCat';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
@@ -510,7 +511,7 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
                     return (
                       // Not keyed by position alone: tied finishers share one.
                       <tr key={`${r.pos}:${r.sec}:${i}`} className={`row${r.unverified ? ' res-queried' : ''}`}>
-                        <td className={`pos ${place !== undefined && place <= 3 && !clock.otherView ? 'res-podium' : ''}`}>{place ?? '—'}</td>
+                        <td className={`pos ${place !== undefined && place <= 3 && !clock.otherView ? 'res-podium' : ''}`}>{fmtPlace(place, clock.tied.has(r))}</td>
                         <td>
                           <div>
                             <ResultName r={r} slug={slug} />

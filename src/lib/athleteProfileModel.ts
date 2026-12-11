@@ -32,6 +32,8 @@ export interface CanonResult {
   time: string;
   sec: number;
   pos: number;
+  /** The organiser gave this position to more than one runner ("=12"). */
+  tie?: boolean;
   total: number;
   cat: string;
   isPB?: boolean;

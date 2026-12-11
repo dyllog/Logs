@@ -203,6 +203,16 @@ for (const file of files) {
     }
   }
 
+  // Positions the organiser gave to more than one runner on the same time:
+  // shown as "=12". A shared position with different times is not a tie.
+  const seenPos = new Set(), tiedPos = new Set();
+  for (const r of rows) {
+    if (r.pos == null) continue;
+    const k = `${r.pos}:${r.sec}`;
+    if (seenPos.has(k)) tiedPos.add(k);
+    seenPos.add(k);
+  }
+
   for (const r of rows) {
     // A withheld name (an email address or a timer's placeholder) is a real
     // result, counted in the field above, but it identifies nobody: it gets no
@@ -233,6 +243,7 @@ for (const file of files) {
       time: r.time ?? '',
       sec: r.sec ?? 0,
       pos: r.pos ?? 0,
+      ...(tiedPos.has(`${r.pos}:${r.sec}`) ? { tie: true } : {}),
       total,
       cat: r.cat ?? '',
       // Omitted entirely when not recorded — 42% of rows have no nationality,
