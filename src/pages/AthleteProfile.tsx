@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { fmtCat } from '@/lib/formatCat';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 import '../styles/athlete-profile.css';
@@ -663,7 +664,7 @@ export default function AthleteProfile() {
                         {r.pos > 3 && pct != null && <span className="real"> · top {pct}%</span>}
                         {np && <span className="natp">{ordinal(np.pos)} {np.nat}</span>}
                       </td>
-                      <td className="cat col-cat">{r.cat}</td>
+                      <td className="cat col-cat">{fmtCat(r.cat)}</td>
                     </tr>
                   );
                 })}

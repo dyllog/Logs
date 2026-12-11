@@ -3,7 +3,7 @@
  *
  * Standard output bands:
  *   M/W Elite
- *   M/W 18–19
+ *   M/W youth bands as published (0–19, 16–19, 16–34 …)
  *   M/W 20–24  25–29  30–34  35–39  40–44  45–49  50–54  55–59  60–64  65–69  70–74  75+
  *
  * Broad historical bands that span multiple standard bands (e.g. "M 20–39") are kept as-is
@@ -47,17 +47,16 @@ export function normalizeCat(cat) {
   if (/^elite$/i.test(rest)) return `${g} Elite`;
   if (/^open$/i.test(rest))  return `${g} Open`;
 
-  // "Under 20" / "U20" → 18–19
-  if (/^(under\s*20|u\s*20)$/i.test(rest)) return `${g} 18–19`;
+  // "Under 20" / "U20" → 0–19, as the road converters write it.
+  if (/^(under\s*20|u\s*20)$/i.test(rest)) return `${g} 0–19`;
 
   // Normalise hyphen-minus to en-dash throughout
   rest = rest.replace(/-/g, '–');
 
-  // 15–19, 16–19 → 18–19
-  if (/^1[456]–19$/.test(rest)) return `${g} 18–19`;
-
-  // Any sub-18 start to 34 → 18–34 (historical broad band, retain)
-  if (/^\d{1,2}–34$/.test(rest) && parseInt(rest, 10) < 18) return `${g} 18–34`;
+  // Youth bands are kept as published (decided 11 Dec 2026). "16–19" and
+  // "16–34" used to be clamped to "18–19" / "18–34", which said 16- and
+  // 17-year-olds were adults; World Athletics' own age groups start at U18
+  // and U20, so a band that admits 16-year-olds is a real band.
 
   // 75–xx, 76–xx → 75+
   if (/^7[56]–\d+$/.test(rest)) return `${g} 75+`;

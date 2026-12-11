@@ -130,6 +130,34 @@ const isRelayRow = (cat, gender, name) =>
 const KNOWN_CAT = /^(solo|elite|open|\d{1,2}\s*[-–]\s*\d{1,3}|\d{1,2}\s*\+|under\s*\d+|u\s*\d+)$/i;
 
 // ── Convert one course instance ──────────────────────────────────────────────
+/** Ages behind named categories, per family and year (see convertCourse). */
+const NAMED_BANDS = {
+  'old-ghost-ultra': year => year >= 2025
+    ? { 'Open': '18–39', 'Masters': '40–49', 'Veteran': '50–59', 'Super Veteran': '60–69', 'Legend': '70+' }
+    : null,
+  'kepler-challenge': () => ({ 'Veteran': '40–49', 'Classic': '50–59', 'Legend': '60+' }),
+};
+
+/**
+ * Close each "N+" band below the next "N+" in one file. By gender: Crater Rim
+ * tops out at W 55+ but M 60+. `pooled` takes the thresholds from both
+ * genders, for a race whose groups are defined for both (Kepler: a year with
+ * no woman in "Legend 60+" still has the group, so W 50+ is 50–59).
+ */
+function closeNestedBands(rows, pooled = false) {
+  const band = r => r.cat.match(/^([MW]) (\d+)\+$/);
+  for (const g of pooled ? [null] : ['M', 'W']) {
+    const mine = rows.filter(r => { const m = band(r); return m && (g === null || m[1] === g); });
+    const opens = [...new Set(mine.map(r => Number(band(r)[2])))].sort((a, b) => a - b);
+    for (let i = 0; i < opens.length - 1; i++) {
+      for (const r of mine) {
+        const m = band(r);
+        if (m && Number(m[2]) === opens[i]) r.cat = `${m[1]} ${opens[i]}–${opens[i + 1] - 1}`;
+      }
+    }
+  }
+}
+
 function convertCourse(family, edition, ci) {
   // A course instance may name its own file (relative to the family folder)
   // when the published file does not follow the naming convention: Kepler's
@@ -332,6 +360,22 @@ function convertCourse(family, edition, ci) {
     rows.splice(0, rows.length, ...second.rows);
   }
   for (const r of rows) delete r._run;
+
+  // Named categories to the ages the organiser defines (Dylan, 11 Dec 2026).
+  // Old Ghost from 2025 (Open / Masters / Veteran / Super Veteran / Legend);
+  // its 2016–2024 scheme (Open / Vet / Super Vet) is not the same and stays
+  // by name until its ages are known. Kepler: "Veteran" is the 40–49 group.
+  const named = NAMED_BANDS[family.familySlug]?.(edition.year);
+  if (named) {
+    for (const r of rows) {
+      const m = r.cat.match(/^([MW]) (.+)$/);
+      if (m && named[m[2]]) r.cat = `${m[1]} ${named[m[2]]}`;
+    }
+  }
+  // Open-ended bands one above another in the same race ("40+" beside "50+",
+  // Kepler): a runner sits in one category, so the lower band ends where the
+  // next begins (40+ → 40–49). The top band stays open.
+  closeNestedBands(rows, family.familySlug === 'kepler-challenge');
 
   // Same dedupe rule as the road converters.
   const seen = new Set();

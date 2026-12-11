@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
+import { fmtCat } from '@/lib/formatCat';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   type TrailEventFamily, type CourseInstance, type SubEventYear,
@@ -516,7 +517,7 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
                             {r.nat && r.nat !== '—' && <span className="dimmed" style={{ marginLeft: 8, fontSize: 11 }}>{r.nat}</span>}
                           </div>
                           <div className="res-sub">
-                            <span title={asPublished(r, 'cat')}>{r.cat}</span>
+                            <span title={asPublished(r, 'cat')}>{fmtCat(r.cat)}</span>
                             {clock.otherView ? ` · official ${r.pos.toLocaleString()}` : sex !== 'all' && ` · ${r.pos.toLocaleString()} overall`}
                             {bibSearch && r.bib ? ` · Bib ${r.bib}` : ''}
                           </div>

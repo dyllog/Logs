@@ -123,10 +123,15 @@ export function genderOf(cat) {
  *  ageRange so parsing stays side-effect free. */
 export function isBadBand(cat) {
   const s = String(cat || '');
-  let m = s.match(/(\d{2,3})\s*[–—-]\s*(\d{2,3})/);
+  let m = s.match(/(\d{1,3})\s*[–—-]\s*(\d{2,3})/);
   // A lower bound under 5 is a youth "and under" band written with a leading
   // zero ("M 00–19", "M 01–11"), real only when the band ends in the teens.
-  if (m) { const lo = +m[1], hi = +m[2]; return lo >= hi || (lo < 5 && hi > 19) || hi > 110; }
+  // Exception: a band from 0 is an "up to" band as published ("M0034",
+  // Auckland: 34 and under), real up to 39; "0–99" says nothing.
+  if (m) {
+    const lo = +m[1], hi = +m[2];
+    return lo >= hi || (lo < 5 && hi > 19 && !(lo === 0 && hi <= 39)) || hi > 110;
+  }
   m = s.match(/(\d{2,3})\s*\+/);
   if (m) { const lo = +m[1]; return lo < 5 || lo > 110; }
   return false;
@@ -137,7 +142,7 @@ export function isBadBand(cat) {
 export function ageRange(cat) {
   const s = String(cat || '');
   if (isBadBand(s)) return null;
-  let m = s.match(/(\d{2,3})\s*[–—-]\s*(\d{2,3})/);
+  let m = s.match(/(\d{1,3})\s*[–—-]\s*(\d{2,3})/);
   if (m) return { lo: +m[1], hi: +m[2], open: false, width: +m[2] - +m[1] };
   m = s.match(/(\d{2,3})\s*\+/);
   if (m) return { lo: +m[1], hi: 200, open: true, width: Infinity };

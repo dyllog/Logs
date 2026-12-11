@@ -39,9 +39,10 @@ function parseOldCat(code) {
   const genderPfx = gChar === 'F' ? 'W' : gChar === 'M' ? 'M' : null;
   const digits = code.slice(1).replace(/[^0-9]/g, '');
   if (digits.length >= 4) {
-    let start = parseInt(digits.slice(0, 2), 10);
+    // The band as published ("M1634" → 16–34), never clamped to 18: decided
+    // 11 Dec 2026, see normalizeCats.mjs.
+    const start = parseInt(digits.slice(0, 2), 10);
     const end = parseInt(digits.slice(2, 4), 10);
-    if (start < 18) start = 18;
     return { genderPfx, ageCat: `${start}-${end}` };
   }
   return { genderPfx, ageCat: 'Open' };

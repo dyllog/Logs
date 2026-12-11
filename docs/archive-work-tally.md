@@ -21,10 +21,11 @@ step of its own into the audit report.
       `netTime`/`netSec` to all 36 files, which the committed files lack. Decide
       whether to regenerate (adds data, changes no position or time). *Done 10 Dec
       with the chip-time work: net times added, every other field unchanged.*
-- [ ] **Hawke's Bay and Queenstown "16–19" bands are stored as "18–19"** (24
+- [x] **Hawke's Bay and Queenstown "16–19" bands are stored as "18–19"** (24
       files differ on re-conversion), apparently from the in-place
       `normalizeCats.mjs` pass. Store the band as published. This changes some
       identity flags, so regenerate and review together.
+      *Done 11 Dec* with the youth-band decision below: stored as published.
 - [x] Retire `normalizeCats.mjs`'s in-place rewrite of `public/data`; keep its
       `normalizeCat` function for the converters. *Done 11 Dec.* Run directly it is a
       read-only report (0 rows differ today).
@@ -43,13 +44,15 @@ step of its own into the audit report.
       · Sarala Meenken, Kerikeri half 2008, 1:46:07, W 75+ (102%): W70+ mark
       Gibbs and Portenski are plausible world-class masters times: the band is
       graded at its midpoint (65), so a 60-year-old would grade under 100%.
-- [ ] **Mt Maunganui walkers**: 12 of the 13 age grades under 15% are
+- [x] **Mt Maunganui walkers**: 12 of the 13 age grades under 15% are
       Mt Maunganui finishers (11 in the 5 km at over 1:36, one 10 km at 4:17:59).
       Confirm whether those fields include walkers and, if so, exclude them like
       every other walk.
+      *Decided 11 Dec:* the 5 km and 10 km are open to all, with no separate walk category, so those finishers stay. No change.
 - [ ] **Old Ghost "Vet / Super Vet / Veteran" categories** make up 1,185 of the
       1,206 `row.category-shape` findings. Needs Dylan's answer on the ages
       (TODO §2), then a shape or a mapping.
+      *11 Dec:* ages from Dylan (Open 18–39, Masters 40–49, Vet 50–59, Super Vet 60–69, Legend 70+) mapped for 2025–2026, whose names match that scheme (category-shape 1,378 → 1,042). 2016–2024 use an older three-group scheme (Open / Vet / Super Vet) with no Masters group, so the same names may not mean the same ages: left by name until confirmed.
 - [x] `row.bad-age-band` flags youth bands written with a leading zero
       ("M 01–11") because the sanity rule rejects a lower bound under 5. Check
       whether these are real youth bands and adjust the rule if so (it is shared
@@ -128,7 +131,7 @@ step of its own into the audit report.
 
 ## From step 6 (converters)
 
-- [ ] **Youth band clamp (decision for Dylan).** Some converters (Auckland,
+- [x] **Youth band clamp (decision for Dylan).** Some converters (Auckland,
       Maraetai, Wellington) and `normalizeCat` raise a band's lower bound to
       18, while others store youth bands as published ("M 0–19", about 2,000
       rows). Wellington no longer clamps a band that ends below 18 (6c).
@@ -138,6 +141,7 @@ step of its own into the audit report.
       the published band would rewrite bands on tens of thousands of rows and
       change which shape the audit and age grading accept. Leave, or store as
       published?
+      *Done 11 Dec.* Youth bands are stored as published (World Athletics age groups start at U18/U20, so a band that admits 16-year-olds is real): Auckland 16–34 and 0–34 (~24,000 rows), Maraetai and U20 bands 0–19, 16–19 and 15–19 as printed. `isBadBand`/`ageRange` now read a band from 0 as "up to" (valid up to 0–39). Reading "0–19" bands for the first time adds 52 shared-name flags (identity.multi-person 2,047 → 2,093), e.g. Eileen Boni, W 30–39 in eight races and W 0–19 at Omaha 2026: genuine conflicts for step 8. A 0–N band gets no age grade (lower bound under 10).
 - [x] ~~12 recovered Auckland names carry the source's literal quotes~~ Tidied
       in 7a with the 23 garbled names. George "Cleland, V" (2015 marathon,
       3:33:41, now "George Cleland V") and George Cleland IV (3:34:30) are two
@@ -150,9 +154,10 @@ step of its own into the audit report.
       re-conversion can be diffed on scratch; give the rest the same switch
       as they are touched. *Done 11 Dec.* All of them do.
 
-- [ ] **Queenstown 2017 and 2018** still invert on `Time` (38–45%); they have
+- [x] **Queenstown 2017 and 2018** still invert on `Time` (38–45%); they have
       no `Run` column but do carry "Net Pos" / "Gun Pos" columns. The
       converter now reports them on every run. Needs Dylan's answer.
+      *Done 11 Dec.* Ranked on the published placing that follows the stored time: Net Pos (2017, 2018 half; chip time, as the organiser's site lists), Gun Pos (2018 marathon; its chip time is not in the file). order-inversions 14 → 10.
 - [ ] **Trail files whose positions do not follow time** (no second time
       column to settle it): Tarawera 2015 100K (19.5%), 60K (20.7%), 85K
       (8.1%); WUU2K 21K 2021 (17%), 62K 2019 (8.2%), 2022 43K/21K, 2026 45K/21K,
@@ -188,8 +193,9 @@ re-conversion to check the results rules (findings in
 - [x] Auckland (`csvToJson`) is not on the shared rule; its data already
       conforms (net on every row, none against direction). Move it when next touched.
       *Done 11 Dec.* Byte-identical output.
-- [ ] Bare "Open" category with no gender (Kerikeri 916, Wellington 973 rows):
+- [x] Bare "Open" category with no gender (Kerikeri 916, Wellington 973 rows):
       show "—"? See display standard.
+      *Done 11 Dec:* shown as "—" (`fmtCat`, src/lib/formatCat.ts); stored as published.
 - [ ] North Shore quarter 2024: 19% of rows have a net time (the PDF lists it
       for few runners), so it gets hover but no switch.
 
@@ -230,11 +236,13 @@ reproduced every committed file before 2026 was added.
       "—" where the results carry none.
 - [ ] Wellington marathon W (2:46:06 Burgess 2026) not confirmed: marathon
       results on file start at 2005; 1996–2004 still to source.
-- [ ] Hawke's Bay marathon M/W records predate its 2026 results; review.
+- [x] Hawke's Bay marathon M/W records predate its 2026 results; review.
+      *Done 11 Dec* from the organiser's records page: Voss 2:19:52 and Mason 2:45:44 (2026). Its women's half (French 2023, 1:12:03) disagrees with the 2023 results (1:14:43): kept as published, in docs/contribution-list.md.
 - [ ] Rotorua 2026: the file has only gun time, but places follow chip time
       (183 marathon / 296 half rows a few seconds out of order). Kept as
       published; in the audit baseline (order-inversions 12 → 14). A file
       with the chip column would let the leaderboard rule apply.
+      *11 Dec:* the files re-sent are identical to those held; still open (docs/contribution-list.md).
 - [ ] Race dates for the 2026 editions are not added (no source yet).
 
 ## Carried over from the audit (outside the step plan)

@@ -79,9 +79,10 @@ Each rule below is marked **Done** (in force today), **Partly done** or
 |---|---|
 | Rule | One style: gender letter, space, band with an en dash: `M 40–44`, `W 70+`, `M Open`. Unknown gender: just the band (`40–44`) or "—". |
 | Today | **Partly done.** The style is consistent. Bands differ by race because organisers use different bands (5-year, 10-year, `18–34`). |
-| Decide | [ ] Youth bands: some converters raise the lower bound to 18 ("16–34" shown as "18–34", about 23,000 Auckland rows; "0–19" as "18–19" at Maraetai), others show the published band ("M 0–19"). Show the published band everywhere, or keep raising to 18? |
-| Decide | [ ] Old Ghost "Vet / Super Vet": show as published, or map to an age band once you confirm the ages? |
-| Decide | [ ] Should "Elite" show as a category, or as "Open" with an Elite tag? |
+| Decided | [x] Youth bands are shown as published ("M 16–34", "M 0–19"), never raised to 18 (11 Dec). |
+| Decided | [x] Old Ghost: 2025 on, mapped to the organiser's ages (Open 18–39, Masters 40–49, Vet 50–59, Super Vet 60–69, Legend 70+). 2016–2024 (Open / Vet / Super Vet, an older scheme) stay by name until their ages are confirmed. Kepler: Vets 40–49, Classic 50–59, Legend 60+ (stored "40–49", "50–59", "60+"; before Legend existed, "50+"). |
+| Decided | [x] "Elite" stays a category (`M Elite`) (11 Dec). |
+| Decided | [x] A bare "Open" with no gender shows "—" (11 Dec). |
 
 ## 7. Nationality
 

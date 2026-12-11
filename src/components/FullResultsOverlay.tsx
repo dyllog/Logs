@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef, type CSSProperties } from 'react';
+import { fmtCat } from '@/lib/formatCat';
 import { loadResults, loadRotorua, loadRotoruaHalf, loadChc, loadChcHalf, loadHb, loadHbHalf, loadQt, loadQtHalf, loadWaterfrontHalf, loadWaterfront10k, loadDevHalf, loadDev10k, loadCoastHalf, loadOmahaHalf, loadOmaha10k, loadMaraetaiHalf, loadMaraetai10k, loadKerikeriHalf, loadWellingtonMar, loadWellingtonHalf, loadOnehungaHalf, loadOnehunga10k, loadOrewaHalf, loadOrewa10k, loadTamakiHalf, loadTamaki10k, loadMtmHalf, loadMtm10k, loadMtm5k, YEARS, ROTORUA_YEARS, yearStats, halfStats, rotoruaStats, rotoruaHalfStats, type ResultRow } from '@/data/logsDataExt';
 import { chcStats, chcHalfStats, CHC_YEARS } from '@/data/chcData';
 import { hbStats, hbHalfStats, HB_YEARS } from '@/data/hbData';
@@ -346,7 +347,7 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
                         linkStyle={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--rule)' }} />
                       <span className="dimmed" style={{ marginLeft: 8, fontSize: 10.5 }}>{r.nat}</span>
                     </div>
-                    <div className="dimmed res-sub" title={asPublished(r, 'cat')}>{r.cat}</div>
+                    <div className="dimmed res-sub" title={asPublished(r, 'cat')}>{fmtCat(r.cat)}</div>
                     <ResultTime as="div" className="num time" r={r} info={clockInfoOf} shown="official" />
                   </div>
                 );
