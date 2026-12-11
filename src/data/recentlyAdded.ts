@@ -11,83 +11,83 @@ export interface LedgerEntry {
 
 export const RECENTLY_ADDED: LedgerEntry[] = [
   {
-    "date": "11 Dec 2026",
+    "date": "12 Dec 2026",
     "tag": "results",
     "accent": false,
-    "em": "Auckland Marathon 2015",
-    "rest": " · 1,508 results updated.",
-    "href": "/races/auckland-marathon"
-  },
-  {
-    "date": "11 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Auckland Marathon 2016",
-    "rest": " · 7,306 results updated.",
-    "href": "/races/auckland-marathon"
-  },
-  {
-    "date": "11 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Auckland Marathon 2018",
-    "rest": " · 1,654 results updated.",
-    "href": "/races/auckland-marathon"
-  },
-  {
-    "date": "11 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Auckland Marathon 2019",
-    "rest": " · 1,651 results updated.",
-    "href": "/races/auckland-marathon"
-  },
-  {
-    "date": "11 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Christchurch Marathon 2007",
-    "rest": " · 2,012 results updated.",
+    "em": "Christchurch Marathon 2026",
+    "rest": " · 3,456 results updated.",
     "href": "/races/christchurch-marathon"
   },
   {
-    "date": "11 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Christchurch Marathon 2008",
-    "rest": " · 2,328 results updated.",
-    "href": "/races/christchurch-marathon"
-  },
-  {
-    "date": "11 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Christchurch Marathon 2009",
-    "rest": " · 2,652 results updated.",
-    "href": "/races/christchurch-marathon"
-  },
-  {
-    "date": "11 Dec 2026",
+    "date": "12 Dec 2026",
     "tag": "record",
     "accent": true,
-    "em": "Lisa Weightman",
-    "rest": " · Christchurch 21.1 km record, 1:12:28.",
+    "em": "Toby Gualter",
+    "rest": " · Christchurch 21.1 km record, 1:03:15.",
     "href": "/races/christchurch-marathon"
   },
   {
-    "date": "11 Dec 2026",
+    "date": "12 Dec 2026",
     "tag": "results",
     "accent": false,
-    "em": "Christchurch Marathon 2010",
-    "rest": " · 2,957 results updated.",
-    "href": "/races/christchurch-marathon"
+    "em": "Auckland Marathon 2014",
+    "rest": " · 7,125 results updated.",
+    "href": "/races/auckland-marathon"
   },
   {
-    "date": "11 Dec 2026",
+    "date": "12 Dec 2026",
     "tag": "results",
     "accent": false,
-    "em": "Christchurch Marathon 2011",
-    "rest": " · 1,659 results updated.",
-    "href": "/races/christchurch-marathon"
+    "em": "Queenstown Marathon 2014",
+    "rest": " · 1,446 results updated.",
+    "href": "/races/queenstown-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Queenstown Marathon 2020",
+    "rest": " · 1,374 results updated.",
+    "href": "/races/queenstown-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Queenstown Marathon 2019",
+    "rest": " · 5,075 results updated.",
+    "href": "/races/queenstown-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Queenstown Marathon 2025",
+    "rest": " · 5,640 results updated.",
+    "href": "/races/queenstown-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Taupō Marathon 2025",
+    "rest": " · 1,177 results updated.",
+    "href": "/races/taupo-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Taupō Marathon 2026",
+    "rest": " · 535 results updated.",
+    "href": "/races/taupo-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Waterfront Half Marathon 2026",
+    "rest": " · 3,006 results updated.",
+    "href": "/races/waterfront-half-marathon"
   }
 ];

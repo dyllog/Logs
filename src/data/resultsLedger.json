@@ -85,7 +85,7 @@
     "results-chc-half-2023.json": "f3c50465236101ffeccfcf73eee6e28e824cfda7ce135594e260ea3d47ca12fb",
     "results-chc-half-2024.json": "1c5bc32531926381a0cef0e8e99f061e9440c9ef1557f3f6c873ab16e4ae4579",
     "results-chc-half-2025.json": "0945f9543b0bdf1b5195134301f672eb32cd96d66eda398e5e06b411613412fb",
-    "results-chc-half-2026.json": "273dc65af5647f067cd4ea1203f2b67fdbe6472a03e9d1f10adf0443631feaa7",
+    "results-chc-half-2026.json": "e3c4d10a4aa6cb5812b917138a6fd1c42664c7be08c17f636f6e8220eee6268d",
     "results-coast-half-2011.json": "57e55af4d2eb957a396295019112edaaab8d50f4cd5e4f55597ac932c2e12a66",
     "results-coast-half-2012.json": "577aa80eb48a3b5c0c28b2e07dfd751fcbe946459a84b73d49039dfbac40ba04",
     "results-coast-half-2013.json": "7565ce388b773fa9fe73798283da059dce6f1721716be65785687651a5121d83",
@@ -157,7 +157,7 @@
     "results-dev-half-2024.json": "834a3fa43c2f4826b1d8153a2e7dad2e0cc1608e0f888f4c6c16351a35080d25",
     "results-dev-half-2025.json": "55893833c2016ea1e37559d9221dc1a339ec1b5fbe93262d807d7064859728d7",
     "results-dev-half-2026.json": "570edc17024f433e7c31fc4e137e298d7c54640968782e564483bc775177e10b",
-    "results-half-2014.json": "9974b7c3d97faf92561edb8d2ca7cf88a298e856fa349563acacd993bc30da42",
+    "results-half-2014.json": "013f4d1d19b220457e352bf9fdbca24a66ec43ca4a22a7a0af635b9dd9704b1e",
     "results-half-2015.json": "e16a8de55050fe66cf91d7c0b60f7f469203a56f880fd26327b6fcd36444bacd",
     "results-half-2016.json": "ed2b8938bce810f83ad64e58c74504df6666e0fc0691b759ee470f9d395d40a6",
     "results-half-2017.json": "0b05c9a454e632f5753605c1b0a128ece6350d072a7382531954af9e15b3872c",
@@ -446,12 +446,12 @@
     "results-orewa-half-2024.json": "39802e578df9651cb2f830ee06f05165d035906816e9e4126c24d30fd05c04ae",
     "results-orewa-half-2025.json": "1708f7bc032de9404d9f25457c8a6c5ef77bc491572d39abd58ff0b2394ce13a",
     "results-orewa-half-2026.json": "305fd94a9ed0b0e64066e91280ba3ec0084be8715c0baf03eab5c59cc4757b81",
-    "results-qt-2014.json": "94fdb790791ac5fd35d25344402b798bc41bdb6587bf5431d3023e5ec9120b56",
+    "results-qt-2014.json": "a1317f250543ed6a6e414882cf61a710a5f1e128b6a52e5ce737fc6cdb197c97",
     "results-qt-2016.json": "13464bebc30346796f6e6aac259ec7cc0237f00758939b5fc4aa1e3012d17110",
     "results-qt-2017.json": "39f7a14b6e617fdf6fd903541a67ed73e8c1b7722f344414908c3783cc39ce85",
     "results-qt-2018.json": "d0601fdb130bb882016fadc2425eb619bfdf50ecb541159966b624712fc6102c",
     "results-qt-2019.json": "96cef12f5aaff90af6b6275b87576a53ee83e27646cb3aa6acf0772240e0800e",
-    "results-qt-2020.json": "7da945243af18f0b9479d775e88d3d2cd4d03935c3a50e92be7594d36c5ae6d5",
+    "results-qt-2020.json": "6d7e68c4b31d78d9ea63a1f2cc3357d2cf7962f76e26172a48f3ed93c4b78011",
     "results-qt-2022.json": "879acf223ada139852faad1409d184753cc0268183df8eb9e62dfaf5397c3005",
     "results-qt-2023.json": "74adcd54864529e8b91ebfd0b4420079825989cef01c7a8435c951c5e3cbdd43",
     "results-qt-2024.json": "a9396fb0a94ac4415aa3ab7f284428ac0ebe09053407638dab803e8a3c64c7b0",
@@ -460,12 +460,12 @@
     "results-qt-half-2016.json": "9af3a24c29020dc50e746e4d04965e02a8731a5bd40afb8c9442485b2e02caf2",
     "results-qt-half-2017.json": "c48348554e5f2be9660cbeca1edcd7c55a7a3c0da4a12a06af9aa9ead6460721",
     "results-qt-half-2018.json": "3c58bc4ea2b377c942d0c0239f258cd9ab686dd85e3282f3d72336f38be3027e",
-    "results-qt-half-2019.json": "36ebb1a831e09623c108d850bb8885add2e314a86b9d6ec323d80f8541217242",
+    "results-qt-half-2019.json": "9221f6980900547ffbb9deca427a83d12b1e5d5059760a6dc71c0df4979e87e2",
     "results-qt-half-2020.json": "62ae75a95e20689b097b1d0e3a72fb2c7fa2344da1e392ceab50e225ccde2405",
     "results-qt-half-2022.json": "b5e0b6b3e9d1422d1fe7b996bc9db9632601df1da424bb946d4af4c161b99d8c",
     "results-qt-half-2023.json": "c6d02576c043ac2fd6113c1e9317765524dc76c82c49b974fee8b779e3bbfda4",
     "results-qt-half-2024.json": "2afe214acd20b98006ee7b9752642d577022d327dee11d76a4e58fca373ef566",
-    "results-qt-half-2025.json": "4552e6fb8fad52a2074a0d2f097c4d77c551752e6a581ce42c5cd388e9a767ab",
+    "results-qt-half-2025.json": "dbf953fe6854e7f9af08dfd1dc37642228984106a512c201075fd0941365bba9",
     "results-race-tekapo-12k-2022.json": "2ef1f5b55ef3caa4b539345d0b17d3084f8609198b10779b5638293750a80e66",
     "results-race-tekapo-12k-2023.json": "3655c6280e14d3c890bbcd8646d230f3f27cbf37e998a466d8d260bfc4e66ce3",
     "results-race-tekapo-12k-2024.json": "d120e2d88eb8837628c0c84dee3e5bb73e992459766a34711f0c64c02f9fd8b8",
@@ -618,7 +618,7 @@
     "results-taupo-10k-2022.json": "9091b5dd423188864fab2ea347789c9799b2b502fdc102976770aab61d487392",
     "results-taupo-10k-2023.json": "7df6fb5a9e1c87b65d740bc3ca185dc3319ee02382d3517b93ed065ff4db489e",
     "results-taupo-10k-2024.json": "d47b4a243dd58925f3ebb4e8dbfe643ecd6a6fa640d3e3b5ca545efb20792d74",
-    "results-taupo-10k-2025.json": "bd760b34eae348bad91d37a49fce3a79211b15a77b875a1c32c998b1149d9130",
+    "results-taupo-10k-2025.json": "2a243902721cd3f6d13eedb0e42ac2267575b3ff545d5caf4c953ccd8821c88b",
     "results-taupo-10k-2026.json": "2c0542d9cdbbf949a498f344b730a5a293778a6da529f822f7aad240b6a41172",
     "results-taupo-5k-2020.json": "d2225c32917c005423179739af503e86d3acb1d40581da6a03437065f71214bc",
     "results-taupo-5k-2021.json": "e3509152e278fea54d65aebd0b13b5673d33571d0ed07997b78469f782e2c3c5",
@@ -642,7 +642,7 @@
     "results-taupo-mar-2023.json": "969cc90ea316b6866954eb668823da561aa58847d74a036470c3573658876f95",
     "results-taupo-mar-2024.json": "fd002f7894185b57ec483833faedec27196ea32efe0ba3181dcc1e91dbf90bb2",
     "results-taupo-mar-2025.json": "c0c189cb1c6ad267fdc0e122cf3818e11a8ed208ccdd644a97cac71e5bd33e20",
-    "results-taupo-mar-2026.json": "df8a6be61cc5a694f5d7d2707ba2ad943102ead1a19e841b3591201cce6f1605",
+    "results-taupo-mar-2026.json": "bf925566045ab3e91f903af6be435385737cf925b0a7d3ffc609ae4e1713568d",
     "results-wellington-half-1996.json": "d1caa720c6a575bdb4cd0e8763eaa2c3e39d795084a4dc04052cc5e650f7eb13",
     "results-wellington-half-1997.json": "65dca64bcf2b3ab9fcf638eac23d5e697772280a8755339d39a55ee9541397e8",
     "results-wellington-half-1998.json": "663a0a6fd8d50c6a6b82124e56754720f130b00868afd28e38839c9892b048ae",
@@ -707,7 +707,7 @@
     "results-wf-half-2023.json": "f4a863b11796398473e549f818c193e8537a0b4de8120b468b7d93f2c8d393e5",
     "results-wf-half-2024.json": "a2aa4844d49ee3d8eb43f7fb52e6759d07cd16523858022d4d2577b5224795b4",
     "results-wf-half-2025.json": "f40b7a51d49849dfb081ad4cdaa56d5d366bef2b737e56b7bc4fe3ae257fbc95",
-    "results-wf-half-2026.json": "90653bcc580bfc9b9de22197f19bd07874cd26e79622d9e93a8fe6ef77ff2fb1",
+    "results-wf-half-2026.json": "779b2bba3f94f72305196449a23e1a1627468dfcfd3a415e003552a3b5920dca",
     "results-whanganui-5k-2016.json": "a8ae749129d24216b631a189a2be278a33e82e087855408d1e42e63080e1b3f5",
     "results-whanganui-5k-2017.json": "b058bf086796997a40119dc29c1d06f2d84dcdff530bb5a8b0c11a3db784f551",
     "results-whanganui-5k-2018.json": "15ecfa0928b5daa4f0feca2ed3ebcaac48517c0140921e5d00199b3069c4ba36",
@@ -759,6 +759,86 @@
     "results-wuu2k-ultra-2026.json": "5775e346e04c70f8f62791e950f86cf3ba2ad901935e3e915867b024864296df"
   },
   "entries": [
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Christchurch Marathon 2026",
+      "rest": " · 3,456 results updated.",
+      "href": "/races/christchurch-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "record",
+      "accent": true,
+      "em": "Toby Gualter",
+      "rest": " · Christchurch 21.1 km record, 1:03:15.",
+      "href": "/races/christchurch-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Auckland Marathon 2014",
+      "rest": " · 7,125 results updated.",
+      "href": "/races/auckland-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Queenstown Marathon 2014",
+      "rest": " · 1,446 results updated.",
+      "href": "/races/queenstown-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Queenstown Marathon 2020",
+      "rest": " · 1,374 results updated.",
+      "href": "/races/queenstown-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Queenstown Marathon 2019",
+      "rest": " · 5,075 results updated.",
+      "href": "/races/queenstown-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Queenstown Marathon 2025",
+      "rest": " · 5,640 results updated.",
+      "href": "/races/queenstown-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Taupō Marathon 2025",
+      "rest": " · 1,177 results updated.",
+      "href": "/races/taupo-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Taupō Marathon 2026",
+      "rest": " · 535 results updated.",
+      "href": "/races/taupo-marathon"
+    },
+    {
+      "date": "12 Dec 2026",
+      "tag": "results",
+      "accent": false,
+      "em": "Waterfront Half Marathon 2026",
+      "rest": " · 3,006 results updated.",
+      "href": "/races/waterfront-half-marathon"
+    },
     {
       "date": "11 Dec 2026",
       "tag": "results",
@@ -961,14 +1041,6 @@
     },
     {
       "date": "11 Dec 2026",
-      "tag": "record",
-      "accent": true,
-      "em": "Toby Gualter",
-      "rest": " · Christchurch 21.1 km record, 1:03:15.",
-      "href": "/races/christchurch-marathon"
-    },
-    {
-      "date": "11 Dec 2026",
       "tag": "results",
       "accent": false,
       "em": "Crater Rim Ultra 2020",
@@ -1014,14 +1086,6 @@
       "em": "Devonport Half Marathon 2025",
       "rest": " · 718 results updated.",
       "href": "/races/devonport-half-marathon"
-    },
-    {
-      "date": "11 Dec 2026",
-      "tag": "results",
-      "accent": false,
-      "em": "Auckland Marathon 2014",
-      "rest": " · 7,125 results updated.",
-      "href": "/races/auckland-marathon"
     },
     {
       "date": "11 Dec 2026",
