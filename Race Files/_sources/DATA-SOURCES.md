@@ -965,3 +965,11 @@ received:
 Two names that carry a stray "@" but no address ("KIRSTY@ MORAN",
 Christchurch half 2025; "Shazia@ Khan", Wellington marathon 2025) are kept as
 published and corrected by `setName` in src/data/resultCorrections.json.
+
+The git history was rewritten the same day, on the site owner's instruction,
+so no earlier commit holds the addresses either: in every version of every
+file on all 23 branches, the part of each of the 30 address spellings before
+the "@" was replaced with "x" characters of the same length (git filter-repo
+`--replace-text`). Nothing else changed: each branch's latest files are
+identical apart from those characters. The site's own contact addresses and
+a test fixture were left alone.

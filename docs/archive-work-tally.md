@@ -44,6 +44,8 @@ step of its own into the audit report.
       · Sarala Meenken, Kerikeri half 2008, 1:46:07, W 75+ (102%): W70+ mark
       Gibbs and Portenski are plausible world-class masters times: the band is
       graded at its midpoint (65), so a 60-year-old would grade under 100%.
+      *11 Dec:* Gibbs and Portenski verified by Dylan (`verified` entries). The
+      Brands and Meenken stay queried, on the contribution list (`docs/contribution-list.md`).
 - [x] **Mt Maunganui walkers**: 12 of the 13 age grades under 15% are
       Mt Maunganui finishers (11 in the 5 km at over 1:36, one 10 km at 4:17:59).
       Confirm whether those fields include walkers and, if so, exclude them like
@@ -78,13 +80,13 @@ step of its own into the audit report.
 
 ## From step 4 (corrections layer)
 
-- [~] **Emails are still public in the raw files.** The layer keeps the 11
+- [x] **Emails are still public in the raw files.** The layer keeps the 11
       email addresses out of every page and every generated file, but they
       remain in `public/data/results-*.json` (served as static files) and in the
       source CSVs under `Race Files/`, and the GitHub repository is public, with
       history. Removing them means editing published data and rewriting git
       history. Needs Dylan's decision.
-      *11 Dec:* removed from the current files (each email name field → "Unknown", shown by bib; DATA-SOURCES.md lists the files). Still in git history: rewriting it needs Dylan's go-ahead (force-push).
+      *11 Dec:* removed from the current files (each email name field → "Unknown", shown by bib; DATA-SOURCES.md lists the files). Git history rewritten the same day (approved): every address masked in every commit on all 23 branches, force-pushed. GitHub may still serve old commits by hash, or through old pull-request refs, until GitHub support purges its caches.
 - [x] ~~Unknown gender still merges on name alone~~ Decided 10 Dec: a
       no-gender result joins the one same-name athlete only when it is not a
       shared name, the edition is not already theirs (and no other no-gender
