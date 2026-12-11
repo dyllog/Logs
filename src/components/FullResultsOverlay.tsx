@@ -1,5 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useMemo, useEffect, useRef, type CSSProperties } from 'react';
 import { loadResults, loadRotorua, loadRotoruaHalf, loadChc, loadChcHalf, loadHb, loadHbHalf, loadQt, loadQtHalf, loadWaterfrontHalf, loadWaterfront10k, loadDevHalf, loadDev10k, loadCoastHalf, loadOmahaHalf, loadOmaha10k, loadMaraetaiHalf, loadMaraetai10k, loadKerikeriHalf, loadWellingtonMar, loadWellingtonHalf, loadOnehungaHalf, loadOnehunga10k, loadOrewaHalf, loadOrewa10k, loadTamakiHalf, loadTamaki10k, loadMtmHalf, loadMtm10k, loadMtm5k, YEARS, ROTORUA_YEARS, yearStats, halfStats, rotoruaStats, rotoruaHalfStats, type ResultRow } from '@/data/logsDataExt';
 import { chcStats, chcHalfStats, CHC_YEARS } from '@/data/chcData';
 import { hbStats, hbHalfStats, HB_YEARS } from '@/data/hbData';
@@ -19,9 +18,11 @@ import { normalise, getAthleteSlug, preloadAthleteIndex } from '@/data/athletePr
 import { loadRoadResults } from '@/data/logsDataExt';
 import { ROAD_EVENTS } from '@/data/roadEvents.mjs';
 import type { RaceResultsId } from '@/data/raceMeta';
-import { titleCaseName } from '@/lib/nameCase';
+import { ResultName } from '@/components/ResultName';
+import { asPublished } from '@/lib/asPublished';
 import '../styles/race-results.css';
-import { fmtTime } from '@/lib/formatTime';
+import { ResultTime } from '@/components/ResultTime';
+import { clockInfo } from '@/lib/secondTime';
 
 interface FullResultsOverlayProps {
   open: boolean;
@@ -146,6 +147,8 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
   }, [onClose]);
 
   const ql = normalise(q.trim());
+  // Which clock the second time on these rows is, for the hover on each time.
+  const clockInfoOf = useMemo(() => clockInfo(all), [all]);
   const filtered = useMemo(() => {
     let rs = all;
     if (gender !== 'all') rs = rs.filter(r => r.cat.startsWith(gender));
@@ -210,11 +213,11 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
     return () => { cancelled = true; };
   }, [slice]);
 
-  const colHeader = (k: SortKey, label: string, align?: string) => {
+  const colHeader = (k: SortKey, label: string, align?: CSSProperties['textAlign']) => {
     const active = sortK === k;
     return (
       <div onClick={() => { if (active) setSortDir(d => d === 'asc' ? 'desc' : 'asc'); else { setSortK(k); setSortDir('asc'); } }}
-           style={{ cursor: 'pointer', textAlign: (align as any) || 'left', userSelect: 'none' }} className="label">
+           style={{ cursor: 'pointer', textAlign: align || 'left', userSelect: 'none' }} className="label">
         {label}{active ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ''}
       </div>
     );
@@ -330,7 +333,7 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
             <>
               <div style={{ height: topPad }} />
               {slice.map((r, i) => {
-                const slug = getAthleteSlug(r.name);
+                const slug = r.withheld ? null : getAthleteSlug(r.name);
                 return (
                   <div key={startIdx + i} className="res-row"
                        style={{ display: 'grid', gridTemplateColumns: grid, padding: '0 28px', alignItems: 'center', height: rowH, borderBottom: '0.5px solid var(--rule-soft)', fontSize: 13, fontVariantNumeric: 'tabular-nums' }}
@@ -339,14 +342,12 @@ export default function FullResultsOverlay({ open, year: yearProp, dist = '42.2 
                     <div className={`pos ${r.pos <= 3 ? 'res-podium' : ''}`}>{r.pos}</div>
                     <div className="dimmed">{r.bib || '—'}</div>
                     <div>
-                      {slug
-                        ? <Link to={`/athletes/${slug}`} onClick={onClose} className="res-name" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--rule)' }}>{titleCaseName(r.name)}</Link>
-                        : <span className="res-name">{titleCaseName(r.name)}</span>
-                      }
+                      <ResultName r={r} slug={slug} onClick={onClose}
+                        linkStyle={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--rule)' }} />
                       <span className="dimmed" style={{ marginLeft: 8, fontSize: 10.5 }}>{r.nat}</span>
                     </div>
-                    <div className="dimmed res-sub">{r.cat}</div>
-                    <div className="num time">{fmtTime(r.time)}</div>
+                    <div className="dimmed res-sub" title={asPublished(r, 'cat')}>{r.cat}</div>
+                    <ResultTime as="div" className="num time" r={r} info={clockInfoOf} shown="official" />
                   </div>
                 );
               })}

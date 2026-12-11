@@ -1,7 +1,9 @@
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath } from 'url';
+
 import { parseCsvGrid } from './lib/parseCsv.mjs';
+import { attachSecondTime, describeSecondTime } from './lib/secondTime.mjs';
 
 function normalizeCat(cat) {
   if (!cat || cat === '—') return cat;
@@ -23,8 +25,9 @@ function normalizeCat(cat) {
 }
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const csvDir = 'C:\\Users\\Dylan Logan\\logs-simple\\Race Files\\Wellington Marathon';
-const outDir = path.join(__dirname, '../public/data');
+const csvDir = path.join(__dirname, '../Race Files/Wellington Marathon');
+// OUT_DIR lets a re-conversion be written to a scratch folder and diffed.
+const outDir = process.env.OUT_DIR ?? path.join(__dirname, '../public/data');
 
 function toSec(t) {
   if (!t) return 0;
@@ -66,7 +69,9 @@ function parseCatAndGender(catRaw, genderColRaw) {
       genderPfx = g === 'F' ? 'W' : 'M';
       const digits = gRaw.slice(1).split('-').map(Number);
       let start = digits[0], end = digits[1];
-      if (start < 18) start = 18;
+      // Clamp only a band that reaches adulthood; a youth band ("M00-17")
+      // clamped to 18 became the inverted "M 18–17".
+      if (start < 18 && end >= 18) start = 18;
       ageCat = `${start}-${end}`;
     }
     // "M3539", "F4044", "M4549" (compact 4-digit, no dash)
@@ -76,7 +81,7 @@ function parseCatAndGender(catRaw, genderColRaw) {
       const digits = gRaw.slice(1);
       let start = parseInt(digits.slice(0, 2), 10);
       const end   = parseInt(digits.slice(2, 4), 10);
-      if (start < 18) start = 18;
+      if (start < 18 && end >= 18) start = 18;
       ageCat = `${start}-${end}`;
     }
     // "M75+", "F75+"
@@ -132,9 +137,13 @@ function parseCSV(text) {
       ? 'Open'
       : normalizeCat(`${genderPfx} ${ageCat}`);
 
-    rows.push({ pos, name, bib, nat: '', cat, club: '—', time, sec });
+    rows.push({ pos, name, bib, nat: '', cat, club: '—', time, sec, _other: hasNetTime ? (cols[4] ?? '') : '' });
   }
-  return rows;
+  // Net time kept alongside by the shared rule (scripts/lib/secondTime.mjs).
+  const second = attachSecondTime(rows, toSec);
+  const note = describeSecondTime('net time', second, rows.length);
+  if (note) console.log(note);
+  return second.rows;
 }
 
 function fmt(s) {
@@ -197,7 +206,7 @@ function fmtRow(s) {
 }
 
 // ── Marathon (2005–2025, missing 2020/2021) ──────────────────────────────────
-const marYears = [2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2022,2023,2024,2025];
+const marYears = [2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2022,2023,2024,2025,2026];
 console.log('\n── Wellington Marathon (42.2 km) ──');
 const marStats = [];
 for (const year of marYears) {
@@ -208,7 +217,7 @@ console.log('\n── Paste into wellingtonData.ts — marStats ──');
 marStats.forEach(s => console.log(fmtRow(s)));
 
 // ── Half Marathon (1996–2025, missing 2020/2021) ─────────────────────────────
-const halfYears = [1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2022,2023,2024,2025];
+const halfYears = [1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2022,2023,2024,2025,2026];
 console.log('\n── Wellington Half Marathon (21.1 km) ──');
 const halfStats = [];
 for (const year of halfYears) {

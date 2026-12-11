@@ -3,6 +3,8 @@
 Last updated 2026-12-06. Tick items off here as they land, so the next session
 starts from this file rather than from the commit history.
 For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
+Archive quality work: plan and findings in `docs/archive-audit-2026-12.md`,
+follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
 
 ## 0. Get the site back up
 - [ ] Renew the domain / hosting (Dylan — outside the repo). Build is healthy:

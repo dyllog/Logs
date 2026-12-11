@@ -170,7 +170,10 @@ export interface Result {
   sec: number;
 }
 
-export const results2025: Result[] = [
+/** pos, name, category, club, time, nationality — as published. */
+type RawResult = [number, string, string, string, string, string];
+
+export const results2025: Result[] = ([
   [1,  'Daniel Balchin',       'M Elite',   '—', '2:19:55', 'NZL'],
   [2,  'Michael Voss',         'M Elite',   '—', '2:21:01', 'NZL'],
   [3,  'Cam Graves',           'M Elite',   '—', '2:21:04', 'NZL'],
@@ -196,7 +199,7 @@ export const results2025: Result[] = [
   [23, 'Callan May',           'M 30–34',   '—', '2:42:42', 'NZL'],
   [24, 'Clarke Foulds',        'M 25–29',   '—', '2:43:05', 'NZL'],
   [25, 'Tom Zhao',             'M 40–44',   '—', '2:43:32', 'CHN'],
-].map((r: any[]) => ({
+] as RawResult[]).map((r) => ({
   pos: r[0], name: r[1], cat: r[2], club: r[3], time: r[4], nat: r[5], sec: toSec(r[4]),
 }));
 
@@ -206,5 +209,5 @@ export const upcoming = [
   { name: "Auckland Marathon",     date: "31 Oct 2027",  loc: "Auckland",      dists: "42.2 / 21.1 / 11 / 5", href: '/races/auckland-marathon' },
   { name: "Queenstown Marathon",   date: "21 Nov 2026", loc: "Queenstown",    dists: "42.2 / 21.1 / 10",    href: '/races/queenstown-marathon' },
   { name: "Taupō Ultramarathon",   date: "6 Dec 2026",  loc: "Taupō",         dists: "50 / 100",             href: null },
-  { name: "Rotorua Marathon",      date: "2 May 2027",  loc: "Rotorua",       dists: "42.2 / 21.1 / 10",    href: '/races/rotorua-marathon' },
+  { name: "Rotorua Marathon",      date: "1 May 2027",  loc: "Rotorua",       dists: "42.2 / 21.1 / 10",    href: '/races/rotorua-marathon' },
 ];

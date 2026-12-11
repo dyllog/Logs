@@ -38,6 +38,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { normalizeCat } from './normalizeCats.mjs';
+import { attachSecondTime, describeSecondTime } from './lib/secondTime.mjs';
 import { TRAIL_EVENT_FAMILIES, trailResultsFile } from '../src/data/trailEvents.mjs';
 import { readOldGhostPdf } from './lib/oldGhostPdf.mjs';
 import { readWuu2kPdf } from './lib/wuu2kPdf.mjs';
@@ -47,14 +48,15 @@ const PDF_READERS = { oldGhost: readOldGhostPdf, wuu2k: readWuu2kPdf };
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, '..');
 const RACE_DIR  = path.join(ROOT, 'Race Files');
-const OUT_DIR   = path.join(ROOT, 'public', 'data');
+// OUT_DIR lets a re-conversion be written to a scratch folder and diffed.
+const OUT_DIR   = process.env.OUT_DIR ?? path.join(ROOT, 'public', 'data');
 const TRAIL_OUT = path.join(OUT_DIR, 'trail');
 
 // ── CSV parsing (quotes, embedded commas, embedded newlines) ─────────────────
 function parseCsv(text) {
   const rows = [];
   let field = '', row = [], inQuotes = false;
-  const src = text.replace(/^﻿/, '');
+  const src = text.replace(/^\uFEFF/, '');
   for (let i = 0; i < src.length; i++) {
     const c = src[i];
     if (inQuotes) {
@@ -82,6 +84,17 @@ function parseCsv(text) {
 
 // Collapse NBSP/tabs/newlines inside a cell to single spaces.
 const clean = (s) => String(s ?? '').replace(/[\u00A0\s]+/g, ' ').trim();
+
+// Old Ghost (2020+) publishes the country's name where every other source
+// gives the three-letter code the archive uses (ISO 3166 alpha-3, as most
+// sources do). A full name maps to exactly one code, so this is a spelling
+// change, not a guess. A name not listed here is kept as published.
+const COUNTRY_CODES = {
+  'new zealand': 'NZL', 'australia': 'AUS', 'united states': 'USA', 'united kingdom': 'GBR',
+  'france': 'FRA', 'hong kong': 'HKG', 'switzerland': 'CHE', 'new caledonia': 'NCL',
+  'canada': 'CAN', 'belgium': 'BEL', 'netherlands': 'NLD',
+};
+const natCode = (s) => { const v = clean(s); return COUNTRY_CODES[v.toLowerCase()] ?? v; };
 
 function toSec(t) {
   const p = t.split(':').map(Number);
@@ -150,6 +163,7 @@ function convertCourse(family, edition, ci) {
   const iName = col('name'), iFirst = col('firstname'), iLast = col('lastname');
   const iNat = col('nationality');            // -1 when absent (pre-2016 / 2017–20 files)
   const iGender = col('gender'), iDate = col('date');
+  const iRun = col('run');                    // chip time, where published (Ring of Fire 2019)
   // `ignoreCategory`: the file's Category column is not an age category (the
   // combined Kepler export puts the race name there) — everyone is Open.
   const iCat = ci.ignoreCategory ? -1 : col('category');
@@ -202,11 +216,12 @@ function convertCourse(family, edition, ci) {
     const genderPfx = /^(female|f$)/i.test(gender) ? 'W' : /^(male|m$)/i.test(gender) ? 'M' : '?';
     // No gender given (blank or "-"; WUU2K 2021): kept on the leaderboard with
     // category "—", as on road. No gender is invented.
-    if (genderPfx === '?' && /^-?$/.test(gender)) {
+    // "Not disclosed" (Crater Rim 2026, with a counter: "Not disclosed (1)") is the same.
+    if (genderPfx === '?' && (/^-?$/.test(gender) || /^not disclosed\b/i.test(gender))) {
       noGender++;
       rows.push({
         pos, name: titleCase(rawName), bib: parseBib(cells[iBib] ?? ''),
-        nat: iNat >= 0 ? clean(cells[iNat]) : '', cat: '—', club: '—', time, sec,
+        nat: iNat >= 0 ? natCode(cells[iNat]) : '', cat: '—', club: '—', time, sec,
       });
       continue;
     }
@@ -215,7 +230,8 @@ function convertCourse(family, edition, ci) {
     // Trail category vocabulary: 'Solo' is the relay-era individual category
     // (no age data → Open); everything else should be an age band.
     let ageCat;
-    if (/^solo$/i.test(catRaw) || catRaw === '') ageCat = 'Open';
+    // "Unknown" (Race Tekapo 2026, one row) says no category was given.
+    if (/^(solo|unknown)$/i.test(catRaw) || catRaw === '') ageCat = 'Open';
     else if (KNOWN_CAT.test(catRaw)) ageCat = catRaw;
     // Named categories with no ages printed (Old Ghost: Open / Vet / Super Vet;
     // from 2025 Open / Masters / Veteran / Super Veteran). Kept by name: the
@@ -225,6 +241,8 @@ function convertCourse(family, edition, ci) {
     }
     // Named open-ended bands (Kepler: "Veteran 40+", "Veteran 50+", "Legend 60+").
     else if (/^(veteran|legend|master|masters)\s+\d{2}\s*\+$/i.test(catRaw)) ageCat = catRaw.replace(/^\D+/, '').replace(/\s+/g, '');
+    // "Over 50", "Over 60" (Kepler 2026): the open-ended band.
+    else if (/^over\s+\d{2}$/i.test(catRaw)) ageCat = catRaw.replace(/^over\s+/i, '') + '+';
     // Any other named band that prints its ages (WUU2K: "Open 18-39",
     // "Vet 40-59", "Almost Golden 50-59", "Super Duper Vets 70+"): the band.
     else if (/^[a-z][a-z ]*?\s+(\d{1,2}\s*[-–]\s*\d{1,3}|\d{2}\s*\+)$/i.test(catRaw)) ageCat = catRaw.replace(/^[a-z ]+?\s+(?=\d)/i, '').replace(/\s+/g, '');
@@ -237,11 +255,12 @@ function convertCourse(family, edition, ci) {
       pos,
       name: titleCase(rawName),
       bib: parseBib(cells[iBib] ?? ''),
-      nat: iNat >= 0 ? clean(cells[iNat]) : '',
+      nat: iNat >= 0 ? natCode(cells[iNat]) : '',
       cat: normalizeCat(`${genderPfx} ${ageCat}`),
       club: '—',
       time,
       sec,
+      ...(iRun >= 0 ? { _run: clean(cells[iRun]).replace(/(:\d\d)\.\d+$/, '$1') } : {}),
     });
   }
 
@@ -262,6 +281,55 @@ function convertCourse(family, edition, ci) {
       prevSec = r.sec;
     }
   }
+
+  // Inversion check (report only). After the rollover repair, positions should
+  // follow time. Over 1% of pairs going backwards means the file is ranked on
+  // something else (net time, a different course, mixed events) and needs a
+  // look at the source; nothing is changed here, since no rule settles it.
+  let inversions = 0;
+  {
+    const byPos = [...rows].sort((a, b) => a.pos - b.pos);
+    for (let i = 1; i < byPos.length; i++) if (byPos[i].sec < byPos[i - 1].sec) inversions++;
+  }
+  let invRate = rows.length ? inversions / rows.length : 0;
+
+  // Leaderboard rule, as in qtHbToJson: where positions follow `Run` and not
+  // `Time`, store `Run` and keep the published `Time` alongside. A row with no
+  // usable `Run` keeps `Time`. Applies to Ring of Fire 2019 (72K: 20 inversions
+  // on Time, 0 on Run; 50K: 6 and 0). There `Run` is the slower of the two on
+  // every row, so it is the gun time and `Time` is kept as netTime/netSec;
+  // where `Run` is the faster (Queenstown 2023) `Time` is kept as gunTime/gunSec.
+  let rankedOnRun = false;
+  if (invRate > 0.01 && iRun >= 0) {
+    const runSec = r => { const v = r._run && r._run.includes(':') ? toSec(r._run) : 0; return v >= 60 ? v : null; };
+    const byPos = [...rows].sort((a, b) => a.pos - b.pos);
+    let runInv = 0;
+    for (let i = 1; i < byPos.length; i++) if ((runSec(byPos[i]) ?? byPos[i].sec) < (runSec(byPos[i - 1]) ?? byPos[i - 1].sec)) runInv++;
+    if (runInv <= rows.length * 0.01) {
+      const withRun = rows.filter(r => runSec(r) !== null);
+      const timeIsNet = withRun.filter(r => r.sec <= runSec(r)).length > withRun.length / 2;
+      for (const r of rows) {
+        const v = runSec(r);
+        if (v === null) continue;
+        const kept = timeIsNet ? { netTime: r.time, netSec: r.sec } : { gunTime: r.time, gunSec: r.sec };
+        r.time = r._run; r.sec = v;
+        delete r._run;
+        Object.assign(r, kept);
+      }
+      rankedOnRun = true;
+      inversions = runInv;
+      invRate = runInv / rows.length;
+    }
+  }
+  // Positions follow `Time`: `Run`, where published, is kept as the second
+  // time by the shared rule (scripts/lib/secondTime.mjs).
+  if (!rankedOnRun) {
+    const second = attachSecondTime(rows.map(({ _run, ...r }) => ({ ...r, _other: _run ?? '' })), toSec);
+    const note = describeSecondTime('Run', second, rows.length);
+    if (note) console.log(note);
+    rows.splice(0, rows.length, ...second.rows);
+  }
+  for (const r of rows) delete r._run;
 
   // Same dedupe rule as the road converters.
   const seen = new Set();
@@ -292,10 +360,13 @@ function convertCourse(family, edition, ci) {
   const median  = bySec[Math.floor(bySec.length / 2)]?.sec ?? 0;
 
   const flags = [
+    nonFinishers ? `${nonFinishers} non-finishers excluded (no place or no time)` : '',
     relayExcluded ? `${relayExcluded} relay/team rows excluded` : '',
     walkersExcluded ? `${walkersExcluded} walkers excluded` : '',
     noGender ? `${noGender} with no gender (kept, category —)` : '',
     rolloverFixed ? `⚠️ 24h day-rollover repaired on ${rolloverFixed} times` : '',
+    rankedOnRun ? `⚠️ ranked on Run (positions follow it, not Time); Time kept as gunTime` : '',
+    invRate > 0.01 ? `⚠️ positions do not follow time: ${inversions} inversions (${(invRate * 100).toFixed(1)}%), left as published` : '',
     unknownCats.size ? `⚠️ unknown cats: ${[...unknownCats].map(([c, n]) => `"${c}"×${n}`).join(', ')}` : '',
   ].filter(Boolean).join(' · ');
 

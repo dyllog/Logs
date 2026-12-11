@@ -13,6 +13,10 @@
  * when its results start (Auckland 2014, though the race dates from 1992). The
  * page says so in its copy; nothing here guesses at pre-archive marks.
  *
+ * UNVERIFIED RESULTS (a time faster than the world best, an age grade above
+ * 100%, or one disputed in src/data/resultCorrections.json) count in field
+ * sizes but are left out of every list here: the next verified result stands.
+ *
  * IDENTITY. "Most finishes" counts canonical athletes from the sharded profile
  * payloads written by buildAthleteCanon.mjs (so it must run after that script),
  * never raw name strings, and leaves out slugs flagged knownMultiPerson — a name
@@ -28,6 +32,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { ROAD_EVENTS } from '../src/data/roadEvents.mjs';
+import { readResults } from './lib/archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -156,7 +161,9 @@ for (const [raceSlug, events] of byRace) {
     const yearRows = [];             // { year, finishers, median }
     const fieldYears = {};           // year → { n, q } for fields.json
     for (const { file, year } of yearFiles) {
-      const rows = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), 'utf8'));
+      // Through the status layer: corrected values and withheld names as the
+      // site shows them (src/lib/resultStatus.mjs).
+      const rows = readResults(file);
       const timed = rows.filter(r => r.sec > 0);
       const fy = fieldByYear.get(year) ?? { year, finishers: 0, byDist: {} };
       fy.finishers += rows.length;
@@ -171,6 +178,10 @@ for (const [raceSlug, events] of byRace) {
       for (const r of timed) {
         const sex = sexOf(r.cat);
         if (!sex) continue;
+        // An unverified result counts in the field above but cannot be a
+        // record, a masters mark, a top performance or a step in the record
+        // progression until it is verified (decision 2, 9 Dec 2026).
+        if (r.unverified) continue;
         const slug = slugOfResult.get(`${ev.label}|${year}|${r.pos}|${r.sec}`) ?? null;
         perf[sex].push({
           name: displayName(r.name, slug),

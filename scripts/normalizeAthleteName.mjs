@@ -14,7 +14,10 @@ export function normalizeName(raw) {
     .trim()
     .replace(/\s+/g, ' ')
     .toLowerCase()
-    .replace(/\b\w/g, c => c.toUpperCase());
+    // A letter starts a word when it does not follow a letter, mark, digit or
+    // underscore: \b\w with accented letters counted as letters. Plain \b
+    // treats "é" as a break, which gave "EstéE", "FrançOis".
+    .replace(/(^|[^\p{L}\p{M}\p{N}_])(\p{L})/gu, (_m, a, c) => a + c.toUpperCase());
 }
 
 export function nameKey(raw) {

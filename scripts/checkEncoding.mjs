@@ -32,26 +32,13 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { MOJIBAKE } from './lib/archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-/**
- * Sequences that indicate text mis-decoded before it reached us.
- *
- * Deliberately anchored to letter context rather than matching bare accented
- * characters: "Ú" is a real letter in Spanish and Portuguese names, and a
- * detector that flags every one of them would be noise the moment an
- * international trail field lands. These patterns catch an accented capital
- * sitting mid-word among capitals, or the classic UTF-8-read-as-Latin-1 pairs.
- */
-const MOJIBAKE = [
-  { re: /[ÃÂ][-¿]/u, why: 'UTF-8 read as Latin-1 (Ã/Â + continuation byte)' },
-  { re: /â€[“”˜™]/u, why: 'UTF-8 smart quote read as Latin-1 (â€™ / â€œ)' },
-  { re: /[A-ZÀ-Þ]{2,}[ÆÚÕÐØÞ][A-ZÀ-Þ]/u, why: 'accented capital mid-word in an all-caps name (DOS codepage mis-decode)' },
-  { re: /[a-zà-þ]+[ÆÚÕÐÞ][A-Za-z]/u, why: 'accented capital inside a lowercase word' },
-  { re: /�/u, why: 'U+FFFD replacement character — file is NOT valid UTF-8' },
-];
+// MOJIBAKE patterns are shared with the archive audit (scripts/lib/archive.mjs),
+// which runs them over the published names as well as the sources.
 
 const MACRONS = /[āēīōūĀĒĪŌŪ]/u;
 
@@ -66,7 +53,7 @@ function scanFile(abs) {
   const hasBom = buf.length >= 3 && buf[0] === 0xEF && buf[1] === 0xBB && buf[2] === 0xBF;
   const validUtf8 = isValidUtf8(buf);
   // Read the way the converters do, so what we scan is what they would import.
-  const text = buf.toString('utf8').replace(/^﻿/, '');
+  const text = buf.toString('utf8').replace(/^\uFEFF/, '');
 
   const hits = [];
   const seen = new Set();

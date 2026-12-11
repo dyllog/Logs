@@ -559,6 +559,15 @@ export const TRAIL_EVENT_FAMILIES = [
           { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt' },
         ],
       },
+      {
+        year: 2026, status: 'held',
+        // High winds: the alternate course (Southland Tribune, The Press, Dec 2026).
+        note: 'Challenge on the alternate course (high winds)',
+        courses: [
+          { subEventId: 'challenge', distanceKm: 60, label: 'Challenge', contingency: true, courseNote: 'alternate (bad-weather) course' },
+          { subEventId: 'grunt',     distanceKm: 27, label: 'Grunt' },
+        ],
+      },
     ],
   },
   {
@@ -862,6 +871,14 @@ export const TRAIL_EVENT_FAMILIES = [
           { subEventId: '22k', distanceKm: 22, label: '22K' },
         ],
       },
+      {
+        year: 2026, status: 'held',
+        courses: [
+          { subEventId: '53k', distanceKm: 53, label: '53K' },
+          { subEventId: '30k', distanceKm: 30, label: '30K' },
+          { subEventId: '22k', distanceKm: 22, label: '22K' },
+        ],
+      },
     ],
   },
   {
@@ -920,6 +937,16 @@ export const TRAIL_EVENT_FAMILIES = [
       },
       {
         year: 2025, status: 'held',
+        courses: [
+          { subEventId: '50k', distanceKm: 50, label: '50K' },
+          { subEventId: '32k', distanceKm: 32, label: '32K' },
+          { subEventId: '21k', distanceKm: 21, label: '21K' },
+          { subEventId: '16k', distanceKm: 16, label: '16K' },
+          { subEventId: '12k', distanceKm: 12, label: '12K' },
+        ],
+      },
+      {
+        year: 2026, status: 'held',
         courses: [
           { subEventId: '50k', distanceKm: 50, label: '50K' },
           { subEventId: '32k', distanceKm: 32, label: '32K' },

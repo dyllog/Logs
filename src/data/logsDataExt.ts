@@ -1,9 +1,38 @@
 import { toSec } from './logsData';
 import type { Result } from './logsData';
 import { fmtSec } from '@/lib/formatTime';
+import statusFile from './resultStatus.json';
+import { applyResultStatus } from '@/lib/resultStatus.mjs';
 
-export interface ResultRow extends Result {
+/** What the status layer may add to a published row (src/lib/resultStatus.mjs). */
+export interface ResultStatusFields {
+  /** Name not shown (an email address or a timer's placeholder); `name` holds "Name withheld · bib N". */
+  withheld?: boolean;
+  /** Why the result is unverified: shown, counted, never a record or PB. */
+  unverified?: string;
+  /** The published values a sourced correction replaced. */
+  published?: { name?: string; cat?: string; time?: string; sec?: number; bib?: number };
+}
+
+export interface ResultRow extends Result, ResultStatusFields {
   bib: number;
+}
+
+// ─── The status layer ────────────────────────────────────────────────────────
+// Every results file the app loads goes through here, so corrections, withheld
+// names and unverified statuses (src/data/resultStatus.json, generated from
+// src/data/resultCorrections.json) appear wherever results do. The files in
+// public/data stay as published.
+const STATUS = (statusFile as { files: Record<string, Record<string, unknown>> }).files;
+
+/** Rows of one results file ("results-qt-2020.json") with the status layer applied. */
+export function withStatus<T extends object>(file: string, rows: T[]): T[] {
+  return applyResultStatus(rows, STATUS[file]) as T[];
+}
+
+/** Fetch a results file from /data and apply the status layer. */
+export function fetchResults(file: string): Promise<ResultRow[]> {
+  return fetch(`/data/${file}`).then(r => r.json()).then((rows: ResultRow[]) => withStatus(file, rows));
 }
 
 export interface YearStat {
@@ -23,7 +52,7 @@ export interface YearStat {
 import { AUCKLAND_MAR_YEARS, AUCKLAND_HALF_YEARS, aucklandMarStats, aucklandHalfStats } from './aucklandData';
 export const YEARS = AUCKLAND_MAR_YEARS;
 export const HALF_YEARS = AUCKLAND_HALF_YEARS;
-export const ROTORUA_YEARS = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] as const;
+export const ROTORUA_YEARS = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const yearStats: YearStat[] = aucklandMarStats;
 export const halfStats: YearStat[] = aucklandHalfStats;
@@ -37,12 +66,11 @@ export async function loadResults(year: number, dist: '42.2 km' | '21.1 km' = '4
   const isHalf = dist === '21.1 km';
   const cache = isHalf ? halfCache : marathonCache;
   const inflight = isHalf ? halfInflight : marathonInflight;
-  const url = isHalf ? `/data/results-half-${year}.json` : `/data/results-${year}.json`;
+  const file = isHalf ? `results-half-${year}.json` : `results-${year}.json`;
 
   if (cache[year]) return cache[year];
   if (!inflight[year]) {
-    inflight[year] = fetch(url)
-      .then(r => r.json())
+    inflight[year] = fetchResults(file)
       .then((rows: ResultRow[]) => {
         cache[year] = rows;
         return rows;
@@ -66,8 +94,7 @@ const rotoruaInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadRotorua(year: number): Promise<ResultRow[]> {
   if (rotoruaCache[year]) return rotoruaCache[year];
   if (!rotoruaInflight[year]) {
-    rotoruaInflight[year] = fetch(`/data/results-rot-${year}.json`)
-      .then(r => r.json())
+    rotoruaInflight[year] = fetchResults(`results-rot-${year}.json`)
       .then((rows: ResultRow[]) => { rotoruaCache[year] = rows; return rows; });
   }
   return rotoruaInflight[year];
@@ -83,8 +110,7 @@ const rotoruaHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadRotoruaHalf(year: number): Promise<ResultRow[]> {
   if (rotoruaHalfCache[year]) return rotoruaHalfCache[year];
   if (!rotoruaHalfInflight[year]) {
-    rotoruaHalfInflight[year] = fetch(`/data/results-rot-half-${year}.json`)
-      .then(r => r.json())
+    rotoruaHalfInflight[year] = fetchResults(`results-rot-half-${year}.json`)
       .then((rows: ResultRow[]) => { rotoruaHalfCache[year] = rows; return rows; });
   }
   return rotoruaHalfInflight[year];
@@ -100,8 +126,7 @@ const chcInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadChc(year: number): Promise<ResultRow[]> {
   if (chcCache[year]) return chcCache[year];
   if (!chcInflight[year]) {
-    chcInflight[year] = fetch(`/data/results-chc-${year}.json`)
-      .then(r => r.json())
+    chcInflight[year] = fetchResults(`results-chc-${year}.json`)
       .then((rows: ResultRow[]) => { chcCache[year] = rows; return rows; });
   }
   return chcInflight[year];
@@ -113,8 +138,7 @@ const chcHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadChcHalf(year: number): Promise<ResultRow[]> {
   if (chcHalfCache[year]) return chcHalfCache[year];
   if (!chcHalfInflight[year]) {
-    chcHalfInflight[year] = fetch(`/data/results-chc-half-${year}.json`)
-      .then(r => r.json())
+    chcHalfInflight[year] = fetchResults(`results-chc-half-${year}.json`)
       .then((rows: ResultRow[]) => { chcHalfCache[year] = rows; return rows; });
   }
   return chcHalfInflight[year];
@@ -129,7 +153,7 @@ export function getCachedChcHalf(year: number): ResultRow[] {
 }
 
 export const rotoruaStats: YearStat[] = [
-  { year: 2014, finishers: 2144, avg: 14630, avgMen: 14388, avgWomen: 15150, winnerM: 8865, winnerW: 9958, top10M: 9280, top10W: 10570 },
+  { year: 2014, finishers: 2145, avg: 14629, avgMen: 14388, avgWomen: 15150, winnerM: 8865, winnerW: 9958, top10M: 9280, top10W: 10570 },
   { year: 2015, finishers: 1172, avg: 16834, avgMen: 15927, avgWomen: 18233, winnerM: 8943, winnerW: 10402, top10M: 9380, top10W: 11083 },
   { year: 2016, finishers: 1018, avg: 17352, avgMen: 16476, avgWomen: 18867, winnerM: 8859, winnerW: 10525, top10M: 9254, top10W: 11059 },
   { year: 2017, finishers:  833, avg: 17433, avgMen: 16590, avgWomen: 18797, winnerM: 8518, winnerW: 10454, top10M: 9569, top10W: 11548 },
@@ -139,8 +163,9 @@ export const rotoruaStats: YearStat[] = [
   { year: 2021, finishers:  746, avg: 16909, avgMen: 15884, avgWomen: 18955, winnerM: 8969, winnerW: 10451, top10M: 9498, top10W: 11765 },
   { year: 2022, finishers:  476, avg: 17795, avgMen: 16749, avgWomen: 19860, winnerM: 8961, winnerW: 10808, top10M: 10272, top10W: 12482 },
   { year: 2023, finishers:  796, avg: 16534, avgMen: 15706, avgWomen: 18193, winnerM: 8509, winnerW: 10468, top10M: 9533, top10W: 11823 },
-  { year: 2024, finishers: 1151, avg: 16866, avgMen: 15821, avgWomen: 18658, winnerM: 8628, winnerW:  9990, top10M: 9391, top10W: 11364 },
+  { year: 2024, finishers: 1151, avg: 16910, avgMen: 15858, avgWomen: 18713, winnerM: 8628, winnerW:  9990, top10M: 9391, top10W: 11367 },
   { year: 2025, finishers:  897, avg: 16717, avgMen: 15899, avgWomen: 18149, winnerM: 8681, winnerW: 11029, top10M: 9224, top10W: 11564 },
+  { year: 2026, finishers:  803, avg: 16592, avgMen: 15861, avgWomen: 18136, winnerM: 8372, winnerW:  9824, top10M: 9250, top10W: 11512 },
 ];
 
 export const rotoruaHalfStats: YearStat[] = [
@@ -154,8 +179,9 @@ export const rotoruaHalfStats: YearStat[] = [
   { year: 2021, finishers:  958, avg: 8957, avgMen: 7951, avgWomen: 9838, winnerM: 4348, winnerW: 5520, top10M: 4773, top10W: 5940 },
   { year: 2022, finishers:  568, avg: 9003, avgMen: 8311, avgWomen: 9657, winnerM: 4753, winnerW: 5863, top10M: 5473, top10W: 6143 },
   { year: 2023, finishers: 1132, avg: 8725, avgMen: 8075, avgWomen: 9356, winnerM: 4738, winnerW: 5153, top10M: 5195, top10W: 5655 },
-  { year: 2024, finishers: 1111, avg: 8318, avgMen: 7717, avgWomen: 8869, winnerM: 4478, winnerW: 5077, top10M: 4644, top10W: 5569 },
-  { year: 2025, finishers: 1100, avg: 8806, avgMen: 7914, avgWomen: 9597, winnerM: 4298, winnerW: 4918, top10M: 4798, top10W: 5609 },
+  { year: 2024, finishers: 1111, avg: 8491, avgMen: 7879, avgWomen: 9051, winnerM: 4479, winnerW: 5077, top10M: 4644, top10W: 5585 },
+  { year: 2025, finishers: 1100, avg: 8966, avgMen: 8051, avgWomen: 9777, winnerM: 4314, winnerW: 4935, top10M: 4816, top10W: 5639 },
+  { year: 2026, finishers:  815, avg: 8214, avgMen: 7612, avgWomen: 8824, winnerM: 4389, winnerW: 4576, top10M: 4785, top10W: 5509 },
 ];
 
 const hbCache: Record<number, ResultRow[]> = {};
@@ -163,7 +189,7 @@ const hbInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadHb(year: number): Promise<ResultRow[]> {
   if (hbCache[year]) return hbCache[year];
   if (!hbInflight[year]) {
-    hbInflight[year] = fetch(`/data/results-hb-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { hbCache[year] = rows; return rows; });
+    hbInflight[year] = fetchResults(`results-hb-${year}.json`).then((rows: ResultRow[]) => { hbCache[year] = rows; return rows; });
   }
   return hbInflight[year];
 }
@@ -174,7 +200,7 @@ const hbHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadHbHalf(year: number): Promise<ResultRow[]> {
   if (hbHalfCache[year]) return hbHalfCache[year];
   if (!hbHalfInflight[year]) {
-    hbHalfInflight[year] = fetch(`/data/results-hb-half-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { hbHalfCache[year] = rows; return rows; });
+    hbHalfInflight[year] = fetchResults(`results-hb-half-${year}.json`).then((rows: ResultRow[]) => { hbHalfCache[year] = rows; return rows; });
   }
   return hbHalfInflight[year];
 }
@@ -185,7 +211,7 @@ const qtInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadQt(year: number): Promise<ResultRow[]> {
   if (qtCache[year]) return qtCache[year];
   if (!qtInflight[year]) {
-    qtInflight[year] = fetch(`/data/results-qt-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { qtCache[year] = rows; return rows; });
+    qtInflight[year] = fetchResults(`results-qt-${year}.json`).then((rows: ResultRow[]) => { qtCache[year] = rows; return rows; });
   }
   return qtInflight[year];
 }
@@ -196,7 +222,7 @@ const qtHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadQtHalf(year: number): Promise<ResultRow[]> {
   if (qtHalfCache[year]) return qtHalfCache[year];
   if (!qtHalfInflight[year]) {
-    qtHalfInflight[year] = fetch(`/data/results-qt-half-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { qtHalfCache[year] = rows; return rows; });
+    qtHalfInflight[year] = fetchResults(`results-qt-half-${year}.json`).then((rows: ResultRow[]) => { qtHalfCache[year] = rows; return rows; });
   }
   return qtHalfInflight[year];
 }
@@ -207,7 +233,7 @@ const wfHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadWaterfrontHalf(year: number): Promise<ResultRow[]> {
   if (wfHalfCache[year]) return wfHalfCache[year];
   if (!wfHalfInflight[year]) {
-    wfHalfInflight[year] = fetch(`/data/results-wf-half-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { wfHalfCache[year] = rows; return rows; });
+    wfHalfInflight[year] = fetchResults(`results-wf-half-${year}.json`).then((rows: ResultRow[]) => { wfHalfCache[year] = rows; return rows; });
   }
   return wfHalfInflight[year];
 }
@@ -218,7 +244,7 @@ const wf10kInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadWaterfront10k(year: number): Promise<ResultRow[]> {
   if (wf10kCache[year]) return wf10kCache[year];
   if (!wf10kInflight[year]) {
-    wf10kInflight[year] = fetch(`/data/results-wf-10k-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { wf10kCache[year] = rows; return rows; });
+    wf10kInflight[year] = fetchResults(`results-wf-10k-${year}.json`).then((rows: ResultRow[]) => { wf10kCache[year] = rows; return rows; });
   }
   return wf10kInflight[year];
 }
@@ -229,7 +255,7 @@ const devHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadDevHalf(year: number): Promise<ResultRow[]> {
   if (devHalfCache[year]) return devHalfCache[year];
   if (!devHalfInflight[year]) {
-    devHalfInflight[year] = fetch(`/data/results-dev-half-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { devHalfCache[year] = rows; return rows; });
+    devHalfInflight[year] = fetchResults(`results-dev-half-${year}.json`).then((rows: ResultRow[]) => { devHalfCache[year] = rows; return rows; });
   }
   return devHalfInflight[year];
 }
@@ -240,7 +266,7 @@ const dev10kInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadDev10k(year: number): Promise<ResultRow[]> {
   if (dev10kCache[year]) return dev10kCache[year];
   if (!dev10kInflight[year]) {
-    dev10kInflight[year] = fetch(`/data/results-dev-10k-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { dev10kCache[year] = rows; return rows; });
+    dev10kInflight[year] = fetchResults(`results-dev-10k-${year}.json`).then((rows: ResultRow[]) => { dev10kCache[year] = rows; return rows; });
   }
   return dev10kInflight[year];
 }
@@ -251,7 +277,7 @@ const coastHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadCoastHalf(year: number): Promise<ResultRow[]> {
   if (coastHalfCache[year]) return coastHalfCache[year];
   if (!coastHalfInflight[year]) {
-    coastHalfInflight[year] = fetch(`/data/results-coast-half-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { coastHalfCache[year] = rows; return rows; });
+    coastHalfInflight[year] = fetchResults(`results-coast-half-${year}.json`).then((rows: ResultRow[]) => { coastHalfCache[year] = rows; return rows; });
   }
   return coastHalfInflight[year];
 }
@@ -262,7 +288,7 @@ const omahaHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadOmahaHalf(year: number): Promise<ResultRow[]> {
   if (omahaHalfCache[year]) return omahaHalfCache[year];
   if (!omahaHalfInflight[year]) {
-    omahaHalfInflight[year] = fetch(`/data/results-omaha-half-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { omahaHalfCache[year] = rows; return rows; });
+    omahaHalfInflight[year] = fetchResults(`results-omaha-half-${year}.json`).then((rows: ResultRow[]) => { omahaHalfCache[year] = rows; return rows; });
   }
   return omahaHalfInflight[year];
 }
@@ -273,7 +299,7 @@ const omaha10kInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadOmaha10k(year: number): Promise<ResultRow[]> {
   if (omaha10kCache[year]) return omaha10kCache[year];
   if (!omaha10kInflight[year]) {
-    omaha10kInflight[year] = fetch(`/data/results-omaha-10k-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { omaha10kCache[year] = rows; return rows; });
+    omaha10kInflight[year] = fetchResults(`results-omaha-10k-${year}.json`).then((rows: ResultRow[]) => { omaha10kCache[year] = rows; return rows; });
   }
   return omaha10kInflight[year];
 }
@@ -284,7 +310,7 @@ const maraetaiHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadMaraetaiHalf(year: number): Promise<ResultRow[]> {
   if (maraetaiHalfCache[year]) return maraetaiHalfCache[year];
   if (!maraetaiHalfInflight[year]) {
-    maraetaiHalfInflight[year] = fetch(`/data/results-maraetai-half-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { maraetaiHalfCache[year] = rows; return rows; });
+    maraetaiHalfInflight[year] = fetchResults(`results-maraetai-half-${year}.json`).then((rows: ResultRow[]) => { maraetaiHalfCache[year] = rows; return rows; });
   }
   return maraetaiHalfInflight[year];
 }
@@ -295,7 +321,7 @@ const maraetai10kInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadMaraetai10k(year: number): Promise<ResultRow[]> {
   if (maraetai10kCache[year]) return maraetai10kCache[year];
   if (!maraetai10kInflight[year]) {
-    maraetai10kInflight[year] = fetch(`/data/results-maraetai-10k-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { maraetai10kCache[year] = rows; return rows; });
+    maraetai10kInflight[year] = fetchResults(`results-maraetai-10k-${year}.json`).then((rows: ResultRow[]) => { maraetai10kCache[year] = rows; return rows; });
   }
   return maraetai10kInflight[year];
 }
@@ -306,7 +332,7 @@ const kerikeriHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadKerikeriHalf(year: number): Promise<ResultRow[]> {
   if (kerikeriHalfCache[year]) return kerikeriHalfCache[year];
   if (!kerikeriHalfInflight[year]) {
-    kerikeriHalfInflight[year] = fetch(`/data/results-kerikeri-half-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { kerikeriHalfCache[year] = rows; return rows; });
+    kerikeriHalfInflight[year] = fetchResults(`results-kerikeri-half-${year}.json`).then((rows: ResultRow[]) => { kerikeriHalfCache[year] = rows; return rows; });
   }
   return kerikeriHalfInflight[year];
 }
@@ -317,7 +343,7 @@ const wellingtonMarInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadWellingtonMar(year: number): Promise<ResultRow[]> {
   if (wellingtonMarCache[year]) return wellingtonMarCache[year];
   if (!wellingtonMarInflight[year]) {
-    wellingtonMarInflight[year] = fetch(`/data/results-wellington-mar-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { wellingtonMarCache[year] = rows; return rows; });
+    wellingtonMarInflight[year] = fetchResults(`results-wellington-mar-${year}.json`).then((rows: ResultRow[]) => { wellingtonMarCache[year] = rows; return rows; });
   }
   return wellingtonMarInflight[year];
 }
@@ -328,7 +354,7 @@ const wellingtonHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadWellingtonHalf(year: number): Promise<ResultRow[]> {
   if (wellingtonHalfCache[year]) return wellingtonHalfCache[year];
   if (!wellingtonHalfInflight[year]) {
-    wellingtonHalfInflight[year] = fetch(`/data/results-wellington-half-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { wellingtonHalfCache[year] = rows; return rows; });
+    wellingtonHalfInflight[year] = fetchResults(`results-wellington-half-${year}.json`).then((rows: ResultRow[]) => { wellingtonHalfCache[year] = rows; return rows; });
   }
   return wellingtonHalfInflight[year];
 }
@@ -339,7 +365,7 @@ const onehungaHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadOnehungaHalf(year: number): Promise<ResultRow[]> {
   if (onehungaHalfCache[year]) return onehungaHalfCache[year];
   if (!onehungaHalfInflight[year]) {
-    onehungaHalfInflight[year] = fetch(`/data/results-onehunga-half-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { onehungaHalfCache[year] = rows; return rows; });
+    onehungaHalfInflight[year] = fetchResults(`results-onehunga-half-${year}.json`).then((rows: ResultRow[]) => { onehungaHalfCache[year] = rows; return rows; });
   }
   return onehungaHalfInflight[year];
 }
@@ -350,7 +376,7 @@ const onehunga10kInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadOnehunga10k(year: number): Promise<ResultRow[]> {
   if (onehunga10kCache[year]) return onehunga10kCache[year];
   if (!onehunga10kInflight[year]) {
-    onehunga10kInflight[year] = fetch(`/data/results-onehunga-10k-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { onehunga10kCache[year] = rows; return rows; });
+    onehunga10kInflight[year] = fetchResults(`results-onehunga-10k-${year}.json`).then((rows: ResultRow[]) => { onehunga10kCache[year] = rows; return rows; });
   }
   return onehunga10kInflight[year];
 }
@@ -361,7 +387,7 @@ const orewaHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadOrewaHalf(year: number): Promise<ResultRow[]> {
   if (orewaHalfCache[year]) return orewaHalfCache[year];
   if (!orewaHalfInflight[year]) {
-    orewaHalfInflight[year] = fetch(`/data/results-orewa-half-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { orewaHalfCache[year] = rows; return rows; });
+    orewaHalfInflight[year] = fetchResults(`results-orewa-half-${year}.json`).then((rows: ResultRow[]) => { orewaHalfCache[year] = rows; return rows; });
   }
   return orewaHalfInflight[year];
 }
@@ -372,7 +398,7 @@ const orewa10kInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadOrewa10k(year: number): Promise<ResultRow[]> {
   if (orewa10kCache[year]) return orewa10kCache[year];
   if (!orewa10kInflight[year]) {
-    orewa10kInflight[year] = fetch(`/data/results-orewa-10k-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { orewa10kCache[year] = rows; return rows; });
+    orewa10kInflight[year] = fetchResults(`results-orewa-10k-${year}.json`).then((rows: ResultRow[]) => { orewa10kCache[year] = rows; return rows; });
   }
   return orewa10kInflight[year];
 }
@@ -383,7 +409,7 @@ const tamakiHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadTamakiHalf(year: number): Promise<ResultRow[]> {
   if (tamakiHalfCache[year]) return tamakiHalfCache[year];
   if (!tamakiHalfInflight[year]) {
-    tamakiHalfInflight[year] = fetch(`/data/results-tamaki-half-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { tamakiHalfCache[year] = rows; return rows; });
+    tamakiHalfInflight[year] = fetchResults(`results-tamaki-half-${year}.json`).then((rows: ResultRow[]) => { tamakiHalfCache[year] = rows; return rows; });
   }
   return tamakiHalfInflight[year];
 }
@@ -394,7 +420,7 @@ const tamaki10kInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadTamaki10k(year: number): Promise<ResultRow[]> {
   if (tamaki10kCache[year]) return tamaki10kCache[year];
   if (!tamaki10kInflight[year]) {
-    tamaki10kInflight[year] = fetch(`/data/results-tamaki-10k-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { tamaki10kCache[year] = rows; return rows; });
+    tamaki10kInflight[year] = fetchResults(`results-tamaki-10k-${year}.json`).then((rows: ResultRow[]) => { tamaki10kCache[year] = rows; return rows; });
   }
   return tamaki10kInflight[year];
 }
@@ -405,7 +431,7 @@ const mtmHalfInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadMtmHalf(year: number): Promise<ResultRow[]> {
   if (mtmHalfCache[year]) return mtmHalfCache[year];
   if (!mtmHalfInflight[year]) {
-    mtmHalfInflight[year] = fetch(`/data/results-mtm-half-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { mtmHalfCache[year] = rows; return rows; });
+    mtmHalfInflight[year] = fetchResults(`results-mtm-half-${year}.json`).then((rows: ResultRow[]) => { mtmHalfCache[year] = rows; return rows; });
   }
   return mtmHalfInflight[year];
 }
@@ -416,7 +442,7 @@ const mtm10kInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadMtm10k(year: number): Promise<ResultRow[]> {
   if (mtm10kCache[year]) return mtm10kCache[year];
   if (!mtm10kInflight[year]) {
-    mtm10kInflight[year] = fetch(`/data/results-mtm-10k-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { mtm10kCache[year] = rows; return rows; });
+    mtm10kInflight[year] = fetchResults(`results-mtm-10k-${year}.json`).then((rows: ResultRow[]) => { mtm10kCache[year] = rows; return rows; });
   }
   return mtm10kInflight[year];
 }
@@ -427,7 +453,7 @@ const mtm5kInflight: Record<number, Promise<ResultRow[]>> = {};
 export async function loadMtm5k(year: number): Promise<ResultRow[]> {
   if (mtm5kCache[year]) return mtm5kCache[year];
   if (!mtm5kInflight[year]) {
-    mtm5kInflight[year] = fetch(`/data/results-mtm-5k-${year}.json`).then(r => r.json()).then((rows: ResultRow[]) => { mtm5kCache[year] = rows; return rows; });
+    mtm5kInflight[year] = fetchResults(`results-mtm-5k-${year}.json`).then((rows: ResultRow[]) => { mtm5kCache[year] = rows; return rows; });
   }
   return mtm5kInflight[year];
 }
@@ -473,8 +499,10 @@ export async function loadRoadResults(fileKey: string, year: number): Promise<Re
   const k = `${fileKey}-${year}`;
   if (roadCache[k]) return roadCache[k];
   if (!roadInflight[k]) {
-    roadInflight[k] = fetch(`/data/results-${fileKey}-${year}.json`)
+    const file = `results-${fileKey}-${year}.json`;
+    roadInflight[k] = fetch(`/data/${file}`)
       .then(r => (r.ok ? r.json() : []))
+      .then((rows: ResultRow[]) => withStatus(file, rows))
       .then((rows: ResultRow[]) => { roadCache[k] = rows; return rows; })
       .catch(() => []);
   }
