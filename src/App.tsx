@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { SearchContext } from './context/SearchContext';
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
@@ -20,18 +20,20 @@ import SiteFooter from "./components/SiteFooter";
 import SearchOverlay from "./components/SearchOverlay";
 import TweaksPanel from "./components/TweaksPanel";
 import Index from "./pages/Index";
-import RaceProfile from "./pages/RaceProfile";
-import Races from "./pages/Races";
-import Results from "./pages/Results";
-import Records from "./pages/Records";
-import Athletes from "./pages/Athletes";
-import AthleteIndex from "./pages/AthleteIndex";
-import AthleteProfile from "./pages/AthleteProfile";
-import AthleteReport from "./pages/AthleteReport";
-import Methodology from "./pages/Methodology";
-import Calculator from "./pages/Calculator";
-import Compare from "./pages/Compare";
-import NotFound from "./pages/NotFound";
+// The home page ships in the main bundle; every other page loads on first
+// visit, so a visitor downloads only the pages they open.
+const RaceProfile   = lazy(() => import("./pages/RaceProfile"));
+const Races         = lazy(() => import("./pages/Races"));
+const Results       = lazy(() => import("./pages/Results"));
+const Records       = lazy(() => import("./pages/Records"));
+const Athletes      = lazy(() => import("./pages/Athletes"));
+const AthleteIndex  = lazy(() => import("./pages/AthleteIndex"));
+const AthleteProfile = lazy(() => import("./pages/AthleteProfile"));
+const AthleteReport = lazy(() => import("./pages/AthleteReport"));
+const Methodology   = lazy(() => import("./pages/Methodology"));
+const Calculator    = lazy(() => import("./pages/Calculator"));
+const Compare       = lazy(() => import("./pages/Compare"));
+const NotFound      = lazy(() => import("./pages/NotFound"));
 
 function Layout() {
   const [searchOpen,  setSearchOpen]  = useState(false);
@@ -47,6 +49,7 @@ function Layout() {
       <ScrollToTop />
       <Nav onOpenSearch={() => openSearch()} />
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} initialQuery={searchQuery} />
+      <Suspense fallback={<div className="page-loading" aria-busy="true" style={{ minHeight: '100vh' }} />}>
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/races" element={<Races />} />
@@ -62,6 +65,7 @@ function Layout() {
         <Route path="/methodology" element={<Methodology />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
       <SiteFooter />
       <TweaksPanel />
     </SearchContext.Provider>
