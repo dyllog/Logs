@@ -15,6 +15,10 @@
  * the generate pipeline (canon, race insights, search index, audit). Design and
  * decisions: docs/proposal-result-corrections.md.
  *
+ * The production build does not publish the source files verbatim: it writes
+ * them through publicRows() below, so a withheld name never reaches a public
+ * asset (docs/public-data-privacy.md).
+ *
  * Shared by the app (TypeScript, via allowJs) and the Node scripts, like
  * ageBand.mjs and roadEvents.mjs, so the two cannot drift.
  */
@@ -124,6 +128,55 @@ export function applyResultStatus(rows, entries) {
   rows.forEach((r, i) => {
     const row = withDisplayNat(entries ? applyEntry(r, entries[keys[i]]) : r);
     if (row) out.push(row);
+  });
+  return out;
+}
+
+// ─── The public projection ───────────────────────────────────────────────────
+// The results files under public/data are the converted archive: the stored
+// source of record, as the organiser published it. They are NOT what the
+// production build publishes. scripts/lib/publicData.mjs writes each one to the
+// build output through publicRows(), so a withheld name never leaves the
+// repository in a public asset (docs/public-data-privacy.md). The client then
+// applies the status layer to the projected rows as before.
+
+/**
+ * Whether a published row's name must not be published: the status file
+ * withholds it (email, placeholder or a person's request), or it is an email
+ * address whatever the status file says. The email rule is checked here as
+ * well as in buildResultStatus.mjs so that a status file that has not been
+ * rebuilt cannot let an address through.
+ */
+export const mustWithhold = (r, e) => Boolean(e?.withheld) || isEmailName(r?.name);
+
+/**
+ * One results file's rows as the production build publishes them: every row is
+ * kept, in order, with its position, bib, time, seconds and every other field;
+ * a withheld row's name is replaced by withheldName(bib) and marked
+ * `withheld: true`. No other field changes, so row keys (pos and published sec)
+ * and recordIds are the same in the public file as in the source. Rows that
+ * need nothing are the same objects.
+ */
+export function publicRows(rows, entries) {
+  if (!Array.isArray(rows)) return rows;
+  const keys = rowKeys(rows);
+  return rows.map((r, i) => (mustWithhold(r, entries?.[keys[i]])
+    ? { ...r, name: withheldName(r.bib), withheld: true }
+    : r));
+}
+
+/**
+ * The withheld rows of one source file, for the release check: row key, the
+ * reason, and the published name. The name is restricted: callers compare
+ * against it and never print it.
+ */
+export function withheldRows(rows, entries) {
+  if (!Array.isArray(rows)) return [];
+  const keys = rowKeys(rows);
+  const out = [];
+  rows.forEach((r, i) => {
+    const e = entries?.[keys[i]];
+    if (mustWithhold(r, e)) out.push({ key: keys[i], index: i, reason: e?.withheld || 'email', name: String(r.name ?? '') });
   });
   return out;
 }

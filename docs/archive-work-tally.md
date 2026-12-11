@@ -66,12 +66,17 @@ step of its own into the audit report.
 
 ## From step 4 (corrections layer)
 
-- [ ] **Emails are still public in the raw files.** The layer keeps the 11
-      email addresses out of every page and every generated file, but they
-      remain in `public/data/results-*.json` (served as static files) and in the
-      source CSVs under `Race Files/`, and the GitHub repository is public, with
-      history. Removing them means editing published data and rewriting git
-      history. Needs Dylan's decision.
+- [x] ~~Emails served as static files~~ Fixed (Batch A, finding 10 of the
+      independent audit): the build publishes results files through a
+      projection that redacts every withheld name, and
+      `scripts/verifyPublicBuild.mjs` fails the build if `dist/` holds one.
+      See `docs/public-data-privacy.md`.
+- [ ] **Emails are still public in the repository.** The 11 addresses remain
+      in the source `public/data/results-*.json` and the CSVs under
+      `Race Files/`, and the GitHub repository is public, with history; any
+      deployment built before Batch A also served them. Removing them means
+      moving the restricted source to private storage, rewriting git history
+      and replacing old deployments. Needs Dylan's decision.
 - [x] ~~Unknown gender still merges on name alone~~ Decided 10 Dec: a
       no-gender result joins the one same-name athlete only when it is not a
       shared name, the edition is not already theirs (and no other no-gender

@@ -28,4 +28,6 @@ Whenever race result files are supplied (a new race or a new edition), update ev
 3. **Fix what `scripts/auditDerivedFigures.mjs` reports.** It fails the build when a hand-kept figure has fallen behind the files: a source year not converted, a year table missing a year or disagreeing on finishers, a course record beaten by a later finish on file, or a "next edition" date (race page, `/races` row) that is already on file. With that date, also raise the editions count (`INDEX_NOTES` in `src/data/raceIndex.ts`; `race` in `src/data/logsData.ts` for Auckland) and add the race day to `src/data/raceDates.ts`.
 4. **Report to Dylan** what changed: finishers added, new course records (with the previous mark), and anything that needs confirming.
 
+**Privacy.** `public/data/results-*.json` is restricted source: the build publishes it only through the projection in `scripts/lib/publicData.mjs`, which redacts withheld names, and `scripts/verifyPublicBuild.mjs` fails the build if `dist/` holds one (`docs/public-data-privacy.md`). Never print a withheld name in a log, message or generated file.
+
 Never paste per-year stats, counts or leaderboards by hand: make the script that writes them derive them. Never add an entry to the audit's `BACKLOG`; a new problem is fixed, or goes in `ACCEPTED` with a reason someone can check.
