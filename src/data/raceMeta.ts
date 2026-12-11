@@ -638,14 +638,18 @@ export const RACE_META: RaceMeta[] = [
         key: 'hb-42', raceId: 'hb', matchDist: '42', distLabel: '42.2 km', profileLong: 'Marathon',
         stats: hbStats, elevation: hbElevationFull, annotations: hbAnnotationsFull,
         climb: '~180 m', descent: '~180 m', net: '0 m', netSub: 'loop course',
-        recordM: { time: '2:24:02', holder: 'Michael Voss', nationality: 'NZL', club: '—', year: 2022, previous: '2:25:33 — Daniel Jones (NZL) 2021' },
-        recordW: { time: '2:46:47', holder: 'Ingrid Cree', nationality: 'NZL', club: '—', year: 2024, previous: '2:47:42 — unknown (NZL) 2023' },
+        recordM: { time: '2:19:52', holder: 'Michael Voss', nationality: 'NZL', club: '—', year: 2026, previous: '2:24:02 — Michael Voss (NZL) 2022' },
+        recordW: { time: '2:45:44', holder: 'Alice Mason', nationality: 'NZL', club: '—', year: 2026, previous: '2:46:47 — Ingrid Cree (NZL) 2024' },
       },
       {
         key: 'hb-21', raceId: 'hb-half', matchDist: '21', matchRace: 'hb-half', distLabel: '21.1 km', profileLong: 'Half marathon',
         stats: hbHalfStats, elevation: hbElevationHalf, annotations: hbAnnotationsHalf,
         climb: '~180 m', descent: '~180 m', net: '0 m', netSub: 'loop course',
         recordM: { time: '1:05:34', holder: 'Cameron Graves', nationality: 'NZL', club: '—', year: 2025, previous: '1:06:23 — Cameron Graves (NZL) 2024' },
+        // The organiser's course-records page (seen 11 Dec 2026) lists Camille
+        // French 2023 as 1:12:03. The 2023 results publish 1:14:43, and 1:12:03
+        // is the third man's time in the same race, so the page looks wrong.
+        // Kept at the published result until the organiser confirms.
         recordW: { time: '1:14:43', holder: 'Camille French', nationality: 'NZL', club: '—', year: 2023, previous: '1:17:27 — Anneke Arlidge (NZL) 2025' },
       },
     ],
