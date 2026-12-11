@@ -101,9 +101,8 @@ const natCode = (s) => { const v = clean(s); return COUNTRY_CODES[v.toLowerCase(
 function toSec(t) {
   const p = t.split(':').map(Number);
   if (p.some(isNaN)) return 0;
-  // Fractions of a second are truncated, the timing convention.
-  if (p.length === 3) return Math.floor(p[0] * 3600 + p[1] * 60 + p[2]);
-  if (p.length === 2) return Math.floor(p[0] * 60 + p[1]);
+  if (p.length === 3) return p[0] * 3600 + p[1] * 60 + p[2];
+  if (p.length === 2) return p[0] * 60 + p[1];
   return 0;
 }
 
@@ -223,9 +222,8 @@ function convertCourse(family, edition, ci) {
     const pos = parseInt(posRaw, 10);
     if (!pos || pos <= 0 || isNaN(pos) || !/^\d+$/.test(posRaw)) { nonFinishers++; continue; }
 
-    // Tenths of a second (Old Ghost 2018–19: "07:00:31.6") stay on the
-    // displayed time as published (decided 11 Dec 2026); sec truncates them.
-    const time = clean(cells[iTime]);
+    // Tenths of a second (Old Ghost 2018–19: "07:00:31.6") are truncated, as on road (decided 11 Dec 2026: not shown).
+    const time = clean(cells[iTime]).replace(/(:\d\d)\.\d+$/, '$1');
     if (!time.includes(':')) { nonFinishers++; continue; }
     const sec = toSec(time);
     if (sec <= 0) { nonFinishers++; continue; }
@@ -292,7 +290,7 @@ function convertCourse(family, edition, ci) {
       club: '—',
       time,
       sec,
-      ...(iRun >= 0 ? { _run: clean(cells[iRun]) } : {}),
+      ...(iRun >= 0 ? { _run: clean(cells[iRun]).replace(/(:\d\d)\.\d+$/, '$1') } : {}),
     });
   }
 

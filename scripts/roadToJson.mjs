@@ -652,16 +652,6 @@ function fmtSec(s) {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
 }
 
-/**
- * The fraction of a second a source published (".58", ".7"), or "". Kept on
- * the displayed time only (decided 11 Dec 2026); `sec` stays whole seconds,
- * truncated, so sorting, gaps and PBs are unchanged.
- */
-function fracOf(t) {
-  const m = /:\d\d(\.\d+)$/.exec(clean(t));
-  return m ? m[1] : '';
-}
-
 function parseBib(raw) {
   const n = parseInt(String(raw).replace(/[^0-9]/g, ''), 10);
   return isNaN(n) ? 0 : n;
@@ -962,7 +952,7 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
       nat:  idx.nat !== undefined ? clean(g[idx.nat]).toUpperCase() : '',
       cat,
       club: idx.club !== undefined ? (clean(g[idx.club]) || '—') : '—',
-      time: fmtSec(sec) + fracOf(g[idx.time]),
+      time: fmtSec(sec),
       sec,
     };
     // The second published time, kept by the shared rule in finaliseAndWrite.
@@ -1306,7 +1296,7 @@ function convertFamily(famKey) {
             nat: '',
             cat: buildCat(r.ageGroup, r.gender, ''),
             club: r.club || '—',
-            time: fmtSec(toSec(r.time)) + fracOf(r.time),
+            time: fmtSec(toSec(r.time)),
             sec: toSec(r.time),
             // A reader may also give a net time; kept, as for CSVs, by the shared rule.
             ...(r.netTime ? { _other: r.netTime } : {}),
