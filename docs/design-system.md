@@ -99,7 +99,7 @@ information. Everything else is charcoal and greys. No further accent colours.
 
 | Role | Family | Token / class | Size |
 | --- | --- | --- | --- |
-| Wordmark | Cormorant Garamond 600 | `.wordmark-title` | 26px nav, 32px footer |
+| Wordmark | Cormorant Garamond 700 | `.wordmark-title` | 26px nav, 32px footer |
 | Display (home hero, athlete name) | DM Serif Display | `--fs-display` | clamp(44px, 7vw, 86px) |
 | Page title | DM Serif Display | `--fs-title`, `.page-title` | clamp(38px, 5vw, 64px) |
 | Section title | DM Serif Display | `--fs-h2`, `.section-title` | clamp(24px, 2.6vw, 32px) |
@@ -109,6 +109,14 @@ information. Everything else is charcoal and greys. No further accent colours.
 | Small | DM Mono | `--fs-small` | 11.5px |
 | Label | DM Mono, upper | `--fs-label`, `.label` | 10.5px, 0.14em |
 | Micro label | DM Mono, upper | `--fs-micro` | 9.5px, 0.18em |
+
+**Athlete profile exception (type 1c, Dec 2026).** `/athletes/:slug` uses
+Newsreader (name, summary line, headline and secondary figures, event names,
+prose) and Public Sans (labels, fact values, figures, secondary text), with no
+monospace. The tokens are scoped to `.athlete-profile` in
+`src/styles/athlete-profile.css`, which also points `--font-mono` at Public
+Sans so shared classes follow. The role table is at the top of that file.
+Every other page still uses the families above.
 
 Tracking: `--track-label` 0.14em, `--track-wide` 0.18em, `--track-title`
 −0.025em. Line-heights: titles 0.96–1.05, body 1.6, prose 1.75. Figures always
