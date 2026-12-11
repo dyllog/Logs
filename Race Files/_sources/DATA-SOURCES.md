@@ -365,6 +365,9 @@ f73197dc…9333c38e  All Results - 2017.pdf
 51c4829b…13135924  Half Results - 2022.csv
 ed21a5e1…5979a735  Half Results - 2025.csv
 ffa1e9f6…320b1b98  Quarter Marathon Results - 2025.csv
+8c7f146d…ec0b6267  5K Results - 2026.csv
+d4f37c06…3115e2fd  Half Results - 2026.csv
+684536cc…ec65fb93  Quarter Marathon Results - 2026.csv
 ```
 
 Reader: `scripts/lib/cambridgePdf.mjs` (`pdftotext -layout`).
@@ -393,6 +396,12 @@ Reader: `scripts/lib/cambridgePdf.mjs` (`pdftotext -layout`).
   and 33 quarter finishers excluded); runners keep their published places.
   Runner categories are just "Runner". The 2025 short course is a "Quarter
   Marathon", kept apart from the earlier 10 km.
+- **2026** (supplied by the site owner, 11 Dec 2026; SportSplits layout as
+  2025) adds a 5 km. Every row's category is "All Ages", so rows carry gender
+  only. Non-finishers are marked DNF, DNS or NYS ("not yet started") and are
+  excluded, including one DNS and one DNF that print a time. Two half rows
+  carry a gender at odds with the name (James Medley, Tyler Thorburn: Female);
+  kept as published.
 
 ### South Island Half Marathon — 2017–2022 from PDF, 2023–2025 CSV
 

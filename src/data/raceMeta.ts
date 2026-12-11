@@ -1224,7 +1224,7 @@ export const RACE_META: RaceMeta[] = [
     title: 'Cambridge Half Marathon',
     location: 'Cambridge, Waikato',
     secondaryLabel: 'Character',
-    secondaryBody: "Run in Cambridge, Waikato. The archive holds 2011–2018 from the organiser's all-results PDFs, 2022 from OneTime Sport and 2025 from SportSplits; no results have been found for 2019–2021, 2023 or 2024. The short course was a 10 km until 2022 and a quarter marathon in 2025, kept as separate distances.",
+    secondaryBody: "Run in Cambridge, Waikato. The archive holds 2011–2018 from the organiser's all-results PDFs, 2022 from OneTime Sport and 2025–2026 from SportSplits; no results have been found for 2019–2021, 2023 or 2024. The short course was a 10 km until 2022 and a quarter marathon from 2025, kept as separate distances; 2026 also ran a 5 km.",
     distances: [
       {
         key: 'cambridge-half', raceId: 'cambridge-half', matchRace: 'cambridge-half',

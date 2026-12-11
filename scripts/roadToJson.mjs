@@ -353,7 +353,8 @@ export const ROAD_FAMILIES = {
     // says they are the same course.
     nameCarries: { 2022: 'Gym' },
     excludeCategory: /^walker$/i,
-    catMap: (v) => /^runner$/i.test(v) ? '' : v,
+    // 2026 files carry "All Ages" for every row: a single open field, no band.
+    catMap: (v) => /^(runner|all ages)$/i.test(v) ? '' : v,
     pdf: {
       file: (year) => `All Results - ${year}.pdf`,
       reader: cambridgeReader,
@@ -672,7 +673,7 @@ function parsePos(raw) {
  * otherwise, and only the PDF made it legible — the CSV renders it as a bare
  * unparseable value indistinguishable from a formatting quirk.
  */
-const NON_FINISH_POS = /^\s*(dnf|dns|dq|dsq|dnq|withdrawn|scratch(ed)?)\s*$/i;
+const NON_FINISH_POS = /^\s*(dnf|dns|nys|dq|dsq|dnq|withdrawn|scratch(ed)?)\s*$/i;
 
 // ─── Column resolution by header name ────────────────────────────────────────
 
