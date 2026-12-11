@@ -98,7 +98,7 @@ for (const year of halfYears) {
 }
 
 // ------- 10k -------
-const k10Years = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const k10Years = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
 const k10Stats = [];
 
 for (const year of k10Years) {

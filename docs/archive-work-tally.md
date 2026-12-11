@@ -205,14 +205,18 @@ reproduced every committed file before 2026 was added.
 - [x] Omaha half 2026 (1,117) and Devonport half 2026 (654) ingested from
       full downloads; the first uploads stopped at 500 rows. One "---" gender
       row in each is kept with "—".
-- [ ] Omaha 10k 2026 still missing.
+- [x] Omaha 10k 2026 ingested (671 finishers).
 - [x] Editions bumped for races with a 2026 edition: Kerikeri 22, Mount
       Maunganui 10, Onehunga / Orewa / Tamaki 6, Rotorua 59, Devonport and
       Omaha 12 (Wellington 29 earlier).
-- [ ] Authored course records beaten by a 2026 time, shown on the site as
-      "not yet confirmed" until reviewed: MtM half W (1:15:04 Tippins), MtM 10k
-      M/W, MtM 5k M/W, Wellington marathon W, Onehunga 10k W, Tamaki 10k M/W.
-      Hawke's Bay marathon M/W also predate its 2026 results.
+- [x] Course records confirmed from the 2026 results (previous mark kept
+      in `previous`): MtM half W Tippins 1:15:04; MtM 10k Oakley 31:03 /
+      Gimenez 34:28; MtM 5k Kemp 15:12 / Pugh 17:16; Onehunga 10k W Lythe
+      36:57; Tamaki 10k Loveday 34:15 / Thompson 37:25. Nationality left
+      "—" where the results carry none.
+- [ ] Wellington marathon W (2:46:06 Burgess 2026) not confirmed: marathon
+      results on file start at 2005; 1996–2004 still to source.
+- [ ] Hawke's Bay marathon M/W records predate its 2026 results; review.
 - [ ] Rotorua 2026: the file has only gun time, but places follow chip time
       (183 marathon / 296 half rows a few seconds out of order). Kept as
       published; in the audit baseline (order-inversions 12 → 14). A file
