@@ -110,6 +110,14 @@ information. Everything else is charcoal and greys. No further accent colours.
 | Label | DM Mono, upper | `--fs-label`, `.label` | 10.5px, 0.14em |
 | Micro label | DM Mono, upper | `--fs-micro` | 9.5px, 0.18em |
 
+**Athlete profile exception (type 1c, Dec 2026).** `/athletes/:slug` uses
+Newsreader (name, summary line, headline and secondary figures, event names,
+prose) and Public Sans (labels, fact values, figures, secondary text), with no
+monospace. The tokens are scoped to `.athlete-profile` in
+`src/styles/athlete-profile.css`, which also points `--font-mono` at Public
+Sans so shared classes follow. The role table is at the top of that file.
+Every other page still uses the families above.
+
 Tracking: `--track-label` 0.14em, `--track-wide` 0.18em, `--track-title`
 −0.025em. Line-heights: titles 0.96–1.05, body 1.6, prose 1.75. Figures always
 use `font-variant-numeric: tabular-nums`.
