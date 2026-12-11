@@ -288,7 +288,7 @@ function RoadRaceProfile() {
           <div className="page">
             <RuleHead
               title={`Podium on file · ${active.distLabel}`}
-              lead={`The three fastest men and women on file at ${meta.title}, ${di.years[0] === di.years[di.years.length - 1] ? di.years[0] : `${di.years[0]}–${di.years[di.years.length - 1]}`}: each athlete once, at their best time here.`}
+              lead={`The three fastest men's and women's times on file at ${meta.title}, ${di.years[0] === di.years[di.years.length - 1] ? di.years[0] : `${di.years[0]}–${di.years[di.years.length - 1]}`}.`}
             />
             <RecordPodium insights={insights} dist={active.distLabel} />
           </div>
