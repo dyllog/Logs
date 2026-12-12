@@ -618,7 +618,8 @@ export const RACE_META: RaceMeta[] = [
         stats: qtHalfStats, elevation: qtElevationHalf, annotations: qtAnnotationsHalf,
         climb: '~370 m', descent: '~370 m', net: '0 m', netSub: 'loop course',
         recordM: { time: '1:06:11', holder: 'Oli Chignell', nationality: 'NZL', club: '—', year: 2026, previous: '1:06:29 — Taonga Mbambo (NZL) 2024' },
-        recordW: { time: '1:16:47', holder: 'Rebekah Greene', nationality: 'NZL', club: '—', year: 2023, previous: '1:17:14 — Becky Aitkenhead (NZL) 2025' },
+        // Official time (the "Run" time the 2023 places follow, step 6c); 1:16:47 is her gun time. Previous: fastest earlier woman on file.
+        recordW: { time: '1:16:09', holder: 'Rebekah Greene', nationality: 'NZL', club: '—', year: 2023, previous: '1:19:28 — Josie Wilcox (NZL) 2017' },
       },
     ],
   },

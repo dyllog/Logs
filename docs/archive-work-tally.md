@@ -195,10 +195,17 @@ step of its own into the audit report.
       no `Run` column but do carry "Net Pos" / "Gun Pos" columns. The
       converter now reports them on every run. Needs Dylan's answer.
       *Done 11 Dec.* Ranked on the published placing that follows the stored time: Net Pos (2017, 2018 half; chip time, as the organiser's site lists), Gun Pos (2018 marathon; its chip time is not in the file). order-inversions 14 → 10.
-- [ ] **Trail files whose positions do not follow time** (no second time
+- [x] **Trail files whose positions do not follow time** (no second time
       column to settle it): Tarawera 2015 100K (19.5%), 60K (20.7%), 85K
       (8.1%); WUU2K 21K 2021 (17%), 62K 2019 (8.2%), 2022 43K/21K, 2026 45K/21K,
       42K 2017. Check each source (mixed courses? net-ranked?) before any change.
+      *Checked 12 Dec:* every source has one time column, and the inversions are
+      small (median 3–31 s, at most about 2 min): places on gun time, chip time
+      shown. Kept as published and explained per file in auditExceptions.json.
+      Four 2015 Tarawera rows are far outside the pattern (Dumont and three
+      more) and are queried in TODO §2. Rotorua 2026 (new) is the same shape
+      but fixable: its export dropped the gun column the 2024–25 exports carry
+      (TODO §2); left flagged.
 - [x] `gunTime`/`gunSec` (Queenstown 2023) are stored but not shown; show the
       published gun time on hover, like `netTime`, if wanted. *Decided 10 Dec:
       hover on every second time; see "Chip times" below.*
@@ -326,3 +333,23 @@ audit.
 - [ ] 18 remote branch heads (TODO §7).
 - [x] Main JS bundle is 622 kB (vite warning); code-split. *Done 11 Dec.* Pages
       lazy-load; main bundle 642 → 371 kB, no warning.
+
+## Source checks (12 Dec 2026)
+
+- [x] Duplicate positions (4 files): all as published; explained.
+- [x] Short fields: Omaha 10k 2015 and Tāmaki half 2021 complete; explained.
+- [x] Position gaps (28 files): every missing place checked against its source.
+      All are walkers or relay teams published in the same place sequence,
+      virtual entries (South Island 2024–25), official pacers (North Shore 2023
+      and 2026), ties (Motatapu 2016) or a place the source skips (Tarawera
+      60K 2017, 279). Explained per file.
+- [x] Very low age grades (17): every time is in its source, at the tail of an
+      open 5 or 10 km (Mount Maunganui, North Shore 2023 5 km). Explained.
+- [x] Trail inversions: see above.
+- [x] `roadToJson.mjs` reports rows it drops as same-name, same-time repeats
+      (none today).
+- [x] New audit check 3b in `auditDerivedFigures.mjs`: a course record set in a
+      year on file must be in that year's results. It found Queenstown half
+      2023 women's (1:16:47, Rebekah Greene's gun time); set to her official
+      1:16:09, previous mark Josie Wilcox 1:19:28 (2017) in place of a 2025
+      time that came after it.

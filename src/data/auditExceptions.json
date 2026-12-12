@@ -98,6 +98,377 @@
       "reason": "Complete as published: 40 runners with a time (the source places only the first 12; the other 28 are unplaced, as published) and 14 entrants with no time. Held 12 Dec 2021, nine days after Auckland's lockdown ended, under the event limits then in force.",
       "source": "Race Files/Run21/Tamaki River Half Marathon/Half Results - 2021.csv; race date from src/data/raceDates.ts; checked 12 Dec 2026",
       "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2025:10k:p1169:15479",
+      "reason": "4:17:59 as published, last finisher of 1169 in the 10 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/10k Reuslts - 2025.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2026:10k:p1483:11809",
+      "reason": "3:16:49 as published, second to last of 1484 in the 10 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/All Results - 2026.csv (also in the timer's published results, raceresult event 402858); checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2026:10k:p1484:11820",
+      "reason": "3:17:00 as published, last finisher of 1484 in the 10 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/All Results - 2026.csv (also in the timer's published results, raceresult event 402858); checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2018:5k:p159:6213",
+      "reason": "1:43:33 as published, second to last of 160 in the 5 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/5k Results - 2018.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2018:5k:p160:13309",
+      "reason": "3:41:49 as published, last finisher of 160 in the 5 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/5k Results - 2018.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2019:5k:p206:6407",
+      "reason": "1:46:47 as published, 2 from last of 208 in the 5 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/5k Results - 2019.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2019:5k:p208:8272",
+      "reason": "2:17:52 as published, last finisher of 208 in the 5 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/5k Results - 2019.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2023:5k:p386:6042",
+      "reason": "1:40:42 as published, 2 from last of 388 in the 5 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/5k Results - 2023.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2023:5k:p387:6115",
+      "reason": "1:41:55 as published, second to last of 388 in the 5 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/5k Results - 2023.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2023:5k:p388:7140",
+      "reason": "1:59:00 as published, last finisher of 388 in the 5 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/5k Results - 2023.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2024:5k:p461:5784",
+      "reason": "1:36:24 as published, 6 from last of 466 in the 5 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/5k Results - 2024.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2024:5k:p465:7202",
+      "reason": "2:00:02 as published, 2 from last of 466 in the 5 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/5k Results - 2024.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2025:5k:p451:6259",
+      "reason": "1:44:19 as published, second to last of 451 in the 5 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/5k Results - 2025.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2025:5k:p452:11182",
+      "reason": "3:06:22 as published, last finisher of 451 in the 5 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/5k Results - 2025.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2026:5k:p547:6098",
+      "reason": "1:41:38 as published, 2 from last of 549 in the 5 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/All Results - 2026.csv (also in the timer's published results, raceresult event 402858); checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "mount-maunganui-half-marathon:2026:5k:p549:8425",
+      "reason": "2:20:25 as published, last finisher of 549 in the 5 km. The 5 and 10 km are open to walkers with no separate walk category, so slow finishers stay (decided 11 Dec 2026, TODO §4).",
+      "source": "Race Files/Mount Maunganui Half Marathon/All Results - 2026.csv (also in the timer's published results, raceresult event 402858); checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "result.age-grade-very-low",
+      "target": "north-shore-marathon:2023:5k:p88:6355",
+      "reason": "1:45:55 as printed, last finisher of 88 in the 5 km, 45 minutes behind the runner before; kept as published (a walker in an open 5 km).",
+      "source": "Race Files/North Shore Marathon/All Results - 2023.pdf; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-cambridge-half-2025.json",
+      "reason": "The 10 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/Cambridge Half Marathon/Half Results - 2025.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-cambridge-quarter-2025.json",
+      "reason": "The 31 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/Cambridge Half Marathon/Quarter Marathon Results - 2025.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-crater-rim-ultra-53k-2018.json",
+      "reason": "The 7 missing places are relay teams, published in the same place sequence; team entries are not individual results and are left out.",
+      "source": "Race Files/Crater Rim Ultra/2018/50K Results - 2018.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-crater-rim-ultra-53k-2019.json",
+      "reason": "The 4 missing places are relay teams, published in the same place sequence; team entries are not individual results and are left out.",
+      "source": "Race Files/Crater Rim Ultra/2019/53K Results - 2019.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-motatapu-marathon-2016.json",
+      "reason": "41 missing places are walkers, who are published in the same place sequence but left out as at every race on file; the rest follow ties, as published (two runners share 60th on the same time and the next place is 62).",
+      "source": "Race Files/Motatapu/2016/Motatapu Marathon Results - 2016.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-motatapu-marathon-2017.json",
+      "reason": "The 30 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/Motatapu/2017/Motatapu Marathon Results - 2017.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-motatapu-marathon-2018.json",
+      "reason": "The 43 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/Motatapu/2018/Motatapu Marathon Results - 2018.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-motatapu-marathon-2023.json",
+      "reason": "The 40 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/Motatapu/2023/Motatapu Marathon Results - 2023.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-motatapu-marathon-2024.json",
+      "reason": "The 45 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/Motatapu/2024/Motatapu Marathon Results - 2024.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-motatapu-marathon-2025.json",
+      "reason": "The 39 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/Motatapu/2025/Motatapu Marathon Results - 2025.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-motatapu-marathon-2026.json",
+      "reason": "The 39 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/Motatapu/2026/Motatapu Marathon Results - 2026.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-northshore-half-2023.json",
+      "reason": "The 13 missing places are the official pacers (\"Pacer 01:40:00\" …), dropped as rows that are not results; the runners keep the places published.",
+      "source": "Race Files/North Shore Marathon/All Results - 2023.pdf; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-race-tekapo-12k-2022.json",
+      "reason": "The 32 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/Race Tekapo/2022/12K Results - 2022.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-race-tekapo-21k-2022.json",
+      "reason": "The 37 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/Race Tekapo/2022/21K Results - 2022.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-rot-2025.json",
+      "reason": "The 78 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/Rotorua Marathon/Rotorua Marathon - Marathon Results - 2025.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-rot-2026.json",
+      "reason": "The 63 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/Rotorua Marathon/Rotorua Marathon - Marathon Results - 2026.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-rot-half-2026.json",
+      "reason": "The 117 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/Rotorua Marathon/Rotorua Marathon - Half Results - 2026.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-southisland-half-2023.json",
+      "reason": "The 9 missing places are walkers, who are published in the same place sequence but left out as at every race on file.",
+      "source": "Race Files/South Island Half Marathon/Half Results - 2023.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-southisland-half-2024.json",
+      "reason": "The 20 missing places are 15 walkers and 5 virtual entries, published in the same place sequence; walkers are left out as at every race on file, and virtual runs are not run on the course.",
+      "source": "Race Files/South Island Half Marathon/Half Results - 2024.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-southisland-half-2025.json",
+      "reason": "The 12 missing places are 9 walkers and 3 virtual entries, published in the same place sequence; walkers are left out as at every race on file, and virtual runs are not run on the course.",
+      "source": "Race Files/South Island Half Marathon/Half Results - 2025.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-tarawera-ultra-cyclone-65k-2014.json",
+      "reason": "The 66 missing places are relay teams, published in the same place sequence; team entries are not individual results and are left out.",
+      "source": "Race Files/Tarawera Ultra/2014/Tarawera 65K Results - 2014.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-tarawera-ultra-t60-2017.json",
+      "reason": "15 missing places are relay teams, published in the same place sequence; team entries are not individual results and are left out; place 279 is skipped in the source itself.",
+      "source": "Race Files/Tarawera Ultra/2017/Tarawera 60K Results - 2017.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-tarawera-ultra-t60-2018.json",
+      "reason": "The 14 missing places are relay teams, published in the same place sequence; team entries are not individual results and are left out.",
+      "source": "Race Files/Tarawera Ultra/2018/Tarawera 62K Results - 2018.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-tarawera-ultra-t85-2012.json",
+      "reason": "The 30 missing places are relay teams, published in the same place sequence; team entries are not individual results and are left out.",
+      "source": "Race Files/Tarawera Ultra/2012/Tarawera 85K Results - 2012.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-tarawera-ultra-t85-2015.json",
+      "reason": "The 51 missing places are relay teams, published in the same place sequence; team entries are not individual results and are left out.",
+      "source": "Race Files/Tarawera Ultra/2015/Tarawera 85K Results - 2015.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-tarawera-ultra-t85-2016.json",
+      "reason": "The 77 missing places are relay teams, published in the same place sequence; team entries are not individual results and are left out.",
+      "source": "Race Files/Tarawera Ultra/2016/Tarawera 85K Results - 2016.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-tarawera-ultra-t85-2017.json",
+      "reason": "The 71 missing places are relay teams, published in the same place sequence; team entries are not individual results and are left out.",
+      "source": "Race Files/Tarawera Ultra/2017/Tarawera 85K Results - 2017.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-tarawera-ultra-t85-2018.json",
+      "reason": "The 46 missing places are relay teams, published in the same place sequence; team entries are not individual results and are left out.",
+      "source": "Race Files/Tarawera Ultra/2018/Tarawera 87K Results - 2018.csv; every missing place checked against the source 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.order-inversions",
+      "target": "results-tarawera-ultra-t102-2015.json",
+      "reason": "Places as published; 84 rows are faster than the runner placed ahead, by a median 29 s and at most 118 s (outliers aside): the size of a start-line delay, so the places follow gun time and the file shows chip time. The source has one time column, so there is no gun time to store instead. Three rows are far outside that pattern, 30 to 100 minutes slower than the runners either side (18th, 174th and 424th), and are queried in TODO §2.",
+      "source": "Race Files/Tarawera Ultra/2015/Tarawera 100K Results - 2015.csv; measured 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.order-inversions",
+      "target": "results-tarawera-ultra-t60-2015.json",
+      "reason": "Places as published; 60 rows are faster than the runner placed ahead, by a median 31 s and at most 144 s (outliers aside): the size of a start-line delay, so the places follow gun time and the file shows chip time. The source has one time column, so there is no gun time to store instead. One row is far outside that pattern, 4½ hours slower than the runners either side (152nd), and is queried in TODO §2.",
+      "source": "Race Files/Tarawera Ultra/2015/Tarawera 60K Results - 2015.csv; measured 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.order-inversions",
+      "target": "results-tarawera-ultra-t85-2015.json",
+      "reason": "Places as published; 5 rows are faster than the runner placed ahead, by a median 13 s and at most 42 s: the size of a start-line delay, so the places follow gun time and the file shows chip time. The source has one time column, so there is no gun time to store instead.",
+      "source": "Race Files/Tarawera Ultra/2015/Tarawera 85K Results - 2015.csv; measured 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.order-inversions",
+      "target": "results-wuu2k-21k-2021.json",
+      "reason": "Places as published; 60 rows are faster than the runner placed ahead, by a median 10 s and at most 84 s: the size of a start-line delay, so the places follow gun time and the file shows chip time. The source has one time column, so there is no gun time to store instead.",
+      "source": "Race Files/WUU2K/2021/21K Results - 2021.csv; measured 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.order-inversions",
+      "target": "results-wuu2k-21k-2022.json",
+      "reason": "Places as published; 8 rows are faster than the runner placed ahead, by a median 8.5 s and at most 21 s: the size of a start-line delay, so the places follow gun time and the file shows chip time. The source has one time column, so there is no gun time to store instead.",
+      "source": "Race Files/WUU2K/2022/21K Results - 2022.csv; measured 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.order-inversions",
+      "target": "results-wuu2k-21k-2026.json",
+      "reason": "Places as published; 12 rows are faster than the runner placed ahead, by a median 3 s and at most 14 s: the size of a start-line delay, so the places follow gun time and the file shows chip time. The source has one time column, so there is no gun time to store instead.",
+      "source": "Race Files/WUU2K/2026/21K Results - 2026.csv; measured 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.order-inversions",
+      "target": "results-wuu2k-marathon-2022.json",
+      "reason": "Places as published; 9 rows are faster than the runner placed ahead, by a median 8 s and at most 49 s: the size of a start-line delay, so the places follow gun time and the file shows chip time. The source has one time column, so there is no gun time to store instead.",
+      "source": "Race Files/WUU2K/2022/43K Results - 2022.csv; measured 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.order-inversions",
+      "target": "results-wuu2k-ultra-2019.json",
+      "reason": "Places as published; 14 rows are faster than the runner placed ahead, by a median 12.5 s and at most 30 s: the size of a start-line delay, so the places follow gun time and the file shows chip time. The source has one time column, so there is no gun time to store instead.",
+      "source": "Race Files/WUU2K/2019/62K Results - 2019.csv; measured 12 Dec 2026",
+      "date": "2026-12-12"
     }
   ]
 }

@@ -101,6 +101,20 @@ something is built "switched off until launch".
 - [ ] **Tarawera 2015 100 km — Clement Dumont, 18th in 11:21:41?** Listed
       between 9:40 and 9:54 finishers; looks like a typo for ~9:4x. Check the
       official result.
+      *12 Dec:* three more 2015 rows have the same shape, a time 30 minutes to
+      4½ hours slower than the runners placed either side: 100 km 174th
+      (13:38:04 between 13:03 and 13:08) and 424th (18:41:28 between 17:30 and
+      17:49); 60 km 152nd (13:44:55 between 9:10 and 9:12). The places look
+      right and the times don't. Kept as published; if the official results
+      agree, these could be queried (crimson) like the Brands.
+- [ ] **Rotorua 2026 — gun times needed.** The 2024 and 2025 exports carry a
+      second column ("Run", the gun time) and their places follow it; the 2026
+      marathon and half exports have only "Time", which is chip time, while
+      the places still follow gun (202 and 337 rows faster than the runner
+      placed ahead, by a median 15 s and 45 s). So 2026 stores chip times
+      where every other year stores the ranking time. Can you get the 2026
+      results with the gun time (the same export as 2025)? Until then the audit
+      keeps both files flagged.
 - [x] **Hamilton: year first held.** Established 2024 (Dylan, 2026-12-06) —
       the archive holds every edition; coverage gap removed.
 - [x] Remaining high-priority road races (from the Phase 1 inventory in Drive):

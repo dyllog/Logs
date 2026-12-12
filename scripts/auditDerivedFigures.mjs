@@ -20,7 +20,8 @@
  *   2. Year tables: each race page distance's per-year stats cover exactly the
  *      years on file, with the same finisher counts.
  *   3. Course records: no finish on file, in a year after the record was set,
- *      beats the published record.
+ *      beats the published record; and a record set in a year on file is in
+ *      that year's results (3b).
  *   4. Next-edition dates: no race page or /races row advertises as "next" an edition whose results are already on file.
  *
  * Runs in `npm run generate`. From project root:
@@ -168,6 +169,18 @@ for (const meta of site.RACE_META) {
         for (const r of rows) {
           if (!r.cat?.startsWith(g) || !(r.sec > 0)) continue;
           if (r.sec < recSec && (!best || r.sec < best.sec)) best = { ...r, year: y };
+        }
+      }
+      // 3b. A record set in a year on file should be in that year's results:
+      // the holder's time (within a second, for fractions the file truncates).
+      const setRows = years.get(rec.year);
+      if (setRows && !accepted(`record-on-file:${meta.slug}:${d.distLabel}:${g}`)) {
+        const hit = setRows.some(r => r.cat?.startsWith(g) && Math.abs(r.sec - recSec) <= 1);
+        if (!hit) {
+          const fastest = setRows.filter(r => r.cat?.startsWith(g) && r.sec > 0).sort((x, y) => x.sec - y.sec)[0];
+          fail(`${meta.title} ${d.distLabel} ${label}'s record ${rec.time} (${rec.holder}, ${rec.year}) is not in the ${rec.year} results on file` +
+            (fastest ? ` (fastest ${g} there: ${fmt(fastest.sec)})` : ''),
+            'check the record against the organiser and the results file; correct whichever is wrong, or ACCEPT it with the reason');
         }
       }
       if (best && !accepted(`record:${meta.slug}:${d.distLabel}:${g}`)) {
