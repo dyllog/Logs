@@ -34,7 +34,7 @@
       "raceSlug": "cambridge-half-marathon",
       "race": "Cambridge Half Marathon",
       "missing": "All distances, 2023 and 2024",
-      "held": "2011–2018, 2022, 2025",
+      "held": "2011–2018, 2022, 2025, 2026",
       "evidence": "The Race Register lists 2023 and 2024 as missing years for this race.",
       "lead": "",
       "note": "Not established whether 2019–2021 were held."
@@ -43,7 +43,7 @@
       "raceSlug": "south-island-half-marathon",
       "race": "South Island Half Marathon",
       "missing": "Half marathon, 2020",
-      "held": "2017–2019, 2021–2025",
+      "held": "2017–2019, 2021–2026",
       "evidence": "The 2020 PDF's sections are \"Virtual & Actual\": virtual entrants are listed among those who ran the course with nothing to tell them apart, so it is not ingested.",
       "lead": "https://results.raceroster.com/v3/events/z5sj23muc4rtam5m/race/139418",
       "note": "The Race Register's Data Sources sheet links Race Roster pages for 2017–2023; they may mark virtual entries."
@@ -61,7 +61,7 @@
       "raceSlug": "north-shore-marathon",
       "race": "North Shore Marathon",
       "missing": "All distances 2008–2018; the 2019 marathon",
-      "held": "2007 (half, 10 km), 2019 (half, quarter, 5 km), 2022–2025",
+      "held": "2007 (half, 10 km), 2019 (half, quarter, 5 km), 2022–2026",
       "evidence": "Drive holds no files for 2008–2018, and no marathon file for 2019.",
       "lead": "",
       "note": "Not established which years between 2008 and 2021 were held."

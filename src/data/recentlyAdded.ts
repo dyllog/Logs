@@ -14,6 +14,46 @@ export const RECENTLY_ADDED: LedgerEntry[] = [
     "date": "12 Dec 2026",
     "tag": "results",
     "accent": false,
+    "em": "Cambridge Half Marathon 2026",
+    "rest": " · 510 results indexed.",
+    "href": "/races/cambridge-half-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "North Shore Marathon 2026",
+    "rest": " · 1,038 results indexed.",
+    "href": "/races/north-shore-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Queenstown Marathon 2026",
+    "rest": " · 8,347 results indexed.",
+    "href": "/races/queenstown-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "record",
+    "accent": true,
+    "em": "Oli Chignell",
+    "rest": " · Queenstown 21.1 km record, 1:06:11.",
+    "href": "/races/queenstown-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "South Island Half Marathon 2026",
+    "rest": " · 303 results indexed.",
+    "href": "/races/south-island-half-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
     "em": "Dunedin Marathon 2026",
     "rest": " · 2,274 results indexed.",
     "href": "/races/dunedin-marathon"
@@ -49,45 +89,5 @@ export const RECENTLY_ADDED: LedgerEntry[] = [
     "em": "Dunedin Marathon 2023",
     "rest": " · 1,637 results indexed.",
     "href": "/races/dunedin-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Dunedin Marathon 2024",
-    "rest": " · 2,272 results indexed.",
-    "href": "/races/dunedin-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Dunedin Marathon 2025",
-    "rest": " · 2,337 results indexed.",
-    "href": "/races/dunedin-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Christchurch Marathon 2026",
-    "rest": " · 3,456 results updated.",
-    "href": "/races/christchurch-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "record",
-    "accent": true,
-    "em": "Toby Gualter",
-    "rest": " · Christchurch 21.1 km record, 1:03:15.",
-    "href": "/races/christchurch-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Auckland Marathon 2014",
-    "rest": " · 7,125 results updated.",
-    "href": "/races/auckland-marathon"
   }
 ];

@@ -114,7 +114,10 @@ function parseCSV(text) {
       // normalizeCat is the archive's band standard. The committed files were
       // run through it in place after conversion, so the converter applies it
       // too; without it a re-conversion no longer matches what is published.
-      cat:  normalizeCat(normalizeCategory(catRaw, gender)),
+      // "Not disclosed" (Queenstown 2026, printed with a counter on the next
+      // line: "Not disclosed (1)") is no gender: category "—", as on road and
+      // trail. normalizeCategory would otherwise file these runners as men.
+      cat:  /^(male|female)$/i.test(gender) ? normalizeCat(normalizeCategory(catRaw, gender)) : '—',
       club: '—',
       time,
       sec,
@@ -249,15 +252,28 @@ if (fileArg && yearArg) {
     if (stats) (isHalf ? halfStats : marStats).push(stats);
   }
 
-  const fmt = arr => arr
-    .sort((a, b) => a.year - b.year)
-    .map(s => `  { year: ${s.year}, finishers: ${s.finishers.toString().padStart(4)}, avg: ${s.avg}, avgMen: ${s.avgMen}, avgWomen: ${s.avgWomen}, winnerM: ${s.winnerM}, winnerW: ${s.winnerW}, top10M: ${s.top10M}, top10W: ${s.top10W} },`)
-    .join('\n');
+  // The year tables are written here, never pasted: src/data/{qt,hb}Data.ts.
+  // Each figure is right-aligned to the widest value in its table; marathon
+  // times (seconds) to at least five digits.
+  const FIELDS = ['finishers', 'avg', 'avgMen', 'avgWomen', 'winnerM', 'winnerW', 'top10M', 'top10W'];
+  const fmt = (arr, minTime = 0) => {
+    const w = Object.fromEntries(FIELDS.map(f => [f, Math.max(f === 'finishers' ? 0 : minTime, ...arr.map(s => String(s[f]).length))]));
+    return arr
+      .sort((a, b) => a.year - b.year)
+      .map(s => `  { year: ${s.year}, ` + FIELDS.map(f => `${f}: ${String(s[f]).padStart(w[f])}`).join(', ') + ' },')
+      .join('\n');
+  };
 
-  const varName = raceArg === 'qt' ? 'qt' : 'hb';
-  console.log(`\n--- ${varName}Data.ts stats ---`);
-  console.log(`export const ${varName}Stats: YearStat[] = [\n${fmt(marStats)}\n];`);
-  console.log(`\nexport const ${varName}HalfStats: YearStat[] = [\n${fmt(halfStats)}\n];`);
+  const varName = config.dataConst;
+  const years = marStats.map(s => s.year).sort((a, b) => a - b);
+  const ts = `import type { YearStat } from './logsDataExt';\n\n`
+    + `export const ${varName.toUpperCase()}_YEARS = [\n  ${years.join(', ')},\n] as const;\n\n`
+    + `export const ${varName}Stats: YearStat[] = [\n${fmt(marStats, 5)}\n];\n\n`
+    + `export const ${varName}HalfStats: YearStat[] = [\n${fmt(halfStats)}\n];\n`;
+  if (!process.env.OUT_DIR) {
+    fs.writeFileSync(path.join(root, 'src/data', `${varName}Data.ts`), ts);
+    console.log(`\n  → src/data/${varName}Data.ts written`);
+  }
 }
 
 // Rebuild search index and stats after data update

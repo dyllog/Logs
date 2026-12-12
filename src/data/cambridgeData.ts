@@ -3,7 +3,7 @@
 
 import type { YearStat } from './logsDataExt';
 
-export const CAMBRIDGE_HALF_YEARS = [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2022, 2025] as const;
+export const CAMBRIDGE_HALF_YEARS = [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2022, 2025, 2026] as const;
 
 export const cambridgeHalfStats: YearStat[] = [
   { year: 2011, finishers:   66, avg:  6493, avgMen:  6311, avgWomen:  7139, winnerM:  4838, winnerW:  5154, top10M:  5266, top10W:  5945 },
@@ -16,6 +16,7 @@ export const cambridgeHalfStats: YearStat[] = [
   { year: 2018, finishers:  126, avg:  7112, avgMen:  6850, avgWomen:  7871, winnerM:  4839, winnerW:  5708, top10M:  5075, top10W:  6510 },
   { year: 2022, finishers:  145, avg:  6366, avgMen:  6209, avgWomen:  7577, winnerM:  3960, winnerW:  4830, top10M:  4326, top10W:  5436 },
   { year: 2025, finishers:  250, avg:  6984, avgMen:  6760, avgWomen:  7602, winnerM:  4312, winnerW:  5101, top10M:  4791, top10W:  5696 },
+  { year: 2026, finishers:  292, avg:  7035, avgMen:  6687, avgWomen:  8105, winnerM:  4380, winnerW:  5230, top10M:  4961, top10W:  5612 },
 ];
 
 export const CAMBRIDGE_10K_YEARS = [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2022] as const;
@@ -44,8 +45,9 @@ export const cambridge5kStats: YearStat[] = [
   { year: 2018, finishers:   47, avg:  1780, avgMen:  1540, avgWomen:  2084, winnerM:  1048, winnerW:  1374, top10M:  1245, top10W:  1699 },
 ];
 
-export const CAMBRIDGE_QUARTER_YEARS = [2025] as const;
+export const CAMBRIDGE_QUARTER_YEARS = [2025, 2026] as const;
 
 export const cambridgeQuarterStats: YearStat[] = [
   { year: 2025, finishers:  155, avg:  3919, avgMen:  3861, avgWomen:  4123, winnerM:  2491, winnerW:  2479, top10M:  2702, top10W:  2790 },
+  { year: 2026, finishers:  218, avg:  4037, avgMen:  3918, avgWomen:  4543, winnerM:  2291, winnerW:  2376, top10M:  2600, top10W:  2825 },
 ];

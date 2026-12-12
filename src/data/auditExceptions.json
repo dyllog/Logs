@@ -56,6 +56,55 @@
       "reason": "Last finisher of the 10 km run, 4:29:05 as printed, 1:24:23 behind the runner before. The 10 km walk is a separate event with its own PDF, so this is published in the run field; kept as published.",
       "source": "Race Files/Dunedin Marathon/10K Results - 2023.csv, as printed in the results PDF (Drive; see DATA-SOURCES.md, Dunedin Marathon)",
       "date": "2026-12-11"
+    },
+    {
+      "check": "name.annotation",
+      "target": "north-shore-marathon:2026:mar:p121:17891",
+      "reason": "Preferred name in brackets, as published: \"Yin Chai (Jack) Tung\".",
+      "source": "Race Files/North Shore Marathon/All Results - 2026.csv, as published",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "name.annotation",
+      "target": "queenstown-marathon:2026:mar:p1046:15423",
+      "reason": "Preferred name in brackets, as published: \"JOE (GUANG-HYUN) GIMM\".",
+      "source": "Race Files/Queenstown Marathon/Queenstown Marathon - Marathon Results - 2026.csv, as published",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "name.annotation",
+      "target": "queenstown-marathon:2026:half:p2702:8091",
+      "reason": "Preferred name in brackets, as published: \"LILY (MARIZANNE) DE BRUIN\".",
+      "source": "Race Files/Queenstown Marathon/Queenstown Marathon - Half Results - 2026.csv, as published",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "name.annotation",
+      "target": "queenstown-marathon:2026:half:p4518:9957",
+      "reason": "Preferred name in brackets, as published: \"JIAQI (SUZII) CHEN\" (the same runner appears so at Christchurch 2026).",
+      "source": "Race Files/Queenstown Marathon/Queenstown Marathon - Half Results - 2026.csv, as published",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "name.annotation",
+      "target": "queenstown-marathon:2026:half:p5164:11965",
+      "reason": "Preferred name in brackets, as published: \"BILL (KE) WANG\".",
+      "source": "Race Files/Queenstown Marathon/Queenstown Marathon - Half Results - 2026.csv, as published",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "name.digits",
+      "target": "queenstown-marathon:2026:mar:p848:14870",
+      "reason": "Name printed \"JACK1 GILES\"; a typing slip in the entry, kept as published.",
+      "source": "Race Files/Queenstown Marathon/Queenstown Marathon - Marathon Results - 2026.csv, as published",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.position-gap",
+      "target": "results-northshore-half-2026.json",
+      "reason": "The 11 missing places are the official pacers (\"1.30 Pacer Andrei Plechen\" …), dropped as rows that are not results; the runners keep the places published.",
+      "source": "Race Files/North Shore Marathon/All Results - 2026.csv, as published",
+      "date": "2026-12-12"
     }
   ]
 }

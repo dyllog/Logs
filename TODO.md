@@ -1,6 +1,6 @@
 # LOGS — working to-do list
 
-Last updated 2026-12-11. Tick items off here as they land, so the next session
+Last updated 2026-12-12. Tick items off here as they land, so the next session
 starts from this file rather than from the commit history.
 For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 Archive quality work: plan and findings in `docs/archive-audit-2026-12.md`,
@@ -153,6 +153,10 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
       Worth building readers for, or is there a CSV source (the timer's
       pages)?
 
+- [ ] **2026 results still to come** (Dylan, 2026-12-12): Whanganui Three
+      Bridges (held 6 Dec; not online yet), Kaikōura (not online yet), Nelson
+      (held 1 Nov). Ring of Fire 2023 and 2026 are online but split by gender,
+      not one overall list: waits.
 - [ ] **Ring of Fire:** 2023's PDF is raceresult's "LIVE" list printed
       1 April 2023 at 10:44 — final or a mid-event snapshot? If final, its 73 km
       and 50 km can be read (overall ranks printed). 2026's PDF (100 km, 60 km)
@@ -205,8 +209,8 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
       (2026-12-12). Still blank or vague: Cambridge, Nelson and South Island
       (the register's date is the 2026 edition, already past), Kaikōura and
       Kirikiriroa (none given), and Whanganui ("2027"; the register's 6 Dec
-      2026 is past). Coatesville (4 Feb 2027) and Maraetai (4 Mar 2027) fall
-      on a Thursday, so the pages show the month only until confirmed.
+      2026 is past). Coatesville 14 Feb and Maraetai 14 Mar 2027 confirmed by
+      Dylan from the race sites (the register had 4 Feb and 4 Mar).
 - [ ] **Course records not set** for Whanganui, Saint Clair, Taupō, Huntly and
       Hamilton — pages now say "not yet confirmed" instead of an empty section.
       Set them where the organiser publishes records or the archive holds every

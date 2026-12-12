@@ -1,7 +1,7 @@
 import type { YearStat } from './logsDataExt';
 
 export const QT_YEARS = [
-  2014, 2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025,
+  2014, 2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025, 2026,
 ] as const;
 
 export const qtStats: YearStat[] = [
@@ -15,6 +15,7 @@ export const qtStats: YearStat[] = [
   { year: 2023, finishers: 1841, avg: 16062, avgMen: 15813, avgWomen: 17624, winnerM:  9070, winnerW: 10183, top10M:  9786, top10W: 10925 },
   { year: 2024, finishers: 2522, avg: 15812, avgMen: 15482, avgWomen: 17394, winnerM:  9245, winnerW: 10373, top10M:  9749, top10W: 11516 },
   { year: 2025, finishers: 2929, avg: 15604, avgMen: 15376, avgWomen: 17051, winnerM:  8702, winnerW: 10111, top10M:  9353, top10W: 10793 },
+  { year: 2026, finishers: 2755, avg: 16289, avgMen: 15967, avgWomen: 17722, winnerM:  9337, winnerW: 10826, top10M:  9865, top10W: 11542 },
 ];
 
 export const qtHalfStats: YearStat[] = [
@@ -28,4 +29,5 @@ export const qtHalfStats: YearStat[] = [
   { year: 2023, finishers: 4298, avg: 8008, avgMen: 7768, avgWomen: 8993, winnerM: 4270, winnerW: 4569, top10M: 4644, top10W: 5165 },
   { year: 2024, finishers: 4828, avg: 8003, avgMen: 7653, avgWomen: 8977, winnerM: 3989, winnerW: 4971, top10M: 4244, top10W: 5165 },
   { year: 2025, finishers: 5640, avg: 8031, avgMen: 7683, avgWomen: 8890, winnerM: 4214, winnerW: 4634, top10M: 4596, top10W: 4986 },
+  { year: 2026, finishers: 5592, avg: 8159, avgMen: 7855, avgWomen: 9013, winnerM: 3971, winnerW: 4789, top10M: 4284, top10W: 5148 },
 ];

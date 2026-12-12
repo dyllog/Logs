@@ -353,7 +353,7 @@ export const ROAD_FAMILIES = {
     // says they are the same course.
     nameCarries: { 2022: 'Gym' },
     excludeCategory: /^walker$/i,
-    catMap: (v) => /^runner$/i.test(v) ? '' : v,
+    catMap: (v) => /^(runner|all ages)$/i.test(v) ? '' : v,
     pdf: {
       file: (year) => `All Results - ${year}.pdf`,
       reader: cambridgeReader,
@@ -477,8 +477,23 @@ export const ROAD_FAMILIES = {
     // scripts/lib/northShorePdf.mjs: the time used is "Official" (gun), Net
     // kept alongside it; official pacers are dropped, places kept as published.
     //
+    // 2026: one RaceResult CSV for all events ("All Results - 2026.csv"),
+    // a Contest column naming each row's event, read once per distance.
+    // Walks and the Kids Marathon Mile are set aside.
+    //
     // DISTANCES. The quarter marathon is filed as 'quarter' (10.5 km), as at
     // Cambridge and Whanganui; 2007's 10 km is kept apart from it.
+    excludeName: /^\d+[.:]\d{2}\s+pacer\b/i,
+    courseFilter: true,
+    courseMap: (value) => {
+      const v = value.toLowerCase();
+      if (v === 'marathon') return 'mar';
+      if (v === 'half marathon run') return 'half';
+      if (v === 'quarter marathon run') return 'quarter';
+      if (v === '5km run') return '5k';
+      if (/walk|kids/.test(v)) return 'exclude';
+      return null;
+    },
     pdf: {
       file: (year, distKey) => year === 2019
         ? ({ half: 'Half Results - 2019.pdf', quarter: 'Quarter Marathon - 2019.pdf', '5k': '5K - 2019.pdf' })[distKey]
@@ -492,11 +507,11 @@ export const ROAD_FAMILIES = {
       ],
     },
     distances: [
-      { distKey: 'mar',     distId: 'mar',     dist: '42.2 km', label: 'North Shore Marathon', match: [] },
-      { distKey: 'half',    distId: 'half',    dist: '21.1 km', label: 'North Shore Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
-      { distKey: 'quarter', distId: 'quarter', dist: '10.5 km', label: 'North Shore Quarter',  match: [] },
+      { distKey: 'mar',     distId: 'mar',     dist: '42.2 km', label: 'North Shore Marathon', match: [/^All Results - (\d{4})\.csv$/i] },
+      { distKey: 'half',    distId: 'half',    dist: '21.1 km', label: 'North Shore Half',     match: [/^Half Results - (\d{4})\.csv$/i, /^All Results - (\d{4})\.csv$/i] },
+      { distKey: 'quarter', distId: 'quarter', dist: '10.5 km', label: 'North Shore Quarter',  match: [/^All Results - (\d{4})\.csv$/i] },
       { distKey: '10k',     distId: '10k',     dist: '10 km',   label: 'North Shore 10k',      match: [/^10K Results - (\d{4})\.csv$/i] },
-      { distKey: '5k',      distId: '5k',      dist: '5 km',    label: 'North Shore 5k',       match: [] },
+      { distKey: '5k',      distId: '5k',      dist: '5 km',    label: 'North Shore 5k',       match: [/^All Results - (\d{4})\.csv$/i] },
     ],
   },
 
@@ -912,7 +927,7 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   if (idx._timeIsNet) warn(`${rel}: only a net/chip time column present; using it as the recorded time`);
 
   const rows = [];
-  let dnf = 0, badTime = 0, noCat = 0, excludedByCat = 0;
+  let dnf = 0, badTime = 0, noCat = 0, excludedByCat = 0, excludedByName = 0;
   const seen = new Set();
 
   const suffixHeader = family.nameCarries?.[year];
@@ -954,6 +969,9 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
         else warn(`${rel} row ${i + 1}: "${stem}" not found in name "${rawName}" — name kept as published`);
       }
     }
+    // A smart quote exported as UTF-8 and re-read as Windows-1252 ("O\u00e2\u20ac\u2122Sullivan",
+    // North Shore 2026). Repaired to the character the source meant.
+    rawName = rawName.replace(/\u00e2\u20ac\u2122/g, '\u2019').replace(/\u00e2\u20ac\u02dc/g, '\u2018');
     const name = titleCase(rawName);
     if (!name) continue;
 
@@ -978,6 +996,10 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
     // Walkers published inside a run field, told apart only by category
     // (Cambridge 2025: "Walker"). Excluded like every other walk; their
     // places are left as published, so the runners keep the official ones.
+    // Official pacers entered as named rows (North Shore 2026: "1.30 Pacer
+    // Andrei Plechen", every one filed as 45-49). Dropped as in the PDF years;
+    // places are left as published.
+    if (family.excludeName && family.excludeName.test(name)) { excludedByName++; continue; }
     if (family.excludeCategory && idx.cat !== undefined && family.excludeCategory.test(clean(g[idx.cat]))) {
       excludedByCat++; continue;
     }
@@ -1028,6 +1050,7 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   // This verifies rather than reattributes: a file whose rows belong to a
   // different distance is skipped with its evidence, because moving them
   // silently would be the same guessing this exists to prevent.
+  if (excludedByName) console.log(`  ${rel}: ${excludedByName} row(s) set aside by name (${family.excludeName})`);
   if (excludedByCat) console.log(`  ${rel}: ${excludedByCat} row(s) set aside by category (${family.excludeCategory})`);
   if (filtering) {
     console.log(`  ${rel} → ${dist.distKey}: kept by course; set aside ${[...dropped].map(([v, n]) => `${v} ${n}`).join(', ')}`);

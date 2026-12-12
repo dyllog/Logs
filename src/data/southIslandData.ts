@@ -3,7 +3,7 @@
 
 import type { YearStat } from './logsDataExt';
 
-export const SOUTHISLAND_HALF_YEARS = [2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025] as const;
+export const SOUTHISLAND_HALF_YEARS = [2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const southIslandHalfStats: YearStat[] = [
   { year: 2017, finishers:  362, avg:  7266, avgMen:     0, avgWomen:     0, winnerM:     0, winnerW:     0, top10M:     0, top10W:     0 },
@@ -14,4 +14,5 @@ export const southIslandHalfStats: YearStat[] = [
   { year: 2023, finishers:  221, avg:  7069, avgMen:  6719, avgWomen:  7941, winnerM:  4752, winnerW:  5305, top10M:  4976, top10W:  6148 },
   { year: 2024, finishers:  315, avg:  7192, avgMen:  6868, avgWomen:  7932, winnerM:  4407, winnerW:  5372, top10M:  4705, top10W:  5946 },
   { year: 2025, finishers:  366, avg:  7255, avgMen:  6732, avgWomen:  7990, winnerM:  4251, winnerW:  5027, top10M:  4637, top10W:  5536 },
+  { year: 2026, finishers:  303, avg:  6992, avgMen:  6596, avgWomen:  7785, winnerM:  4248, winnerW:  5058, top10M:  4658, top10W:  5626 },
 ];

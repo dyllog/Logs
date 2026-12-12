@@ -3,16 +3,17 @@
 
 import type { YearStat } from './logsDataExt';
 
-export const NORTHSHORE_MAR_YEARS = [2022, 2023, 2024, 2025] as const;
+export const NORTHSHORE_MAR_YEARS = [2022, 2023, 2024, 2025, 2026] as const;
 
 export const northShoreMarStats: YearStat[] = [
   { year: 2022, finishers:  123, avg: 16693, avgMen: 16873, avgWomen: 19183, winnerM: 10688, winnerW: 12246, top10M: 11959, top10W: 14411 },
   { year: 2023, finishers:  159, avg: 16412, avgMen: 16378, avgWomen: 18678, winnerM: 10194, winnerW: 12360, top10M: 11543, top10W: 13411 },
   { year: 2024, finishers:  185, avg: 15701, avgMen: 15968, avgWomen: 18807, winnerM: 10230, winnerW: 13031, top10M: 11022, top10W: 14621 },
   { year: 2025, finishers:  208, avg: 16029, avgMen: 16574, avgWomen: 17679, winnerM: 10389, winnerW: 12233, top10M: 11504, top10W: 13601 },
+  { year: 2026, finishers:  193, avg: 16782, avgMen: 17003, avgWomen: 18815, winnerM:  9902, winnerW: 13008, top10M: 11923, top10W: 14802 },
 ];
 
-export const NORTHSHORE_HALF_YEARS = [2007, 2019, 2022, 2023, 2024, 2025] as const;
+export const NORTHSHORE_HALF_YEARS = [2007, 2019, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const northShoreHalfStats: YearStat[] = [
   { year: 2007, finishers:  265, avg:  6738, avgMen:  6415, avgWomen:  7570, winnerM:  4541, winnerW:  5259, top10M:  4812, top10W:  5816 },
@@ -21,9 +22,10 @@ export const northShoreHalfStats: YearStat[] = [
   { year: 2023, finishers:  384, avg:  7902, avgMen:  7765, avgWomen:  8856, winnerM:  5067, winnerW:  5540, top10M:  5285, top10W:  6296 },
   { year: 2024, finishers:  604, avg:  7715, avgMen:  7671, avgWomen:  8804, winnerM:  4680, winnerW:  4795, top10M:  5019, top10W:  5943 },
   { year: 2025, finishers:  506, avg:  7919, avgMen:  7879, avgWomen:  8834, winnerM:  4710, winnerW:  5523, top10M:  5239, top10W:  6271 },
+  { year: 2026, finishers:  517, avg:  7862, avgMen:  7864, avgWomen:  8928, winnerM:  4517, winnerW:  5671, top10M:  5122, top10W:  6186 },
 ];
 
-export const NORTHSHORE_QUARTER_YEARS = [2019, 2022, 2023, 2024, 2025] as const;
+export const NORTHSHORE_QUARTER_YEARS = [2019, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const northShoreQuarterStats: YearStat[] = [
   { year: 2019, finishers:  376, avg:  4428, avgMen:  4179, avgWomen:  5008, winnerM:  2373, winnerW:  2772, top10M:  2702, top10W:  3162 },
@@ -31,6 +33,7 @@ export const northShoreQuarterStats: YearStat[] = [
   { year: 2023, finishers:  202, avg:  4318, avgMen:  4149, avgWomen:  4930, winnerM:  2594, winnerW:  2660, top10M:  2895, top10W:  3082 },
   { year: 2024, finishers:  306, avg:  4212, avgMen:  3930, avgWomen:  4703, winnerM:  2336, winnerW:  2927, top10M:  2696, top10W:  3381 },
   { year: 2025, finishers:  280, avg:  4422, avgMen:  4492, avgWomen:  4788, winnerM:  2893, winnerW:  3017, top10M:  3111, top10W:  3352 },
+  { year: 2026, finishers:  227, avg:  4364, avgMen:  4165, avgWomen:  4728, winnerM:  2505, winnerW:  2962, top10M:  2806, top10W:  3370 },
 ];
 
 export const NORTHSHORE_10K_YEARS = [2007] as const;
@@ -39,7 +42,7 @@ export const northShore10kStats: YearStat[] = [
   { year: 2007, finishers:  171, avg:  3515, avgMen:  3252, avgWomen:  3683, winnerM:  1995, winnerW:  2572, top10M:  2425, top10W:  2825 },
 ];
 
-export const NORTHSHORE_5K_YEARS = [2019, 2022, 2023, 2024, 2025] as const;
+export const NORTHSHORE_5K_YEARS = [2019, 2022, 2023, 2024, 2025, 2026] as const;
 
 export const northShore5kStats: YearStat[] = [
   { year: 2019, finishers:   98, avg:  2296, avgMen:  2196, avgWomen:  2643, winnerM:  1174, winnerW:  1586, top10M:  1431, top10W:  1791 },
@@ -47,4 +50,5 @@ export const northShore5kStats: YearStat[] = [
   { year: 2023, finishers:   88, avg:  2212, avgMen:  2213, avgWomen:  2498, winnerM:  1277, winnerW:  1517, top10M:  1534, top10W:  1846 },
   { year: 2024, finishers:  134, avg:  2060, avgMen:  2210, avgWomen:  2442, winnerM:  1267, winnerW:  1477, top10M:  1420, top10W:  1725 },
   { year: 2025, finishers:   75, avg:  2575, avgMen:  2473, avgWomen:  2770, winnerM:  1339, winnerW:  2001, top10M:  1723, top10W:  2170 },
+  { year: 2026, finishers:   90, avg:  2068, avgMen:  2027, avgWomen:  2236, winnerM:  1090, winnerW:  1225, top10M:  1478, top10W:  1685 },
 ];

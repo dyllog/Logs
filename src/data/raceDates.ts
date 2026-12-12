@@ -232,6 +232,18 @@ export const RACE_DATES: Record<string, Record<number, RaceDay>> = {
     2023: { date: '2023-11-18', source: "https://results.timingsports.com/kerikerihalfmarathon/2023" },
     2024: { date: '2024-11-16', source: "https://results.timingsports.com/kerikerihalfmarathon/2024" },
   },
+  // 2026 race days: Queenstown from the site's own next-edition date before
+  // the 2026 results arrived; Cambridge and South Island from the Race
+  // Register's Next Date column (read 2026-12-12).
+  'queenstown-marathon': {
+    2026: { date: '2026-11-21', source: '/races next-edition date, before the 2026 results' },
+  },
+  'cambridge-half-marathon': {
+    2026: { date: '2026-09-20', source: 'Race Register (Drive), Next Date' },
+  },
+  'south-island-half-marathon': {
+    2026: { date: '2026-08-02', source: 'Race Register (Drive), Next Date' },
+  },
   'kirikiriroa-marathon': {
     2019: { date: '2019-03-09', source: "https://results.timingsports.com/kirikiriroamarathon/2019" },
     2020: { date: '2020-03-07', source: "https://results.timingsports.com/kirikiriroamarathon/2020" },
