@@ -1,11 +1,13 @@
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { track } from "@/lib/analytics";
 
 const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
     console.error("404:", location.pathname);
+    track("404", { path: location.pathname });
   }, [location.pathname]);
 
   return (

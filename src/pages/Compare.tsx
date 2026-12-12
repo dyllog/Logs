@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { track } from '@/lib/analytics';
 import {
   YEARS, ROTORUA_YEARS,
   loadResults, getCachedResults,
@@ -1073,6 +1074,7 @@ function AthletesCanvas({
   })).filter(x => x.sec != null);
 
   function handleShare() {
+    track('Compare Shared');
     navigator.clipboard.writeText(window.location.href).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -1174,6 +1176,22 @@ export default function Compare() {
   const sharedNames = useSharedNames();
   const profA = useCanonSelection(h2hA, sharedNames);
   const profB = useCanonSelection(h2hB, sharedNames);
+
+  // Analytics: one 'Compare' per head-to-head pair that loads, and one per
+  // race-time visit. Never athlete names or the time entered. `source` says
+  // whether the comparison came in on a link (?a=&b= or ?time=) or was picked here.
+  const trackedPairRef = useRef('');
+  const [linkedPair] = useState(() => `${paramA ?? ''}|${paramB ?? ''}`);
+  useEffect(() => {
+    if (mode !== 'athletes' || !profA.profile || !profB.profile) return;
+    const pair = `${h2hA}|${h2hB}`;
+    if (trackedPairRef.current === pair) return;
+    trackedPairRef.current = pair;
+    track('Compare', { mode: 'athletes', source: pair === linkedPair ? 'link' : 'picked' });
+  }, [mode, profA.profile, profB.profile, h2hA, h2hB, linkedPair]);
+  useEffect(() => {
+    if (mode === 'racetime') track('Compare', { mode: 'racetime', source: 'link' });
+  }, [mode]);
 
   const race = useMemo(() => getRaceConfig(venue, distId), [venue, distId]);
   const currentYear = race.years[race.years.length - 1];
