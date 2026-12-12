@@ -18,6 +18,8 @@ Nothing loads and nothing is sent unless it's a production build **and** both va
 3. Redeploy. Vite bakes these in at build time, so a redeploy is required.
 4. Check the provider's live view while clicking around the site.
 
+The launch checklist, including this, is section 0 of `TODO.md`.
+
 To switch off, remove the variables and redeploy.
 
 ## What's counted
@@ -29,6 +31,8 @@ Page views, including in-app navigation (the provider scripts watch `history.pus
 | `Search` | `type`: `name` / `year` | `SearchOverlay`, once per time the overlay opens |
 | `Search Result` | `kind`: `athlete` / `race` | `SearchOverlay`, a result picked |
 | `Calculator Used` | none | `Calculator`, first input change per visit |
+| `Compare` | `mode`: `athletes` / `racetime`; `source`: `link` / `picked` | `Compare`, once per head-to-head pair that loads (`link` = arrived on a shared `?a=&b=` link), and once per race-time visit |
+| `Compare Shared` | none | `Compare`, the share (copy link) button |
 | `404` | `path` | `NotFound` |
 
 In Plausible, add each event as a Goal (Site settings → Goals → Custom event) to see it on the dashboard. Umami shows events without setup.

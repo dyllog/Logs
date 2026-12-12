@@ -1,14 +1,46 @@
 # LOGS — working to-do list
 
-Last updated 2026-12-06. Tick items off here as they land, so the next session
+Last updated 2026-12-12. Tick items off here as they land, so the next session
 starts from this file rather than from the commit history.
 For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 Archive quality work: plan and findings in `docs/archive-audit-2026-12.md`,
 follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
 
-## 0. Get the site back up
+## 0. Launch list (going live mid-January 2027)
+Everything that has to happen at or before launch. Add to this whenever
+something is built "switched off until launch".
+
+**Hosting**
 - [ ] Renew the domain / hosting (Dylan — outside the repo). Build is healthy:
       `npm run generate` and `vite build` both pass as of 2026-12-06.
+- [ ] Pick the hosting plan. `vercel.json` points at Vercel, whose free Hobby
+      plan is for non-commercial use: check the current terms, and move to Pro
+      (or Cloudflare Pages / Netlify) before any sponsorship or paid product.
+
+**Analytics** (built and switched off, 2026-12-12; steps in `docs/ANALYTICS.md`)
+- [ ] Choose Plausible or Umami and create the site.
+- [ ] Set `VITE_ANALYTICS_PROVIDER` and `VITE_ANALYTICS_SITE_ID` in the host's
+      Production environment variables, then redeploy (they're baked in at build).
+- [ ] Plausible only: add the Goals `Search`, `Search Result`, `Calculator Used`,
+      `Compare`, `Compare Shared`, `404`.
+- [ ] Check the provider's live view while clicking round the live site.
+- [ ] Add a line to the Methodology page: cookieless analytics, no personal data.
+
+**Trust and privacy**
+- [ ] Clear the remaining P0 launch blockers in `docs/archive-audit-2026-12.md`.
+- [ ] Give people a way to ask for a correction or removal (a contact address
+      or form). Methodology explains how corrections are kept but not how to ask.
+
+**Sharing**
+- [ ] Social preview tags (`og:title`, `og:description`, `og:image`) in
+      `index.html`: links shared in Facebook and Strava groups show a bare URL
+      without them.
+
+**Launch day**
+- [ ] `npm run generate`, `vite build` and the derived-figures audit all pass
+      on the commit being deployed.
+- [ ] Spot-check on the live domain: home, a race page, an athlete profile,
+      search, calculator, compare, a 404.
 
 ## 1. Data you've supplied — ingest
 - [x] **Saint Clair 2007 half** — 123 runners from PDF (walkers excluded; no
