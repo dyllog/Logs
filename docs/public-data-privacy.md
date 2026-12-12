@@ -39,6 +39,10 @@ The plugin in `scripts/lib/vitePublicData.mjs` writes it to `dist/` through
   kept, in order, with its position, bib, time, seconds, category and every
   other field, so row keys and recordIds are unchanged and the client's status
   layer applies to the projected rows exactly as before.
+  One exception: a name with a stray "@" that a sourced `setName` corrects to
+  a name without one ("KIRSTY@ MORAN" → "KIRSTY MORAN") is published
+  corrected, not withheld (`cleanCorrectedName`); the release check expects
+  the corrected name there.
 
 The raw file is never written to `dist/`. The dev server answers
 `/data/results-*.json` with the same projection, so local testing sees what
@@ -98,14 +102,23 @@ name.email`).
   email name, and on a newly requested withholding until it is rebuilt; no
   message carries a value;
 - the archive: a freshly generated status (`buildResultStatus.mjs --out`)
-  withholds the eleven known email names, and the projection redacts them and
-  keeps their finish;
+  withholds the nine former email names (now stored as "Unknown") as
+  placeholders, and the projection redacts them and keeps their finish; the
+  two stray-"@" names are published corrected, and no other stored name holds
+  an "@";
 - the build output (`dist/`, after `npm run build`): the release check passes;
   each known result is published with bib, position and time; search finds no
   withheld name. These skip when `dist/` is absent (`LOGS_REQUIRE_DIST=1`
   makes that a failure).
 
 ## Not covered: a maintainer decision
+
+*Since done (11 Dec 2026, on the site owner's instruction):* the nine email
+names were replaced by "Unknown" in the stored files and their sources, and
+the git history was rewritten so no earlier commit holds the addresses
+(DATA-SOURCES.md, "Email addresses removed"). Still open: GitHub may serve old
+commits by hash until its caches are purged, and any deployment built before
+then served the addresses. The original note follows.
 
 The repository is public. The restricted source (`Race Files/*.csv`,
 `public/data/results-*.json`) and its git history still hold the withheld

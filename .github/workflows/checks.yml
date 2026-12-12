@@ -35,3 +35,9 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npx vite build
+      - name: Published build holds no withheld name
+        run: node scripts/verifyPublicBuild.mjs
+      - name: Build-output tests
+        run: node --test scripts/tests/publicData.test.mjs
+        env:
+          LOGS_REQUIRE_DIST: "1"

@@ -167,15 +167,20 @@ test('the release check fails when there is no build output', () => {
 });
 
 // ─── The archive ─────────────────────────────────────────────────────────────
-// The eleven results whose published name is an email address (audit finding
-// 10), named by file and row key only.
+// The eleven results whose published name was an email address (audit finding
+// 10), named by file and row key only. Nine were replaced by "Unknown" in the
+// stored files on 11 Dec 2026 (DATA-SOURCES.md, "Email addresses removed") and
+// are withheld as placeholders; the other two were a stray "@" after a real
+// name, corrected by a sourced setName, and are published corrected.
 const KNOWN = [
-  ['results-chc-half-2025.json', 'p1521:7398'], ['results-chc-half-2026.json', 'p2670:8669'],
+  ['results-chc-half-2026.json', 'p2670:8669'],
   ['results-half-2014.json', 'p6023:10730'], ['results-qt-2014.json', 'p1025:17167'],
   ['results-qt-2020.json', 'p740:16682'], ['results-qt-half-2019.json', 'p335:6193'],
   ['results-qt-half-2025.json', 'p4161:9267'], ['results-taupo-10k-2025.json', 'p798:4562'],
-  ['results-taupo-mar-2026.json', 'p261:14485'], ['results-wellington-mar-2025.json', 'p411:17930'],
-  ['results-wf-half-2026.json', 'p1390:6917'],
+  ['results-taupo-mar-2026.json', 'p261:14485'], ['results-wf-half-2026.json', 'p1390:6917'],
+];
+const STRAY_AT = [
+  ['results-chc-half-2025.json', 'p1521:7398'], ['results-wellington-mar-2025.json', 'p411:17930'],
 ];
 const SRC_DIR = path.join(ROOT, 'public', 'data');
 const DIST_DIR = path.join(ROOT, 'dist');
@@ -187,25 +192,35 @@ const sourceRow = (file, key) => {
   return { row: src[i], index: i };
 };
 
-test('archive: every known email name is withheld by a freshly generated status', () => {
+test('archive: the former email names are withheld by a freshly generated status', () => {
   const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'logs-status-')), 'resultStatus.json');
   execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'buildResultStatus.mjs'), '--out', tmp], { stdio: 'pipe' });
   const fresh = loadStatus(tmp);
   for (const [file, key] of KNOWN) {
-    assert.equal(fresh[file]?.[key]?.withheld, 'email', `${file} ${key} is withheld`);
+    assert.equal(fresh[file]?.[key]?.withheld, 'placeholder', `${file} ${key} is withheld`);
     const { row, index } = sourceRow(file, key);
     const pub = JSON.parse(projectResultsFile(path.join(SRC_DIR, file), fresh));
     assert.equal(pub.length, readJson(path.join(SRC_DIR, file)).length, `${file}: no result dropped`);
     assert.deepEqual(pub[index], { ...row, name: withheldName(row.bib), withheld: true });
-    for (const t of sensitiveTokens(row.name)) assert.ok(!JSON.stringify(pub).toLowerCase().includes(t), `${file} ${key}: value absent`);
   }
-  // Every email-shaped name in the archive is one of these (a new one is
-  // caught by the rule and by the release check, but should be listed here).
+  for (const [file, key] of STRAY_AT) {
+    const { row, index } = sourceRow(file, key);
+    const set = fresh[file]?.[key]?.set?.name;
+    assert.ok(set && !set.includes('@'), `${file} ${key} has a corrected name`);
+    const pub = JSON.parse(projectResultsFile(path.join(SRC_DIR, file), fresh));
+    assert.deepEqual(pub[index], { ...row, name: set });
+  }
+  // No name in the archive is withheld as an email any more, and the only
+  // names with an "@" are the two stray ones.
   const all = [];
   for (const file of fs.readdirSync(SRC_DIR).filter(f => /^results-.*\.json$/.test(f))) {
     for (const h of withheldRows(readJson(path.join(SRC_DIR, file)), fresh[file])) if (h.reason === 'email') all.push(`${file} ${h.key}`);
+    const src = readJson(path.join(SRC_DIR, file));
+    if (!Array.isArray(src)) continue;
+    const keys = rowKeys(src);
+    src.forEach((r, i) => { if (String(r.name ?? '').includes('@')) assert.ok(STRAY_AT.some(([f, k]) => f === file && k === keys[i]), `${file} ${keys[i]}: unexpected "@" name`); });
   }
-  assert.deepEqual(all.sort(), KNOWN.map(k => k.join(' ')).sort());
+  assert.deepEqual(all, []);
 });
 
 // The production build output itself. `npm run build` creates dist/ (and runs
@@ -217,7 +232,7 @@ const distSkip = fs.existsSync(path.join(DIST_DIR, 'data')) ? false
 test('build output: passes the release check', { skip: distSkip }, () => {
   const { problems, stats } = verifyPublicBuild({ distDir: DIST_DIR });
   assert.deepEqual(problems, []);
-  assert.ok(stats.withheld.email >= KNOWN.length);
+  assert.ok(stats.withheld.placeholder >= KNOWN.length);
 });
 
 test('build output: each known result is published with bib, position and time, and no withheld value', { skip: distSkip }, () => {
@@ -228,8 +243,6 @@ test('build output: each known result is published with bib, position and time, 
     assert.deepEqual([p.pos, p.bib, p.time, p.sec], [row.pos, row.bib, row.time, row.sec], `${file} ${key}: the finish is published`);
     assert.equal(p.name, withheldName(row.bib));
     assert.equal(p.withheld, true);
-    const text = fs.readFileSync(path.join(DIST_DIR, 'data', file), 'utf8').toLowerCase();
-    for (const t of sensitiveTokens(row.name)) assert.ok(!text.includes(t), `${file} ${key}: value absent`);
   }
 });
 
@@ -245,12 +258,15 @@ test('build output: search cannot retrieve a withheld name', { skip: distSkip },
       for (const [k, v] of Object.entries(shard)) keys.push(reduceName(k), reduceName(JSON.stringify(v)));
     }
   }
-  for (const a of readJson(path.join(DIST_DIR, 'data', 'search-index.json')).athletes ?? []) keys.push(reduceName(String(a.name)));
+  const legacy = path.join(DIST_DIR, 'data', 'search-index.json');
+  if (fs.existsSync(legacy)) for (const a of readJson(legacy).athletes ?? []) keys.push(reduceName(String(a.name)));
   assert.ok(keys.length > 100000, 'the search index was read');
-  for (const [file, key] of KNOWN) {
+  // No address-shaped value, and no stored stray-"@" spelling, is searchable.
+  assert.ok(!keys.some(k => /[a-z0-9._%+-]+@[a-z0-9-]+\.[a-z]/.test(k)), 'no address in the search index');
+  for (const [file, key] of STRAY_AT) {
     const { row } = sourceRow(file, key);
-    for (const q of [row.name, ...sensitiveTokens(row.name)].map(reduceName)) {
-      assert.ok(!keys.some(k => k.includes(q)), `${file} ${key}: search finds no entry`);
+    for (const q of sensitiveTokens(row.name).map(reduceName)) {
+      assert.ok(!keys.some(k => k.includes(q)), `${file} ${key}: the stored spelling is not searchable`);
     }
   }
 });

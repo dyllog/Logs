@@ -31,7 +31,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { isEmailName, withheldName, withheldRows } from '../src/lib/resultStatus.mjs';
+import { cleanCorrectedName, isEmailName, rowKeys, withheldName, withheldRows } from '../src/lib/resultStatus.mjs';
 import { ROOT, loadStatus, walk } from './lib/publicData.mjs';
 
 /** An address-shaped string: local@domain.tld. "Together@SbiNz" (a club) is not one. */
@@ -89,6 +89,8 @@ export function verifyPublicBuild({
       continue;
     }
     const heldAt = new Map(held.map(h => [h.index, h]));
+    const keys = rowKeys(src);
+    const rowKeyAt = (i) => keys[i];
     src.forEach((s, i) => {
       const p = pub[i] ?? {};
       const h = heldAt.get(i);
@@ -102,7 +104,7 @@ export function verifyPublicBuild({
       }
       if (h) {
         if (p.name !== withheldName(s.bib) || p.withheld !== true) problems.push(`${file} ${h.key}: name withheld (${h.reason}) but not redacted in the build output`);
-      } else if (p.name !== s.name) {
+      } else if (p.name !== (cleanCorrectedName(s, status[file]?.[rowKeyAt(i)]) ?? s.name)) {
         problems.push(`${where}: name differs from the source`);
       }
       if (isEmailName(p.name) && !h) problems.push(`${where}: an email address is published as a name`);

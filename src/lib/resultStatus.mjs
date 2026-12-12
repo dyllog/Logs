@@ -181,22 +181,36 @@ export function applyResultStatus(rows, entries) {
  * well as in buildResultStatus.mjs so that a status file that has not been
  * rebuilt cannot let an address through.
  */
-export const mustWithhold = (r, e) => Boolean(e?.withheld) || isEmailName(r?.name);
+export const mustWithhold = (r, e) => Boolean(e?.withheld) || (isEmailName(r?.name) && !cleanCorrectedName(r, e));
+
+/**
+ * A name with a stray "@" that a sourced setName corrects to a name without
+ * one ("KIRSTY@ MORAN" → "KIRSTY MORAN"): the corrected name, which the build
+ * publishes in place of the stored one. Undefined otherwise.
+ */
+export function cleanCorrectedName(r, e) {
+  const set = e?.set?.name;
+  return isEmailName(r?.name) && typeof set === 'string' && set && !isEmailName(set) ? set : undefined;
+}
 
 /**
  * One results file's rows as the production build publishes them: every row is
  * kept, in order, with its position, bib, time, seconds and every other field;
  * a withheld row's name is replaced by withheldName(bib) and marked
- * `withheld: true`. No other field changes, so row keys (pos and published sec)
+ * `withheld: true`; a stray-"@" name with a sourced correction is published
+ * corrected (cleanCorrectedName). No other field changes, so row keys (pos and published sec)
  * and recordIds are the same in the public file as in the source. Rows that
  * need nothing are the same objects.
  */
 export function publicRows(rows, entries) {
   if (!Array.isArray(rows)) return rows;
   const keys = rowKeys(rows);
-  return rows.map((r, i) => (mustWithhold(r, entries?.[keys[i]])
-    ? { ...r, name: withheldName(r.bib), withheld: true }
-    : r));
+  return rows.map((r, i) => {
+    const e = entries?.[keys[i]];
+    if (mustWithhold(r, e)) return { ...r, name: withheldName(r.bib), withheld: true };
+    const fixed = cleanCorrectedName(r, e);
+    return fixed ? { ...r, name: fixed } : r;
+  });
 }
 
 /**
