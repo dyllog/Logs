@@ -221,6 +221,8 @@ export default function TrailRaceProfile({ family }: { family: TrailEventFamily 
 
   const [rows, setRows] = useState<ResultRow[]>([]);
   const [loading, setLoading] = useState(false);
+  // Keyed on the file name, so switching to another view of the same edition
+  // doesn't refetch.
   const resultsFile = course?.resultsFile;
   useEffect(() => {
     if (!resultsFile) { setRows([]); return; }

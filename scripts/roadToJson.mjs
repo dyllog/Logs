@@ -478,8 +478,23 @@ export const ROAD_FAMILIES = {
     // scripts/lib/northShorePdf.mjs: the time used is "Official" (gun), Net
     // kept alongside it; official pacers are dropped, places kept as published.
     //
+    // 2026: one RaceResult CSV for all events ("All Results - 2026.csv"),
+    // a Contest column naming each row's event, read once per distance.
+    // Walks and the Kids Marathon Mile are set aside.
+    //
     // DISTANCES. The quarter marathon is filed as 'quarter' (10.5 km), as at
     // Cambridge and Whanganui; 2007's 10 km is kept apart from it.
+    excludeName: /^\d+[.:]\d{2}\s+pacer\b/i,
+    courseFilter: true,
+    courseMap: (value) => {
+      const v = value.toLowerCase();
+      if (v === 'marathon') return 'mar';
+      if (v === 'half marathon run') return 'half';
+      if (v === 'quarter marathon run') return 'quarter';
+      if (v === '5km run') return '5k';
+      if (/walk|kids/.test(v)) return 'exclude';
+      return null;
+    },
     pdf: {
       file: (year, distKey) => year === 2019
         ? ({ half: 'Half Results - 2019.pdf', quarter: 'Quarter Marathon - 2019.pdf', '5k': '5K - 2019.pdf' })[distKey]
@@ -493,11 +508,11 @@ export const ROAD_FAMILIES = {
       ],
     },
     distances: [
-      { distKey: 'mar',     distId: 'mar',     dist: '42.2 km', label: 'North Shore Marathon', match: [] },
-      { distKey: 'half',    distId: 'half',    dist: '21.1 km', label: 'North Shore Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
-      { distKey: 'quarter', distId: 'quarter', dist: '10.5 km', label: 'North Shore Quarter',  match: [] },
+      { distKey: 'mar',     distId: 'mar',     dist: '42.2 km', label: 'North Shore Marathon', match: [/^All Results - (\d{4})\.csv$/i] },
+      { distKey: 'half',    distId: 'half',    dist: '21.1 km', label: 'North Shore Half',     match: [/^Half Results - (\d{4})\.csv$/i, /^All Results - (\d{4})\.csv$/i] },
+      { distKey: 'quarter', distId: 'quarter', dist: '10.5 km', label: 'North Shore Quarter',  match: [/^All Results - (\d{4})\.csv$/i] },
       { distKey: '10k',     distId: '10k',     dist: '10 km',   label: 'North Shore 10k',      match: [/^10K Results - (\d{4})\.csv$/i] },
-      { distKey: '5k',      distId: '5k',      dist: '5 km',    label: 'North Shore 5k',       match: [] },
+      { distKey: '5k',      distId: '5k',      dist: '5 km',    label: 'North Shore 5k',       match: [/^All Results - (\d{4})\.csv$/i] },
     ],
   },
 
@@ -520,6 +535,46 @@ export const ROAD_FAMILIES = {
     catMap: (v) => v.replace(/(\d+)\s+to\s+(\d+)/i, '$1-$2').replace(/(\d+)\s*-\s*99\b/, '$1+'),
     distances: [
       { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Kaikōura Half', match: [/^Half Results - (\d{4})\.csv$/i] },
+    ],
+  },
+
+  dunedin: {
+    label:    'Dunedin Marathon',
+    dir:      'Dunedin Marathon',
+    key:      'dunedin',
+    raceSlug: 'dunedin-marathon',
+    tsFile:   'dunedinData.ts',
+    tsPrefix: 'DUNEDIN',
+    tsVar:    'dunedin',
+    // The CSVs are EXTRACTED, not exported: the organiser (Caversham Harrier
+    // & Athletic Club) publishes PDFs only. scripts/dunedinPdfToCsv.py reads
+    // each PDF's main list once and joins the published five-year band from
+    // its age-group views; every row was checked against the PDF's text.
+    // Provenance and quirks: DATA-SOURCES.md, "Dunedin Marathon".
+    //
+    // 2018–2025: places follow the gun time (0 inversions in every file but
+    // two in the 2022 marathon, McLean and Alexander, whose times Dylan
+    // confirmed as published); 2023–25 also publish a net time, kept as the
+    // second time. 2026 was started in waves and its PDFs say "the official
+    // times are net times … placings were generated from the net times", so
+    // from 2026 net is the stored time and gun the second. The youngest band is printed "<35" (and from 2022 as
+    // the "Senior (U35)" column); read as under 35. Runners aged 75+ in years
+    // whose views stop at 70–74 have no band and fall back to their age.
+    // Walks are separate events with their own PDFs and are not here.
+    catMap: (v) => v.replace(/^<\s*(\d+)$/, 'U$1'),
+    netOfficial: (year) => year >= 2026,
+    // Published values almost certainly wrong but not checkable (Dylan,
+    // 2026-12-11: "assume typo, but no way of confirming"). Kept as printed and
+    // listed for correction in incomplete-records.json.
+    doubtful: [
+      { distKey: '10k', year: 2023, bib: 2652, issue: 'value-doubtful',
+        detail: 'Age printed as 89 beside a 55:15 10 km (43rd woman); probably a typo, kept as published',
+        source: '10K Results - 2023.pdf' },
+    ],
+    distances: [
+      { distKey: 'mar',  distId: 'mar',  dist: '42.2 km', label: 'Dunedin Marathon', match: [/^Marathon Results - (\d{4})\.csv$/i] },
+      { distKey: 'half', distId: 'half', dist: '21.1 km', label: 'Dunedin Half',     match: [/^Half Results - (\d{4})\.csv$/i] },
+      { distKey: '10k',  distId: '10k',  dist: '10 km',   label: 'Dunedin 10k',      match: [/^10K Results - (\d{4})\.csv$/i] },
     ],
   },
 
@@ -858,6 +913,12 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   if (grid.length < 2) { warn(`${rel}: no data rows`); return null; }
 
   const idx = resolveColumns(grid[0]);
+  // A year whose organiser made the NET time official (placings generated from
+  // it) stores net as `time` and keeps gun as the second time, so the stored
+  // order matches the published places. Declared per family (`netOfficial`).
+  if (family.netOfficial?.(year) && idx.netTime !== undefined && idx.time !== undefined) {
+    [idx.time, idx.netTime] = [idx.netTime, idx.time];
+  }
   for (const required of ['pos', 'name', 'time']) {
     if (idx[required] === undefined) {
       warn(`${rel}: no "${required}" column in header [${grid[0].map(clean).join(' | ')}] — SKIPPED`);
@@ -867,7 +928,7 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   if (idx._timeIsNet) warn(`${rel}: only a net/chip time column present; using it as the recorded time`);
 
   const rows = [];
-  let dnf = 0, badTime = 0, noCat = 0, excludedByCat = 0;
+  let dnf = 0, badTime = 0, noCat = 0, excludedByCat = 0, excludedByName = 0;
   const seen = new Set();
 
   const suffixHeader = family.nameCarries?.[year];
@@ -909,6 +970,9 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
         else warn(`${rel} row ${i + 1}: "${stem}" not found in name "${rawName}" — name kept as published`);
       }
     }
+    // A smart quote exported as UTF-8 and re-read as Windows-1252 ("O\u00e2\u20ac\u2122Sullivan",
+    // North Shore 2026). Repaired to the character the source meant.
+    rawName = rawName.replace(/\u00e2\u20ac\u2122/g, '\u2019').replace(/\u00e2\u20ac\u02dc/g, '\u2018');
     const name = titleCase(rawName);
     if (!name) continue;
 
@@ -933,6 +997,10 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
     // Walkers published inside a run field, told apart only by category
     // (Cambridge 2025: "Walker"). Excluded like every other walk; their
     // places are left as published, so the runners keep the official ones.
+    // Official pacers entered as named rows (North Shore 2026: "1.30 Pacer
+    // Andrei Plechen", every one filed as 45-49). Dropped as in the PDF years;
+    // places are left as published.
+    if (family.excludeName && family.excludeName.test(name)) { excludedByName++; continue; }
     if (family.excludeCategory && idx.cat !== undefined && family.excludeCategory.test(clean(g[idx.cat]))) {
       excludedByCat++; continue;
     }
@@ -983,6 +1051,7 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   // This verifies rather than reattributes: a file whose rows belong to a
   // different distance is skipped with its evidence, because moving them
   // silently would be the same guessing this exists to prevent.
+  if (excludedByName) console.log(`  ${rel}: ${excludedByName} row(s) set aside by name (${family.excludeName})`);
   if (excludedByCat) console.log(`  ${rel}: ${excludedByCat} row(s) set aside by category (${family.excludeCategory})`);
   if (filtering) {
     console.log(`  ${rel} → ${dist.distKey}: kept by course; set aside ${[...dropped].map(([v, n]) => `${v} ${n}`).join(', ')}`);
@@ -1331,6 +1400,25 @@ function convertFamily(famKey) {
 
   if (family.tsFile) writeDataFile(family, statsByDist);
 
+  // ── Doubtful published values ────────────────────────────────────────────
+  // A value printed in the source that is almost certainly wrong but cannot
+  // be checked against anything (an age of 89 beside a 55-minute 10 km). The
+  // row stays as published; the entry puts it on the incomplete-records list,
+  // where a contribute page can ask for the right value. Found by bib in the
+  // file just written, so the recordId always matches the stored row.
+  for (const d of family.doubtful ?? []) {
+    const dist = family.distances.find(x => x.distKey === d.distKey);
+    const file = path.join(OUT_DIR, `results-${family.key}-${d.distKey}-${d.year}.json`);
+    const rows = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+    const r = rows.find(x => x.bib === d.bib);
+    if (!dist || !r) { warnings.push(`doubtful: no ${d.distKey} ${d.year} row with bib ${d.bib}`); continue; }
+    INCOMPLETE_RECORDS.push({
+      recordId: `${family.raceSlug}:${d.year}:${dist.distId}:p${r.pos}:${r.sec}`,
+      race: dist.label, year: d.year, name: r.name, bib: r.bib,
+      issue: d.issue, detail: d.detail, source: d.source,
+    });
+  }
+
   console.log(`\n  ${totalFiles} files · ${totalRows.toLocaleString()} rows written`);
   if (warnings.length) {
     console.log(`\n  ⚠️  ${warnings.length} warning(s):`);
@@ -1368,9 +1456,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const records = [...kept, ...INCOMPLETE_RECORDS]
       .sort((a, b) => a.recordId.localeCompare(b.recordId));
     fs.writeFileSync(out, JSON.stringify({
-      note: 'Results the archive holds but knows to be incomplete. Recorded as published; '
+      note: 'Results the archive holds but knows to be incomplete or doubtful. Recorded as published; '
           + 'flagged so they are not mistaken for ordinary data. A name without a surname '
-          + 'cannot be matched to the rest of that person\'s results.',
+          + 'cannot be matched to the rest of that person\'s results; a doubtful value '
+          + '(issue "value-doubtful") is printed in the source but almost certainly wrong.',
       generatedBy: 'scripts/roadToJson.mjs',
       count: records.length,
       records,

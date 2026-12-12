@@ -144,6 +144,10 @@ export const ROAD_EVENTS = {
   "northshore-5k":      { label: "North Shore 5k",        raceSlug: "north-shore-marathon",              dist: "5 km",    distId: "5k" },
   // Kaikōura (Whale Run): half marathon only, 2019 and 2022–2025.
   "kaikoura-half":      { label: "Kaikōura Half",         raceSlug: "kaikoura-marathon",                 dist: "21.1 km", distId: "half" },
+  // Dunedin: marathon, half and 10 km, 2018–2019 and 2022–2026 (from PDF).
+  "dunedin-mar":        { label: "Dunedin Marathon",      raceSlug: "dunedin-marathon",                  dist: "42.2 km", distId: "mar" },
+  "dunedin-half":       { label: "Dunedin Half",          raceSlug: "dunedin-marathon",                  dist: "21.1 km", distId: "half" },
+  "dunedin-10k":        { label: "Dunedin 10k",           raceSlug: "dunedin-marathon",                  dist: "10 km",   distId: "10k" },
 };
 
 /**

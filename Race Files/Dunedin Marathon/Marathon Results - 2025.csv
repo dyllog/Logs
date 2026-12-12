@@ -1,0 +1,479 @@
+Position,Bib,Name,First Name,Last Name,Gun Time,Net Time,Time Note,Gender,Gender Position,Category,Category Position,Prize Category,Prize Category Position,Age,Club,City,33km,39km
+1,131,Dan Hayman,Dan,Hayman,2:39:48,2:39:48,,Male,1,<35,1,Senior Men (U35),1,21,Leith Harrier & Athletic Club,Dunedin,2:05:40,2:27:42
+2,400,Tom Galloway,Tom,Galloway,2:43:36,2:43:36,,Male,2,<35,2,Senior Men (U35),2,32,Christchurch Avon Athletic Club,New Brighton,2:06:39,2:30:16
+3,16,Sam Joseph,Sam,Joseph,2:45:15,2:45:12,,Male,3,<35,3,Senior Men (U35),3,33,Swansea Harriers,Gorseinon - Great Britain,2:10:14,2:32:40
+4,371,James Davies,James,Davies,2:45:38,2:45:36,,Male,4,<35,4,Senior Men (U35),4,24,Leith Harrier & Athletic Club,Dunedin,2:10:36,2:32:48
+5,67,James Faulkner,James,Faulkner,2:49:52,2:49:49,,Male,5,<35,5,Senior Men (U35),5,29,,Twizel,2:14:37,2:37:09
+6,267,Steven Gibson,Steven,Gibson,2:50:47,2:50:45,,Male,6,35-39,1,M35-49,1,36,,Westport,2:14:24,2:37:44
+7,347,Sean Latimer,Sean,Latimer,2:51:22,2:51:18,,Male,7,40-44,1,M35-49,2,40,,Dunedin,2:14:11,2:37:47
+8,136,Nathan Shanks,Nathan,Shanks,2:52:25,2:52:24,,Male,8,35-39,2,M35-49,3,36,Leith Harrier & Athletic Club,Helensburgh,2:17:10,2:40:08
+9,35,Spencer Gable,Spencer,Gable,2:52:55,2:52:51,,Male,9,<35,6,Senior Men (U35),6,21,,Upper Riccarton,2:14:51,2:38:35
+10,438,Hannah Oldroyd,Hannah,Oldroyd,2:53:50,2:53:47,,Female,1,35-39,1,W35-49,1,38,Sumner,Kaiapoi,2:18:47,2:41:11
+11,352,Adam MacIntyre,Adam,MacIntyre,2:53:55,2:53:49,,Male,10,<35,7,Senior Men (U35),7,31,,Rolleston,2:18:47,2:41:17
+12,174,Peter Klaassen,Peter,Klaassen,2:54:32,2:54:29,,Male,11,35-39,3,M35-49,4,36,,Cashmere,2:18:47,2:41:21
+13,5018,Margie Campbell,Margie,Campbell,2:54:33,2:54:31,,Female,2,40-44,1,W35-49,2,40,Leith Harrier & Athletic Club,Maryhill,2:18:48,2:41:20
+14,137,Robert Lansdown,Robert,Lansdown,2:54:47,2:54:44,,Male,12,45-49,1,M35-49,5,45,,Wagga Wagga - Australia,2:18:48,2:41:22
+15,468,Phil Petersen,Phil,Petersen,2:54:55,2:54:55,,Male,13,40-44,2,M35-49,6,44,Leith Harrier & Athletic Club,"Dunedin, Otago",2:18:47,2:41:26
+16,13,Allan Broomhall,Allan,Broomhall,2:55:59,2:55:56,,Male,14,35-39,4,M35-49,7,39,,Mount Somers,2:16:13,2:41:21
+17,450,Hunter Gough,Hunter,Gough,2:58:03,2:58:01,,Male,15,<35,8,Senior Men (U35),8,23,,Invercargill,2:21:01,2:44:14
+18,276,Theo Nicholson,Theo,Nicholson,2:58:18,2:58:17,,Male,16,<35,9,Senior Men (U35),9,20,Leith Harrier & Athletic Club,Company Bay,2:21:43,2:45:21
+19,64,Nick Wiessing,Nick,Wiessing,2:58:42,2:58:39,,Male,17,35-39,5,M35-49,8,37,Hatea Run,Whangarei,2:22:51,2:45:43
+20,5016,David Toomey,David,Toomey,2:59:01,2:58:56,,Male,18,35-39,6,M35-49,9,36,,Auckland,2:23:01,2:45:39
+21,221,Jason Wilcock,Jason,Wilcock,2:59:21,2:59:18,,Male,19,40-44,3,M35-49,10,40,Don Greig Racing Stables,Belfast,2:20:06,2:44:52
+22,123,Ben Sutton,Ben,Sutton,3:02:02,3:01:57,,Male,20,45-49,2,M35-49,11,46,,Christchurch,2:23:22,2:47:59
+23,176,Meg McKay,Meg,McKay,3:03:09,3:03:07,,Female,3,<35,1,Senior Women (U35),1,28,Hill City-University Athletics Club,Dunedin,2:23:31,2:48:48
+24,497,Mel Aitken,Mel,Aitken,3:03:25,3:03:23,,Female,4,45-49,1,W35-49,3,48,Leith Harrier & Athletic Club,Dunedin,2:25:12,2:49:32
+25,115,Hugo Swinson,Hugo,Swinson,3:04:05,3:04:01,,Male,21,<35,10,Senior Men (U35),10,21,OUUC,Christchurch,2:23:24,2:49:07
+26,303,Logan Marshall,Logan,Marshall,3:04:20,3:04:17,,Male,22,<35,11,Senior Men (U35),11,21,Pakuranga Athletic Club,Auckland,2:23:28,2:49:34
+27,244,Tom Wallis,Tom,Wallis,3:04:30,3:04:27,,Male,23,50-54,1,M50+,1,53,,Hobsonville Point,2:26:37,2:50:43
+28,18,Ievgen Miroshnikov,Ievgen,Miroshnikov,3:10:57,3:10:53,,Male,24,35-39,7,M35-49,12,36,,Auckland,2:31:16,2:56:26
+29,50,Jack Belcher,Jack,Belcher,3:10:58,3:10:54,,Male,25,<35,12,Senior Men (U35),12,22,Team Belcher,Christchurch,2:27:17,2:55:57
+30,494,David Oliver,David,Oliver,3:11:04,3:11:01,,Male,26,40-44,4,M35-49,13,44,Wellington Scottish,Porirua,2:31:19,2:56:42
+31,161,Christopher Howard,Christopher,Howard,3:11:10,3:11:04,,Male,27,45-49,3,M35-49,14,49,Wellington Scottish,Wellington,2:32:20,2:56:53
+32,78,Alex Schuddeboom,Alex,Schuddeboom,3:11:30,3:11:26,,Male,28,<35,13,Senior Men (U35),13,32,Greymouth Harrier Club,Greymouth,2:30:25,2:56:36
+33,5010,Matthew Stokes,Matthew,Stokes,3:11:30,3:11:19,,Male,29,<35,14,Senior Men (U35),14,21,Greymouth Harrier Club,Greymouth,2:30:25,2:56:36
+34,434,Leon Miyahara,Leon,Miyahara,3:11:55,3:11:51,,Male,30,<35,15,Senior Men (U35),15,23,Caversham Harrier & Athletic Club,Dunedin,2:33:49,2:58:12
+35,477,Kimberley Iversen,Kimberley,Iversen,3:13:09,3:13:06,,Female,5,<35,2,Senior Women (U35),2,18,Leith Harrier & Athletic Club,Invercargill,2:32:43,2:58:35
+36,476,Craig Iversen,Craig,Iversen,3:13:10,3:13:07,,Male,31,50-54,2,M50+,2,50,Leith Harrier & Athletic Club,Invercargill,2:32:42,2:58:35
+37,273,Liam McMaster,Liam,McMaster,3:13:40,3:13:36,,Male,32,35-39,8,M35-49,15,36,,Helensville,2:32:20,2:58:57
+38,272,Billie Haresnape,Billie,Haresnape,3:13:40,3:13:36,,Female,6,<35,3,Senior Women (U35),3,32,,Helensville,2:32:19,2:58:57
+39,343,Sarah Bryant,Sarah,Bryant,3:14:22,3:14:21,,Female,7,40-44,2,W35-49,4,40,Don Greig Racing Stables,Christchurch,2:29:16,2:57:48
+40,466,Hamish Vodane,Hamish,Vodane,3:14:47,3:14:44,,Male,33,35-39,9,M35-49,16,38,Leith Harrier & Athletic Club,St Clair,2:30:16,2:57:39
+41,5023,Archie McRonald,Archie,McRonald,3:14:53,3:14:47,,Male,34,<35,16,Senior Men (U35),16,19,,Dunedin Central,2:32:20,2:58:25
+42,5064,Matthew Brown,Matthew,Brown,3:15:15,3:15:11,,Male,35,<35,17,Senior Men (U35),17,31,Misc Product Track Club,Auckland,2:36:06,3:01:40
+43,5051,Allan Beaton,Allan,Beaton,3:15:32,3:15:27,,Male,36,35-39,10,M35-49,17,37,,Queenstown,2:32:43,2:59:32
+44,186,Mike Price,Mike,Price,3:15:47,3:15:41,,Male,37,35-39,11,M35-49,18,39,,Christchurch,2:32:56,2:59:58
+45,31,Max Cowie,Max,Cowie,3:15:49,3:15:45,,Male,38,<35,18,Senior Men (U35),18,22,,Dunedin,2:35:59,3:01:40
+46,432,George Cunningham,George,Cunningham,3:16:00,3:15:56,,Male,39,<35,19,Senior Men (U35),19,21,,Christchurch,2:35:15,3:01:18
+47,474,Toby Kelly,Toby,Kelly,3:16:42,3:16:36,,Male,40,<35,20,Senior Men (U35),20,21,,Porirua,2:38:04,3:02:15
+48,492,Anthea Oliver,Anthea,Oliver,3:16:54,3:16:49,,Female,8,40-44,3,W35-49,5,43,,Porirua,2:37:18,3:02:32
+49,211,Brendon Hogan,Brendon,Hogan,3:18:16,3:18:13,,Male,41,40-44,5,M35-49,19,42,Tauranga Athletics,Tauranga,2:36:39,3:03:17
+50,5027,Hamish Price,Hamish,Price,3:18:40,3:18:27,,Male,42,35-39,12,M35-49,20,37,,Upper Hutt,2:35:47,3:02:58
+51,469,Rocky Allan,Rocky,Allan,3:18:45,3:18:37,,Male,43,<35,21,Senior Men (U35),21,18,Leith Harrier & Athletic Club,Port Chalmers,2:35:54,3:02:57
+52,5035,Chip Freeman,Chip,Freeman,3:18:46,3:18:35,,Male,44,<35,22,Senior Men (U35),22,20,,Dunedin,2:41:20,3:05:35
+53,5056,Andrew Carr,Andrew,Carr,3:20:29,3:20:25,,Male,45,<35,23,Senior Men (U35),23,22,,Dunedin,2:23:39,3:01:45
+54,326,Paul Gurney,Paul,Gurney,3:20:29,3:20:19,,Male,46,45-49,4,M35-49,21,48,Greymouth Harrier Club,Greymouth,2:38:51,3:05:26
+55,206,George McKinlay,George,McKinlay,3:20:50,3:20:43,,Male,47,<35,24,Senior Men (U35),24,28,,Christchurch,2:36:41,3:04:13
+56,232,Andy Maguire,Andy,Maguire,3:20:58,3:20:50,,Male,48,40-44,6,M35-49,22,43,,Mataura,2:35:28,3:04:27
+57,433,Gary Bowden,Gary,Bowden,3:23:18,3:23:14,,Male,49,45-49,5,M35-49,23,49,,Westport,2:35:53,3:05:33
+58,5061,Maddy Conway,Maddy,Conway,3:25:46,3:25:30,,Female,9,<35,4,Senior Women (U35),4,27,,Christchurch,2:42:20,3:10:16
+59,452,Jade Varney,Jade,Varney,3:25:52,3:25:35,,Female,10,<35,5,Senior Women (U35),5,19,,Christchurch,2:41:18,3:10:04
+60,201,Adrien Auvray Matyn,Adrien,Auvray Matyn,3:26:57,3:26:54,,Male,50,<35,25,Senior Men (U35),25,19,Leith Harrier & Athletic Club,Dunedin,2:42:03,3:11:05
+61,88,Carmen Woodhouse,Carmen,Woodhouse,3:27:15,3:27:02,,Female,11,<35,6,Senior Women (U35),6,22,,Dunedin,2:43:25,3:11:15
+62,373,Will Mapplethorpe,Will,Mapplethorpe,3:28:13,3:28:07,,Male,51,<35,26,Senior Men (U35),26,34,Another Run Club,Christchurch,2:45:20,3:12:50
+63,9,Jolyon Swinburn,Jolyon,Swinburn,3:28:21,3:28:13,,Male,52,35-39,13,M35-49,24,39,,Newtown,2:41:12,3:11:22
+64,301,Ricky Hull,Ricky,Hull,3:28:38,3:28:28,,Female,12,35-39,2,W35-49,6,38,,Timaru,2:45:01,3:13:05
+65,430,Eddie Holdsworth,Eddie,Holdsworth,3:28:50,3:28:34,,Male,53,<35,27,Senior Men (U35),27,20,,Christchurch,2:47:40,3:13:46
+66,332,Benjamin Condit,Benjamin,Condit,3:28:51,3:28:39,,Male,54,<35,28,Senior Men (U35),28,20,,Dunedin,2:47:41,3:13:46
+67,169,Seb Shi,Seb,Shi,3:29:06,3:28:57,,Male,55,<35,29,Senior Men (U35),29,22,,Dunedin,2:45:22,3:13:38
+68,239,Leon Mabire,Leon,Mabire,3:29:11,3:28:59,,Male,56,45-49,6,M35-49,25,49,,Dunedin,2:42:36,3:11:54
+69,314,Baydon Harris,Baydon,Harris,3:29:16,3:29:12,,Male,57,50-54,3,M50+,3,50,,Dunedin,2:46:32,3:14:00
+70,179,George Duncan,George,Duncan,3:29:21,3:29:14,,Male,58,<35,30,Senior Men (U35),30,21,,Dunedin,2:44:32,3:12:51
+71,357,Chris Watson,Chris,Watson,3:29:32,3:29:21,,Male,59,<35,31,Senior Men (U35),31,18,,Dunedin,2:43:26,3:12:16
+72,416,David Lamercerie,David,Lamercerie,3:29:41,3:29:35,,Male,60,40-44,7,M35-49,26,41,,Arrowtown,2:42:56,3:13:23
+73,5049,Mahanga Baker,Mahanga,Baker,3:29:50,3:29:22,,Male,61,35-39,14,M35-49,27,35,,Dunedin,2:36:15,3:08:59
+74,464,Lee Flowers,Lee,Flowers,3:31:19,3:31:11,,Male,62,55-59,1,M50+,4,55,Leith Harrier & Athletic Club,Dunedin,2:47:50,3:15:37
+75,5024,Wilson Driver,Wilson,Driver,3:31:30,3:31:08,,Male,63,<35,32,Senior Men (U35),32,29,,Dunedin,2:45:02,3:14:06
+76,294,Kate Hannay,Kate,Hannay,3:31:35,3:31:26,,Female,13,<35,7,Senior Women (U35),7,23,,Dunedin,2:47:49,3:15:47
+77,4,Ketina Chivasa,Ketina,Chivasa,3:31:41,3:31:34,,Female,14,40-44,4,W35-49,7,43,Owairaka Athletics Club,Glen Eden,2:47:44,3:16:21
+78,462,Freddie Salter,Freddie,Salter,3:32:00,3:31:48,,Male,64,<35,33,Senior Men (U35),33,18,,Dunedin,2:46:16,3:15:21
+79,423,Nate Ovendale,Nate,Ovendale,3:32:01,3:31:51,,Male,65,<35,34,Senior Men (U35),34,20,,Christchurch,2:46:32,3:15:25
+80,5022,Morgan Lowe,Morgan,Lowe,3:32:05,3:32:00,,Female,15,<35,8,Senior Women (U35),8,22,,Jacks Point,2:45:20,3:16:24
+81,100,Jonathan Dixon,Jonathan,Dixon,3:32:41,3:32:37,,Male,66,45-49,7,M35-49,28,47,Y Marathon Club,Auckland,2:40:41,3:14:38
+82,426,George Miles,George,Miles,3:32:47,3:32:40,,Male,67,<35,35,Senior Men (U35),35,25,,Sydenham,2:48:59,3:17:17
+83,385,Kayla Strong,Kayla,Strong,3:33:16,3:33:11,,Female,16,<35,9,Senior Women (U35),9,21,,Otatara,2:49:48,3:18:22
+84,440,Mate Radics,Mate,Radics,3:33:21,3:33:08,,Male,68,<35,36,Senior Men (U35),36,23,,Christchurch,2:47:08,3:15:49
+85,364,Flynn Robertson,Flynn,Robertson,3:33:27,3:33:18,,Male,69,<35,37,Senior Men (U35),37,20,,Auckland,2:50:18,3:17:59
+86,436,Samantha Woolley,Samantha,Woolley,3:33:48,3:33:42,,Female,17,<35,10,Senior Women (U35),10,21,,Dunedin,2:48:29,3:17:52
+87,5028,Emily Fyall,Emily,Fyall,3:34:09,3:33:47,,Female,18,<35,11,Senior Women (U35),11,23,,Christchurch,2:48:00,3:17:51
+88,58,Cristian Nita,Cristian,Nita,3:34:23,3:34:19,,Male,70,<35,38,Senior Men (U35),38,20,Hill City-University Athletics Club,Dunedin,2:49:33,3:18:53
+89,441,Benjamin Wilson,Benjamin,Wilson,3:34:27,3:34:17,,Male,71,<35,39,Senior Men (U35),39,20,,Dunedin,2:47:51,3:16:35
+90,151,Araminta Knowles,Araminta,Knowles,3:34:53,3:34:41,,Female,19,<35,12,Senior Women (U35),12,25,,Lake Hayes,2:49:26,3:19:00
+91,98,Connor Stephenson,Connor,Stephenson,3:35:20,3:34:59,,Male,72,<35,40,Senior Men (U35),40,20,,Dunedin,2:46:06,3:17:48
+92,406,JP Biladi,JP,Biladi,3:36:08,3:35:59,,Male,73,<35,41,Senior Men (U35),41,21,445 Run Club,Dunedin,2:43:25,
+93,198,Oscar Reid,Oscar,Reid,3:36:25,3:36:15,,Male,74,<35,42,Senior Men (U35),42,19,Heavy Breathers,Lower Hutt,2:46:32,3:17:05
+94,42,Elle Tredinnick,Elle,Tredinnick,3:36:43,3:36:37,,Female,20,<35,13,Senior Women (U35),13,33,,Cromwell,2:50:04,3:19:05
+95,191,Marcus Hurst,Marcus,Hurst,3:37:19,3:37:07,,Male,75,<35,43,Senior Men (U35),43,24,Cadastral Cult,Dunedin,2:43:09,3:19:09
+96,316,Graeme Dunn,Graeme,Dunn,3:37:30,3:37:24,,Male,76,45-49,8,M35-49,29,47,,Tauranga,2:49:38,3:21:42
+97,87,Sam Ashley,Sam,Ashley,3:37:45,3:37:35,,Male,77,<35,44,Senior Men (U35),44,20,,Dunedin,,3:19:02
+98,185,Louis Fisher,Louis,Fisher,3:37:59,3:37:49,,Male,78,45-49,9,M35-49,30,49,,Auckland,2:48:51,3:20:32
+99,125,Jon Nielsen,Jon,Nielsen,3:38:00,3:37:49,,Male,79,40-44,8,M35-49,31,42,,Dunedin,2:50:21,3:20:52
+100,141,David McLeod,David,McLeod,3:38:23,3:38:18,,Male,80,35-39,15,M35-49,32,37,,Shiel Hill,2:48:24,3:20:04
+101,395,Cian Hallissey,Cian,Hallissey,3:38:46,3:38:25,,Male,81,<35,45,Senior Men (U35),45,22,,Dunedin,2:53:38,3:23:06
+102,253,Tim Adler,Tim,Adler,3:39:28,3:39:22,,Male,82,<35,46,Senior Men (U35),46,26,OUUC,Dunedin,2:48:06,3:23:23
+103,180,Marie McNaughton,Marie,McNaughton,3:39:42,3:39:35,,Female,21,50-54,1,W50+,1,53,,Auckland,2:52:47,3:22:55
+104,188,Meg Catley,Meg,Catley,3:39:50,3:39:37,,Female,22,<35,14,Senior Women (U35),14,22,Cadastral Cult,Dunedin,2:48:03,3:22:05
+105,132,Nicholas Smith,Nicholas,Smith,3:39:57,3:39:41,,Male,83,<35,47,Senior Men (U35),47,20,,Christchurch,2:47:36,3:21:48
+106,419,Conor Foley-Smith,Conor,Foley-Smith,3:40:16,3:39:49,,Male,84,<35,48,Senior Men (U35),48,23,,Central Dunedin,2:49:47,3:21:47
+107,135,Leo Ashcroft,Leo,Ashcroft,3:41:56,3:41:45,,Male,85,<35,49,Senior Men (U35),49,22,,Christchurch,2:48:18,3:22:06
+108,319,Bruno Duder,Bruno,Duder,3:42:04,3:41:30,,Male,86,<35,50,Senior Men (U35),50,19,,Auckland,3:01:28,3:28:05
+109,318,Jonny Duder,Jonny,Duder,3:42:04,3:41:25,,Male,87,50-54,4,M50+,5,51,,Auckland,3:01:28,3:28:05
+110,76,Paul Lemon,Paul,Lemon,3:42:08,3:41:53,,Male,88,40-44,9,M35-49,33,40,,Richmond,2:47:31,3:21:59
+111,243,Kaynen Porteous,Kaynen,Porteous,3:42:45,3:42:38,,Male,89,<35,51,Senior Men (U35),51,28,,Dunedin,2:50:56,3:24:03
+112,329,Eve Learmonth,Eve,Learmonth,3:43:07,3:42:56,,Female,23,<35,15,Senior Women (U35),15,24,,Tāhuna,2:51:25,3:26:16
+113,390,Ollie Watt,Ollie,Watt,3:43:12,3:43:02,,Male,90,<35,52,Senior Men (U35),52,19,,Dunedin,2:59:12,3:27:13
+114,461,Anita Dunbier,Anita,Dunbier,3:43:40,3:43:35,,Female,24,45-49,2,W35-49,8,49,Hill City-University Athletics Club,Dunedin,2:58:16,3:27:13
+115,408,Luke Sherry,Luke,Sherry,3:44:05,3:43:54,,Male,91,<35,53,Senior Men (U35),53,22,,Christchurch,2:50:05,3:23:53
+116,97,Jayan Goldsworthy,Jayan,Goldsworthy,3:44:21,3:44:09,,Male,92,<35,54,Senior Men (U35),54,22,,Dunedin,2:55:06,3:27:47
+117,427,Brian Hoover,Brian,Hoover,3:45:21,3:45:14,,Male,93,<35,55,Senior Men (U35),55,31,,Christchurch,2:49:48,3:24:45
+118,49,Todd Kelly,Todd,Kelly,3:45:24,3:45:06,,Male,94,<35,56,Senior Men (U35),56,25,,Dunedin,2:49:14,3:23:08
+119,62,Emma Johnston,Emma,Johnston,3:45:30,3:45:22,,Female,25,<35,16,Senior Women (U35),16,26,,Gore,2:57:57,3:28:28
+120,166,Luke Barter,Luke,Barter,3:45:39,3:45:27,,Male,95,<35,57,Senior Men (U35),57,22,,Dunedin,2:54:43,3:27:30
+121,14,Hamish Tyson,Hamish,Tyson,3:46:23,3:45:47,,Male,96,35-39,16,M35-49,34,38,,Halfway Bush,2:53:56,3:27:13
+122,339,Jacob Klemick,Jacob,Klemick,3:46:53,3:46:28,,Male,97,<35,58,Senior Men (U35),58,22,Otago Surveying Students Association - Cadastral Cult,Dunedin,2:52:15,3:29:17
+123,491,Marshall Stanley,Marshall,Stanley,3:47:22,3:47:13,,Male,98,<35,59,Senior Men (U35),59,21,,Hope,2:47:48,3:26:32
+124,5045,Jack Dry,Jack,Dry,3:47:36,3:47:20,,Male,99,<35,60,Senior Men (U35),60,19,,Christchurch,2:53:09,3:27:12
+125,259,Seb Van Den Bosch,Seb,Van Den Bosch,3:47:40,3:47:18,,Male,100,<35,61,Senior Men (U35),61,23,,Timaru,2:53:47,3:27:18
+126,40,Josie Brough,Josie,Brough,3:47:47,3:47:36,,Female,26,35-39,3,W35-49,9,35,,Porirua,2:55:15,3:27:19
+127,266,Andrew McLennan,Andrew,McLennan,3:47:52,3:47:44,,Male,101,<35,62,Senior Men (U35),62,22,,North Dunedin,2:59:45,3:30:58
+128,5063,Jeremy Wallace,Jeremy,Wallace,3:47:57,3:47:42,,Male,102,<35,63,Senior Men (U35),63,21,,Dunedin,3:04:41,3:33:04
+129,5,Petrie Meyer,Petrie,Meyer,3:48:19,3:48:13,,Male,103,60-64,1,M50+,6,60,Stellenbosch Athletics Club,Stellenbosch - South Africa,3:01:01,3:31:30
+130,142,Grant Findlay,Grant,Findlay,3:48:25,3:48:09,,Male,104,40-44,10,M35-49,35,42,,Dunedin,2:59:07,3:30:36
+131,130,Samuel Johnston,Samuel,Johnston,3:48:36,3:48:23,,Male,105,<35,64,Senior Men (U35),64,27,,Dunedin,2:53:06,3:28:30
+132,45,Matthew Munro,Matthew,Munro,3:49:05,3:48:55,,Male,106,<35,65,Senior Men (U35),65,19,,Wānaka,2:56:14,3:29:28
+133,197,Fiona Mc Laughlin,Fiona,Mc Laughlin,3:49:28,3:49:20,,Female,27,<35,17,Senior Women (U35),17,34,,Balclutha,2:58:14,3:31:12
+134,5060,Scarlett Blackburn,Scarlett,Blackburn,3:49:32,3:49:26,,Female,28,<35,18,Senior Women (U35),18,21,,Tangiwai,3:01:20,3:33:07
+135,379,Callum Hockey,Callum,Hockey,3:49:38,3:49:38,,Male,107,<35,66,Senior Men (U35),66,23,,Christchurch,3:01:47,3:32:28
+136,415,Matt Martin,Matt,Martin,3:49:48,3:49:29,,Male,108,<35,67,Senior Men (U35),67,29,,Dunedin,2:59:16,3:31:37
+137,418,Bryce Harrison,Bryce,Harrison,3:49:48,3:49:30,,Male,109,<35,68,Senior Men (U35),68,28,,Dunedin,2:59:16,3:31:39
+138,118,Miriam Doak,Miriam,Doak,3:49:51,3:49:43,,Female,29,<35,19,Senior Women (U35),19,28,,Christchurch,3:00:49,3:32:46
+139,5008,Susannah Thompson,Susannah,Thompson,3:50:14,3:50:05,,Female,30,35-39,4,W35-49,10,36,,Maitai,3:00:12,
+140,36,Reagan Morton,Reagan,Morton,3:50:22,3:50:09,,Female,31,<35,20,Senior Women (U35),20,18,,Dunedin,2:55:13,3:29:14
+141,204,Callum Clark,Callum,Clark,3:50:41,3:50:19,,Male,110,<35,69,Senior Men (U35),69,31,,Invercargill,2:59:19,3:32:45
+142,127,Jeff Leckie,Jeff,Leckie,3:50:47,3:50:21,,Male,111,40-44,11,M35-49,36,41,,Dunedin,3:00:29,3:33:34
+143,170,Steve Dunshea,Steve,Dunshea,3:51:12,3:50:50,,Male,112,60-64,2,M50+,7,61,,mt albert,3:00:58,3:33:13
+144,228,Yugen Miyahara,Yugen,Miyahara,3:51:12,3:50:36,,Male,113,<35,70,Senior Men (U35),70,26,,Dunedin,3:04:11,
+145,105,Florence Kineavy,Florence,Kineavy,3:51:24,3:51:13,,Female,32,<35,21,Senior Women (U35),21,27,,Christchurch,3:00:50,3:31:54
+146,270,Edward Woolley,Edward,Woolley,3:51:36,3:51:22,,Male,114,<35,71,Senior Men (U35),71,19,Heavy Breathers,Dunedin,2:59:13,3:32:56
+147,5025,Matthew Rooney,Matthew,Rooney,3:51:37,3:51:24,,Male,115,<35,72,Senior Men (U35),72,23,,Invercargill,2:53:01,3:31:57
+148,202,Mason Gray,Mason,Gray,3:51:52,3:51:41,,Male,116,<35,73,Senior Men (U35),73,19,Senna made me sign up,Kauri,2:56:31,3:32:07
+149,285,Star Richens,Star,Richens,3:52:15,3:52:04,,Male,117,<35,74,Senior Men (U35),74,20,,Balcairn,3:03:21,3:34:50
+150,222,Matyas James,Matyas,James,3:53:14,3:52:56,,Male,118,50-54,5,M50+,8,51,SCOTTISH HARRIERS,Wellington,2:53:53,3:32:52
+151,57,Bogdan Nita,Bogdan,Nita,3:53:23,3:53:12,,Male,119,50-54,6,M50+,9,51,Hill City-University Athletics Club,Auckland,3:04:32,3:36:30
+152,154,Lewis Mclellan,Lewis,Mclellan,3:53:37,3:53:22,,Male,120,<35,75,Senior Men (U35),75,34,,Waimate,2:53:51,3:32:01
+153,181,Tim Slade,Tim,Slade,3:53:38,3:53:16,,Male,121,45-49,10,M35-49,37,45,,Dunedin,3:06:01,3:37:01
+154,420,Grace Gardner,Grace,Gardner,3:54:00,3:53:47,,Female,33,<35,22,Senior Women (U35),22,21,,Whangārei,3:04:31,3:35:49
+155,478,Ben Ross,Ben,Ross,3:54:30,3:54:14,,Male,122,35-39,17,M35-49,38,36,,Dunedin,3:05:32,3:37:54
+156,39,Connie Dunbar,Connie,Dunbar,3:54:55,3:54:45,,Female,34,35-39,5,W35-49,11,35,Feilding moa,Feilding,3:05:28,3:37:04
+157,218,Kimberley Clark,Kimberley,Clark,3:55:25,3:55:16,,Female,35,35-39,6,W35-49,12,37,,Rakaia,3:02:24,3:37:58
+158,242,Sarina Anderson,Sarina,Anderson,3:55:27,3:55:20,,Female,36,35-39,7,W35-49,13,38,,Liberton,3:05:10,3:37:11
+159,5057,Tim Bennison,Tim,Bennison,3:56:30,3:56:22,,Male,123,<35,76,Senior Men (U35),76,33,6.15 Pub Runners,Dunedin,3:02:49,3:37:05
+160,475,Tanmay Agrawal,Tanmay,Agrawal,3:56:40,3:56:10,,Male,124,<35,77,Senior Men (U35),77,27,,Singapore,3:07:42,3:38:35
+161,398,Sophie Painter,Sophie,Painter,3:56:41,3:56:28,,Female,37,<35,23,Senior Women (U35),23,22,,Dunedin,3:06:43,3:38:41
+162,392,Grant Mackay,Grant,Mackay,3:56:42,3:56:36,,Male,125,50-54,7,M50+,10,53,,New Plymouth,3:00:06,3:37:36
+163,313,Matthew Smith,Matthew,Smith,3:57:10,3:56:54,,Male,126,35-39,18,M35-49,39,39,,Mount Pisa,3:07:26,3:38:51
+164,171,Matt Dent,Matt,Dent,3:57:32,3:57:23,,Male,127,35-39,19,M35-49,40,37,,Dunedin,3:03:29,3:38:49
+165,346,Matthew Watt,Matthew,Watt,3:57:39,3:57:21,,Male,128,<35,78,Senior Men (U35),78,28,,Dunedin,2:58:57,3:37:31
+166,394,Joseph Baker,Joseph,Baker,3:57:44,3:57:08,,Male,129,<35,79,Senior Men (U35),79,19,,Dunedin,3:06:43,3:39:56
+167,493,Dwight Felipe,Dwight,Felipe,3:57:44,3:57:14,,Male,130,<35,80,Senior Men (U35),80,21,445 Run Club,Dunedin,3:10:56,3:41:44
+168,5026,Anna Price,Anna,Price,3:57:54,3:57:41,,Female,38,35-39,8,W35-49,14,39,Trentham United Harriers and Walkers,Upper Hutt,3:03:42,3:38:32
+169,102,Olivia Wrapson,Olivia,Wrapson,3:57:55,3:57:55,,Female,39,<35,24,Senior Women (U35),24,22,,Dunedin,3:10:44,3:40:50
+170,457,Evelyn Armstrong,Evelyn,Armstrong,3:58:06,3:57:51,,Female,40,55-59,1,W50+,2,55,Caversham Harrier & Athletic Club,Dunedin,3:07:46,3:40:18
+171,375,Tiernan Allen glynn,Tiernan,Allen glynn,3:58:22,3:58:09,,Male,131,<35,81,Senior Men (U35),81,27,,Dunedin,3:10:33,3:41:30
+172,382,Murray McLeod,Murray,McLeod,3:58:23,3:58:03,,Male,132,40-44,12,M35-49,41,40,,Dunedin,3:07:33,3:40:08
+173,33,Shanshan Fu,Shanshan,Fu,3:58:27,3:58:19,,Female,41,40-44,5,W35-49,15,40,,Dunedin,3:06:26,3:40:02
+174,21,Zoe Lund,Zoe,Lund,3:58:35,3:58:21,,Female,42,<35,25,Senior Women (U35),25,21,445 Run Club,Dunedin,3:07:27,3:39:54
+175,350,Ieremia Morris,Ieremia,Morris,3:58:42,3:58:27,,Male,133,<35,82,Senior Men (U35),82,19,Heavy Breathers,Dunedin,3:07:37,3:40:37
+176,5059,Thomas McCulloch,Thomas,McCulloch,3:58:42,3:58:28,,Male,134,<35,83,Senior Men (U35),83,20,,Dunedin,3:07:32,3:40:37
+177,5019,Maddix Brady,Maddix,Brady,3:58:43,3:58:28,,Male,135,<35,84,Senior Men (U35),84,19,,Dunedin,3:07:38,
+178,196,Flynn McGregor-Sumpter,Flynn,McGregor-Sumpter,3:58:50,3:58:37,,Male,136,<35,85,Senior Men (U35),85,27,,Auckland,3:04:55,3:41:34
+179,212,Lorraine Hogan,Lorraine,Hogan,3:58:51,3:58:46,,Female,43,40-44,6,W35-49,16,43,Tauranga Athletics,Tauranga,3:04:47,3:40:24
+180,5038,callum Flaws,callum,Flaws,3:58:52,3:58:26,,Male,137,35-39,20,M35-49,42,36,,Dunedin,2:59:56,3:36:50
+181,195,Lochie Wesley-Smith,Lochie,Wesley-Smith,3:59:18,3:59:08,,Male,138,<35,86,Senior Men (U35),86,20,,North Dunedin,3:10:55,3:42:26
+182,5070,Mackenzie Faulks,Mackenzie,Faulks,3:59:40,3:59:33,,Male,139,<35,87,Senior Men (U35),87,27,,Dunedin,3:04:43,3:41:32
+183,324,Kelly Thompson,Kelly,Thompson,3:59:40,3:59:33,,Female,44,<35,26,Senior Women (U35),26,27,,Dunedin,3:04:43,3:41:33
+184,99,Kane McLister,Kane,McLister,3:59:57,3:59:51,,Male,140,<35,88,Senior Men (U35),88,23,,Dunedin,3:06:27,3:41:43
+185,429,Jamie Reynolds,Jamie,Reynolds,4:00:28,4:00:10,,Male,141,<35,89,Senior Men (U35),89,20,,Auckland,3:07:31,3:40:37
+186,304,Ishaan Silva,Ishaan,Silva,4:00:51,4:00:41,,Male,142,<35,90,Senior Men (U35),90,20,,Dunedin,2:49:41,3:42:33
+187,172,Reon Parkinson,Reon,Parkinson,4:01:02,4:00:53,,Male,143,45-49,11,M35-49,43,48,,Invercargill,3:01:50,3:37:22
+188,10,Rodger McGaw,Rodger,McGaw,4:01:09,4:00:39,,Male,144,35-39,21,M35-49,44,38,,Oamaru,3:01:32,3:43:02
+189,328,Dugan Smith,Dugan,Smith,4:01:21,4:01:10,,Male,145,<35,91,Senior Men (U35),91,24,,Tāhuna,3:04:54,3:41:57
+190,96,Fynn Jackson,Fynn,Jackson,4:01:21,4:00:39,,Male,146,<35,92,Senior Men (U35),92,19,,Waikouaiti,3:04:26,3:39:46
+191,5062,Hayley Cox,Hayley,Cox,4:01:23,4:00:57,,Female,45,<35,27,Senior Women (U35),27,25,,Dunedin,3:15:17,3:44:54
+192,225,Alan Zhu,Alan,Zhu,4:01:34,4:01:26,,Male,147,<35,93,Senior Men (U35),93,22,445 Run Club,Dunedin,2:51:59,3:31:08
+193,84,Jessie Noone,Jessie,Noone,4:01:40,4:01:31,,Female,46,<35,28,Senior Women (U35),28,34,,Waikouaiti,3:07:50,3:43:10
+194,412,Leon Fromont,Leon,Fromont,4:01:47,4:01:31,,Male,148,40-44,13,M35-49,45,41,Tabula,Dunedin,3:13:18,3:45:28
+195,447,Ben Norris,Ben,Norris,4:02:03,4:01:49,,Male,149,<35,94,Senior Men (U35),94,20,Heavy Breathers,Porirua,3:13:06,3:45:23
+196,403,Charles Hunn,Charles,Hunn,4:02:03,4:01:45,,Male,150,<35,95,Senior Men (U35),95,20,,Dunedin,3:07:32,3:41:30
+197,336,Elle Chapman,Elle,Chapman,4:02:03,4:01:40,,Female,47,<35,29,Senior Women (U35),29,23,,Tai Tapu,3:12:27,3:44:35
+198,283,Eve Finlayson,Eve,Finlayson,4:02:47,4:02:21,,Female,48,<35,30,Senior Women (U35),30,20,Harriers Whangarei,Matarau,3:12:26,3:45:00
+199,236,Harrison Brokenshire,Harrison,Brokenshire,4:03:13,4:03:06,,Male,151,<35,96,Senior Men (U35),96,20,,Dunedin,3:02:03,3:41:23
+200,361,Megan Lake,Megan,Lake,4:03:38,4:03:23,,Female,49,<35,31,Senior Women (U35),31,20,,Dunedin,3:12:25,3:45:33
+201,2,Brier Bousie,Brier,Bousie,4:03:44,4:03:37,,Female,50,<35,32,Senior Women (U35),32,32,,Mosgiel,3:11:05,3:45:33
+202,8,Senna Friend,Senna,Friend,4:03:56,4:03:38,,Female,51,<35,33,Senior Women (U35),33,20,Senna made me sign up,Dunedin,3:08:22,3:44:28
+203,203,Jackson Gray,Jackson,Gray,4:04:49,4:04:43,,Male,152,<35,97,Senior Men (U35),97,22,,Dunedin,3:04:13,3:44:56
+204,189,Jake Hollows,Jake,Hollows,4:05:58,4:05:31,,Male,153,<35,98,Senior Men (U35),98,22,Cadastral Cult,Dunedin,3:15:46,3:48:14
+205,495,Lissara Wilson,Lissara,Wilson,4:06:04,4:05:42,,Female,52,<35,34,Senior Women (U35),34,34,,Dunedin,3:12:48,3:46:47
+206,410,Myles Buckland-Jones,Myles,Buckland-Jones,4:06:49,4:06:32,,Male,154,50-54,8,M50+,11,50,,Nikau Valley,3:13:17,3:49:07
+207,59,Madalina Nita,Madalina,Nita,4:07:12,4:07:02,,Female,53,50-54,2,W50+,3,50,,Auckland,3:14:51,3:49:06
+208,162,Jeremiah Lau,Jeremiah,Lau,4:07:16,4:06:48,,Male,155,<35,99,Senior Men (U35),99,20,445 Run Club,Dunedin,3:12:12,3:46:50
+209,152,Sean Crawford,Sean,Crawford,4:07:51,4:07:06,,Male,156,55-59,2,M50+,12,59,,Christchurch,3:13:03,3:48:48
+210,484,Elise Gray,Elise,Gray,4:08:57,4:08:43,,Female,54,<35,35,Senior Women (U35),35,21,,Dunedin,3:13:57,3:49:48
+211,158,Cameron Trewhitt,Cameron,Trewhitt,4:09:06,4:08:54,,Male,157,<35,100,Senior Men (U35),100,25,,Dunedin,3:04:46,3:47:55
+212,128,Bridgette Cooney,Bridgette,Cooney,4:09:29,4:09:10,,Female,55,35-39,9,W35-49,17,38,,Alexandra,3:14:14,3:50:15
+213,255,Jacob Robinson,Jacob,Robinson,4:09:54,4:09:27,,Male,158,<35,101,Senior Men (U35),101,21,,Dunedin,3:17:20,3:51:10
+214,275,Samantha Hall,Samantha,Hall,4:09:58,4:09:51,,Female,56,<35,36,Senior Women (U35),36,27,,Cambridge,3:19:54,3:53:22
+215,368,Toby Raj,Toby,Raj,4:10:04,4:09:42,,Male,159,<35,102,Senior Men (U35),102,21,,Dunedin,3:10:56,3:49:05
+216,5069,Jack Williams,Jack,Williams,4:10:08,4:09:28,,Male,160,<35,103,Senior Men (U35),103,19,,Dunedin,3:16:46,3:52:54
+217,209,Ana Peachey,Ana,Peachey,4:10:35,4:10:18,,Female,57,<35,37,Senior Women (U35),37,30,,Wellington,3:13:00,3:52:22
+218,190,Brayden Foote,Brayden,Foote,4:11:21,4:11:08,,Male,161,<35,104,Senior Men (U35),104,21,Cadastral Cult,Middlemarch,3:14:32,3:51:45
+219,53,Leah Pratten,Leah,Pratten,4:11:23,4:11:04,,Female,58,<35,38,Senior Women (U35),38,18,,Dunedin,3:17:34,3:50:44
+220,182,Ben Wright,Ben,Wright,4:11:28,4:11:13,,Male,162,<35,105,Senior Men (U35),105,19,,Christchurch,3:04:58,3:49:25
+221,229,Laura Gedye,Laura,Gedye,4:11:31,4:11:06,,Female,59,<35,39,Senior Women (U35),39,21,,Dunedin,3:13:52,3:51:50
+222,263,William Meredith,William,Meredith,4:11:49,4:11:30,,Male,163,<35,106,Senior Men (U35),106,20,,Dunedin,3:16:06,3:52:08
+223,300,Dave Waddell,Dave,Waddell,4:12:05,4:11:34,,Male,164,35-39,22,M35-49,46,36,,Dunedin,3:12:54,3:51:15
+224,381,Katy Galbraith,Katy,Galbraith,4:12:21,4:12:01,,Female,60,<35,40,Senior Women (U35),40,19,,Dunedin,3:15:59,3:52:08
+225,456,George Mclellan,George,Mclellan,4:12:51,4:12:31,,Male,165,<35,107,Senior Men (U35),107,25,,Dunedin,3:17:24,3:52:55
+226,483,Jennifer Thomas,Jennifer,Thomas,4:12:52,4:12:32,,Female,61,<35,41,Senior Women (U35),41,23,,St Peters - Great Britain,3:17:27,3:52:56
+227,226,Arthur Donaldson,Arthur,Donaldson,4:13:17,4:12:50,,Male,166,<35,108,Senior Men (U35),108,22,,Dunedin,3:17:37,3:52:53
+228,223,Brad Fisher,Brad,Fisher,4:14:00,4:13:38,,Male,167,<35,109,Senior Men (U35),109,29,,Rolleston,3:13:16,3:51:50
+229,305,Kate Bartlett,Kate,Bartlett,4:14:07,4:13:49,,Female,62,<35,42,Senior Women (U35),42,27,,Winton,3:16:54,3:53:09
+230,217,Mitchell Homan,Mitchell,Homan,4:14:26,4:14:18,,Male,168,<35,110,Senior Men (U35),110,33,,Dunedin,3:09:26,3:54:47
+231,271,Shane Rhodes,Shane,Rhodes,4:14:56,4:14:35,,Male,169,40-44,14,M35-49,47,41,,Lincoln,3:16:23,3:55:04
+232,384,Shane Scott,Shane,Scott,4:15:24,4:14:44,,Male,170,<35,111,Senior Men (U35),111,33,,Dunedin,3:16:18,3:53:36
+233,65,Sean Dudson,Sean,Dudson,4:15:30,4:15:12,,Male,171,35-39,23,M35-49,48,38,,Christchurch,3:15:12,3:54:06
+234,117,Phil Nicholls,Phil,Nicholls,4:16:06,4:15:29,,Male,172,40-44,15,M35-49,49,44,,Fendalton,3:17:40,3:56:19
+235,282,Matthew Cowles,Matthew,Cowles,4:16:22,4:16:02,,Male,173,<35,112,Senior Men (U35),112,22,,Dunedin,3:17:36,3:54:22
+236,207,Daniel Marsh,Daniel,Marsh,4:16:33,4:16:03,,Male,174,<35,113,Senior Men (U35),113,26,,Dunedin,3:21:18,3:58:12
+237,5032,Joseph Gee,Joseph,Gee,4:17:50,4:17:35,,Male,175,45-49,12,M35-49,50,45,,Rangiora,3:11:27,3:58:52
+238,5017,Andrew Hanning,Andrew,Hanning,4:18:04,4:17:25,,Male,176,40-44,16,M35-49,51,43,,Tai Tapu,3:17:29,3:57:05
+239,5047,Dillique Brown,Dillique,Brown,4:18:04,4:17:51,,Male,177,<35,114,Senior Men (U35),114,21,,Dunedin,3:14:32,3:57:06
+240,260,Miho Yamaguchi,Miho,Yamaguchi,4:18:24,4:18:01,,Female,63,45-49,3,W35-49,18,48,,Cromwell,3:19:40,3:58:50
+241,238,Alistair Rickerby,Alistair,Rickerby,4:19:12,4:18:45,,Male,178,35-39,24,M35-49,52,39,,Dunedin,3:12:33,3:57:22
+242,363,Raven August,Raven,August,4:19:15,4:18:49,,Male,179,<35,115,Senior Men (U35),115,23,,Dunedin,3:24:42,3:59:32
+243,5003,Cory Reumers,Cory,Reumers,4:19:22,4:19:03,,Male,180,<35,116,Senior Men (U35),116,18,,New plymouth,3:08:32,3:54:07
+244,5020,Emily Ung,Emily,Ung,4:19:38,4:19:24,,Female,64,<35,43,Senior Women (U35),43,19,445 Run Club,Dunedin,3:16:11,3:58:14
+245,5046,John Molloy,John,Molloy,4:19:54,4:19:20,,Male,181,40-44,17,M35-49,53,42,,Christchurch,3:25:58,4:01:51
+246,94,Leo Sanderson,Leo,Sanderson,4:20:35,4:20:21,,Male,182,<35,117,Senior Men (U35),117,19,,Dunedin,3:23:44,4:01:23
+247,133,Mackenzie Napier,Mackenzie,Napier,4:20:48,4:20:34,,Female,65,40-44,7,W35-49,19,43,,Dunedin,3:15:51,3:59:12
+248,34,Estée Greig,Estée,Greig,4:20:53,4:20:34,,Female,66,<35,44,Senior Women (U35),44,20,,Dunedin,3:19:34,3:58:27
+249,22,Erik Lauder,Erik,Lauder,4:21:01,4:20:36,,Male,183,40-44,18,M35-49,54,41,,Kamloops - Canada,3:10:20,3:57:30
+250,17,Jo Gibson,Jo,Gibson,4:21:23,4:21:05,,Female,67,45-49,4,W35-49,20,45,,Dunedin,3:23:30,4:00:08
+251,90,Katie Robertson,Katie,Robertson,4:21:32,4:21:16,,Female,68,35-39,10,W35-49,21,37,,Clyde Hill,3:19:36,3:58:47
+252,366,Malory Bloor,Malory,Bloor,4:22:06,4:21:47,,Female,69,45-49,5,W35-49,22,47,,Auckland,3:20:26,4:00:55
+253,134,Jared Cuff,Jared,Cuff,4:22:10,4:21:33,,Male,184,<35,118,Senior Men (U35),118,27,,Invercargill,3:26:50,4:01:59
+254,205,Tiffany McKinlay,Tiffany,McKinlay,4:22:10,4:21:59,,Female,70,<35,45,Senior Women (U35),45,28,,Christchurch,3:24:07,4:02:19
+255,192,Tim Willans,Tim,Willans,4:22:19,4:21:50,,Male,185,<35,119,Senior Men (U35),119,21,,Dunedin,3:17:37,4:02:24
+256,482,Laura Oh,Laura,Oh,4:22:34,4:22:19,,Female,71,<35,46,Senior Women (U35),46,23,,Auckland,3:21:57,4:01:25
+257,12,Sam Downing,Sam,Downing,4:22:36,4:22:22,,Male,186,<35,120,Senior Men (U35),120,25,,Invercargill,3:01:55,3:52:47
+258,500,Denzil Edwards,Denzil,Edwards,4:22:36,4:22:30,,Male,187,<35,121,Senior Men (U35),121,23,Run QT,Lake Hayes Estate,3:08:14,3:56:16
+259,351,Seth Krawchuk,Seth,Krawchuk,4:23:04,4:22:42,,Female,72,<35,47,Senior Women (U35),47,21,,Calgary - Canada,3:23:29,4:02:31
+260,82,Jacob Downing,Jacob,Downing,4:23:27,4:23:14,,Male,188,<35,122,Senior Men (U35),122,23,,Invercargill,3:21:38,4:00:48
+261,345,Jessica Ablett,Jessica,Ablett,4:23:30,4:23:09,,Female,73,<35,48,Senior Women (U35),48,23,,Andersons bay,3:23:29,4:04:02
+262,254,George Guy,George,Guy,4:23:53,4:23:41,,Male,189,<35,123,Senior Men (U35),123,20,,Christchurch,3:22:41,4:02:28
+263,353,Angela Sidon,Angela,Sidon,4:24:23,4:24:07,,Female,74,55-59,2,W50+,4,57,Athletics Taieri,Outram,3:26:42,4:04:12
+264,467,Henry Russon,Henry,Russon,4:25:41,4:25:16,,Male,190,<35,124,Senior Men (U35),124,22,,Dunedin,3:27:13,4:03:47
+265,298,Tahuariki Ross-Hotene,Tahuariki,Ross-Hotene,4:25:43,4:25:10,,Male,191,<35,125,Senior Men (U35),125,23,,Dunedin,3:24:07,4:05:25
+266,308,Mark John,Mark,John,4:26:13,4:26:13,,Male,192,<35,126,Senior Men (U35),126,26,Allied Media,Dunedin,3:24:19,4:03:18
+267,448,Charlie Matthews,Charlie,Matthews,4:26:14,4:26:03,,Male,193,<35,127,Senior Men (U35),127,20,,Dunedin,3:23:44,4:05:55
+268,5029,James Hargreaves,James,Hargreaves,4:26:14,4:26:03,,Male,194,<35,128,Senior Men (U35),128,19,,Dunedin,3:31:09,4:05:56
+269,69,Ailsa Drelick,Ailsa,Drelick,4:26:15,4:26:09,,Female,75,55-59,3,W50+,5,56,,Chalfont - USA,3:14:45,4:01:16
+270,437,Alex MacDonald,Alex,MacDonald,4:26:30,4:26:21,,Male,195,<35,129,Senior Men (U35),129,19,,Dunedin,3:09:23,4:01:09
+271,470,Joshua Scott,Joshua,Scott,4:26:36,4:26:27,,Male,196,<35,130,Senior Men (U35),130,18,,Dunedin,3:09:23,4:01:08
+272,60,Chloe van der Burg,Chloe,van der Burg,4:27:04,4:26:26,,Female,76,<35,49,Senior Women (U35),49,32,,Dunedin,3:28:52,4:05:36
+273,146,Matt Boyles,Matt,Boyles,4:27:14,4:26:57,,Male,197,<35,131,Senior Men (U35),131,24,,Christchurch,3:23:29,4:04:50
+274,257,Curtis Beaumont,Curtis,Beaumont,4:27:18,4:26:56,,Male,198,<35,132,Senior Men (U35),132,32,,Halfway Bush,3:28:33,4:06:46
+275,55,Val Wilson,Val,Wilson,4:28:11,4:27:55,,Female,77,45-49,6,W35-49,23,48,,Hamilton East,3:33:42,4:09:45
+276,5048,Anti Ounsaar,Anti,Ounsaar,4:28:23,4:28:01,,Male,199,<35,133,Senior Men (U35),133,29,,North East Valley,3:28:45,4:07:21
+277,11,Samsu Kim,Samsu,Kim,4:28:26,4:27:58,,Male,200,35-39,25,M35-49,55,39,,Queenstown,3:29:22,4:08:00
+278,499,Anton Ridley,Anton,Ridley,4:28:45,4:28:22,,Male,201,40-44,19,M35-49,56,42,,Wallacetown,3:29:24,4:07:55
+279,5065,Schuyler Morrison,Schuyler,Morrison,4:28:59,4:28:34,,Male,202,35-39,26,M35-49,57,38,,Dunedin,3:24:37,4:05:15
+280,389,Blake Dyer,Blake,Dyer,4:29:25,4:28:40,,Male,203,40-44,20,M35-49,58,43,,Invercargill,3:32:22,4:09:00
+281,101,Ben Millard,Ben,Millard,4:30:24,4:30:06,,Male,204,<35,134,Senior Men (U35),134,19,,Dunedin,3:31:30,4:11:08
+282,121,Max Finlayson,Max,Finlayson,4:30:30,4:30:16,,Male,205,<35,135,Senior Men (U35),135,18,,Dunedin,3:23:44,4:08:22
+283,399,Alastair Scott,Alastair,Scott,4:30:31,4:30:04,,Male,206,<35,136,Senior Men (U35),136,24,,Dunedin,3:32:33,4:12:34
+284,359,Atticus Cooper Jaggard,Atticus,Cooper Jaggard,4:31:11,4:31:01,,Male,207,<35,137,Senior Men (U35),137,21,,Dunedin,3:23:55,4:06:37
+285,247,Eslyn Beck,Eslyn,Beck,4:31:15,4:31:01,,Male,208,<35,138,Senior Men (U35),138,22,,Dunedin,3:27:38,4:07:39
+286,378,Katie Woolf,Katie,Woolf,4:31:16,4:31:03,,Female,78,40-44,8,W35-49,24,42,,Stuart Park - Australia,3:29:34,4:11:16
+287,246,Will MacLeod,Will,MacLeod,4:31:28,4:31:00,,Male,209,<35,139,Senior Men (U35),139,22,,North Dunedin,3:26:24,4:08:59
+288,5004,Will Krueger,Will,Krueger,4:32:26,4:31:54,,Male,210,<35,140,Senior Men (U35),140,31,,St Kilda,3:29:21,4:08:17
+289,5021,Barney Read,Barney,Read,4:32:29,4:32:13,,Male,211,<35,141,Senior Men (U35),141,21,,Dunedin,3:22:25,4:10:56
+290,5044,Lucca Wiseman,Lucca,Wiseman,4:32:58,4:32:40,,Male,212,<35,142,Senior Men (U35),142,19,,Dunedin,3:22:37,4:10:46
+291,404,Ben Irvine,Ben,Irvine,4:32:58,4:32:42,,Male,213,<35,143,Senior Men (U35),143,19,,Dunedin,3:22:37,4:10:44
+292,472,Laura Oei,Laura,Oei,4:33:15,4:32:49,,Female,79,<35,50,Senior Women (U35),50,20,,Dunedin,3:28:44,4:11:57
+293,126,Logan Andrews,Logan,Andrews,4:33:15,4:32:48,,Male,214,<35,144,Senior Men (U35),144,21,,Dunedin,3:28:47,4:11:56
+294,108,Lily McCarthy,Lily,McCarthy,4:33:32,4:33:09,,Female,80,<35,51,Senior Women (U35),51,18,,Rolleston,3:27:43,4:09:35
+295,106,Regan McCarthy,Regan,McCarthy,4:33:33,4:33:10,,Male,215,45-49,13,M35-49,59,48,,Rolleston,3:27:44,4:09:35
+296,199,Lucy Trotter,Lucy,Trotter,4:33:35,4:33:11,,Female,81,<35,52,Senior Women (U35),52,21,,Dunedin,3:35:11,4:13:51
+297,289,Andrew Yip,Andrew,Yip,4:34:32,4:34:08,,Male,216,40-44,21,M35-49,60,43,,Christchurch,3:34:06,4:15:37
+298,215,Isabella McKean,Isabella,McKean,4:34:44,4:34:20,,Female,82,<35,53,Senior Women (U35),53,19,,Nelson,3:44:50,4:17:05
+299,175,Debbie Skilton,Debbie,Skilton,4:34:46,4:34:32,,Female,83,50-54,3,W50+,6,53,,Auckland,3:29:58,4:12:39
+300,149,Maxine Gray,Maxine,Gray,4:34:56,4:34:32,,Female,84,<35,54,Senior Women (U35),54,26,,Pukekohe,3:30:42,4:13:14
+301,220,Imi Blance,Imi,Blance,4:35:21,4:34:57,,Female,85,<35,55,Senior Women (U35),55,24,,Christchurch,3:42:29,4:16:26
+302,487,Ron McLay--Barnes,Ron,McLay--Barnes,4:35:55,4:35:19,,Male,217,60-64,3,M50+,13,62,,Dunedin,3:32:19,4:14:45
+303,104,Yunlang Li,Yunlang,Li,4:36:16,4:36:06,,Male,218,<35,145,Senior Men (U35),145,21,,Dunedin,3:27:09,4:12:33
+304,365,Harry Rookes,Harry,Rookes,4:36:23,4:36:03,,Male,219,<35,146,Senior Men (U35),146,20,,Christchurch,,
+305,335,Neil Leslie,Neil,Leslie,4:36:54,4:36:34,,Male,220,60-64,4,M50+,14,62,,Karori,3:08:33,4:07:45
+306,5034,Clark Fountain,Clark,Fountain,4:36:55,4:36:50,,Male,221,<35,147,Senior Men (U35),147,22,,Christchurch,3:09:15,4:07:46
+307,193,Margie Townsend,Margie,Townsend,4:37:39,4:37:00,,Female,86,<35,56,Senior Women (U35),56,27,,Porirua,3:42:08,4:17:27
+308,5068,Cameron Malendoski,Cameron,Malendoski,4:38:02,4:37:49,,Female,87,<35,57,Senior Women (U35),57,21,,Dunedin,3:33:31,4:13:13
+309,237,Gordon Wong,Gordon,Wong,4:38:17,4:38:01,,Male,222,60-64,5,M50+,15,62,Caversham Harrier & Athletic Club,Dunedin,3:16:05,
+310,320,Flynn Crocker,Flynn,Crocker,4:39:02,4:38:45,,Male,223,<35,148,Senior Men (U35),148,21,,Dunedin,3:17:37,4:05:50
+311,19,Matiu Workman,Matiu,Workman,4:39:12,4:38:56,,Male,224,35-39,27,M35-49,61,36,,Dunedin,3:29:59,4:13:58
+312,407,Emily Sterling,Emily,Sterling,4:39:19,4:38:45,,Female,88,<35,58,Senior Women (U35),58,19,,Christchurch,3:31:00,4:13:32
+313,249,Max Mclachlan,Max,Mclachlan,4:39:40,4:39:27,,Male,225,<35,149,Senior Men (U35),149,20,,Ilam,3:36:33,4:16:43
+314,5043,Louis Oliver,Louis,Oliver,4:39:40,4:39:27,,Male,226,<35,150,Senior Men (U35),150,19,,Christchurch,3:36:32,4:16:42
+315,252,Connor Wu,Connor,Wu,4:39:56,4:39:20,,Male,227,<35,151,Senior Men (U35),151,18,,Dunedin,3:41:20,4:20:10
+316,391,Tom Warburton,Tom,Warburton,4:39:56,4:39:21,,Male,228,<35,152,Senior Men (U35),152,18,,Dunedin,3:41:18,4:20:09
+317,386,Tadhg Smith,Tadhg,Smith,4:40:09,4:39:37,,Male,229,<35,153,Senior Men (U35),153,24,,Dunedin,3:33:46,4:13:27
+318,92,Glenn Black,Glenn,Black,4:40:12,4:39:54,,Male,230,55-59,3,M50+,16,57,,Timaru,3:42:15,4:18:19
+319,5009,Jonty Inglis,Jonty,Inglis,4:40:33,4:40:14,,Male,231,<35,154,Senior Men (U35),154,23,,Dunedin,3:34:04,4:16:06
+320,5037,Tori Randell,Tori,Randell,4:40:33,4:40:21,,Male,232,<35,155,Senior Men (U35),155,20,Heavy Breathers,Havelock North,3:35:17,4:16:05
+321,388,Jack Riley,Jack,Riley,4:40:34,4:40:22,,Male,233,<35,156,Senior Men (U35),156,19,Heavy Breathers,Ilam,3:36:33,4:16:41
+322,5007,Lily Taucher,Lily,Taucher,4:40:46,4:40:26,,Female,89,<35,59,Senior Women (U35),59,18,dunners runners,Dunedin,3:40:45,4:20:16
+323,46,Isabella Clayton,Isabella,Clayton,4:40:46,4:40:26,,Female,90,<35,60,Senior Women (U35),60,18,dunners runners,Dunedin,3:40:44,4:20:16
+324,47,Alyssa Richardson,Alyssa,Richardson,4:40:47,4:40:26,,Female,91,<35,61,Senior Women (U35),61,18,dunners runners,Dunedin,3:41:52,4:20:17
+325,79,Martyn Jones,Martyn,Jones,4:41:41,4:41:21,,Male,234,40-44,22,M35-49,62,43,,Dunedin,3:31:55,4:18:01
+326,150,Scott Weatherall,Scott,Weatherall,4:41:46,4:41:36,,Male,235,45-49,14,M35-49,63,46,,Dunedin,3:34:13,4:16:29
+327,241,Anneliese O’Brien,Anneliese,O’Brien,4:41:46,4:41:26,,Female,92,<35,62,Senior Women (U35),62,21,,Dunedin,3:46:27,4:22:51
+328,292,Kate Coutts,Kate,Coutts,4:42:12,4:41:43,,Female,93,<35,63,Senior Women (U35),63,19,,Christchurch,3:48:35,4:23:36
+329,417,Harvey Whyte,Harvey,Whyte,4:43:14,4:43:01,,Male,236,<35,157,Senior Men (U35),157,19,Heavy Breathers,Dunedin,3:35:50,4:18:22
+330,5033,Tayne Loubser,Tayne,Loubser,4:43:15,4:43:01,,Male,237,<35,158,Senior Men (U35),158,19,Heavy Breathers,Dunedin,3:35:50,4:18:22
+331,5055,Dominic Kelleher,Dominic,Kelleher,4:43:16,4:42:59,,Male,238,<35,159,Senior Men (U35),159,20,,Dunedin,3:31:34,4:17:39
+332,5040,Liam Partridge,Liam,Partridge,4:43:17,4:43:05,,Male,239,<35,160,Senior Men (U35),160,19,,Dunedin,3:38:30,4:20:37
+333,248,Jasper O’Loughlin,Jasper,O’Loughlin,4:43:19,4:43:02,,Male,240,<35,161,Senior Men (U35),161,19,,Dunedin,3:34:04,4:19:57
+334,85,Cosmo Price,Cosmo,Price,4:43:19,4:43:00,,Male,241,<35,162,Senior Men (U35),162,20,,Christchurch,3:34:03,4:19:58
+335,113,Vaughan Kitchen,Vaughan,Kitchen,4:43:25,4:42:50,,Male,242,<35,163,Senior Men (U35),163,30,,Dunedin,3:33:16,4:17:46
+336,156,Jenn Sage,Jenn,Sage,4:43:39,4:43:14,,Female,94,<35,64,Senior Women (U35),64,30,,Kamloops - Canada,3:40:15,4:21:20
+337,5030,Jasmine Dodemaide,Jasmine,Dodemaide,4:43:58,4:43:12,,Female,95,<35,65,Senior Women (U35),65,26,,Greymouth,3:45:20,4:22:46
+338,63,Jess Fleming,Jess,Fleming,4:44:43,4:44:13,,Female,96,<35,66,Senior Women (U35),66,22,,Christchurch,3:42:03,4:21:57
+339,187,Joseph Anderson,Joseph,Anderson,4:44:48,4:44:20,,Male,243,<35,164,Senior Men (U35),164,21,Cadastral Cult,Dunedin,3:33:06,4:20:42
+340,258,Matthew Cheah,Matthew,Cheah,4:45:06,4:44:48,,Male,244,<35,165,Senior Men (U35),165,28,,Christchurch,3:44:55,4:24:12
+341,72,Thomas Watson,Thomas,Watson,4:46:21,4:45:52,,Male,245,<35,166,Senior Men (U35),166,21,,Dunedin,3:29:03,4:16:43
+342,325,Tom Connor,Tom,Connor,4:46:31,4:46:06,,Male,246,35-39,28,M35-49,64,37,,Dunedin,3:34:02,4:21:14
+343,5052,Bede Dodd-Edgar,Bede,Dodd-Edgar,4:47:59,4:47:29,,Male,247,<35,167,Senior Men (U35),167,22,,Dunedin,3:43:05,4:26:21
+344,120,Luke McDonald,Luke,McDonald,4:48:02,4:47:20,,Male,248,<35,168,Senior Men (U35),168,24,,Invercargill,3:44:37,4:25:46
+345,348,Daniel Johnson,Daniel,Johnson,4:48:10,4:47:48,,Male,249,35-39,29,M35-49,65,35,,Dunedin,3:25:41,4:19:24
+346,5015,Tyson Crestani,Tyson,Crestani,4:48:23,4:48:03,,Male,250,<35,169,Senior Men (U35),169,20,,Christchurch,3:44:53,4:25:55
+347,75,Chloe Alexander,Chloe,Alexander,4:48:26,4:47:57,,Female,97,<35,67,Senior Women (U35),67,20,,Dunedin,3:48:35,4:26:46
+348,334,Logan Gorinski,Logan,Gorinski,4:48:54,4:48:21,,Male,251,<35,170,Senior Men (U35),170,24,Aotea,Dunedin,3:40:42,4:27:11
+349,279,Paul Anderson,Paul,Anderson,4:49:00,4:48:52,,Male,252,65-69,1,M50+,17,65,Caversham Harrier & Athletic Club,Brighton,3:41:07,4:27:36
+350,44,Jina Bae,Jina,Bae,4:49:24,4:48:45,,Female,98,<35,68,Senior Women (U35),68,30,,Dunedin,3:48:42,4:27:26
+351,32,justin mitchell,justin,mitchell,4:50:06,4:49:35,,Male,253,35-39,30,M35-49,66,37,,Dunedin,3:40:21,4:26:28
+352,5041,Louis Bonetti,Louis,Bonetti,4:50:19,4:50:07,,Male,254,<35,171,Senior Men (U35),171,19,,Dunedin,3:38:31,4:25:39
+353,428,Kian Coughlan,Kian,Coughlan,4:50:26,4:49:53,,Male,255,<35,172,Senior Men (U35),172,23,,Christchurch,3:50:36,4:29:45
+354,337,Katherine O’Shields,Katherine,O’Shields,4:50:38,4:50:26,,Female,99,<35,69,Senior Women (U35),69,21,,Dunedin,3:43:55,4:27:59
+355,414,Bruno Burgess,Bruno,Burgess,4:50:42,4:50:00,,Male,256,<35,173,Senior Men (U35),173,21,,Dunedin,3:40:58,4:27:05
+356,317,Romili Townsend,Romili,Townsend,4:51:00,4:50:25,,Male,257,<35,174,Senior Men (U35),174,21,,Dunedin,3:38:24,4:25:34
+357,372,Oliver Handforth,Oliver,Handforth,4:51:18,4:50:53,,Male,258,<35,175,Senior Men (U35),175,21,,Christchurch,3:44:51,4:28:31
+358,6,Poppy Hobbs,Poppy,Hobbs,4:51:22,4:50:52,,Female,100,<35,70,Senior Women (U35),70,19,OURC,Dunedin,3:50:39,4:30:32
+359,5014,Will Coombes,Will,Coombes,4:51:46,4:51:26,,Male,259,<35,176,Senior Men (U35),176,20,,Christchurch,3:44:53,4:27:46
+360,496,Jack Mckenzie,Jack,Mckenzie,4:51:46,4:51:27,,Male,260,<35,177,Senior Men (U35),177,19,Heavy Breathers,Dunedin,3:45:37,4:27:46
+361,463,Ted Kerr,Ted,Kerr,4:51:57,4:51:30,,Male,261,<35,178,Senior Men (U35),178,21,Cadastral Cult,North East Valley,3:53:07,4:33:12
+362,479,Poppy Stowell,Poppy,Stowell,4:51:57,4:51:31,,Female,101,<35,71,Senior Women (U35),71,31,,Dunedin,3:50:43,4:30:43
+363,295,Paul Sullivan,Paul,Sullivan,4:51:58,4:51:18,,Male,262,55-59,4,M50+,18,59,,Winton,3:46:28,4:28:56
+364,119,Bill Richardson,Bill,Richardson,4:53:03,4:52:17,,Male,263,70-74,1,M50+,19,73,,Invercargill,3:42:20,4:28:16
+365,377,Jacob Mika,Jacob,Mika,4:53:07,4:52:25,,Male,264,<35,179,Senior Men (U35),179,22,,Dunedin,3:48:21,
+366,358,Pavel Kondakov,Pavel,Kondakov,4:53:38,4:53:30,,Male,265,35-39,31,M35-49,67,39,,dunedin,3:23:31,4:24:10
+367,338,Sam Lang,Sam,Lang,4:55:03,4:54:21,,Male,266,<35,180,Senior Men (U35),180,30,,Dunedin,3:47:26,4:32:40
+368,296,Sandy McKay,Sandy,McKay,4:55:30,4:55:12,,Female,102,65-69,1,W50+,7,66,Athletics Taieri - Real Running,Outram,3:51:37,4:32:45
+369,245,Rani Cohen,Rani,Cohen,4:55:31,4:55:09,,Male,267,<35,181,Senior Men (U35),181,28,,Dunedin,3:49:47,4:34:28
+370,280,Khedrup Dorjee,Khedrup,Dorjee,4:55:34,4:55:14,,Male,268,<35,182,Senior Men (U35),182,22,,Dunedin,3:38:27,4:26:41
+371,26,Dylan Hawkesby,Dylan,Hawkesby,4:55:46,4:55:07,,Male,269,<35,183,Senior Men (U35),183,19,,Dunedin,3:42:50,4:31:21
+372,281,Harry Major,Harry,Major,4:56:13,4:55:53,,Male,270,<35,184,Senior Men (U35),184,22,,Dunedin,3:29:10,4:21:22
+373,369,Levon Stone,Levon,Stone,4:56:15,4:55:55,,Male,271,<35,185,Senior Men (U35),185,23,,Christchurch,3:40:50,4:31:06
+374,159,Michael Taylor,Michael,Taylor,4:57:10,4:56:44,,Male,272,35-39,32,M35-49,68,38,Leith Harrier & Athletic Club,"Kenmure, Dunedin",3:52:19,4:34:05
+375,140,Wee Xiang Lim,Wee Xiang,Lim,4:57:16,4:57:07,,Male,273,<35,186,Senior Men (U35),186,22,445 Run Club,Dunedin,3:44:04,4:32:51
+376,145,Matthew Paton,Matthew,Paton,4:57:18,4:56:50,,Male,274,40-44,23,M35-49,69,40,,oamaru,3:45:20,4:33:10
+377,424,Ross Gatenby,Ross,Gatenby,4:57:58,4:57:40,,Male,275,70-74,2,M50+,20,74,,Dunedin,3:50:44,4:34:08
+378,473,Emily Shaw,Emily,Shaw,4:58:15,4:57:49,,Female,103,<35,72,Senior Women (U35),72,20,,north dunedin,3:51:38,4:33:29
+379,163,Polina Collins,Polina,Collins,4:58:27,4:57:57,,Female,104,<35,73,Senior Women (U35),73,20,,Dunedin,3:56:32,4:37:26
+380,200,Kathleen Matyn,Kathleen,Matyn,4:58:37,4:58:13,,Female,105,45-49,7,W35-49,25,48,,Dunedin,3:58:20,4:38:03
+381,413,Shane Dowd,Shane,Dowd,4:59:27,4:59:15,,Male,276,55-59,5,M50+,21,55,Tabula,Dunedin,3:49:11,4:34:06
+382,74,Isaac Gutschlag,Isaac,Gutschlag,4:59:40,4:59:31,,Male,277,<35,187,Senior Men (U35),187,33,6.15 Pub Runners,Dunedin,3:55:23,4:38:12
+383,327,Rachel Roxburgh,Rachel,Roxburgh,5:00:08,4:59:36,,Female,106,50-54,4,W50+,8,51,Greymouth Harrier Club,Greymouth,3:51:45,4:35:10
+384,29,Max Makeham,Max,Makeham,5:00:45,5:00:29,,Male,278,<35,188,Senior Men (U35),188,19,,Dunedin,3:42:56,4:33:16
+385,397,Joshua Jones,Joshua,Jones,5:00:56,5:00:19,,Male,279,<35,189,Senior Men (U35),189,22,,Dunedin,3:35:56,4:33:27
+386,73,Sandra Smith,Sandra,Smith,5:01:16,5:00:52,,Female,107,60-64,1,W50+,9,61,,Dunedin,3:54:07,4:37:12
+387,486,Billy Carter,Billy,Carter,5:01:29,5:00:56,,Male,280,45-49,15,M35-49,70,48,,Invercargill,3:52:21,4:33:51
+388,95,Ella Farrugia,Ella,Farrugia,5:01:42,5:01:17,,Female,108,<35,74,Senior Women (U35),74,23,,Christchurch,4:02:50,4:42:27
+389,155,Pyper Smith,Pyper,Smith,5:01:52,5:01:30,,Female,109,<35,75,Senior Women (U35),75,19,,Dunedin,3:51:53,4:40:22
+390,157,Ben Randle,Ben,Randle,5:01:53,5:01:23,,Male,281,<35,190,Senior Men (U35),190,23,,Dunedin,3:48:44,4:35:32
+391,445,Tim Newcombe,Tim,Newcombe,5:02:06,5:01:35,,Male,282,40-44,24,M35-49,71,43,,Wainoni,3:54:06,4:37:06
+392,444,Tara Newcombe,Tara,Newcombe,5:02:06,5:01:35,,Female,110,40-44,9,W35-49,26,42,,Wainoni,3:54:05,4:37:06
+393,380,Adrian Lowrey,Adrian,Lowrey,5:03:40,5:03:29,,Male,283,50-54,9,M50+,22,52,,Dunedin,3:31:38,4:29:51
+394,5031,Rhiannon Utton,Rhiannon,Utton,5:04:55,5:04:09,,Female,111,<35,76,Senior Women (U35),76,25,,Greymouth,4:01:22,4:43:10
+395,219,Nuala O'Malley-King,Nuala,O'Malley-King,5:05:31,5:05:07,,Female,112,<35,77,Senior Women (U35),77,21,,Dunedin,3:59:21,4:43:37
+396,3,Tabitha Hildyard,Tabitha,Hildyard,5:07:07,5:06:55,,Female,113,<35,78,Senior Women (U35),78,21,,Dunedin,4:00:01,4:45:25
+397,5006,Kirin Simonsen,Kirin,Simonsen,5:07:26,5:07:05,,Male,284,<35,191,Senior Men (U35),191,20,,Dunedin,3:56:13,4:43:05
+398,439,David Peach,David,Peach,5:07:26,5:07:09,,Male,285,<35,192,Senior Men (U35),192,19,Heavy Breathers,Dunedin,3:56:09,4:43:05
+399,284,Angela Oswald,Angela,Oswald,5:08:08,5:07:39,,Female,114,50-54,5,W50+,10,53,,Dunedin,3:54:27,4:43:23
+400,52,Olivia Bennett,Olivia,Bennett,5:08:40,5:08:26,,Female,115,<35,79,Senior Women (U35),79,20,,Dunedin,3:55:51,4:41:10
+401,435,Melia Brett,Melia,Brett,5:08:41,5:08:26,,Female,116,<35,80,Senior Women (U35),80,19,,Dunedin,3:55:51,4:41:09
+402,86,Eddie Newcombe Rogers,Eddie,Newcombe Rogers,5:09:20,5:08:48,,Male,286,<35,193,Senior Men (U35),193,20,,Dunedin,3:58:15,4:46:36
+403,5042,Eddie Lethbridge,Eddie,Lethbridge,5:10:39,5:10:22,,Male,287,<35,194,Senior Men (U35),194,19,Heavy Breathers,Dunedin North,3:47:35,4:44:38
+404,251,Jake Townsend,Jake,Townsend,5:10:39,5:10:21,,Male,288,<35,195,Senior Men (U35),195,20,,Christchurch,3:56:13,4:44:36
+405,330,Kyra Martyn,Kyra,Martyn,5:11:14,5:10:58,,Female,117,<35,81,Senior Women (U35),81,23,445AM Run Club,"Saint Kilda, Dunedin",4:08:32,4:48:58
+406,443,Joseph Abenojar-Yee,Joseph,Abenojar-Yee,5:11:25,5:11:06,,Male,289,<35,196,Senior Men (U35),196,19,,Christchurch,3:47:36,4:44:38
+407,103,Ingrid Whitticase,Ingrid,Whitticase,5:11:29,5:11:20,,Female,118,<35,82,Senior Women (U35),82,21,,Christchurch,3:57:50,4:45:18
+408,214,Conor McKean,Conor,McKean,5:11:30,5:11:06,,Male,290,<35,197,Senior Men (U35),197,21,,Nelson,3:51:42,4:45:19
+409,322,Joseph Sandford-Jury,Joseph,Sandford-Jury,5:12:00,5:11:26,,Male,291,<35,198,Senior Men (U35),198,20,,Dunedin,4:03:54,4:48:14
+410,480,Angus Donaldson,Angus,Donaldson,5:13:43,5:13:15,,Male,292,<35,199,Senior Men (U35),199,21,Cadastral Cult,Dunedin,4:10:16,4:53:06
+411,54,Sam Lynskey,Sam,Lynskey,5:14:20,5:13:42,,Male,293,<35,200,Senior Men (U35),200,23,,Dunedin,4:02:53,4:52:20
+412,323,Fin Somerville-Smith,Fin,Somerville-Smith,5:14:56,5:14:28,,Male,294,<35,201,Senior Men (U35),201,20,,Dunedin,3:48:44,4:46:02
+413,340,Bradley Schroder,Bradley,Schroder,5:14:58,5:14:39,,Male,295,50-54,10,M50+,23,52,,Porirua,4:00:08,4:47:59
+414,485,Sam Smith,Sam,Smith,5:15:38,5:15:05,,Male,296,<35,202,Senior Men (U35),202,24,,Christchurch,4:03:25,4:49:45
+415,411,Josiah Talosaga,Josiah,Talosaga,5:15:39,5:15:05,,Male,297,<35,203,Senior Men (U35),203,23,,Dunedin,4:03:24,4:49:46
+416,277,Marley Bennett,Marley,Bennett,5:17:18,5:16:48,,Male,298,<35,204,Senior Men (U35),204,18,,Dunedin,3:51:38,4:43:05
+417,5011,Jackson Murdoch,Jackson,Murdoch,5:17:37,5:17:17,,Male,299,<35,205,Senior Men (U35),205,19,,Wellington,3:59:53,4:52:39
+418,293,Brogan Blackler,Brogan,Blackler,5:18:45,5:17:59,,Male,300,<35,206,Senior Men (U35),206,32,,Marshland,4:09:24,4:54:02
+419,393,Paul Dillon,Paul,Dillon,5:19:54,5:19:12,,Male,301,50-54,11,M50+,24,54,,Christchurch,4:11:48,4:55:03
+420,109,Conor Clancy,Conor,Clancy,5:20:14,5:19:47,,Male,302,<35,207,Senior Men (U35),207,30,,Queenstown,3:57:56,4:49:30
+421,111,Boyd Smith,Boyd,Smith,5:20:20,5:19:49,,Male,303,40-44,25,M35-49,72,43,,Mosgiel,4:12:32,4:55:28
+422,449,Willem French,Willem,French,5:20:43,5:20:43,,Male,304,<35,208,Senior Men (U35),208,19,Heavy Breathers,Dunedin,4:09:57,4:55:08
+423,458,Ben Riddell,Ben,Riddell,5:20:43,5:20:25,,Male,305,<35,209,Senior Men (U35),209,20,,Dunedin,4:08:24,4:55:09
+424,471,Will Styles,Will,Styles,5:22:58,5:22:15,,Male,306,40-44,26,M35-49,73,41,,Dunedin,4:09:59,4:58:13
+425,451,Oliver Macfarquhar,Oliver,Macfarquhar,5:24:42,5:24:21,,Male,307,<35,210,Senior Men (U35),210,19,Heavy Breathers,Dunedin,4:11:49,4:57:16
+426,5054,Nick Rowe,Nick,Rowe,5:25:05,5:24:30,,Male,308,50-54,12,M50+,25,53,,Wharetoa,4:09:06,4:57:16
+427,306,Joe Woolford,Joe,Woolford,5:25:27,5:24:56,,Male,309,35-39,33,M35-49,74,37,,Currumbin - Australia,4:09:25,4:58:56
+428,268,Tim Brown,Tim,Brown,5:25:42,5:25:02,,Male,310,35-39,34,M35-49,75,37,Sole Sisters,Christchurch,4:11:47,5:04:03
+429,1,Dan Laws,Dan,Laws,5:26:37,5:26:11,,Male,311,35-39,35,M35-49,76,36,,Invercargill,4:15:14,5:01:11
+430,387,Nana Ozasa,Nana,Ozasa,5:27:17,5:27:12,,Female,119,<35,83,Senior Women (U35),83,27,,Dunedin,4:04:31,4:59:07
+431,5002,Oliver Wang,Oliver,Wang,5:28:34,5:27:57,,Male,312,<35,211,Senior Men (U35),211,26,,Dunedin,3:58:08,4:58:17
+432,139,Verena Ling,Verena,Ling,5:28:42,5:28:28,,Female,120,<35,84,Senior Women (U35),84,23,,Dunedin,4:10:12,5:04:04
+433,138,Vennessa Ling,Vennessa,Ling,5:28:43,5:28:28,,Female,121,<35,85,Senior Women (U35),85,25,,Rotorua,4:10:11,5:04:01
+434,5066,Zach Smith,Zach,Smith,5:29:35,5:29:04,,Male,313,<35,212,Senior Men (U35),212,33,,Dunedin,4:12:13,5:01:28
+435,302,Chris Hull,Chris,Hull,5:30:26,5:30:15,,Female,122,60-64,2,W50+,11,63,Run Timaru,Timaru,4:19:26,5:04:18
+436,148,Emily Sluter,Emily,Sluter,5:32:01,5:31:20,,Female,123,<35,86,Senior Women (U35),86,30,,Lower Hutt,4:11:32,5:02:28
+437,287,Melinda Collins,Melinda,Collins,5:33:00,5:32:37,,Female,124,40-44,10,W35-49,27,40,,Halswell,4:19:56,5:09:07
+438,288,Anna Yip,Anna,Yip,5:33:00,5:32:36,,Female,125,40-44,11,W35-49,28,44,,Christchurch,4:19:55,5:09:06
+439,194,Billie-Jo Tosh,Billie-Jo,Tosh,5:33:06,5:32:25,,Female,126,<35,87,Senior Women (U35),87,31,,Balclutha,4:15:37,5:07:24
+440,290,Rhian Aitken,Rhian,Aitken,5:36:02,5:35:28,,Female,127,<35,88,Senior Women (U35),88,25,Team Aitken,Dunedin,4:20:55,5:08:43
+441,362,Daizy Thompson-Fawcett,Daizy,Thompson-Fawcett,5:36:06,5:35:42,,Female,128,<35,89,Senior Women (U35),89,24,,Dunedin,4:20:56,5:08:43
+442,68,Adam Williams,Adam,Williams,5:38:00,5:37:16,,Male,314,<35,213,Senior Men (U35),213,28,,Dunedin,4:21:49,5:10:51
+443,5001,Dave McLean,Dave,McLean,5:38:39,5:38:04,,Male,315,70-74,3,M50+,26,71,Leith Harrier & Athletic Club,Dunedin,4:24:40,5:13:41
+444,80,Josiah Elder,Josiah,Elder,5:40:38,5:40:01,,Male,316,<35,214,Senior Men (U35),214,31,,Dunedin,4:16:39,5:10:19
+445,24,Jan Campomanes,Jan,Campomanes,5:40:45,5:40:13,,Male,317,45-49,16,M35-49,77,47,,Dunedin,4:27:30,5:15:12
+446,23,Pet Arceo,Pet,Arceo,5:40:45,5:40:13,,Female,129,35-39,11,W35-49,29,35,,Roslyn,4:27:29,5:15:06
+447,70,Lennox Amyes,Lennox,Amyes,5:42:16,5:41:33,,Male,318,<35,215,Senior Men (U35),215,20,The Chafing Champions,Dunedin,4:22:42,5:12:15
+448,405,Errol Amyes,Errol,Amyes,5:42:17,5:42:17,,Male,319,65-69,2,M50+,27,68,The Chafing Champions,Christchurch,4:22:44,5:12:16
+449,431,Dylan Amyes,Dylan,Amyes,5:42:17,5:41:33,,Male,320,45-49,17,M35-49,78,49,The Chafing Champions,Lincoln,4:22:43,5:12:16
+450,333,Anton Parker,Anton,Parker,5:45:00,5:44:45,,Male,321,<35,216,Senior Men (U35),216,21,Team Architects,Dunedin Central,4:15:55,5:13:48
+451,5053,Ana Nagera,Ana,Nagera,5:47:42,5:46:59,,Female,130,<35,90,Senior Women (U35),90,25,,Dunedin,4:25:07,5:22:40
+452,481,Jesse Valpy,Jesse,Valpy,5:48:46,5:48:18,,Male,322,<35,217,Senior Men (U35),217,20,,Dunedin,4:33:58,5:25:21
+453,5050,Thomas Riley,Thomas,Riley,5:55:23,5:55:02,,Male,323,<35,218,Senior Men (U35),218,19,,Wellington,4:25:59,5:25:50
+454,230,Niceda Chavez Atencia,Niceda,Chavez Atencia,5:56:14,5:56:02,,Female,131,35-39,12,W35-49,30,36,,Tapanui,4:39:03,5:28:51
+455,233,Katie Cunningham,Katie,Cunningham,5:56:29,5:55:55,,Female,132,40-44,12,W35-49,31,41,,Dunedin,4:38:59,5:28:58
+456,147,Agnes Sheldon,Agnes,Sheldon,5:58:36,5:58:17,,Female,133,60-64,3,W50+,12,60,,Sacramento - USA,4:44:40,5:32:58
+457,409,Hart Tanambell,Hart,Tanambell,5:59:18,5:58:32,,Male,324,<35,219,Senior Men (U35),219,32,,Dunedin,4:26:42,5:28:55
+458,453,Suz Kuru,Suz,Kuru,6:06:23,6:06:14,,Female,134,35-39,13,W35-49,32,36,,Urenui,4:39:46,5:35:22
+459,256,Peter Wong,Peter,Wong,6:17:02,6:16:55,,Male,325,<35,220,Senior Men (U35),220,26,,Christchurch,4:44:15,5:42:43
+460,299,Mathew Jose,Mathew,Jose,6:19:33,6:18:52,,Male,326,50-54,13,M50+,28,52,,Farrer - Australia,4:53:50,5:47:47
+461,5036,Jackie Aitken,Jackie,Aitken,6:20:08,6:19:26,,Female,135,60-64,4,W50+,13,64,,Auckland,5:05:05,5:54:29
+462,367,Fagan Boschma,Fagan,Boschma,6:21:36,6:20:51,,Male,327,<35,221,Senior Men (U35),221,18,,Dunedin,5:00:46,5:55:34
+463,250,Brody Farrell,Brody,Farrell,6:24:51,6:24:27,,Male,328,<35,222,Senior Men (U35),222,19,,Auckland,5:03:19,5:57:46
+464,5013,Aranui Crofts,Aranui,Crofts,6:30:10,6:29:51,,Male,329,<35,223,Senior Men (U35),223,31,,Dunedin,4:50:58,5:55:35
+465,342,Ingrid Frost,Ingrid,Frost,6:41:13,,Manually recorded,Female,136,55-59,4,W50+,14,59,YMCA Marathon Club,Manukau,5:16:09,
+466,354,Charlotte Nasey,Charlotte,Nasey,6:44:31,,Manually recorded,Female,137,,,W50+,15,75,Auckland Y Marathon,Auckland,5:17:09,
+DNF,370,Clinton Manderson,Clinton,Manderson,DNF,,,Male,DNF,<35,DNF,Senior Men (U35),DNF,32,Nelson Athletics,Tasman,2:07:58,
+DNF,112,Tasman Charteris-wright,Tasman,Charteris-wright,DNF,,,Female,DNF,<35,DNF,Senior Women (U35),DNF,23,,Anakiwa,,
+DNF,297,Garrett Amyes,Garrett,Amyes,DNF,,,Male,DNF,<35,DNF,Senior Men (U35),DNF,18,,Dunedin,,
+DNF,91,Finlay Beggs,Finlay,Beggs,DNF,,,Male,DNF,<35,DNF,Senior Men (U35),DNF,19,,Dunedin,,
+DNF,321,James Fisher,James,Fisher,DNF,,,Male,DNF,,,M35-49,DNF,48,Owairaka Athletics,Auckland,,
+DNF,454,Christopher Holmes,Christopher,Holmes,DNF,,,Male,DNF,,,M50+,DNF,50,Leith Harrier & Athletic Club,Dunedin,,
+DNF,240,Jacob Marlow,Jacob,Marlow,DNF,,,Male,DNF,<35,DNF,Senior Men (U35),DNF,19,,Dunedin,,
+DNF,165,Angelo Obus,Angelo,Obus,DNF,,,Male,DNF,<35,DNF,Senior Men (U35),DNF,31,,Invercargill,,
+DNF,7,Blake Plummer,Blake,Plummer,DNF,,,Male,DNF,,,M35-49,DNF,39,,New Windsor,,
+DNF,25,Alex Procter,Alex,Procter,DNF,,,Male,DNF,,,M35-49,DNF,39,,Christchurch,,
+DNF,5039,Jacob Sim,Jacob,Sim,DNF,,,Male,DNF,<35,DNF,Senior Men (U35),DNF,20,,Dunedin,,
+DNF,38,Charles Waterhouse,Charles,Waterhouse,DNF,,,Male,DNF,<35,DNF,Senior Men (U35),DNF,20,,Paraparaumu,,

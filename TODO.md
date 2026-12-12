@@ -1,6 +1,6 @@
 # LOGS — working to-do list
 
-Last updated 2026-12-06. Tick items off here as they land, so the next session
+Last updated 2026-12-12. Tick items off here as they land, so the next session
 starts from this file rather than from the commit history.
 For what's needed to add a new race, see `docs/ADDING-A-RACE.md`.
 Archive quality work: plan and findings in `docs/archive-audit-2026-12.md`,
@@ -8,7 +8,7 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
 
 ## 0. Get the site back up
 - [ ] Renew the domain / hosting (Dylan — outside the repo). Build is healthy:
-      `npm run generate` and `vite build` both pass as of 2026-12-06.
+      `npm run generate`, lint, typecheck and tests all pass as of 2026-12-11.
 
 ## 1. Data you've supplied — ingest
 - [x] **Saint Clair 2007 half** — 123 runners from PDF (walkers excluded; no
@@ -17,8 +17,8 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
       gender only, so overall order is derived from time. Done 2026-12-06.
 - [x] **Hamilton Half Marathon (new race)** — 2024–2026, half / 10 km / 5 km,
       4,141 results, race page live at `/races/hamilton-half-marathon`.
-      Chip-timed (recorded in DATA-SOURCES). Still open: year first held and
-      number of editions (needed for the /races index — see section 2).
+      Chip-timed (recorded in DATA-SOURCES). First held 2024; next edition
+      14 Mar 2027 (organiser's site, 11 Dec).
 - [x] **Kirikiriroa Marathon (new race, from Drive)** — marathon 2016, 2018–20,
       2023–26 and half 2026; 1,431 results; page live at `/races/kirikiriroa-marathon`.
       Page has location only: the organiser's site couldn't be read (see section 2).
@@ -41,14 +41,20 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
       5,221 results; page at `/races/north-shore-marathon`.
 - [x] **Kaikōura Marathon (Whale Run, new race, from Drive)** — half 2019 and
       2022–25; 416 results; page at `/races/kaikoura-marathon`.
-- [ ] **Dunedin Marathon (new race)** — ~100 MB of PDFs, all with a text layer:
-      - Marathon 1979–2025 (no 2020–21)
-      - Half 1984–2025
-      - 10 km 2018–2025, plus **11.7 km** 2015–2017 (a different distance — keep separate)
-      `scripts/dunedinPdfToJson.py` already exists but layouts change across eras
-      (1985, 2005 and 2024 all differ), so expect several parsers. Do it in eras,
-      modern first. Decide whether 100 MB of PDFs goes into git.
-      Race page needed afterwards.
+- [ ] **Dunedin Marathon (new race)** — page live at `/races/dunedin-marathon`.
+      - [x] **Modern era, 2018–2019 and 2022–2025** (marathon, half, 10 km):
+        10,191 finishers, extracted once from the PDFs to CSV
+        (`scripts/dunedinPdfToCsv.py`) and converted as an ordinary road
+        family. PDFs stay on Drive; provenance and quirks in DATA-SOURCES.
+        Done 2026-12-11.
+      - [ ] **11.7 km, 2015–2017**: its own series (a different distance).
+      - [ ] **Older eras**: marathon 1979–2017, half 1984–2017. Layouts differ
+        (1985, 2005 …), so one reader per era, each checked the same way.
+      - [x] **2026 (the 46th, 13 Sep 2026)**: 2,274 finishers (marathon 487,
+        half 1,289, 10 km 498) from the PDFs Dylan supplied. Wave start: the
+        official time is net and places follow it, so 2026 stores net with gun
+        as the second time. Done 2026-12-11.
+      - [x] Next edition date: 12 Sep 2027 (Race Register).
 
 ## 2. Questions for Dylan
 - [x] **Taupō 10 km 2020–2024** — keep (Dylan, 2026-12-06).
@@ -65,6 +71,13 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
       the archive holds every edition; coverage gap removed.
 - [x] Remaining high-priority road races (from the Phase 1 inventory in Drive):
       Kirikiriroa Marathon, Tauranga Marathon, Buller Gorge Marathon, plus Dunedin.
+
+- [x] **Dunedin — three source checks** (Dylan, 2026-12-11): (a) 2023 10 km,
+      Jemma Tunoka, age 89 with 55:15: probably a typo but not checkable; kept
+      as published and listed as `value-doubtful` in incomplete-records.json
+      for the contribute page. (b) 2022 marathon, Dave McLean 5:14:24 and Josh
+      Alexander 5:06:09: correct as published. (c) 2024 marathon, Emmett
+      Cullen 7:01:00 "estimated": kept, he is on the official results.
 
 - [ ] **Kirikiriroa page details.** kirikiriroamarathon.co.nz didn't resolve
       from here. Needed: the race website/entry link, start/finish venue, course
@@ -140,6 +153,10 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
       Worth building readers for, or is there a CSV source (the timer's
       pages)?
 
+- [ ] **2026 results still to come** (Dylan, 2026-12-12): Whanganui Three
+      Bridges (held 6 Dec; not online yet), Kaikōura (not online yet), Nelson
+      (held 1 Nov). Ring of Fire 2023 and 2026 are online but split by gender,
+      not one overall list: waits.
 - [ ] **Ring of Fire:** 2023's PDF is raceresult's "LIVE" list printed
       1 April 2023 at 10:44 — final or a mid-event snapshot? If final, its 73 km
       and 50 km can be read (overall ranks printed). 2026's PDF (100 km, 60 km)
@@ -174,33 +191,41 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
 - [ ] Huntly historical results, 1981–2018 and 2020–21 (organiser holds them).
 
 ## 4. Data correctness fixes
-- [ ] **Leaderboard time rule** (Dylan, 2026-12-06): the stored time is whatever
+- [x] **Leaderboard time rule** (Dylan, 2026-12-06): the stored time is whatever
       the official standings are ranked on — that is what counts for PBs.
       Archive-wide check: every family already obeys it EXCEPT
-      · Queenstown 2023 (marathon + half): positions follow the `Run` column
-        exactly, but `Time` was stored (1,949 + 779 rows out of order). Switch to `Run`.
-      · Queenstown 2017–2018: blocked on the question in section 2.
+      · Queenstown 2023: switched to `Run` (step 6c).
+      · Queenstown 2017–2018: still blocked on the question in section 2.
 - [x] Taupō half 2025: 818 positions past 999 were truncated by the PDF — fixed.
-- [ ] Mojibake in published names (9 names, 6 files — e.g. "Gareth Oâ€™neill",
-      "Ã‰tienne"). `npm run check:encoding` flags 22 source files.
-- [ ] 4 Waterfront rows with a finish time in the category field
-      (`results-wf-10k-2019`, `wf-10k-2024`, `wf-half-2019`).
+- [x] Mojibake in published names: tidied in step 7a (the corrections layer).
+      Still open: names with "?" for a lost apostrophe (see the tally).
+- [x] 4 Waterfront rows with a finish time in the category field: fixed with
+      bibs in step 7b.
 - [ ] Confirm two short-looking files: Omaha 10k 2015 (71 vs ~436 median),
       Tamaki half 2021 (40 vs ~168).
 - [ ] 45 results with no surname (Taupō PDFs) — `public/data/incomplete-records.json`.
-- [ ] **/races index is missing five races**: Whanganui, Saint Clair, Taupō,
-      Huntly, Hamilton (`src/pages/Races.tsx` is hand-written). Each needs year
-      first held, number of editions, next date and map position.
+- [x] **/races index**: now derived from the race pages (`src/data/raceIndex.ts`),
+      so every race appears. Next dates taken from the Race Register
+      (2026-12-12). Still blank or vague: Cambridge, Nelson and South Island
+      (the register's date is the 2026 edition, already past), Kaikōura and
+      Kirikiriroa (none given), and Whanganui ("2027"; the register's 6 Dec
+      2026 is past). Coatesville 14 Feb and Maraetai 14 Mar 2027 confirmed by
+      Dylan from the race sites (the register had 4 Feb and 4 Mar).
 - [ ] **Course records not set** for Whanganui, Saint Clair, Taupō, Huntly and
       Hamilton — pages now say "not yet confirmed" instead of an empty section.
       Set them where the organiser publishes records or the archive holds every
-      edition on the current course.
-- [ ] Mount Maunganui is run by the same organiser as Hamilton (First Tier), and
-      Hamilton is chip-timed. Check whether Mount Maunganui is too.
-- [ ] 14 pre-existing TypeScript errors (`Compare.tsx`, `SearchOverlay.tsx`; the
-      trail config's 50 were fixed 2026-12-06).
-      The build doesn't type-check, so these don't block deploys, but one of them
-      was a real crash (fixed 2026-12-06: missing import in `InlineSearch.tsx`).
+      edition on the current course. Hamilton holds every edition (2024–26), but
+      the organiser's 21 km GPX is labelled "2025", so the course may have
+      changed after 2024. Was it the same course all three years?
+- [ ] **First Tier walkers (Hamilton and Mount Maunganui).** Hamilton's site
+      offers every distance as "Run/Walk"; neither race's results mark walkers,
+      and both fields run to 4 h (half), 3 h (10 km) and 1 h 20+ (5 km). Every
+      other race leaves walkers out. Leave these as published, or exclude
+      past a cut-off time? (Decision for Dylan.)
+- [ ] Mount Maunganui chip timing: its CSVs have one time column and its site
+      can't be reached from the cloud sessions. Hamilton (same organiser)
+      publishes "mat time". Check Mount Maunganui's results page.
+- [x] TypeScript errors: none left (`npm run typecheck` is clean).
 
 ## 5. Athlete identity audit (biggest job)
 - [ ] 1,782 Tier 1 profiles likely mixing two or more people.
@@ -219,5 +244,5 @@ follow-ups in `docs/archive-work-tally.md`, live counts from `npm run audit`.
 - [ ] Review the Race Register's Anomalies sheet (~2,100 rows from earlier tooling).
 
 ## 7. Housekeeping
-- [ ] 12 stale branches from May 2026; recover the `CLAUDE.md` from
-      `claude/add-claude-documentation-AG4zr`, then delete the rest.
+- [x] Stale branches: gone (only `main` on the remote); `CLAUDE.md` is in place.
+- [ ] Code follow-ups are tracked in `docs/archive-work-tally.md`.

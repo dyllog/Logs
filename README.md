@@ -1,72 +1,75 @@
 # LOGS
 
-An archive of New Zealand road and trail running results: race pages with
-course records and full results by edition, athlete profiles built across
-every race on file, records, a pace calculator and an athlete comparison.
+An archive of New Zealand road and trail race results: every finisher of every
+edition on file, with race pages, athlete profiles, records, a pace calculator
+and head-to-head comparison.
 
-Built with Vite, React and TypeScript. The site is static: every figure comes
-from JSON files under `public/data/`, generated from the organisers' published
-results.
+Built with Vite, React and TypeScript, styled with Tailwind and hand-written
+CSS, and deployed on Vercel as a static single-page app.
 
 ## Running it
 
 ```bash
 npm install
-npm run dev        # local site at http://localhost:5173
-npm run build      # regenerate derived data, then build to dist/
+npm run dev        # dev server
+npm run build      # npm run generate, then vite build
 ```
 
-`npm run build` runs `npm run generate` first. Use `npx vite build` to build
-without regenerating.
+On Windows, `launch.bat` starts the dev server from a Desktop shortcut.
 
 ## How the data flows
 
-1. **Source files.** Results as the organiser published them, under
-   `Race Files/{Race Name}/`, named `{Race} - {Distance} Results - {YYYY}.csv`
-   (see `docs/ADDING-A-RACE.md`). Provenance per race is in
-   `Race Files/_sources/DATA-SOURCES.md`.
-2. **Converters.** `scripts/*ToJson.mjs` (and `scripts/omahaToJson.cjs`) turn
-   each source file into `public/data/results-{race}-{year}.json`. Stored data
-   keeps names, times and categories as published. Every converter honours
-   `OUT_DIR`, so a re-conversion can be diffed on a scratch copy before
-   anything in `public/data` changes.
-3. **Corrections layer.** `src/data/resultCorrections.json` records each
-   sourced correction or verdict (unverified, disputed, a gender or name fix).
-   `scripts/buildResultStatus.mjs` checks it against the files; the site and
-   every build script read results through it (`scripts/lib/archive.mjs`,
-   `src/lib/resultStatus.mjs`).
-4. **Generate.** `npm run generate` builds everything derived from results:
-   age-grading tables, athlete identities (`buildAthleteCanon.mjs`), race
-   insights (records, podium, progression), the search index, coverage and
-   site stats. It ends with the archive audit in strict mode.
-
-## Checks
-
-```bash
-npm test              # unit tests (scripts/tests)
-npm run lint
-npm run typecheck
-npm run audit         # archive audit; --check <id> to list one finding
+```
+Race Files/<race>/        results as the organiser published them (CSV, PDF)
+   │  converters in scripts/ (csvToJson, roadToJson, trailToJson, …)
+   ▼
+public/data/results-*.json  one file per race, distance and year
+   │  npm run generate
+   ▼
+athlete profiles, search index, race insights, site stats,
+landing figures, "Recently added" ledger, audits
 ```
 
-`npm run generate` fails if the audit finds anything not in
-`scripts/auditBaseline.json`. When new findings are expected (a new race with
-known quirks), review them and run
-`node scripts/auditArchive.mjs --write-baseline`.
+`npm run generate` rebuilds everything derived from the results files and ends
+with the checks that fail the build when a figure has fallen behind the files
+(`auditDerivedFigures.mjs`) or the archive has a data problem
+(`auditArchive.mjs --strict`). Corrections to published results go through
+the status layer (`src/data/resultCorrections.json`, applied by
+`src/lib/resultStatus.mjs`), never by editing a results file by hand.
 
-## Where things are
+## Useful commands
+
+| Command | What it does |
+|---|---|
+| `npm run generate` | Rebuild every derived file and run the audits |
+| `npm run audit` | Archive audit report (`-- --check <id>` lists one check) |
+| `npm run check:encoding` | Look for garbled characters in source files |
+| `npm test` | Script tests (`scripts/tests/`) |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, app and node configs |
+
+## Changing data safely
+
+- Every converter honours `OUT_DIR`: re-convert into a scratch folder and diff
+  it against `public/data` before replacing anything there.
+- Stored results keep names, times and categories as published. A sourced fix
+  goes in `src/data/resultCorrections.json`.
+- `npm run generate` fails if the archive audit finds anything not in
+  `scripts/auditBaseline.json`. When new findings are expected (a new race with
+  known quirks), review them, then run
+  `node scripts/auditArchive.mjs --write-baseline`.
+- CI (`.github/workflows/checks.yml`) runs generate on every push and fails if
+  it leaves the tree changed, then typecheck, lint, tests and the build.
+
+## Where things are documented
 
 | | |
-| --- | --- |
-| Pages | `src/pages/` |
-| Race page sections | `src/components/RacePageSections.tsx` |
-| Race metadata and authored course records | `src/data/raceMeta.ts`, `src/data/raceIndex.ts` |
-| Road and trail event registries | `src/data/roadEvents.mjs`, `src/data/trailEvents.mjs` |
-| Design system | `docs/design-system.md` (tokens in `src/index.css`) |
-| Display rules for results | `docs/display-standard.md` |
-| Adding a race | `docs/ADDING-A-RACE.md` |
-| Archive audit and follow-up work | `docs/archive-audit-2026-12.md`, `docs/archive-work-tally.md` |
-
-Course records are authored by hand in `raceMeta.ts`. The fastest time on file
-is never promoted to a course record automatically, because the archive may
-not hold every edition on the current course.
+|---|---|
+| `CLAUDE.md` | Working rules: brand, times, and the results-data rule |
+| `TODO.md` | The working to-do list |
+| `docs/ADDING-A-RACE.md` | Taking a race (or a new edition) from files to a live page |
+| `docs/design-system.md` | Tokens, type scale, components |
+| `docs/display-standard.md` | How results are displayed, and the rules check |
+| `docs/archive-audit-2026-12.md` | Archive quality plan and findings |
+| `docs/archive-work-tally.md` | Follow-up work from the audit |
+| `Race Files/_sources/DATA-SOURCES.md` | Where each race's files came from, and their quirks |

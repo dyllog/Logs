@@ -47,7 +47,7 @@ export const TRAIL_EVENT_FAMILIES = [
     seasonMonth: 2,                 // February race weekend (early editions ran March/April)
     // CURATION: established 2009 per public record; archive coverage starts 2012.
     established: 2009,
-    nextEdition: 'February 2027',
+    nextEdition: '13–14 Feb 2027',
     entryUrl: 'https://www.taraweraultra.co.nz/',
     entryText: 'taraweraultra.co.nz',
     blurb: 'New Zealand’s flagship trail ultra through the lakes and forests of Rotorua.',
@@ -581,7 +581,7 @@ export const TRAIL_EVENT_FAMILIES = [
     // results on Drive start as CSVs in 2016. 2005–2015 are PDFs (see TODO).
     established: 2005,
     // CURATION: next edition date and entry link to confirm.
-    nextEdition: 'March 2027',
+    nextEdition: '6 Mar 2027',
     entryUrl: 'https://www.motatapu.com/',
     entryText: 'motatapu.com',
     blurb: 'Point to point across the high-country stations between Wānaka and Arrowtown.',
@@ -681,7 +681,7 @@ export const TRAIL_EVENT_FAMILIES = [
     // CURATION: first held 2015 per public record; Drive's files start 2016.
     established: 2015,
     // CURATION: next edition date and entry link to confirm.
-    nextEdition: 'February 2027',
+    nextEdition: '20 Feb 2027',
     entryUrl: 'https://www.oldghostultra.com/',
     entryText: 'oldghostultra.com',
     blurb: 'The length of the Old Ghost Road, from the Lyell gold-rush site over the tops to the Mokihinui River.',
@@ -890,7 +890,7 @@ export const TRAIL_EVENT_FAMILIES = [
     seasonMonth: 9,                 // September
     established: 2022,
     // CURATION: next edition date and entry link to confirm.
-    nextEdition: 'September 2027',
+    nextEdition: '18 Sep 2027',
     entryUrl: 'https://www.racetekapo.co.nz/',
     entryText: 'racetekapo.co.nz',
     blurb: 'Lakeside and high-country trails around Takapō in the Mackenzie Basin.',
@@ -968,7 +968,7 @@ export const TRAIL_EVENT_FAMILIES = [
     // overall place — not ingested (see TODO).
     established: 2016,
     // CURATION: next edition (register: 17 July 2027) and entry link to confirm.
-    nextEdition: 'July 2027',
+    nextEdition: '17 Jul 2027',
     entryUrl: 'https://www.wuu2k.co.nz/',
     entryText: 'wuu2k.co.nz',
     blurb: 'Wellington Urban Ultra: the city\'s town belt, ridgelines and south-coast hills.',
@@ -1055,7 +1055,7 @@ export const TRAIL_EVENT_FAMILIES = [
     // CURATION: first year to confirm; Drive's CSVs start in 2018.
     established: 2018,
     // CURATION: next edition (register: 21 March 2027) and entry link to confirm.
-    nextEdition: 'March 2027',
+    nextEdition: '21 Mar 2027',
     entryUrl: 'https://www.ringoffire.nz/',
     entryText: 'ringoffire.nz',
     blurb: 'Around the volcanoes of Tongariro National Park: Ruapehu, Ngāuruhoe and Tongariro.',

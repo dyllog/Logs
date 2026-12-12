@@ -12,9 +12,10 @@ step of its own into the audit report.
       look, because changing the dependency list can change behaviour.
       *Done 11 Dec.* Effects that key on a slug or file read it from a local, so the
       list is complete without extra runs; `RaceResultsBlock` now reloads on
-      `raceId`. Lint is clean apart from 14 fast-refresh notes.
-- [x] Five stale `eslint-disable` comments (`athleteProfiles.ts`,
-      `searchIndex.ts`, `Calculator.tsx`, `Compare.tsx`). Remove them. *Done 11 Dec.*
+      `raceId` (a real gap: switching between two road races with the same year and
+      distance didn't reload). Lint is clean apart from 14 fast-refresh notes.
+- [x] Six stale `eslint-disable` comments (`athleteProfiles.ts`,
+      `searchIndex.ts`, `Calculator.tsx`, `Compare.tsx`, `InlineSearch.tsx`). Remove them. *Done 11 Dec.*
 - [x] **`chcToJson.mjs --batch` is broken**: it reads `Christchurch Marathon/`
       at the repo root, but the sources moved to `Race Files/`. *Fixed 10 Dec.*
 - [x] **Christchurch output can't be reproduced**: re-running the converter adds
@@ -49,7 +50,8 @@ step of its own into the audit report.
 - [x] **Mt Maunganui walkers**: 12 of the 13 age grades under 15% are
       Mt Maunganui finishers (11 in the 5 km at over 1:36, one 10 km at 4:17:59).
       Confirm whether those fields include walkers and, if so, exclude them like
-      every other walk.
+      every other walk. (The CSVs have no walk marker. The same organiser's
+      Hamilton race offers every distance as "Run/Walk": see TODO §4.)
       *Decided 11 Dec:* the 5 km and 10 km are open to all, with no separate walk category, so those finishers stay. No change.
 - [x] **Old Ghost "Vet / Super Vet / Veteran" categories** make up 1,185 of the
       1,206 `row.category-shape` findings. Needs Dylan's answer on the ages

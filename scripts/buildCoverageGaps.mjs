@@ -72,7 +72,7 @@ const GAPS = [
     raceSlug: 'south-island-half-marathon',
     race: 'South Island Half Marathon',
     missing: 'Half marathon, 2020',
-    held: '2017–2019, 2021–2025',
+    held: '2017–2019, 2021–2026',
     evidence: 'The 2020 PDF\'s sections are "Virtual & Actual": virtual entrants are listed '
             + 'among those who ran the course with nothing to tell them apart, so it is not ingested.',
     lead: 'https://results.raceroster.com/v3/events/z5sj23muc4rtam5m/race/139418',
@@ -94,10 +94,20 @@ const GAPS = [
     raceSlug: 'north-shore-marathon',
     race: 'North Shore Marathon',
     missing: 'All distances 2008–2018; the 2019 marathon',
-    held: '2007 (half, 10 km), 2019 (half, quarter, 5 km), 2022–2025',
+    held: '2007 (half, 10 km), 2019 (half, quarter, 5 km), 2022–2026',
     evidence: 'Drive holds no files for 2008–2018, and no marathon file for 2019.',
     lead: '',
     note: 'Not established which years between 2008 and 2021 were held.',
+  },
+  {
+    raceSlug: 'dunedin-marathon',
+    race: 'Dunedin Marathon',
+    missing: 'Marathon 1979–2017, half 1984–2017, 11.7 km 2015–2017',
+    held: 'Marathon, half and 10 km, 2018–2019 and 2022–2026',
+    evidence: "Drive's Dunedin Marathon folder holds results PDFs for every edition from 1979; "
+            + 'the older layouts need their own readers and are being added era by era.',
+    lead: '',
+    note: 'Not held 2020 or 2021 (2019 was the 41st edition, 2022 the 42nd).',
   },
   {
     raceSlug: 'kaikoura-marathon',

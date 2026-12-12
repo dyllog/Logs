@@ -36,6 +36,7 @@ import { cambridgeHalfStats, cambridge10kStats, cambridge5kStats, cambridgeQuart
 import { southIslandHalfStats } from './southIslandData';
 import { nelsonHalfStats, nelson10kStats } from './nelsonData';
 import { kaikouraHalfStats } from './kaikouraData';
+import { dunedinMarStats, dunedinHalfStats, dunedin10kStats } from './dunedinData';
 import { northShoreMarStats, northShoreHalfStats, northShoreQuarterStats, northShore10kStats, northShore5kStats } from './northShoreData';
 
 export type RaceResultsId =
@@ -56,7 +57,8 @@ export type RaceResultsId =
   | 'southisland-half'
   | 'nelson-half' | 'nelson-10k'
   | 'northshore-mar' | 'northshore-half' | 'northshore-quarter' | 'northshore-10k' | 'northshore-5k'
-  | 'kaikoura-half';
+  | 'kaikoura-half'
+  | 'dunedin-mar' | 'dunedin-half' | 'dunedin-10k';
 
 export interface RaceRecord {
   time: string;
@@ -566,7 +568,7 @@ export const RACE_META: RaceMeta[] = [
     title: 'Christchurch Marathon',
     location: 'Christchurch, Canterbury',
     courseField: 'Hagley Park river loop',
-    nextEdition: 'TBC 2027',
+    nextEdition: '18 Apr 2027',
     entryUrl: 'https://www.christchurchmarathon.co.nz',
     entryText: 'christchurchmarathon.co.nz',
     overviewRight: 'Flat sealed road · Avon River corridor · central Christchurch',
@@ -596,7 +598,7 @@ export const RACE_META: RaceMeta[] = [
     title: 'Queenstown Marathon',
     location: 'Queenstown, Otago',
     courseField: 'Lakefront to Arrowtown',
-    nextEdition: 'Nov 2026',
+    nextEdition: '13 Nov 2027',
     entryUrl: 'https://www.queenstownmarathon.co.nz',
     entryText: 'queenstownmarathon.co.nz',
     overviewRight: 'Sealed road & trail · Queenstown lakefront and Arrowtown river loop',
@@ -615,7 +617,7 @@ export const RACE_META: RaceMeta[] = [
         key: 'qt-21', raceId: 'qt-half', matchDist: '21', matchRace: 'qt-half', distLabel: '21.1 km', profileLong: 'Half marathon',
         stats: qtHalfStats, elevation: qtElevationHalf, annotations: qtAnnotationsHalf,
         climb: '~370 m', descent: '~370 m', net: '0 m', netSub: 'loop course',
-        recordM: { time: '1:06:29', holder: 'Taonga Mbambo', nationality: 'NZL', club: '—', year: 2024, previous: '1:07:27 — Vajin Armstrong (NZL) 2017' },
+        recordM: { time: '1:06:11', holder: 'Oli Chignell', nationality: 'NZL', club: '—', year: 2026, previous: '1:06:29 — Taonga Mbambo (NZL) 2024' },
         recordW: { time: '1:16:47', holder: 'Rebekah Greene', nationality: 'NZL', club: '—', year: 2023, previous: '1:17:14 — Becky Aitkenhead (NZL) 2025' },
       },
     ],
@@ -661,7 +663,7 @@ export const RACE_META: RaceMeta[] = [
     title: 'Waterfront Half Marathon',
     location: 'Auckland',
     courseField: 'Waterfront out-and-back',
-    nextEdition: '2027',
+    nextEdition: '11 Apr 2027',
     entryUrl: 'https://waterfront.werun.nz/',
     entryText: 'waterfront.werun.nz',
     overviewRight: 'Sealed road · Auckland waterfront & harbour',
@@ -725,7 +727,7 @@ export const RACE_META: RaceMeta[] = [
     title: 'Coatesville Half Marathon',
     location: 'Coatesville, Rodney',
     courseField: 'Rural loop',
-    nextEdition: '2027',
+    nextEdition: '14 Feb 2027',
     entryUrl: 'https://coatesville.werun.nz/',
     entryText: 'coatesville.werun.nz',
     overviewRight: 'Road & trail · Coatesville rural loop',
@@ -780,7 +782,7 @@ export const RACE_META: RaceMeta[] = [
     title: 'Maraetai Half Marathon',
     location: 'Maraetai Beach, Auckland',
     courseField: 'Out & back',
-    nextEdition: '2027',
+    nextEdition: '14 Mar 2027',
     entryUrl: 'https://maraetai.werun.nz/',
     entryText: 'maraetai.werun.nz',
     overviewRight: 'Road · Maraetai Beach coastal out & back',
@@ -962,7 +964,7 @@ export const RACE_META: RaceMeta[] = [
     titleClamp: 'clamp(32px,5vw,64px)',
     location: 'Mount Maunganui, Bay of Plenty',
     courseField: 'Beach & Mauao loop',
-    nextEdition: '2027',
+    nextEdition: '28 Aug 2027',
     entryUrl: 'https://www.mountmarathon.co.nz/',
     entryText: 'mountmarathon.co.nz',
     overviewRight: 'Road · Marine Parade & Mauao base · Mount Maunganui',
@@ -1007,7 +1009,7 @@ export const RACE_META: RaceMeta[] = [
     titleClamp: 'clamp(28px,5vw,64px)',
     location: 'Whanganui, Manawatū-Whanganui',
     courseField: 'Riverbank loop · three bridges',
-    nextEdition: '2026',
+    nextEdition: '2027',
     entryUrl: 'https://whanganuithreebridges.co.nz/',
     overviewRight: 'Road · Whanganui River banks · start and finish at Kowhai Park',
     surface: 'Sealed road edge, footpaths, grass and walking track · generally flat',
@@ -1050,7 +1052,7 @@ export const RACE_META: RaceMeta[] = [
     courseField: 'Wairau Valley · finish at Saint Clair Vineyard Kitchen',
     // The 2026 edition is already in the archive; early May puts the next one
     // in 2027.
-    nextEdition: '2027',
+    nextEdition: '1 May 2027',
     entryUrl: 'https://vineyardhalf.com/',
     overviewRight: 'Vineyard rows, stop banks and river tracks · Wairau Valley · Blenheim',
     surface: 'Vineyard rows, stop banks and river tracks · around 4 km sealed road · mostly flat',
@@ -1122,7 +1124,7 @@ export const RACE_META: RaceMeta[] = [
     title: 'Huntly Half Marathon',
     location: 'Huntly, Waikato',
     courseField: 'Varies by year · Huntly and Lake Hakanoa',
-    nextEdition: '2027',
+    nextEdition: '16 May 2027',
     entryUrl: 'https://huntlyhalf.co.nz/',
     overviewRight: 'Road, with trail sections in recent years · Huntly, Waikato',
     surface: 'Sealed road, with trail sections on the recent hybrid courses',
@@ -1203,6 +1205,7 @@ export const RACE_META: RaceMeta[] = [
     eyebrow: 'Road · West Coast · Westport',
     title: 'Buller Gorge Marathon',
     location: 'Westport, West Coast',
+    nextEdition: '13 Feb 2027', // Race Register, Next Date
     secondaryLabel: 'Character',
     secondaryBody: "Run on the West Coast near Westport since 1983. The archive holds full fields from 2023 onward; for earlier editions the race publishes winning times only. Results were published by the race itself in 2023, by OneTime Sport in 2024 and by Barefoot Sport from 2025.",
     distances: [
@@ -1293,6 +1296,7 @@ export const RACE_META: RaceMeta[] = [
     eyebrow: 'Road · Auckland · North Shore',
     title: 'North Shore Marathon',
     location: 'North Shore, Auckland',
+    nextEdition: '29 Aug 2027', // Race Register, Next Date
     secondaryLabel: 'Character',
     secondaryBody: "Run on Auckland's North Shore. The archive holds 2007 (half and 10 km), 2019 (half, quarter and 5 km) and 2022–2025 (marathon, half, quarter and 5 km), from the published results. Times are official (gun) times, with net times kept alongside. Official pacers and the walks are not included. No results have been found for 2008–2018, or for the 2019 marathon.",
     distances: [
@@ -1320,6 +1324,28 @@ export const RACE_META: RaceMeta[] = [
     distances: [
       { key: 'kaikoura-half', raceId: 'kaikoura-half', matchRace: 'kaikoura-half',
         distLabel: '21.1 km', profileLong: 'Half marathon', stats: kaikouraHalfStats },
+    ],
+  },
+  {
+    // From the results PDFs (Drive): organised by Caversham Harrier and
+    // Athletic Club; the 40th edition was 2018, so first held 1979; no edition
+    // in 2020 or 2021 (2019 was the 41st, 2022 the 42nd). Course, venue and
+    // entry link are not held, so they are left out.
+    slug: 'dunedin-marathon',
+    eyebrow: 'Road · Otago · Dunedin',
+    title: 'Dunedin Marathon',
+    location: 'Dunedin, Otago',
+    nextEdition: '12 Sep 2027', // Race Register, Next Date
+    secondaryLabel: 'Character',
+    secondaryBody: "Run in Dunedin since 1979 and organised by Caversham Harrier and Athletic Club; Emerson's Dunedin Marathon from 2022. The 2018 and 2019 half marathons doubled as the Athletics New Zealand Half Marathon Championships. The archive holds 2018–2019 and 2022–2026; the race was not held in 2020 or 2021, and the earlier editions are still to be added.",
+    averagesNote: 'Computed from every finish on record. Places follow the gun time to 2025 (2023–25 also publish a net time); 2026 was started in waves and its official times and places are net.',
+    distances: [
+      { key: 'dunedin-mar', raceId: 'dunedin-mar', matchRace: 'dunedin-mar',
+        distLabel: '42.2 km', profileLong: 'Marathon', stats: dunedinMarStats },
+      { key: 'dunedin-half', raceId: 'dunedin-half', matchRace: 'dunedin-half',
+        distLabel: '21.1 km', profileLong: 'Half marathon', stats: dunedinHalfStats },
+      { key: 'dunedin-10k', raceId: 'dunedin-10k', matchRace: 'dunedin-10k',
+        distLabel: '10 km', profileLong: '10 km', stats: dunedin10kStats },
     ],
   },
 ];

@@ -1298,6 +1298,8 @@ export default function Compare() {
   const bStats = useMemo(() => (profB.profile ? compareStats(profB.profile) : null), [profB.profile]);
 
   // Keep the URL shareable: canonical slugs once both are resolved.
+  // Keyed on the slugs, not the profile objects, so a re-fetch of the same
+  // athlete doesn't push a duplicate history entry.
   const slugA = profA.profile?.slug;
   const slugB = profB.profile?.slug;
   useEffect(() => {

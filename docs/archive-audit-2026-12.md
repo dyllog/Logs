@@ -43,7 +43,7 @@ The legacy converters (`csvToJson.mjs`, `chcToJson.mjs`, `qtHbToJson.mjs`, `roto
 
 - `scripts/buildSearchIndex.cjs` — old search builder with its own hard-coded registry; still writes `public/data/search-index.json` if run, not in generate.
 - `scripts/generateReport.ts` — AI athlete reports, parked (`REPORTS_ENABLED = false`).
-- `scripts/normalizeCats.mjs` — **rewrites `public/data/results-*.json` in place** when run directly.
+- `scripts/normalizeCats.mjs` — **rewrites `public/data/results-*.json` in place** when run directly. *(Retired 11 Dec: the module now only exports `normalizeCat`.)*
 - `scripts/generateChangelog.mjs` — hard-coded race map, writes `src/data/recentlyAdded.ts`.
 
 ---
