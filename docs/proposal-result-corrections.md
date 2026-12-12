@@ -113,12 +113,14 @@ re-rank the field.
 - **Queenstown 2017/2018/2023 (wrong time column).** The `Run` times were never
   stored, so no overlay can supply them; the fix is re-converting from source
   (step 6). The audit already flags those files.
-- **Email addresses in the published files themselves.** Withholding takes
-  the email out of everything the build generates (profiles, search, records)
-  and off every page, but the raw `public/data/results-*.json` and the source
-  CSVs under `Race Files/` still hold it, and both are public in the GitHub
-  repository and its history. Removing it there means editing published data
-  and rewriting history: a separate decision (see the work tally).
+- **Email addresses in the source files themselves.** Withholding takes the
+  email out of everything the build generates (profiles, search, records), off
+  every page and, since the publication boundary (`docs/public-data-privacy.md`),
+  out of the results files the production build publishes. The source
+  `public/data/results-*.json` and the CSVs under `Race Files/` still hold it,
+  and both are public in the GitHub repository and its history. Removing it
+  there means editing published data and rewriting history: a separate
+  decision (see the work tally).
 - **Identity** (merging and splitting athletes) stays in
   `athleteIdentityOverrides.json`. The two files answer different questions:
   "is this result right?" vs "who ran it?".

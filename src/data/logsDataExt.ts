@@ -22,7 +22,8 @@ export interface ResultRow extends Result, ResultStatusFields {
 // Every results file the app loads goes through here, so corrections, withheld
 // names and unverified statuses (src/data/resultStatus.json, generated from
 // src/data/resultCorrections.json) appear wherever results do. The files in
-// public/data stay as published.
+// public/data stay as published; the build publishes them with withheld names
+// already redacted (docs/public-data-privacy.md), and the layer applies the same.
 const STATUS = (statusFile as { files: Record<string, Record<string, unknown>> }).files;
 
 /** Rows of one results file ("results-qt-2020.json") with the status layer applied. */

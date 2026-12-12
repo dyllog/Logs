@@ -83,13 +83,16 @@ step of its own into the audit report.
 
 ## From step 4 (corrections layer)
 
-- [x] **Emails are still public in the raw files.** The layer keeps the 11
-      email addresses out of every page and every generated file, but they
-      remain in `public/data/results-*.json` (served as static files) and in the
-      source CSVs under `Race Files/`, and the GitHub repository is public, with
-      history. Removing them means editing published data and rewriting git
-      history. Needs Dylan's decision.
-      *11 Dec:* removed from the current files (each email name field → "Unknown", shown by bib; DATA-SOURCES.md lists the files). Git history rewritten the same day (approved): every address masked in every commit on all 23 branches, force-pushed. GitHub may still serve old commits by hash, or through old pull-request refs, until GitHub support purges its caches.
+- [x] **Emails served as static files.** Fixed twice over. The build publishes
+      results files through a projection that redacts every withheld name, and
+      `scripts/verifyPublicBuild.mjs` fails the build if `dist/` holds one
+      (finding 10 of the independent audit; `docs/public-data-privacy.md`).
+- [x] **Emails in the repository.** *11 Dec:* removed from the current files
+      (each email name field → "Unknown", shown by bib; DATA-SOURCES.md lists
+      the files). Git history rewritten the same day (approved): every address
+      masked in every commit on all 23 branches, force-pushed. GitHub may still
+      serve old commits by hash, or through old pull-request refs, until GitHub
+      support purges its caches; deployments built before then also served them.
 - [x] ~~Unknown gender still merges on name alone~~ Decided 10 Dec: a
       no-gender result joins the one same-name athlete only when it is not a
       shared name, the edition is not already theirs (and no other no-gender

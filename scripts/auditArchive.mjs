@@ -23,7 +23,10 @@
  *               src/data/resultCorrections.json, built into resultStatus.json
  *               by buildResultStatus.mjs). A finding the layer already deals
  *               with is HANDLED, not open: an email or placeholder name that is
- *               withheld, or a doubtful result verified by a correction.
+ *               withheld AND redacted from the published results file (the
+ *               public projection, scripts/lib/publicData.mjs; hiding it on
+ *               screen is not enough), or a doubtful result verified by a
+ *               correction. A withheld name is never printed.
  *
  *   UNVERIFIED  Findings from checks marked `doubtful` (a time faster than the
  *               world best, an age grade over 100%) are results that need
@@ -56,7 +59,7 @@ import {
   isKnownCatShape, genderOf, isBadBand, mojibakeIn,
   hms, ageGrade, WMA_DISTS, doubtfulChecks, readPublished, resultStatus,
 } from './lib/archive.mjs';
-import { isEmailName, isPlaceholderName, rowKeys, applyEntry } from '../src/lib/resultStatus.mjs';
+import { isEmailName, isPlaceholderName, rowKeys, applyEntry, publicRows } from '../src/lib/resultStatus.mjs';
 import { ROAD_EVENTS } from '../src/data/roadEvents.mjs';
 
 const ARGS = process.argv.slice(2);
@@ -179,7 +182,10 @@ for (const file of resultFiles()) {
   // correction removed as "not a result".
   const statuses = resultStatus()[file] ?? {};
   const keys = rowKeys(published);
-  const layered = published.map((p, i) => ({ pub: p, st: statuses[keys[i]] ?? {}, r: applyEntry(p, statuses[keys[i]]) }))
+  // `proj` is the row as the production build publishes it (publicRows, the
+  // publication boundary in scripts/lib/publicData.mjs).
+  const projected = publicRows(published, statuses);
+  const layered = published.map((p, i) => ({ pub: p, proj: projected[i], st: statuses[keys[i]] ?? {}, r: applyEntry(p, statuses[keys[i]]) }))
     .filter(x => x.r);
   const rows = layered.map(x => x.r);
   filesRead++; rowsRead += rows.length;
@@ -187,7 +193,7 @@ for (const file of resultFiles()) {
   const ridOf = (r) => recordId({ raceSlug: meta.raceSlug, year: meta.year, distId: meta.distId, pos: r.pos, sec: r.sec });
   const gradable = !meta.trail && WMA_DISTS.has(meta.distId);
 
-  for (const { pub, st, r } of layered) {
+  for (const { pub, proj, st, r } of layered) {
     const rid = ridOf(pub);
     const g = genderOf(r.cat);
 
@@ -203,14 +209,20 @@ for (const file of resultFiles()) {
     const nat = String(r.nat ?? '').trim();
     if (nat && nat !== '—' && nat !== '-' && !/^[A-Z]{3}$/.test(nat)) flag('row.nationality-malformed', rid, `"${nat}"`, file);
 
-    // A withheld name is judged on what was published (the site shows the
-    // bib instead, so the finding is handled); any other name as shown.
-    if (r.withheld) {
-      const nc = nameCheck(pub.name);
-      if (nc) flag(nc[0], rid, `${nc[0] === 'name.email' ? '(email address)' : nc[1]} → "${r.name}"`, file, 'name withheld');
-    } else {
-      const nc = nameCheck(r.name);
-      if (nc) flag(nc[0], rid, nc[1], file);
+    // A withheld name is judged on what was published. Hiding it on screen is
+    // not enough: the finding is handled only when the public projection of
+    // the results file no longer carries it (docs/public-data-privacy.md;
+    // scripts/verifyPublicBuild.mjs checks the built files themselves). The
+    // published value is never printed: it is restricted.
+    const nc = nameCheck(r.withheld ? pub.name : r.name);
+    if (nc) {
+      const redacted = proj.withheld === true && proj.name !== pub.name;
+      if (r.withheld || nc[0] === 'name.email') {
+        flag(nc[0], rid, `(${nc[0] === 'name.email' ? 'email address' : 'withheld name'}) → "${proj.name}"`, file,
+          redacted ? 'name withheld and redacted before publication' : '');
+      } else {
+        flag(nc[0], rid, nc[1], file);
+      }
     }
 
     if (gradable && r.sec > 0) {
@@ -430,7 +442,7 @@ for (const c of order) {
   console.log(`   ${c.padEnd(32)} ${CHECKS[c].severity.padEnd(5)} ${String(n).padStart(7)} ${String(base ?? '—').padStart(7)} ${String(x || '').padStart(5)} ${String(h || '').padStart(5)}  ${ex ? `${ex.detail}`.slice(0, 70) : ''}${arrow}`);
 }
 const bySev = (s) => order.filter(c => CHECKS[c].severity === s).reduce((n, c) => n + counts[c], 0);
-console.log(`   ─ ${bySev('error').toLocaleString()} error · ${bySev('warn').toLocaleString()} warn · ${bySev('info').toLocaleString()} info · ${findings.filter(f => f.excepted).length} explained in src/data/auditExceptions.json · ${findings.filter(f => f.handled && !f.excepted).length} handled by the status layer`);
+console.log(`   ─ ${bySev('error').toLocaleString()} error · ${bySev('warn').toLocaleString()} warn · ${bySev('info').toLocaleString()} info · ${findings.filter(f => f.excepted).length} explained in src/data/auditExceptions.json · ${findings.filter(f => f.handled && !f.excepted).length} handled by the status layer and publication redaction`);
 const sc = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'resultStatus.json'), 'utf8')).counts; } catch { return null; } })();
 if (sc) console.log(`   Status layer: ${sc.withheldEmail + sc.withheldPlaceholder + sc.withheldByRequest} names withheld · ${sc.unverified + sc.disputed} unverified · ${sc.verified} verified · ${sc.corrected} corrected · ${sc.notAResult} not a result`);
 console.log(`   Unverified results (need verifying before they can be a record or PB): ${unverified.length}`);

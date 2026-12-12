@@ -23,6 +23,7 @@
  * one published result, so the corrections file cannot rot.
  *
  *   node scripts/buildResultStatus.mjs
+ *   node scripts/buildResultStatus.mjs --out <path>   # write elsewhere
  *
  * Design: docs/proposal-result-corrections.md.
  */
@@ -36,7 +37,12 @@ import {
 import { isEmailName, isPlaceholderName, tidyName, statusKey, rowKeys } from '../src/lib/resultStatus.mjs';
 
 const CORRECTIONS_PATH = path.join(ROOT, 'src', 'data', 'resultCorrections.json');
-const OUT_PATH = path.join(ROOT, 'src', 'data', 'resultStatus.json');
+// --out <path> writes elsewhere (tests regenerate the status from scratch
+// without touching the committed file).
+const outArg = process.argv.indexOf('--out');
+const OUT_PATH = outArg > 0 && process.argv[outArg + 1]
+  ? path.resolve(process.argv[outArg + 1])
+  : path.join(ROOT, 'src', 'data', 'resultStatus.json');
 
 // action → what it needs and what it sets
 const ACTIONS = {
@@ -175,7 +181,7 @@ fs.writeFileSync(OUT_PATH,
 
 const n = Object.values(out).reduce((s, f) => s + Object.keys(f).length, 0);
 console.log(`buildResultStatus: ${n} results with a status in ${Object.keys(out).length} files `
-  + `(${corrections.length} corrections) → src/data/resultStatus.json`);
+  + `(${corrections.length} corrections) → ${path.relative(ROOT, OUT_PATH)}`);
 console.log(`   withheld ${counts.withheldEmail} email · ${counts.withheldPlaceholder} placeholder · ${counts.withheldByRequest} by request`
   + ` | unverified ${counts.unverified} · disputed ${counts.disputed} · verified ${counts.verified}`
   + ` | corrected ${counts.corrected} · tidied ${counts.tidied} · not a result ${counts.notAResult}`);
