@@ -26,9 +26,14 @@ export default function Nav({ onOpenSearch }: NavProps) {
       <nav className="nav">
         <Link to="/" className="wordmark" onClick={close} aria-label="LOGS home">
           <span className="wordmark-inner">
-            <span className="wordmark-mark" aria-hidden="true">
-              <i /><i /><i /><i />
-            </span>
+            {/* Four-bar mark, drawn to the logo's proportions: bars as thick as
+                the gaps between them, widths 326 / 246 / 301 / 177. */}
+            <svg className="wordmark-mark" viewBox="0 0 326 259" aria-hidden="true">
+              <rect className="wm-a" x="0" y="0" width="326" height="36" />
+              <rect className="wm-b" x="0" y="74" width="246" height="36" />
+              <rect className="wm-c" x="0" y="149" width="301" height="36" />
+              <rect className="wm-d" x="0" y="223" width="177" height="36" />
+            </svg>
             <span className="wordmark-title">LOGS</span>
           </span>
         </Link>

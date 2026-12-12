@@ -1343,36 +1343,39 @@ function convertFamily(famKey) {
 
 // ─── CLI ─────────────────────────────────────────────────────────────────────
 
-const args = process.argv.slice(2);
-if (!args.length) {
-  console.error(`Usage: node scripts/roadToJson.mjs <family|--all>\n  families: ${Object.keys(ROAD_FAMILIES).join(', ')}`);
-  process.exit(1);
-}
-const targets = args[0] === '--all' ? Object.keys(ROAD_FAMILIES) : args;
-let warned = 0;
-for (const t of targets) warned += convertFamily(t).warnings;
-
-// Merge rather than overwrite: a single-family run must not drop the entries
-// other families contributed on their own runs.
-{
-  const out = path.join(OUT_DIR, 'incomplete-records.json');
-  const touchedRaces = new Set(targets.map(t => ROAD_FAMILIES[t]?.raceSlug).filter(Boolean));
-  let prior = [];
-  if (fs.existsSync(out)) {
-    try { prior = JSON.parse(fs.readFileSync(out, 'utf8')).records ?? []; } catch { prior = []; }
+// Only when run directly: auditDerivedFigures.mjs imports ROAD_FAMILIES to map
+// race folders to events, and must not trigger a conversion by doing so.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  if (!args.length) {
+    console.error(`Usage: node scripts/roadToJson.mjs <family|--all>\n  families: ${Object.keys(ROAD_FAMILIES).join(', ')}`);
+    process.exit(1);
   }
-  const kept = prior.filter(r => !touchedRaces.has(String(r.recordId).split(':')[0]));
-  const records = [...kept, ...INCOMPLETE_RECORDS]
-    .sort((a, b) => a.recordId.localeCompare(b.recordId));
-  fs.writeFileSync(out, JSON.stringify({
-    note: 'Results the archive holds but knows to be incomplete. Recorded as published; '
-        + 'flagged so they are not mistaken for ordinary data. A name without a surname '
-        + 'cannot be matched to the rest of that person\'s results.',
-    generatedBy: 'scripts/roadToJson.mjs',
-    count: records.length,
-    records,
-  }, null, 2));
-  console.log(`\n  → public/data/incomplete-records.json — ${records.length} known-incomplete record(s)`);
-}
-if (targets.length > 1) console.log(`\n  ${warned} warning(s) across ${targets.length} families`);
+  const targets = args[0] === '--all' ? Object.keys(ROAD_FAMILIES) : args;
+  let warned = 0;
+  for (const t of targets) warned += convertFamily(t).warnings;
 
+  // Merge rather than overwrite: a single-family run must not drop the entries
+  // other families contributed on their own runs.
+  {
+    const out = path.join(OUT_DIR, 'incomplete-records.json');
+    const touchedRaces = new Set(targets.map(t => ROAD_FAMILIES[t]?.raceSlug).filter(Boolean));
+    let prior = [];
+    if (fs.existsSync(out)) {
+      try { prior = JSON.parse(fs.readFileSync(out, 'utf8')).records ?? []; } catch { prior = []; }
+    }
+    const kept = prior.filter(r => !touchedRaces.has(String(r.recordId).split(':')[0]));
+    const records = [...kept, ...INCOMPLETE_RECORDS]
+      .sort((a, b) => a.recordId.localeCompare(b.recordId));
+    fs.writeFileSync(out, JSON.stringify({
+      note: 'Results the archive holds but knows to be incomplete. Recorded as published; '
+          + 'flagged so they are not mistaken for ordinary data. A name without a surname '
+          + 'cannot be matched to the rest of that person\'s results.',
+      generatedBy: 'scripts/roadToJson.mjs',
+      count: records.length,
+      records,
+    }, null, 2));
+    console.log(`\n  → public/data/incomplete-records.json — ${records.length} known-incomplete record(s)`);
+  }
+  if (targets.length > 1) console.log(`\n  ${warned} warning(s) across ${targets.length} families`);
+}

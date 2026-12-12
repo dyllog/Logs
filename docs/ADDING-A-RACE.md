@@ -48,12 +48,17 @@ club, nationality, exact age.
 
 ## B. Build checklist
 
-**Automatic on every `npm run generate` (and so on every deploy):** athlete
-pages (new athletes created, existing ones re-linked to their new results),
-search, race insights, the home page figures (results, races tracked, athletes,
-course records) and the `/races` index and its hero figures. **Checked:** the
-build fails if a results file, race page, search entry or map position is
-missing for any race.
+**Automatic on every `npm run generate` (and so on every deploy):** the
+Auckland conversion, athlete pages (new athletes created, existing ones
+re-linked to their new results, PBs and starts), search, race insights, the
+home page figures (results, races tracked, athletes, course records), the home
+page boards and featured athlete (`scripts/buildLandingFigures.mjs`), the home
+page "Recently added" panel (`scripts/buildResultsLedger.mjs`; commit
+`src/data/resultsLedger.json`) and the
+`/races` index and its hero figures. **Checked:** the build fails if a results
+file, race page, search entry or map position is missing for any race
+(`scripts/auditRaceRegistry.mjs`), or if a hand-kept figure has fallen behind
+the results on file (`scripts/auditDerivedFigures.mjs`, see part C).
 
 Done in this order; each step has a check.
 
@@ -97,3 +102,36 @@ Done in this order; each step has a check.
     editing the results JSON (see `docs/proposal-result-corrections.md`). Then `node scripts/verifySlugContinuity.mjs` and
     `npx vite build`. Open the page and check every distance and year loads.
 11. **Tick it off** in `TODO.md`.
+
+---
+
+## C. A new edition of a race already on the site
+
+The same rule as a new race: every figure derived from results moves with the
+files, in the same change.
+
+1. **Files in place**, named per A1, in the race's folder. Profile them against
+   the previous year: row count, last finisher's time, DNF/DQ rows, duplicates.
+   A file that stops short (an export cut-off) is kept, and recorded in
+   `scripts/buildCoverageGaps.mjs`, the race's `averagesNote` in RACE_META and
+   `Race Files/_sources/DATA-SOURCES.md`.
+2. **Convert.** Auckland: nothing to do, `generate` runs `scripts/csvToJson.mjs`,
+   which converts any year without a results file or whose CSV changed since
+   it was converted (hashes in `Race Files/_sources/converted-auckland.json`),
+   and rewrites `src/data/aucklandData.ts`. Road families: `node scripts/roadToJson.mjs {key}`.
+   Others: the family's converter, and its data file's year list and stats.
+3. **`npm run generate`.** Then fix everything `auditDerivedFigures.mjs`
+   reports. It covers the figures a person has to confirm:
+   - **Course records** beaten by a finish on file: update the record, its
+     `previous` and its progression (Auckland: `DISTANCE_OPTIONS`,
+     `recordsMen`/`recordsWomen` in `src/data/logsData.ts`; others: RACE_META).
+     Confirm a big jump against the organiser before publishing.
+   - **Next edition** dates now on file: set the next one (a year alone is
+     fine), raise the editions count in `INDEX_NOTES` (and `race.editions` for
+     Auckland), and add the race day to `src/data/raceDates.ts` with its source.
+   - **Year tables** missing the year or disagreeing on finisher counts.
+4. **Verify**: `node scripts/verifyMultiEventSplit.mjs`,
+   `node scripts/verifySlugContinuity.mjs`, `npx vite build`; open the race page
+   and check the new year loads at every distance.
+5. **Report** finishers added, new records (with the old mark) and anything
+   left to confirm.

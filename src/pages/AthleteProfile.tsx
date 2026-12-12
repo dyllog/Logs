@@ -160,8 +160,8 @@ function ProgressionChart({ prog }: { prog: Progression }) {
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} style={{ display: 'block', overflow: 'visible' }}>
       <line x1={L} x2={R} y1={T} y2={T} stroke="currentColor" strokeOpacity="0.1" strokeWidth="0.5" />
       <line x1={L} x2={R} y1={B} y2={B} stroke="currentColor" strokeOpacity="0.1" strokeWidth="0.5" />
-      <text x="0" y={T + 4} fontFamily="DM Mono, monospace" fontSize="9.5" fill="currentColor" fillOpacity="0.5">{fmtTime(fastest.time)}</text>
-      <text x="0" y={B + 4} fontFamily="DM Mono, monospace" fontSize="9.5" fill="currentColor" fillOpacity="0.5">{fmtTime(slowest.time)}</text>
+      <text x="0" y={T + 4} style={{ fontFamily: 'var(--font-sans)', fontVariantNumeric: 'lining-nums tabular-nums' }} fontSize="9.5" fill="currentColor" fillOpacity="0.5">{fmtTime(fastest.time)}</text>
+      <text x="0" y={B + 4} style={{ fontFamily: 'var(--font-sans)', fontVariantNumeric: 'lining-nums tabular-nums' }} fontSize="9.5" fill="currentColor" fillOpacity="0.5">{fmtTime(slowest.time)}</text>
       <path d={path} fill="none" stroke="currentColor" strokeWidth="1" />
       {pts.map((p, i) =>
         p.isPB ? (
@@ -170,7 +170,7 @@ function ProgressionChart({ prog }: { prog: Progression }) {
           <circle key={i} cx={X(i)} cy={Y(p.sec)} r="2.8" fill="var(--bg)" stroke="currentColor" strokeWidth="1" />
         )
       )}
-      <g fontFamily="DM Mono, monospace" fontSize="10" fill="currentColor" fillOpacity="0.55" letterSpacing="0.08em">
+      <g style={{ fontFamily: 'var(--font-sans)', fontVariantNumeric: 'lining-nums tabular-nums' }} fontSize="10" fill="currentColor" fillOpacity="0.55" letterSpacing="0.08em">
         {pts.map((p, i) => (
           <text key={i} x={X(i)} y="200" textAnchor="middle">{p.year}</text>
         ))}
@@ -201,11 +201,11 @@ function DistanceArc({ pts }: { pts: ArcPoint[] }) {
       {pts.map((p, i) => (
         <g key={i}>
           <circle cx={X(i)} cy={Y(p.km)} r="3.4" fill="var(--bg)" stroke="currentColor" strokeWidth="1" />
-          <text x={X(i)} y={Y(p.km) - 32} textAnchor="middle" fontFamily="DM Serif Display, serif" fontSize="17" fill="currentColor">{p.label}</text>
-          <text x={X(i)} y={Y(p.km) - 17} textAnchor="middle" fontFamily="DM Mono, monospace" fontSize="9.5" fill="currentColor" fillOpacity="0.5" letterSpacing="0.08em">{p.km} KM</text>
+          <text x={X(i)} y={Y(p.km) - 32} textAnchor="middle" style={{ fontFamily: 'var(--font-serif)', fontWeight: 500 }} fontSize="17" fill="currentColor">{p.label}</text>
+          <text x={X(i)} y={Y(p.km) - 17} textAnchor="middle" style={{ fontFamily: 'var(--font-sans)', fontVariantNumeric: 'lining-nums tabular-nums' }} fontSize="9.5" fill="currentColor" fillOpacity="0.5" letterSpacing="0.08em">{p.km} KM</text>
         </g>
       ))}
-      <g fontFamily="DM Mono, monospace" fontSize="10" fill="currentColor" fillOpacity="0.55" letterSpacing="0.08em">
+      <g style={{ fontFamily: 'var(--font-sans)', fontVariantNumeric: 'lining-nums tabular-nums' }} fontSize="10" fill="currentColor" fillOpacity="0.55" letterSpacing="0.08em">
         {pts.map((p, i) => (
           <text key={i} x={X(i)} y="200" textAnchor="middle">{p.year}</text>
         ))}
@@ -429,7 +429,6 @@ export default function AthleteProfile() {
                   {roadPB && !flagged && (
                     <button
                       className="btn"
-                      style={{ fontSize: 10.5 }}
                       onClick={() => {
                         const d = roadPB.distId === 'mar' ? 42 : roadPB.distId === 'half' ? 21 : roadPB.distId === '10k' ? 10 : 5;
                         navigate(`/compare?time=${encodeURIComponent(roadPB.time)}&dist=${d}`);
@@ -442,7 +441,7 @@ export default function AthleteProfile() {
                       The route and the presence check above stay live, so existing
                       links still resolve; only the entry point is withheld. */}
                   {REPORTS_ENABLED && hasReport && !flagged && (
-                    <button className="btn" style={{ fontSize: 10.5 }} onClick={() => navigate(`/athletes/${profile.slug}/report`)}>
+                    <button className="btn" onClick={() => navigate(`/athletes/${profile.slug}/report`)}>
                       View Report →
                     </button>
                   )}

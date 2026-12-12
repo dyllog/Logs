@@ -33,12 +33,12 @@ export const DISTANCE_OPTIONS: DistanceOption[] = [
     climb: 118, descent: 105, net: 13,
     courseNote: 'Devonport → Harbour Bridge → Victoria Park · point-to-point',
     recordM: {
-      time: '2:19:32', holder: 'Isaias Beyn', nationality: '—', club: '—', year: 2019,
-      previous: '2:20:36 — Oska Baynes (NZL) 2016',
+      time: '2:15:29', holder: 'Toby Gualter', nationality: 'NZL', club: '—', year: 2026,
+      previous: '2:19:32 — Isaias Beyn 2019', broken: true,
     },
     recordW: {
       time: '2:38:10', holder: 'Brigid Dennehy', nationality: 'IRL', club: '—', year: 2025,
-      previous: '2:41:31 — Brigid Dennehy (IRL) 2024', broken: true,
+      previous: '2:41:31 — Brigid Dennehy (IRL) 2024',
     },
   },
   {
@@ -46,12 +46,15 @@ export const DISTANCE_OPTIONS: DistanceOption[] = [
     climb: 54, descent: 48, net: 6,
     courseNote: 'Takapuna → Harbour Bridge → Victoria Park',
     recordM: {
-      time: '1:04:37', holder: 'Tim Vincent', nationality: 'AUS', club: '—', year: 2023,
-      previous: '1:05:23 — Cameron Graves (NZL) 2020',
+      time: '1:04:10', holder: 'William Sinclair', nationality: 'NZL', club: '—', year: 2026,
+      previous: '1:04:37 — Tim Vincent (AUS) 2023', broken: true,
     },
+    // Organiser's published record (aucklandmarathon.co.nz, Dec 2026). It
+    // predates the archive's results (2014 on), so the fastest on file
+    // (Eva Pringle 1:13:37, 2026) does not beat it.
     recordW: {
-      time: '1:13:45', holder: 'Camille Buscomb', nationality: 'NZL', club: '—', year: 2020,
-      previous: '1:15:48 — Olivia Burne (NZL) 2017',
+      time: '1:13:08', holder: 'Danielle Trevis', nationality: '—', club: '—', year: 2010,
+      previous: '—',
     },
   },
   {
@@ -75,9 +78,9 @@ export const race = {
   location: "Auckland, New Zealand",
   surface: "Road",
   distances: ["42.2 km", "21.1 km", "11 km", "5 km"],
-  nextDate: "01 Nov 2026",
+  nextDate: "31 Oct 2027",
   established: 1992,
-  editions: 33,
+  editions: 34,
   organiser: "IRONMAN New Zealand Limited",
   courseNote: "Course revised 2019 — finish relocated to Victoria Park interior, adding 340 m and removing the Fanshawe Street dogleg. Pre-2019 records archived separately.",
 };
@@ -103,18 +106,20 @@ export interface CourseRecord {
 }
 
 export const recordsMen: CourseRecord = {
-  holder: "Isaias Beyn",
-  nationality: "—",
+  holder: "Toby Gualter",
+  nationality: "NZL",
   club: "—",
-  time: "2:19:32",
-  year: 2019,
+  time: "2:15:29",
+  year: 2026,
   age: 0,
-  previous: "2:20:36 — Oska Baynes (NZL) 2016",
+  previous: "2:19:32 — Isaias Beyn 2019",
+  broken: true,
   progression: [
     { y: 2014, t: "2:27:38", name: "S. Lett" },
     { y: 2015, t: "2:27:01", name: "A. Pulford" },
     { y: 2016, t: "2:20:36", name: "O. Baynes" },
-    { y: 2019, t: "2:19:32", name: "I. Beyn", current: true },
+    { y: 2019, t: "2:19:32", name: "I. Beyn" },
+    { y: 2026, t: "2:15:29", name: "T. Gualter", current: true, broken: true },
   ],
 };
 
@@ -126,7 +131,6 @@ export const recordsWomen: CourseRecord = {
   year: 2025,
   age: 29,
   previous: "2:41:31 — Brigid Dennehy (IRL) 2024",
-  broken: true,
   progression: [
     { y: 1995, t: "2:58:20", name: "S. Hughes" },
     { y: 2001, t: "2:54:08", name: "K. Briggs" },
@@ -134,7 +138,7 @@ export const recordsWomen: CourseRecord = {
     { y: 2013, t: "2:46:08", name: "R. Fletcher" },
     { y: 2023, t: "2:44:20", name: "A. Mason" },
     { y: 2024, t: "2:41:31", name: "B. Dennehy" },
-    { y: 2025, t: "2:38:10", name: "B. Dennehy", current: true, broken: true },
+    { y: 2025, t: "2:38:10", name: "B. Dennehy", current: true },
   ],
 };
 
@@ -200,9 +204,9 @@ export const results2025: Result[] = ([
 }));
 
 export const upcoming = [
-  { name: "Hawke's Bay Marathon",  date: "7 Jun 2026",  loc: "Napier",        dists: "42.2 / 21.1",         href: '/races/hawkes-bay-marathon' },
+  { name: "Hawke's Bay Marathon",  date: "15 May 2027", loc: "Napier",        dists: "42.2 / 21.1",         href: '/races/hawkes-bay-marathon' },
   { name: "Christchurch Marathon", date: "12 Jul 2026", loc: "Christchurch",  dists: "42.2 / 21.1",         href: '/races/christchurch-marathon' },
-  { name: "Auckland Marathon",     date: "1 Nov 2026",  loc: "Auckland",      dists: "42.2 / 21.1 / 11 / 5", href: '/races/auckland-marathon' },
+  { name: "Auckland Marathon",     date: "31 Oct 2027",  loc: "Auckland",      dists: "42.2 / 21.1 / 11 / 5", href: '/races/auckland-marathon' },
   { name: "Queenstown Marathon",   date: "21 Nov 2026", loc: "Queenstown",    dists: "42.2 / 21.1 / 10",    href: '/races/queenstown-marathon' },
   { name: "Taupō Ultramarathon",   date: "6 Dec 2026",  loc: "Taupō",         dists: "50 / 100",             href: null },
   { name: "Rotorua Marathon",      date: "1 May 2027",  loc: "Rotorua",       dists: "42.2 / 21.1 / 10",    href: '/races/rotorua-marathon' },

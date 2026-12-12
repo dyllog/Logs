@@ -7,11 +7,11 @@
     "dev": "vite",
     "build": "npm run generate && vite build",
     "build:dev": "vite build --mode development",
-    "generate": "node scripts/buildWmaTables.mjs && node scripts/buildResultStatus.mjs && node scripts/checkCategoryDistributions.mjs && node scripts/buildAthleteCanon.mjs && node scripts/flagInconsistentClusters.mjs && node scripts/buildRaceInsights.mjs && node scripts/auditRaceRegistry.mjs && node scripts/build-search-index.mjs && node scripts/buildCoverageGaps.mjs && node scripts/computeSiteStats.mjs && node scripts/verifyAgeGrading.mjs && node scripts/auditArchive.mjs --strict",
+    "generate": "node scripts/csvToJson.mjs && node scripts/buildWmaTables.mjs && node scripts/buildResultStatus.mjs && node scripts/checkCategoryDistributions.mjs && node scripts/buildAthleteCanon.mjs && node scripts/flagInconsistentClusters.mjs && node scripts/buildRaceInsights.mjs && node scripts/auditRaceRegistry.mjs && node scripts/build-search-index.mjs && node scripts/buildCoverageGaps.mjs && node scripts/computeSiteStats.mjs && node scripts/buildResultsLedger.mjs && node scripts/buildLandingFigures.mjs && node scripts/auditDerivedFigures.mjs && node scripts/verifyAgeGrading.mjs && node scripts/auditArchive.mjs --strict",
     "check:encoding": "node scripts/checkEncoding.mjs",
     "audit": "node scripts/auditArchive.mjs",
     "test": "node --test \"scripts/tests/*.test.mjs\"",
-    "changelog": "node scripts/generateChangelog.mjs",
+    "changelog": "node scripts/buildResultsLedger.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "preview": "vite preview"

@@ -266,8 +266,17 @@ reproduced every committed file before 2026 was added.
       Gimenez 34:28; MtM 5k Kemp 15:12 / Pugh 17:16; Onehunga 10k W Lythe
       36:57; Tamaki 10k Loveday 34:15 / Thompson 37:25. Nationality left
       "—" where the results carry none.
-- [ ] Wellington marathon W (2:46:06 Burgess 2026) not confirmed: marathon
-      results on file start at 2005; 1996–2004 still to source.
+- [x] Wellington marathon W 2:46:06 Burgess 2026 confirmed by the organiser
+      (wellingtonmarathon.co.nz/categories-prize-pool lists it as the course
+      record, 11 Dec). Previous mark kept. The same page gives Dan Lowry's
+      2:22:43 men's record as USA; raceMeta says NZL.
+- [x] Rotorua marathon records set from the 2026 results (Dylan's call, 11
+      Dec): M 2:19:32 Balchin, W 2:43:44 Styblova, previous marks kept. The
+      organiser publishes no course record (rotoruamarathon.co.nz/about/history),
+      so these are fastest on file.
+- [ ] Rotorua: coverage called Hicks's 2:21:49 the fastest in 22 years, so
+      faster pre-2001 marks exist off file. Source them if the race page is
+      to claim an all-time course record.
 - [x] Hawke's Bay marathon M/W records predate its 2026 results; review.
       *Done 11 Dec* from the organiser's records page: Voss 2:19:52 and Mason 2:45:44 (2026). Its women's half (French 2023, 1:12:03) disagrees with the 2023 results (1:14:43): kept as published, in docs/contribution-list.md.
 - [ ] Rotorua 2026: the file has only gun time, but places follow chip time
@@ -276,6 +285,27 @@ reproduced every committed file before 2026 was added.
       with the chip column would let the leaderboard rule apply.
       *11 Dec:* the files re-sent are identical to those held; still open (docs/contribution-list.md).
 - [ ] Race dates for the 2026 editions are not added (no source yet).
+
+## Merged with main (11 Dec)
+
+This work met main's Auckland 2026, Hawke's Bay 2026 and the build check
+`auditDerivedFigures.mjs`, which now runs in `generate` alongside the archive
+audit.
+
+- [x] Next edition set to "2027" (a year alone, no source for the date) for
+      Devonport, Omaha, Kerikeri, Onehunga, Orewa, Tamaki River and Mount
+      Maunganui halves, on the race page and the /races row.
+- [x] Wellington BACKLOG entries for 2005, 2012 (marathon) and 2010 (half)
+      deleted: the check no longer fails on them.
+- [x] `auditArchive.mjs` stat drift treated Auckland Marathon's event key ""
+      as no match. Hidden until now: the Auckland tables lived in
+      `logsDataExt.ts`, which the `*Data.ts` scan skips; main generates them
+      into `aucklandData.ts`. Both Auckland tables now agree with the files.
+- [x] Audit baseline raised for Auckland 2026 as published: name.annotation,
+      name.digits and name.single-word +1 each (one row each in the 2026
+      files), edition.bib-shared 0 → 1 (2 bibs in both the 2026 half and
+      marathon), identity.same-edition-twice 643 → 663 and
+      identity.multi-person 2047 → 2118 (new names meeting the canon).
 
 ## Carried over from the audit (outside the step plan)
 

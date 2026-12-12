@@ -365,7 +365,8 @@ for (const mod of fs.readdirSync(path.join(ROOT, 'src', 'data')).filter(f => /Da
       const hits = stats.filter(s => rowsByKeyYear.get(`${key}|${s.year}`)?.length === s.n).length;
       if (hits > bestHits) { best = key; bestHits = hits; }
     }
-    if (!best) { flag('stats.drift', `${mod}:${blk[1]}`, 'no results files match any year of this table'); continue; }
+    // Auckland Marathon's key is "", so test for no match, not for a falsy key.
+    if (best === null) { flag('stats.drift', `${mod}:${blk[1]}`, 'no results files match any year of this table'); continue; }
     for (const s of stats) {
       const rows = rowsByKeyYear.get(`${best}|${s.year}`);
       if (!rows) { flag('stats.drift', `${mod}:${blk[1]}:${s.year}`, `no results file for "${best}" ${s.year}`); continue; }
