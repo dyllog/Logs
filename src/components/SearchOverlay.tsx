@@ -5,6 +5,7 @@ import { racesForYear } from '@/data/raceDirectory';
 import { SharedNameChip, useSharedNames } from '@/lib/sharedNames';
 import { raceHrefFor } from '@/lib/raceLinks';
 import { fmtTime } from '@/lib/formatTime';
+import { track } from '@/lib/analytics';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -107,6 +108,8 @@ export default function SearchOverlay({ open, onClose, initialQuery = '' }: Sear
   const ref                     = useRef<HTMLInputElement>(null);
   const navigate                = useNavigate();
   const sharedNames             = useSharedNames();
+  // One 'Search' event per time the overlay is opened, never the query text.
+  const searchedRef             = useRef(false);
 
   // Focus / reset on open/close — pre-fill query if provided
   useEffect(() => {
@@ -115,6 +118,7 @@ export default function SearchOverlay({ open, onClose, initialQuery = '' }: Sear
       ref.current?.focus();
     } else {
       setQ(''); setMatches([]); setExpanded(null);
+      searchedRef.current = false;
     }
   }, [open, initialQuery]);
 
@@ -136,6 +140,11 @@ export default function SearchOverlay({ open, onClose, initialQuery = '' }: Sear
     }
 
     setLoading(true);
+
+    if (!searchedRef.current) {
+      searchedRef.current = true;
+      track('Search', { type: /^\d{4}$/.test(norm) ? 'year' : 'name' });
+    }
 
     // ── Year query: return all race editions for that year ────────────────
     if (/^\d{4}$/.test(norm)) {
@@ -189,7 +198,11 @@ export default function SearchOverlay({ open, onClose, initialQuery = '' }: Sear
 
   const showSuggestions = q.length < 2;
 
-  const pick = (href: string) => { onClose(); navigate(href); };
+  const pick = (href: string) => {
+    track('Search Result', { kind: href.startsWith('/athletes/') ? 'athlete' : 'race' });
+    onClose();
+    navigate(href);
+  };
 
   return (
     <div className="search-overlay" onClick={onClose}>

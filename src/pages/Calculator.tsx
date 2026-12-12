@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
+import { track } from '@/lib/analytics';
 import { Link } from 'react-router-dom';
 import { fmtSec } from '@/lib/formatTime';
 import '../styles/calculator.css';
@@ -83,6 +84,13 @@ export default function Calculator() {
   const [lastEdited, setLastEdited] = useState<'time' | 'pace'>('time');
   const [segMode, setSegMode] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Counted once per visit, on the first thing the visitor changes in the inputs card.
+  const usedRef = useRef(false);
+  const markUsed = () => {
+    if (usedRef.current) return;
+    usedRef.current = true;
+    track('Calculator Used');
+  };
   const [segments, setSegments] = useState<Segment[]>([
     { id: 1, km: '10', mode: 'pace', value: '4:15' },
     { id: 2, km: '11', mode: 'pace', value: '4:10' },
@@ -244,7 +252,7 @@ export default function Calculator() {
           <div className="calc-shell">
 
             {/* Inputs — an index card */}
-            <aside className="calc-rail">
+            <aside className="calc-rail" onInputCapture={markUsed} onClickCapture={markUsed}>
               <div className="hd"><span>Inputs</span><span>{distShort}</span></div>
 
               <div className="blk">
