@@ -90,7 +90,9 @@ something is built "switched off until launch".
 
 ## 2. Questions for Dylan
 - [x] **Taupō 10 km 2020–2024** — keep (Dylan, 2026-12-06).
-- [ ] **Queenstown 2017 & 2018 — which ranking is official?** (Files are on
+- [x] **Queenstown 2017 & 2018 — which ranking is official?** *Settled 11 Dec:*
+      ranked on the published placing that follows the stored time (Net Pos for
+      2017 and the 2018 half, Gun Pos for the 2018 marathon); tally. (Files are on
       hand for both years, marathon and half — the question is which order.) The main
       `Position` column follows neither time in the file. In 2017 the only time
       is net and it matches the secondary "Net Pos"; in the 2018 marathon the
@@ -120,9 +122,12 @@ something is built "switched off until launch".
       does the course run long, or is that just the split label? (b) Race page
       details from bgm.nz: venue, course, date, entry link.
 
-- [ ] **Cambridge 2022 10 km winners.** Heather Brand (70–74) 33:24 and
-      Richard Brand (75–79) 33:27 — far beyond anything at those ages. Wrong
-      course, wrong category, or a timing error? Kept as published for now.
+- [x] **Cambridge 2022 10 km winners.** Heather Brand (70–74) 33:24 and
+      Richard Brand (75–79) 33:27 — far beyond anything at those ages.
+      *Settled as queried:* shown as published with the crimson "Unverified"
+      mark, kept out of records, PBs and podiums, and listed in
+      `docs/contribution-list.md` with what would settle them (likewise Sarala
+      Meenken, Kerikeri 2008). Open only until someone supplies evidence.
 - [ ] **Cambridge:** were 2019–2021 held? Is 2025's "Quarter Marathon" the
       same course as the old 10 km? Race page details (venue, course, website).
 - [ ] **Nelson 2019–2021.** Drive's 2019 half CSV is men only and 2020's is
@@ -230,11 +235,16 @@ something is built "switched off until launch".
       · Queenstown 2017–2018: still blocked on the question in section 2.
 - [x] Taupō half 2025: 818 positions past 999 were truncated by the PDF — fixed.
 - [x] Mojibake in published names: tidied in step 7a (the corrections layer).
-      Still open: names with "?" for a lost apostrophe (see the tally).
+      Lost characters ("?"): 105 restored 11 Dec where the same name is spelled
+      in full elsewhere on file; 255 have no spelling anywhere and stay as
+      published (`npm run audit -- --check name.lost-char`).
 - [x] 4 Waterfront rows with a finish time in the category field: fixed with
       bibs in step 7b.
-- [ ] Confirm two short-looking files: Omaha 10k 2015 (71 vs ~436 median),
-      Tamaki half 2021 (40 vs ~168).
+- [x] Confirm two short-looking files: Omaha 10k 2015 (71 vs ~436 median),
+      Tamaki half 2021 (40 vs ~168). *Checked 12 Dec:* both complete as published
+      (Omaha's overall and gender places are contiguous, and the 10 km grew
+      every year after; Tāmaki 2021 ran on 12 Dec 2021, just after Auckland's
+      lockdown, with 40 timed runners). Explained in `auditExceptions.json`.
 - [ ] 45 results with no surname (Taupō PDFs) — `public/data/incomplete-records.json`.
 - [x] **/races index**: now derived from the race pages (`src/data/raceIndex.ts`),
       so every race appears. Next dates taken from the Race Register
@@ -253,14 +263,25 @@ something is built "switched off until launch".
       offers every distance as "Run/Walk"; neither race's results mark walkers,
       and both fields run to 4 h (half), 3 h (10 km) and 1 h 20+ (5 km). Every
       other race leaves walkers out. Leave these as published, or exclude
-      past a cut-off time? (Decision for Dylan.)
-- [ ] Mount Maunganui chip timing: its CSVs have one time column and its site
-      can't be reached from the cloud sessions. Hamilton (same organiser)
-      publishes "mat time". Check Mount Maunganui's results page.
+      past a cut-off time? *Mount Maunganui decided 11 Dec:* the 5 and 10 km are
+      open to all, so those finishers stay. Hamilton: same question, open.
+      Evidence (12 Dec, hamiltonhalfmarathon.co.nz/information.html): "Walkers
+      are welcome to enter in the 21km", with no separate walk category, and
+      awards go on mat time; so the same reasoning as Mount Maunganui would
+      keep them.
+- [x] Mount Maunganui chip timing: *checked 12 Dec.* The 2026 results as the
+      timer publishes them (raceresult event 402858, read through RacetimeNZ's
+      results feed) carry one time column, no gun/chip pair and no walker
+      marker, so there is no second time to add. Finishers match the archive in
+      all three distances (2,161 / 1,484 / 549; the feed adds one DSQ or DNF
+      row each, which the archive leaves out).
 - [x] TypeScript errors: none left (`npm run typecheck` is clean).
 
 ## 5. Athlete identity audit (biggest job)
-- [ ] 1,782 Tier 1 profiles likely mixing two or more people.
+- [ ] 2,181 profiles flagged as possibly more than one person (12 Dec, after
+      the Dunedin and 2026 data); 637 of them hold two finishes in one edition.
+      203 were split on age evidence 11–12 Dec (`scripts/proposeAgeSplits.mjs`);
+      the rest need evidence other than age. Flagged profiles withhold PB marks.
 - [ ] 22,542 fuzzy duplicate pairs awaiting a decision.
 - [ ] 62% of athletes have exactly one result — indicates over-splitting.
 

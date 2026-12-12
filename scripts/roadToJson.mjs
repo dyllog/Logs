@@ -930,6 +930,7 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   const rows = [];
   let dnf = 0, badTime = 0, noCat = 0, excludedByCat = 0, excludedByName = 0;
   const seen = new Set();
+  const repeats = [];                      // source duplicates, reported below
 
   const suffixHeader = family.nameCarries?.[year];
   const suffixCol = suffixHeader ? grid[0].map(normHeader).indexOf(normHeader(suffixHeader)) : -1;
@@ -1009,8 +1010,10 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
     if (cat === '—') noCat++;
 
     // Same person, same time, listed twice — a source duplicate, not a result.
+    // Counted and reported, so a real pair (two runners of one name finishing
+    // together) is never dropped silently.
     const dedupe = `${name}|${sec}`;
-    if (seen.has(dedupe)) continue;
+    if (seen.has(dedupe)) { repeats.push(`${name} ${fmtSec(sec)} (p${clean(g[idx.pos]) || '?'})`); continue; }
     seen.add(dedupe);
 
     const row = {
@@ -1084,6 +1087,8 @@ function convertFile(family, dist, year, filePath, warn, seenContent) {
   // far more likely to be a name that genuinely contains a comma, and is left
   // exactly as published.
   maybeInvertNames(rows, rel, warn);
+
+  if (repeats.length) warn(`${rel}: dropped ${repeats.length} repeated row(s) (same name and time): ${repeats.slice(0, 3).join('; ')}${repeats.length > 3 ? ' …' : ''}`);
 
   // A new table starts only where the position sequence RESTARTS AT 1. An
   // out-of-order row, or one whose position did not parse (pos 0), is a stray

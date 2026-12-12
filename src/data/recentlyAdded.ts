@@ -14,6 +14,54 @@ export const RECENTLY_ADDED: LedgerEntry[] = [
     "date": "12 Dec 2026",
     "tag": "results",
     "accent": false,
+    "em": "Dunedin Marathon 2018",
+    "rest": " · 1,328 results updated.",
+    "href": "/races/dunedin-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Dunedin Marathon 2019",
+    "rest": " · 1,469 results updated.",
+    "href": "/races/dunedin-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Dunedin Marathon 2022",
+    "rest": " · 1,148 results updated.",
+    "href": "/races/dunedin-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Dunedin Marathon 2023",
+    "rest": " · 1,637 results updated.",
+    "href": "/races/dunedin-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Dunedin Marathon 2024",
+    "rest": " · 2,272 results updated.",
+    "href": "/races/dunedin-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
+    "em": "Dunedin Marathon 2025",
+    "rest": " · 2,337 results updated.",
+    "href": "/races/dunedin-marathon"
+  },
+  {
+    "date": "12 Dec 2026",
+    "tag": "results",
+    "accent": false,
     "em": "Auckland Marathon 2014",
     "rest": " · 9,431 results updated.",
     "href": "/races/auckland-marathon"
@@ -41,53 +89,5 @@ export const RECENTLY_ADDED: LedgerEntry[] = [
     "em": "Cambridge Half Marathon 2026",
     "rest": " · 632 results indexed.",
     "href": "/races/cambridge-half-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Christchurch Marathon 2026",
-    "rest": " · 3,456 results updated.",
-    "href": "/races/christchurch-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "record",
-    "accent": true,
-    "em": "Toby Gualter",
-    "rest": " · Christchurch 21.1 km record, 1:03:15.",
-    "href": "/races/christchurch-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Crater Rim Ultra 2022",
-    "rest": " · 152 results updated.",
-    "href": null
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Auckland Marathon 2017",
-    "rest": " · 5,711 results updated.",
-    "href": "/races/auckland-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Auckland Marathon 2018",
-    "rest": " · 5,572 results updated.",
-    "href": "/races/auckland-marathon"
-  },
-  {
-    "date": "12 Dec 2026",
-    "tag": "results",
-    "accent": false,
-    "em": "Auckland Marathon 2019",
-    "rest": " · 5,204 results updated.",
-    "href": "/races/auckland-marathon"
   }
 ];

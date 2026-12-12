@@ -849,7 +849,8 @@ export const RACE_META: RaceMeta[] = [
         key: 'wellington-42', raceId: 'wellington-mar', matchDist: '42', distLabel: '42.2 km', profileLong: 'Marathon',
         stats: wellingtonMarStats, elevation: wellingtonElevationFull, annotations: wellingtonAnnotationsFull,
         climb: '~65 m', descent: '~65 m', net: '0 m', netSub: 'point to point',
-        recordM: { time: '2:22:43', holder: 'Dan Lowry', nationality: 'NZL', club: '—', year: 2017 },
+        // Nationality from the organiser's record listing (wellingtonmarathon.co.nz/categories-prize-pool, read 11 Dec 2026); the 2017 results carry none.
+        recordM: { time: '2:22:43', holder: 'Dan Lowry', nationality: 'USA', club: '—', year: 2017 },
         recordW: { time: '2:46:06', holder: 'Charlotte Burgess', nationality: '—', club: '—', year: 2026, previous: '2:48:19 — Ingrid Cree (NZL) 2023' },
       },
       {

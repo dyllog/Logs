@@ -274,7 +274,8 @@ reproduced every committed file before 2026 was added.
 - [x] Wellington marathon W 2:46:06 Burgess 2026 confirmed by the organiser
       (wellingtonmarathon.co.nz/categories-prize-pool lists it as the course
       record, 11 Dec). Previous mark kept. The same page gives Dan Lowry's
-      2:22:43 men's record as USA; raceMeta says NZL.
+      2:22:43 men's record as USA; raceMeta said NZL, unsourced. *12 Dec:* set
+      to USA from the organiser's page (the 2017 results carry no nationality).
 - [x] Rotorua marathon records set from the 2026 results (Dylan's call, 11
       Dec): M 2:19:32 Balchin, W 2:43:44 Styblova, previous marks kept. The
       organiser publishes no course record (rotoruamarathon.co.nz/about/history),

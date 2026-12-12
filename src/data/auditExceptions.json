@@ -45,13 +45,6 @@
     },
     {
       "check": "result.age-grade-very-low",
-      "target": "dunedin-marathon:2022:10k:p352:15533",
-      "reason": "Last finisher of the 10 km run, 4:18:53 as printed, 2:26:30 behind the runner before. The 10 km walk is a separate event with its own PDF, so this is published in the run field; kept as published.",
-      "source": "Race Files/Dunedin Marathon/10K Results - 2022.csv, as printed in the results PDF (Drive; see DATA-SOURCES.md, Dunedin Marathon)",
-      "date": "2026-12-11"
-    },
-    {
-      "check": "result.age-grade-very-low",
       "target": "dunedin-marathon:2023:10k:p417:16145",
       "reason": "Last finisher of the 10 km run, 4:29:05 as printed, 1:24:23 behind the runner before. The 10 km walk is a separate event with its own PDF, so this is published in the run field; kept as published.",
       "source": "Race Files/Dunedin Marathon/10K Results - 2023.csv, as printed in the results PDF (Drive; see DATA-SOURCES.md, Dunedin Marathon)",
@@ -62,6 +55,48 @@
       "target": "results-northshore-half-2026.json",
       "reason": "The 11 missing places are the official pacers (\"1.30 Pacer Andrei Plechen\" …), dropped as rows that are not results; the runners keep the places published.",
       "source": "Race Files/North Shore Marathon/All Results - 2026.csv, as published",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.duplicate-position",
+      "target": "results-southisland-half-2017.json",
+      "reason": "As published: the PDF prints Sam Larsen (178:17) and Denise Law (179:12) both as \"355th equal\", while Larsen's time equals the 354th (Stephanie Macfarlane, 178:17). An organiser error in the tie marking; places kept as printed.",
+      "source": "Race Files/South Island Half Marathon/Half Results - 2017.pdf (pdftotext -layout, lines 358-360); checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.duplicate-position",
+      "target": "results-whanganui-half-2025.json",
+      "reason": "As published: both runners are \"81st\" at 1:54:54.21 and 1:54:53.61, a tie on the rounded second. The archive truncates fractions (display standard), so the two show 1:54:54 and 1:54:53 under one place.",
+      "source": "Race Files/Whanganui Three Bridges Marathon/Half Results - 2025.csv, rows 82-83; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.duplicate-position",
+      "target": "results-wuu2k-21k-2021.json",
+      "reason": "As published: the CSV repeats places 20, 202, 237 and 335 for runners one to five seconds apart (354 rows, places to 354, so four places are skipped elsewhere). Kept as published.",
+      "source": "Race Files/WUU2K/2021/21K Results - 2021.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "file.duplicate-position",
+      "target": "results-wuu2k-marathon-2017.json",
+      "reason": "As published: the PDF's Overall Place column gives 69 to Lucy Liu (6:39:23) and Andrew McNaught (6:38:32), and 71 to Lynda Watson (6:43:43) and Graham Sampson (6:41:35): the women's and men's lists were numbered separately at that point. Kept as printed.",
+      "source": "Race Files/WUU2K/2017/All Results - 2017.pdf (pdftotext -layout, lines 111-112 and 178-179); checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "series.field-size-outlier",
+      "target": "omaha-half-marathon:10k:2015",
+      "reason": "Complete as published: overall places 1-71 and gender places (38 men, 33 women) are contiguous with nothing missing. The earliest 10 km on file; the field grew every year after (171 in 2016, 368 in 2017, 612 in 2019).",
+      "source": "Race Files/Auckland Half Marathon Series/Omaha Half Marathon/Omaha Half Marathon - 10k Results - 2015.csv; checked 12 Dec 2026",
+      "date": "2026-12-12"
+    },
+    {
+      "check": "series.field-size-outlier",
+      "target": "tamaki-river-half-marathon:half:2021",
+      "reason": "Complete as published: 40 runners with a time (the source places only the first 12; the other 28 are unplaced, as published) and 14 entrants with no time. Held 12 Dec 2021, nine days after Auckland's lockdown ended, under the event limits then in force.",
+      "source": "Race Files/Run21/Tamaki River Half Marathon/Half Results - 2021.csv; race date from src/data/raceDates.ts; checked 12 Dec 2026",
       "date": "2026-12-12"
     }
   ]

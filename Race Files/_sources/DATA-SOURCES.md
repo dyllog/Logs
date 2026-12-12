@@ -1079,7 +1079,8 @@ from 2023 a clubs-and-teams view (ignored). Every row comes from the main
 list. The published five-year band ("<35", "35-39", … "70+") is joined from
 the age-group views on bib and surname. Columns are kept as printed; only
 Gender (which of the Men / Women place columns is filled) and Name (first and
-last joined) are composed.
+last joined) are composed. "<35" is stored as the band "0–34", as published
+(no lower age is given; the archive no longer raises youth bands to 18).
 
 **Checks, all passing:**
 
